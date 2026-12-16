@@ -157,6 +157,7 @@ label.lbl { display: block; font-weight: 700; margin-bottom: 6px; }
 
 .homefoot { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .disclaimer { margin-top: 18px; font-size: 13px; text-align: center; color: var(--on-table-soft); }
+.signature { margin: 10px 0 0; text-align: center; font-family: var(--display); font-size: 16px; letter-spacing: 0.3px; color: var(--on-table-soft); }
 
 /* ---------- Pass the phone ticket ---------- */
 

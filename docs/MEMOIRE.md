@@ -25,6 +25,7 @@ Dernière mise à jour : 16 décembre 2026.
 - Mytho : modes Insolite, Potins et Mélange ; « Mens pour moi » ; votes secrets ; révélation ; podium ; image à partager (prénoms masqués par défaut) ; questions perso (pack payant).
 - Mytho « chacun sur son téléphone » : salle avec code et QR code, connexion directe entre téléphones via PeerJS (serveur public gratuit, sans compte).
 - Boutique simulée : 3 packs, Pass soirée 24 h, Pass à vie, fenêtre « à débloquer ». Aucun paiement réel.
+- Signature « beta by TheLeXaa » en bas de l'accueil.
 - Contenus de démo : 30 faits insolites avec source, 34 potins, 9 questions de fêtes, 80 mots à dessiner, 30 questions Invités, 60 missions sur 3 niveaux.
 
 Détails techniques et commandes : voir `CLAUDE.md` et `README.md`.

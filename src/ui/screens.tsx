@@ -43,6 +43,7 @@ export function Home({ S, set }: Props) {
         <button class="btn paper-btn" onClick={() => go('shop')}>Boutique</button>
       </div>
       <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>
+      <p class="signature">beta by TheLeXaa</p>
     </div>
   );
 }
