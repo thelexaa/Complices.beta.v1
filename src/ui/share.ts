@@ -1,0 +1,108 @@
+/** Draws a 9:16 share image and returns it as a data URL (shown in an <img> so people can long-press to save). */
+export interface ShareInput {
+  game: string;
+  color: string;
+  headline: string;
+  lines: { name: string; score: string }[];
+  quote?: { label: string; text: string };
+}
+
+export function mask(name: string): string {
+  return name.slice(0, 1).toUpperCase() + '•••';
+}
+
+function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
+  const words = text.split(/\s+/);
+  const out: string[] = [];
+  let line = '';
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width > max && line) { out.push(line); line = w; } else line = t;
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+export function shareCard(input: ShareInput): string {
+  const W = 1080, H = 1920;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  if (!ctx) return '';
+  const display = '"Bagel Fat One", "Arial Black", sans-serif';
+  const body = '"Figtree", system-ui, sans-serif';
+  // Table
+  ctx.fillStyle = '#2340ff';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  for (let y = 7; y < H; y += 28) for (let x = 7; x < W; x += 28) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); }
+  // Card: measure the content first so the card fits it.
+  const x = 90, w = W - 180;
+  let y = 330;
+  ctx.font = `86px ${display}`;
+  const head = wrap(ctx, input.headline, w - 120);
+  ctx.font = `58px ${display}`;
+  const quote = input.quote ? wrap(ctx, `« ${input.quote.text} »`, w - 120).slice(0, 4) : [];
+  const rows = input.lines.slice(0, 5);
+  const h = Math.min(H - 590, 140 + head.length * 96 + 20 + rows.length * 76 + (quote.length ? 100 + quote.length * 70 : 0) + 40);
+  // Centre brand + card + footer vertically.
+  y = Math.max(330, Math.round((H - h) / 2 + 40));
+  // Brand
+  ctx.save();
+  ctx.translate(W / 2, y - 130);
+  ctx.rotate(-0.05);
+  ctx.font = `140px ${display}`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#14123a';
+  ctx.fillText('Complices', 8, 8);
+  ctx.fillStyle = '#fffaf0';
+  ctx.fillText('Complices', 0, 0);
+  ctx.restore();
+  ctx.fillStyle = '#14123a';
+  roundRect(ctx, x + 14, y + 14, w, h, 40); ctx.fill();
+  ctx.fillStyle = input.color;
+  roundRect(ctx, x, y, w, h, 40); ctx.fill();
+  ctx.lineWidth = 8; ctx.strokeStyle = '#14123a'; ctx.stroke();
+  ctx.fillStyle = '#14123a';
+  ctx.textAlign = 'left';
+  ctx.font = `800 44px ${body}`;
+  ctx.fillText(input.game, x + 60, y + 100);
+  ctx.font = `86px ${display}`;
+  let yy = y + 210;
+  for (const l of head) { ctx.fillText(l, x + 60, yy); yy += 96; }
+  yy += 20;
+  ctx.font = `700 54px ${body}`;
+  rows.forEach((l, i) => {
+    ctx.textAlign = 'left';
+    ctx.fillText(`${i + 1}. ${l.name}`, x + 60, yy);
+    ctx.textAlign = 'right';
+    ctx.fillText(l.score, x + w - 60, yy);
+    yy += 76;
+  });
+  if (input.quote) {
+    yy += 30;
+    ctx.textAlign = 'left';
+    ctx.font = `800 40px ${body}`;
+    ctx.fillText(input.quote.label, x + 60, yy);
+    yy += 70;
+    ctx.font = `58px ${display}`;
+    for (const l of quote) { ctx.fillText(l, x + 60, yy); yy += 70; }
+  }
+  // Footer just under the card.
+  const footY = Math.min(H - 120, y + h + 150);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fffaf0';
+  ctx.font = `700 44px ${body}`;
+  ctx.fillText('Jeux de soirée, un téléphone suffit', W / 2, footY);
+  return c.toDataURL('image/png');
+}
+
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}

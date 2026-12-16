@@ -1,0 +1,285 @@
+import type { ComponentChildren, JSX } from 'preact';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { traitAccuse, traitAddStroke, traitCurrent, traitNew, traitResolve, type Stroke, type TraitState } from '../core/others';
+import { pick } from '../core/util';
+import { TRAIT_WORDS } from '../content/others';
+import type { Props } from '../store';
+import { byId, Chip, Hold, Pass, QuitTop, Scores, Top } from '../ui/kit';
+
+export interface TraitUI {
+  step: 'setup' | 'pass' | 'secret' | 'draw' | 'accuse' | 'reveal' | 'result';
+  t: TraitState | null;
+  turn: number;
+  scores: Record<string, number>;
+  rounds: number;
+}
+
+const INK = ['#ff3b3b', '#2340ff', '#11a36a', '#ff8a2a', '#b03adf', '#14123a', '#e6007e', '#0097b2', '#8a5a00', '#6b7a00'];
+const SIZE = 1000;
+
+export function strokeColor(t: TraitState, id: string): string {
+  return INK[Math.max(0, t.order.indexOf(id)) % INK.length];
+}
+
+function drawAll(ctx: CanvasRenderingContext2D, strokes: Stroke[], upto = Infinity) {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, SIZE, SIZE);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 12;
+  let budget = upto;
+  for (const s of strokes) {
+    if (budget <= 0) break;
+    const n = Math.min(s.pts.length, budget);
+    budget -= s.pts.length;
+    ctx.strokeStyle = s.color;
+    ctx.beginPath();
+    s.pts.slice(0, n).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.stroke();
+  }
+}
+
+function Board({ strokes, color, active, onStroke, replayKey }: { strokes: Stroke[]; color: string; active: boolean; onStroke?: (pts: [number, number, number][]) => void; replayKey?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const cur = useRef<[number, number, number][] | null>(null);
+  useEffect(() => {
+    const ctx = ref.current?.getContext('2d');
+    if (!ctx) return;
+    if (replayKey === undefined) { drawAll(ctx, strokes); return; }
+    // Accelerated replay: every point in order, about 3 seconds in total.
+    const total = strokes.reduce((n, s) => n + s.pts.length, 0);
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / 3000);
+      drawAll(ctx, strokes, Math.ceil(total * k));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [strokes, replayKey]);
+  const pos = (e: PointerEvent): [number, number, number] => {
+    const r = ref.current!.getBoundingClientRect();
+    return [Math.round(((e.clientX - r.left) / r.width) * SIZE), Math.round(((e.clientY - r.top) / r.height) * SIZE), Math.round(performance.now())];
+  };
+  const down = (e: PointerEvent) => {
+    if (!active) return;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    cur.current = [pos(e)];
+  };
+  const move = (e: PointerEvent) => {
+    if (!cur.current) return;
+    const p = pos(e);
+    const prev = cur.current[cur.current.length - 1];
+    if (Math.hypot(p[0] - prev[0], p[1] - prev[1]) < 3) return;
+    cur.current.push(p);
+    const ctx = ref.current!.getContext('2d')!;
+    ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+  };
+  const up = () => {
+    const pts = cur.current;
+    cur.current = null;
+    if (pts && pts.length >= 2) onStroke?.(pts.map(([x, y, t]) => [x, y, t - pts[0][2]] as [number, number, number]));
+  };
+  return (
+    <div class="canvas-wrap">
+      <canvas ref={ref} width={SIZE} height={SIZE} data-testid="board" aria-label="Zone de dessin"
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+    </div>
+  );
+}
+
+export function Trait({ S, set }: Props) {
+  const ui: TraitUI = S.trait ?? { step: 'setup', t: null, turn: 0, scores: {}, rounds: 0 };
+  const up = (f: (u: TraitUI) => TraitUI) => set((s) => ({ ...s, trait: f(s.trait ?? ui) }));
+  const home = () => set((s) => ({ ...s, screen: 'home' }));
+  const t = ui.t;
+  const start = () => set((s) => {
+    const u = s.trait ?? ui;
+    const sameTable = u.t && u.t.players.length === s.players.length;
+    const scores = sameTable ? u.scores : {};
+    return { ...s, trait: { ...u, t: traitNew(s.players, pick(TRAIT_WORDS), scores), step: 'pass', turn: 0, scores, rounds: sameTable ? u.rounds : 0 } };
+  });
+
+  if (ui.step === 'setup' || !t) {
+    const enough = S.players.length >= 3;
+    return (
+      <div class="stack-lg">
+        <Top title="Trait pour Trait" onBack={home} />
+        <div class="paper stack">
+          <h2>Trait pour Trait</h2>
+          <p>Tout le monde reçoit le même mot secret, sauf le faussaire, qui ne connaît que la catégorie. Chacun ajoute un seul trait au dessin commun, deux tours de table. Puis on démasque le faussaire.</p>
+          <p class="muted">Dessinez assez pour prouver que vous connaissez le mot, pas trop pour ne pas le donner au faussaire.</p>
+        </div>
+        <div class="paper stack">
+          <strong>Joueurs</strong>
+          <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
+          {!enough && <p role="alert">Il faut au moins 3 joueurs (idéalement 4 ou plus).</p>}
+          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
+        </div>
+        <button class="btn block" disabled={!enough} onClick={start}>Distribuer les mots</button>
+      </div>
+    );
+  }
+
+  const pl = t.players;
+  const quit = <QuitTop title="Trait pour Trait" onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
+
+  if (ui.step === 'pass') {
+    const p = byId(pl, t.order[ui.turn])!;
+    return <Pass p={p} why="Tu vas découvrir ton mot secret." onReady={() => up((u) => ({ ...u, step: 'secret' }))} />;
+  }
+  if (ui.step === 'secret') {
+    const p = byId(pl, t.order[ui.turn])!;
+    const faker = p.id === t.fakerId;
+    return <Secret key={p.id} name={p.name} quit={quit}
+      content={faker ? (
+        <>
+          <div class="secret-word">Tu es le faussaire</div>
+          <p>Catégorie : <strong>{t.category}</strong>. Observe les traits des autres et fais semblant.</p>
+        </>
+      ) : (
+        <>
+          <p>Le mot secret</p>
+          <div class="secret-word">{t.word}</div>
+          <p>Catégorie : {t.category}</p>
+        </>
+      )}
+      onNext={() => up((u) => (u.turn + 1 >= t.order.length ? { ...u, step: 'draw', turn: 0 } : { ...u, step: 'pass', turn: u.turn + 1 }))} />;
+  }
+  if (ui.step === 'draw') {
+    const id = traitCurrent(t);
+    const p = byId(pl, id ?? '');
+    if (!p) return <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'accuse' }))}>Continuer</button>;
+    const lap = Math.floor(t.turn / t.order.length) + 1;
+    return (
+      <div class="stack">
+        {quit}
+        <div class="turnbar">
+          <span class="swatch" style={{ background: strokeColor(t, p.id) }} />
+          <div class="grow"><strong>{p.name} dessine</strong><br /><small>Un seul trait, sans lever le doigt. Catégorie : {t.category}.</small></div>
+          <span class="counter">Tour {lap} sur {t.laps}</span>
+        </div>
+        <Board strokes={t.strokes} color={strokeColor(t, p.id)} active
+          onStroke={(pts) => up((u) => {
+            const nt = traitAddStroke(u.t!, { by: p.id, color: strokeColor(u.t!, p.id), pts });
+            return { ...u, t: nt, step: traitCurrent(nt) ? 'draw' : 'accuse' };
+          })} />
+        <p class="muted center"><small>Ensuite, passe le téléphone à la personne suivante.</small></p>
+      </div>
+    );
+  }
+  if (ui.step === 'accuse') {
+    return (
+      <div class="stack-lg">
+        {quit}
+        <Board strokes={t.strokes} color="#000" active={false} />
+        <div class="paper stack">
+          <h2>Qui est le faussaire ?</h2>
+          <p>Discutez, puis désignez un suspect, d’un commun accord ou à la majorité.</p>
+          <div class="choice-grid">
+            {pl.map((p) => <button key={p.id} class="option" onClick={() => up((u) => ({ ...u, t: traitAccuse(u.t!, p.id), step: 'reveal' }))}><Chip p={p} /></button>)}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (ui.step === 'reveal') {
+    const faker = byId(pl, t.fakerId)!;
+    const caught = t.accused === t.fakerId;
+    const finish = (guessed: boolean) => up((u) => {
+      const nt = traitResolve(u.t!, guessed);
+      return { ...u, t: nt, scores: nt.scores, rounds: u.rounds + 1, step: 'result' };
+    });
+    return (
+      <div class="stack-lg">
+        {quit}
+        <div class="paper center stack reveal-in">
+          <p>Le faussaire était…</p>
+          <div class="bigword">{faker.name}</div>
+          {caught ? (
+            <>
+              <span class="stamp truth stamp-in">Démasqué</span>
+              <p>Dernière chance : {faker.name} doit deviner le mot secret, à voix haute.</p>
+            </>
+          ) : (
+            <>
+              <span class="stamp lie stamp-in">Raté</span>
+              <p>Vous avez accusé {byId(pl, t.accused ?? '')?.name}. Le faussaire s’en sort.</p>
+            </>
+          )}
+        </div>
+        {caught ? (
+          <div class="row">
+            <button class="btn mint grow" onClick={() => finish(true)}>Il a trouvé le mot</button>
+            <button class="btn paper-btn grow" onClick={() => finish(false)}>Raté</button>
+          </div>
+        ) : <button class="btn block" onClick={() => finish(false)}>Voir le résultat</button>}
+      </div>
+    );
+  }
+  // result
+  return <Result t={t} ui={ui} onNext={start} onHome={() => set((s) => ({ ...s, screen: 'home', trait: { ...(s.trait ?? ui), step: 'setup' } }))} />;
+}
+
+function Secret({ name, content, onNext, quit }: { name: string; content: ComponentChildren; onNext: () => void; quit: JSX.Element }) {
+  const [seen, setSeen] = useState(false);
+  return (
+    <div class="stack-lg">
+      {quit}
+      <p class="center"><strong>{name}</strong>, garde l’écran pour toi.</p>
+      <Hold onSeen={() => setSeen(true)}>{content}</Hold>
+      <button class="btn block" disabled={!seen} onClick={onNext}>J’ai retenu, je passe le téléphone</button>
+    </div>
+  );
+}
+
+function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext: () => void; onHome: () => void }) {
+  const [replay, setReplay] = useState<number | undefined>(undefined);
+  const caught = t.accused === t.fakerId;
+  const faker = byId(t.players, t.fakerId)!;
+  const png = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = SIZE; c.height = SIZE + 140;
+    const ctx = c.getContext('2d');
+    if (!ctx) return '';
+    drawAll(ctx, t.strokes);
+    ctx.fillStyle = '#2340ff';
+    ctx.fillRect(0, SIZE, SIZE, 140);
+    ctx.fillStyle = '#fffaf0';
+    ctx.font = '64px "Bagel Fat One", "Arial Black", sans-serif';
+    ctx.fillText(t.word, 40, SIZE + 92);
+    ctx.font = '700 34px Figtree, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('Complices', SIZE - 40, SIZE + 88);
+    return c.toDataURL('image/png');
+  }, [t]);
+  return (
+    <div class="stack-lg">
+      <Top title="Trait pour Trait" onBack={onHome} />
+      <div class="paper stack">
+        <p>Le mot était</p>
+        <div class="bigword">{t.word}</div>
+        <p>{caught ? (t.fakerGuessOk ? `${faker.name} a été démasqué mais a deviné le mot : +2 pour le faussaire.` : `${faker.name} a été démasqué : +1 pour tous les autres.`) : `${faker.name} n’a pas été démasqué : +2 pour le faussaire.`}</p>
+      </div>
+      <Board strokes={t.strokes} color="#000" active={false} replayKey={replay} />
+      <button class="ghost" style={{ width: '100%' }} onClick={() => setReplay((r) => (r ?? 0) + 1)}>Revoir le dessin en accéléré</button>
+      <div class="paper stack">
+        <strong>Scores après {ui.rounds} manche{ui.rounds > 1 ? 's' : ''}</strong>
+        <Scores players={t.players} scores={t.scores} />
+      </div>
+      {png && (
+        <div class="paper stack sharecard">
+          <strong>Votre chef-d’œuvre</strong>
+          <p class="muted">Appui long sur l’image pour l’enregistrer.</p>
+          <img src={png} alt={`Dessin collectif : ${t.word}`} />
+        </div>
+      )}
+      <div class="row">
+        <button class="btn grow" onClick={onNext}>Manche suivante</button>
+        <button class="ghost grow" onClick={onHome}>Accueil</button>
+      </div>
+    </div>
+  );
+}

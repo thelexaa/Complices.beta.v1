@@ -1,0 +1,163 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Player } from '../core/mytho';
+
+export function Top({ title, onBack, backLabel = 'Accueil', right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
+  return (
+    <header class="topbar">
+      <div class="slot">{onBack && <button class="back" onClick={onBack}>‹ {backLabel}</button>}</div>
+      <div class="title">{title}</div>
+      <div class="slot right">{right}</div>
+    </header>
+  );
+}
+
+export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentChildren }) {
+  if (!p) return null;
+  return (
+    <span class="chip">
+      <span class="dot" style={{ background: p.color }} />
+      {p.name}
+      {suffix}
+    </span>
+  );
+}
+
+/** The signature screen: a full-screen ticket that hides the previous player's secrets. */
+export function Pass({ p, why, onReady, cta }: { p: Player; why?: string; onReady: () => void; cta?: string }) {
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => { btn.current?.focus(); }, [p.id]);
+  return (
+    <div class="passwrap">
+      <div class="ticket" role="region" aria-label={`Passe le téléphone à ${p.name}`}>
+        <div class="to">Passe le téléphone à</div>
+        <div class="name">{p.name}</div>
+        <div class="hint"><span class="swatch" style={{ background: p.color }} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
+        <div class="perf" />
+        <button ref={btn} class="btn paper-btn block" onClick={onReady}>{cta ?? `C’est moi, ${p.name}`}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Press and hold to see a secret. Release hides it again. */
+export function Hold({ children, label = 'Maintiens le doigt ici pour voir ton secret', onSeen }: { children: ComponentChildren; label?: string; onSeen?: () => void }) {
+  const [on, setOn] = useState(false);
+  const show = () => { setOn(true); onSeen?.(); };
+  const hide = () => setOn(false);
+  return (
+    <div
+      class={'hold' + (on ? ' on' : '')}
+      role="button"
+      tabIndex={0}
+      aria-pressed={on}
+      onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); show(); }}
+      onPointerUp={hide}
+      onPointerCancel={hide}
+      onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); show(); } }}
+      onKeyUp={hide}
+      onContextMenu={(e) => e.preventDefault()}
+      data-testid="hold"
+    >
+      {on ? <div>{children}</div> : <strong>{label}</strong>}
+    </div>
+  );
+}
+
+export function Sheet({ onClose, children, label }: { onClose: () => void; children: ComponentChildren; label: string }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+  return (
+    <div class="scrim" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label={label}>{children}</div>
+    </div>
+  );
+}
+
+export function Toast({ msg, onDone }: { msg: string; onDone: () => void }) {
+  useEffect(() => { const t = setTimeout(onDone, 2800); return () => clearTimeout(t); }, [msg]);
+  return <div class="toast" role="status">{msg}</div>;
+}
+
+/** Renders "___" in a question as a drawn blank. */
+export function QText({ text }: { text: string }) {
+  const parts = text.split('___');
+  return (
+    <span>
+      {parts.map((part, i) => (
+        <span key={i}>{part}{i < parts.length - 1 && <span class="blank" aria-label="blanc" />}</span>
+      ))}
+    </span>
+  );
+}
+
+export function Scores({ players, scores, gains }: { players: Player[]; scores: Record<string, number>; gains?: Record<string, number> }) {
+  const sorted = players.slice().sort((a, b) => (scores[b.id] ?? 0) - (scores[a.id] ?? 0));
+  return (
+    <div class="scores">
+      {sorted.map((p) => (
+        <div class="score-row" key={p.id}>
+          <Chip p={p} />
+          {gains && <span class="gain">{gains[p.id] ? '+' + gains[p.id] : ''}</span>}
+          <span class="pts">{scores[p.id] ?? 0}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Podium({ ranked }: { ranked: { player: Player; score: number }[] }) {
+  const [a, b, c] = ranked;
+  const step = (x: typeof a | undefined, cls: string, place: string) =>
+    x ? (
+      <div class={'step ' + cls}>
+        <div class="n">{x.player.name}</div>
+        <div>{x.score} pts</div>
+        <small style={{ color: 'inherit' }}>{place}</small>
+      </div>
+    ) : <div />;
+  return <div class="podium">{step(b, 's2', '2e')}{step(a, 's1', '1er')}{step(c, 's3', '3e')}</div>;
+}
+
+let audio: AudioContext | null = null;
+/** Short beep. Must be first called from a click. */
+export function beep(freq = 660, ms = 140): void {
+  try {
+    audio ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    o.frequency.value = freq;
+    o.type = 'square';
+    g.gain.value = 0.06;
+    o.connect(g).connect(audio.destination);
+    o.start();
+    o.stop(audio.currentTime + ms / 1000);
+  } catch { /* no audio */ }
+}
+
+export const byId = (players: Player[], id: string | undefined) => players.find((p) => p.id === id);
+
+/** Top bar whose back button asks before leaving a game in progress (window.confirm is blocked in artifacts). */
+export function QuitTop({ title, onQuit, label = 'Quitter' }: { title: string; onQuit: () => void; label?: string }) {
+  const [ask, setAsk] = useState(false);
+  return (
+    <>
+      <Top title={title} onBack={() => setAsk(true)} backLabel={label} />
+      {ask && (
+        <Sheet label="Quitter la partie" onClose={() => setAsk(false)}>
+          <div class="stack">
+            <h3>Quitter la partie ?</h3>
+            <p>La partie en cours sera perdue.</p>
+            <div class="row">
+              <button class="btn red grow" onClick={() => { setAsk(false); onQuit(); }}>Quitter</button>
+              <button class="ghost grow" onClick={() => setAsk(false)}>Continuer à jouer</button>
+            </div>
+          </div>
+        </Sheet>
+      )}
+    </>
+  );
+}

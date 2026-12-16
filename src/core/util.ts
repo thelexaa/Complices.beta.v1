@@ -1,0 +1,75 @@
+export type Rnd = () => number;
+
+export function shuffle<T>(arr: readonly T[], rnd: Rnd = Math.random): T[] {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function pick<T>(arr: readonly T[], rnd: Rnd = Math.random): T {
+  return arr[Math.floor(rnd() * arr.length)];
+}
+
+export function uid(rnd: Rnd = Math.random): string {
+  return Math.floor(rnd() * 36 ** 8).toString(36).padStart(8, '0');
+}
+
+/** Seeded generator for tests (mulberry32). */
+export function seeded(seed: number): Rnd {
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const ARTICLES = /^(le|la|les|l|un|une|des|du|de|d|son|sa|ses|ce|cette)\s+/;
+
+/** Lowercase, strip accents, punctuation and a leading article. */
+export function normalize(s: string): string {
+  let n = s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/['’`]/g, ' ')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  for (let i = 0; i < 2; i++) n = n.replace(ARTICLES, '');
+  return n;
+}
+
+export function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/** Loose match: same words despite accents, case, typos (about 1 error per 5 letters). */
+export function similar(a: string, b: string): boolean {
+  const x = normalize(a);
+  const y = normalize(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const longest = Math.max(x.length, y.length);
+  if (longest < 4) return false;
+  return levenshtein(x, y) <= Math.floor(longest / 5);
+}
+
+export function fill(template: string, name: string): string {
+  return template.replace(/\{nom\}/g, name);
+}
