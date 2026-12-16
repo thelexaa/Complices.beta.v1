@@ -1,0 +1,107 @@
+// Website build (NET=peer): one online Mytho round between three separate browsers,
+// connected through a local PeerJS signalling server. Run after `npm run build:web`.
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const { PeerServer } = require('peer');
+
+const PORT = 4180;
+const SIGNAL = 9123;
+const BASE = `http://localhost:${PORT}/`;
+const Q = `?peerhost=127.0.0.1:${SIGNAL}`;
+const SHOTS = new URL('./shots/', import.meta.url).pathname;
+mkdirSync(SHOTS, { recursive: true });
+
+const signal = PeerServer({ port: SIGNAL, path: '/', host: '127.0.0.1' });
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--outDir', 'dist-web', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
+const ready = new Promise((res, rej) => {
+  server.stdout.on('data', (d) => { if (String(d).includes(String(PORT))) res(); });
+  server.on('exit', (c) => rej(new Error('preview exited ' + c)));
+  setTimeout(() => rej(new Error('preview timeout')), 20000);
+});
+
+const errors = [];
+let step = '';
+const log = (s) => { step = s; console.log('•', s); };
+const click = (page, name) => page.getByRole('button', { name }).first().click();
+const shot = async (page, name) => { await page.waitForTimeout(700); await page.screenshot({ path: SHOTS + name + '.png', fullPage: true }); };
+
+async function main() {
+  await ready;
+  // Same-machine WebRTC needs real local candidates instead of mDNS names.
+  const browser = await chromium.launch({ args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  const open = async (url) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`[${step}] pageerror: ${e.message}`));
+    await page.goto(url);
+    return page;
+  };
+
+  log('host opens a room');
+  const host = await open(BASE + Q);
+  await click(host, 'Ajouter les joueurs');
+  await click(host, 'Remplir avec 4 joueurs de démo');
+  await click(host, 'C’est bon');
+  await host.locator('.gamecard.g-mytho').click();
+  await click(host, 'Jouer chacun sur son téléphone');
+  await host.getByTestId('room-code').waitFor();
+  const code = (await host.getByTestId('room-code').innerText()).trim().toLowerCase();
+  await host.locator('#hostname').fill('Inès');
+  await host.getByText('Connecté.').waitFor({ timeout: 15000 });
+
+  const guests = [];
+  for (const name of ['Hugo', 'Maya']) {
+    log('guest joins: ' + name);
+    const g = await open(`${BASE}${Q}#salle-${code}`);
+    await g.locator('#name').fill(name);
+    await click(g, 'Entrer dans la salle');
+    guests.push(g);
+  }
+  await host.getByTestId('lobby').getByText('Maya').waitFor({ timeout: 20000 });
+  await host.getByTestId('lobby').getByText('Hugo').waitFor({ timeout: 20000 });
+
+  log('guest reloads and comes back');
+  await guests[0].reload();
+  await guests[0].getByTestId('guest-lobby').getByText('Maya').waitFor({ timeout: 20000 });
+  await host.getByTestId('lobby').getByText('Hugo').waitFor({ timeout: 20000 });
+  await shot(host, '40-web-lobby');
+
+  log('play a round');
+  await click(host, 'Insolite');
+  await host.getByRole('button', { name: '5', exact: true }).click();
+  await click(host, 'Lancer la partie');
+  for (const [p, i] of [[host, 0], [guests[0], 1], [guests[1], 2]]) {
+    await p.locator('#answer').waitFor({ timeout: 15000 });
+    await p.locator('#answer').fill('invention numéro ' + i);
+    await click(p, 'Valider en secret');
+  }
+  for (const p of [host, guests[0], guests[1]]) {
+    await p.locator('.option').first().waitFor({ timeout: 15000 });
+    await p.locator('.option').first().click();
+    await click(p, 'Voter en secret');
+  }
+  await guests[1].getByTestId('reveal').waitFor({ timeout: 15000 });
+  await shot(guests[1], '41-web-guest-reveal');
+  while (await host.getByRole('button', { name: 'Réponse suivante' }).count()) await click(host, 'Réponse suivante');
+  await click(host, 'Voir les points');
+  await guests[0].getByRole('heading', { name: 'Les points' }).waitFor({ timeout: 15000 });
+  await browser.close();
+}
+
+let exit = 0;
+try {
+  await main();
+  if (errors.length) { console.error('Errors:\n' + errors.join('\n')); exit = 1; } else console.log('WEB OK');
+} catch (e) {
+  console.error(`FAILED at step "${step}":`, e.message.split('\n').slice(0, 6).join('\n'));
+  if (errors.length) console.error('Errors:\n' + errors.join('\n'));
+  exit = 1;
+} finally {
+  server.kill();
+  signal.close?.();
+}
+process.exit(exit);

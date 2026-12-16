@@ -116,8 +116,11 @@ function PlayView({ p, me, onAnswer, onVote, sending, host }: {
   return null;
 }
 
-function Connection({ kind }: { kind: Transport['kind'] | null }) {
+function Connection({ kind, online }: { kind: Transport['kind'] | null; online?: boolean }) {
   if (!kind) return <p class="muted">Connexion…</p>;
+  if (kind === 'peer') {
+    return <p class="muted"><small>{online ? 'Connecté. Les téléphones communiquent directement entre eux.' : 'Connexion au serveur de mise en relation…'}</small></p>;
+  }
   return kind === 'room' ? (
     <p class="muted"><small>Salle en ligne active. Chaque joueur doit être connecté à son compte Claude et avoir accès à cette page.</small></p>
   ) : (
@@ -125,25 +128,28 @@ function Connection({ kind }: { kind: Transport['kind'] | null }) {
   );
 }
 
-function useTransport(code: string | undefined, cid: string, onPeers: (peers: Peer[]) => void) {
+function useTransport(code: string | undefined, cid: string, role: 'host' | 'guest', onPeers: (peers: Peer[]) => void) {
   const ref = useRef<Transport | null>(null);
   const [kind, setKind] = useState<Transport['kind'] | null>(null);
+  const [online, setOnline] = useState(false);
   const cb = useRef(onPeers);
   cb.current = onPeers;
   useEffect(() => {
     if (!code) return;
     let alive = true;
     let off: (() => void) | undefined;
-    openTransport(code, cid).then((t) => {
+    let offConn: (() => void) | undefined;
+    openTransport(code, cid, role).then((t) => {
       if (!alive) { t.leave(); return; }
       ref.current = t;
       setKind(t.kind);
       off = t.onPeers((peers) => cb.current(peers));
+      offConn = t.onConnection(setOnline);
       cb.current(t.peers());
     });
-    return () => { alive = false; off?.(); ref.current?.leave(); ref.current = null; };
+    return () => { alive = false; off?.(); offConn?.(); ref.current?.leave(); ref.current = null; };
   }, [code, cid]);
-  return { ref, kind };
+  return { ref, kind, online };
 }
 
 /* --------------------------------- host ----------------------------------- */
@@ -157,7 +163,7 @@ export function Host({ S, set }: Props) {
     }
   }, []);
   const h = S.host?.h;
-  const { ref, kind } = useTransport(h?.code, me.cid, (peers) =>
+  const { ref, kind, online } = useTransport(h?.code, me.cid, 'host', (peers) =>
     set((s) => (s.host ? { ...s, host: { h: fold(pruneLobby(s.host.h, peers, s.me.cid), peers) } } : s)));
   const p = useMemo(() => (h ? fit(pub(h)) : null), [h]);
   useEffect(() => { if (p) ref.current?.setPresence({ role: 'host', cid: me.cid, st: p as unknown as Record<string, unknown> }); }, [p, kind]);
@@ -166,7 +172,7 @@ export function Host({ S, set }: Props) {
   const upH = (f: (h: HostGame, s: Store) => HostGame) => set((s) => (s.host ? { ...s, host: { h: f(s.host.h, s) } } : s));
   const close = () => set((s) => ({ ...s, host: null, screen: 'mytho' }));
 
-  if (!h.game) return <Lobby S={S} set={set} h={h} kind={kind} upH={upH} close={close} />;
+  if (!h.game) return <Lobby S={S} set={set} h={h} kind={kind} online={online} upH={upH} close={close} />;
 
   return (
     <div class="stack-lg">
@@ -186,12 +192,12 @@ export function Host({ S, set }: Props) {
           <button class="ghost grow" onClick={close}>Fermer la salle</button>
         </div>
       )}
-      <Connection kind={kind} />
+      <Connection kind={kind} online={online} />
     </div>
   );
 }
 
-function Lobby({ S, set, h, kind, upH, close }: Props & { h: HostGame; kind: Transport['kind'] | null; upH: (f: (h: HostGame, s: Store) => HostGame) => void; close: () => void }) {
+function Lobby({ S, set, h, kind, online, upH, close }: Props & { h: HostGame; kind: Transport['kind'] | null; online: boolean; upH: (f: (h: HostGame, s: Store) => HostGame) => void; close: () => void }) {
   const link = joinLink(h.code);
   const qr = useMemo(() => {
     const q = qrcode(0, 'M');
@@ -233,7 +239,7 @@ function Lobby({ S, set, h, kind, upH, close }: Props & { h: HostGame; kind: Tra
         </div>
       </div>
       <button class="btn block" disabled={h.lobby.length < 3} onClick={() => upH((x, s) => hostStart(x, buildPool(s, s.mytho?.packs ?? ['free'])))}>Lancer la partie</button>
-      <Connection kind={kind} />
+      <Connection kind={kind} online={online} />
     </div>
   );
 }
@@ -279,7 +285,7 @@ function GuestRoom({ S, set, code }: Props & { code: string }) {
   const [hostPub, setHostPub] = useState<Pub | null>(null);
   const [late, setLate] = useState(false);
   const [sent, setSent] = useState<{ kind: 'a' | 'v'; r: number; n: number } | null>(null);
-  const { ref, kind } = useTransport(code, S.me.cid, (peers) => {
+  const { ref, kind, online } = useTransport(code, S.me.cid, 'guest', (peers) => {
     const hostPeer = peers.find((x) => !x.isMe && (x.presence as Record<string, unknown>).role === 'host' && (x.presence.st as Pub | undefined)?.code === code);
     setHostPub(hostPeer ? safePub(hostPeer.presence.st) : null);
   });
@@ -318,7 +324,7 @@ function GuestRoom({ S, set, code }: Props & { code: string }) {
           }}
           onVote={(id) => { setSent({ kind: 'v', r: p.ri, n: 1 }); ref.current?.setPresence({ v: { r: p.ri, o: id } }); }} />
       )}
-      <Connection kind={kind} />
+      <Connection kind={kind} online={online} />
     </div>
   );
 }

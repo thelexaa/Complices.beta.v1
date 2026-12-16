@@ -7,7 +7,7 @@
 export interface Peer { id: string; isMe: boolean; presence: Record<string, unknown> }
 
 export interface Transport {
-  kind: 'room' | 'local';
+  kind: 'room' | 'local' | 'peer';
   setPresence(p: Record<string, unknown>): void;
   peers(): Peer[];
   onPeers(fn: (peers: Peer[]) => void): () => void;
@@ -109,12 +109,20 @@ export async function roomTransport(room: string): Promise<Transport | null> {
   };
 }
 
-/** Real room when the page runs inside claude.ai, BroadcastChannel otherwise (or with ?local). */
-export async function openTransport(room: string, selfId: string): Promise<Transport> {
+declare const __NET__: string;
+
+/**
+ * Website build (NET=peer): direct phone-to-phone connection through PeerJS.
+ * Artifact build: the claude.ai room, BroadcastChannel outside claude.ai.
+ * `?local` forces BroadcastChannel (same browser only) in both builds.
+ */
+export async function openTransport(room: string, selfId: string, role: 'host' | 'guest'): Promise<Transport> {
   const forceLocal = /[?&]local\b/.test(location.search);
-  if (!forceLocal) {
-    const t = await roomTransport(room);
-    if (t) return t;
+  if (forceLocal) return localTransport(room, selfId);
+  if (typeof __NET__ === 'string' && __NET__ === 'peer') {
+    const { peerTransport } = await import('./peer');
+    return peerTransport(room, selfId, role);
   }
-  return localTransport(room, selfId);
+  const t = await roomTransport(room);
+  return t ?? localTransport(room, selfId);
 }

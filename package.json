@@ -9,17 +9,21 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "e2e": "node e2e/smoke.mjs",
-    "check": "tsc && vitest run && vite build && node e2e/smoke.mjs"
+    "check": "tsc && vitest run && vite build && node e2e/smoke.mjs && NET=peer vite build && node e2e/web.mjs",
+    "build:web": "NET=peer vite build",
+    "e2e:web": "node e2e/web.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "peerjs": "^1.5.5",
     "preact": "^10.29.8",
     "qrcode-generator": "^1.4.4"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
+    "peer": "^1.0.2",
     "typescript": "^7.0.2",
     "vite": "^6.4.6",
     "vite-plugin-singlefile": "^2.3.4",
