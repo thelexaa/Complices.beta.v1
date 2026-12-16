@@ -61,6 +61,6 @@ Détails techniques et commandes : voir `CLAUDE.md` et `README.md`.
 
 ## Rapports d'étude
 
-Six rapports détaillés ont été rédigés avant le développement : faisabilité, concepts de jeux (deux séries), deux versions du plan de développement, préparation de la session de développement. Ils ne sont pas dans ce dépôt public, car ils contiennent la stratégie, les prix et le budget. Leur emplacement est noté ici dès qu'ils sont sauvegardés.
+Six rapports détaillés ont été rédigés avant le développement : faisabilité, concepts de jeux (deux séries), deux versions du plan de développement, préparation de la session de développement. Ils ne sont pas dans ce dépôt public, car ils contiennent la stratégie, les prix et le budget : ils sont rangés dans le dépôt **privé** `thelexaa/complices-etudes`. Pour les relire dans une session, ajouter ce dépôt à la session.
 
 Les deux premières études (marché des applis US, marché des jeux mobiles) ont été perdues lors d'une réinitialisation de l'espace de travail ; seules leurs conclusions figurent ci-dessus.
