@@ -1,5 +1,7 @@
 # Complices (prototype)
 
+Start every session by reading `docs/MEMOIRE.md` (project memory, in French: history, decisions, current state, next steps) and update it at the end of the session. The project owner writes in French: answer in French.
+
 Five party games in one mobile web app (Preact + Vite + TypeScript), built to a single self-contained HTML file. Two builds: `dist/` for the claude.ai artifact (online play through the `room` capability) and `dist-web/` (`npm run build:web`, NET=peer) for GitHub Pages (online play through PeerJS, `src/net/peer.ts`).
 
 - `src/core/`: pure game engines (Mytho, Synchro, Trait pour Trait, Spécial Invités, Coup Monté). Keep them free of DOM code: they are unit-tested.
