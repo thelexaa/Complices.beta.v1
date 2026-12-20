@@ -65,11 +65,10 @@ await scenario('Double appui : le ticket du joueur suivant ne se passe pas tout 
   await page.locator('#answer').fill('un mensonge');
   const btn = page.getByRole('button', { name: 'Valider en secret' });
   const box = await btn.boundingBox();
-  await btn.click();
-  // Second tap at the same place, right away: lands on the new ticket, which must not be armed yet.
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  // A real double tap: the second tap lands on the new ticket, which must not be armed yet.
+  await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
   await page.waitForTimeout(100);
-  if (!(await page.locator('.ticket').count())) throw new Error('le ticket a été sauté');
+  if (!(await page.locator('.ticket').count())) throw new Error('le ticket a été sauté ; écran : ' + (await page.locator('main').innerText()).slice(0, 120).replace(/\n/g, ' | '));
   await ctx.close();
 });
 
@@ -113,7 +112,7 @@ await scenario('Pause puis reprise depuis l’accueil, sans perdre la partie', a
   const { ctx, page } = await fresh();
   await withPlayers(page, 'coup');
   await click(page, 'Distribuer les missions');
-  await page.getByRole('button', { name: /Pause/ }).first().click();
+  // Even from the "pass the phone" ticket, the group can pause.
   await click(page, 'Pause, retour à l’accueil');
   await page.locator('.gamecard.g-coup .resume').waitFor();
   await page.locator('.gamecard.g-coup').click();
@@ -122,18 +121,22 @@ await scenario('Pause puis reprise depuis l’accueil, sans perdre la partie', a
 });
 
 await scenario('Sauvegarde corrompue : écran de secours puis retour à l’accueil', async () => {
-  const { ctx, page } = await fresh();
-  await page.evaluate(() => localStorage.setItem('complices.v1', JSON.stringify({
+  const { ctx, page: first } = await fresh();
+  await first.evaluate(() => localStorage.setItem('complices.v1', JSON.stringify({
     v: 1, screen: 'mytho', players: [{ id: 'p1', name: 'A', color: '#000' }],
     mytho: { step: 'intro', mode: 'melange', packs: ['free'], total: 5, order: [], turn: 0, note: null, rev: 0, game: { players: null, round: { question: null } } },
   })));
-  await page.reload();
+  // Open in a new tab: reloading would make the app save its own state over the injected one.
+  const page = await ctx.newPage();
+  page.on('pageerror', () => {});
+  await page.goto(BASE);
   await page.getByText('Cet écran a planté').waitFor({ timeout: 5000 });
   await click(page, 'Revenir à l’accueil');
   await page.getByRole('heading', { name: 'Complices' }).waitFor();
   await page.evaluate(() => localStorage.setItem('complices.v1', '{pas du json'));
-  await page.reload();
-  await page.getByRole('heading', { name: 'Complices' }).waitFor();
+  const third = await ctx.newPage();
+  await third.goto(BASE);
+  await third.getByRole('heading', { name: 'Complices' }).waitFor();
   errors.length = 0; // the crash above is intentional
   await ctx.close();
 });

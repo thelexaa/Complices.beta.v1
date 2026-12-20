@@ -140,7 +140,7 @@ export function Trait({ S, set }: Props) {
 
   if (ui.step === 'pass') {
     const p = byId(pl, t.order[ui.turn])!;
-    return <Pass p={p} why="Tu vas découvrir ton mot secret." onReady={() => up((u) => ({ ...u, step: 'secret' }))} />;
+    return <Pass p={p} why="Tu vas découvrir ton mot secret." onReady={() => up((u) => ({ ...u, step: 'secret' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
   }
   if (ui.step === 'secret') {
     const p = byId(pl, t.order[ui.turn])!;

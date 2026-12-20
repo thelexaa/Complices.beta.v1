@@ -96,9 +96,11 @@ async function main() {
     let guard = 0;
     while (await page.getByRole('button', { name: 'Réponse suivante' }).count()) {
       if (round === 0 && guard === 0) { await page.waitForTimeout(900); await shot(page, '06-mytho-reveal'); }
+      await page.waitForTimeout(500); // human pace: taps closer than 450 ms are ignored on purpose
       await click(page, 'Réponse suivante');
-      if (++guard > 12) throw new Error('reveal loop');
+      if (++guard > 20) throw new Error('reveal loop');
     }
+    await page.waitForTimeout(500);
     await click(page, 'Voir les points');
     if (round === 0) await shot(page, '07-mytho-scores');
     if (round < 4) await page.getByRole('button', { name: /Manche suivante|Dernière manche/ }).click();

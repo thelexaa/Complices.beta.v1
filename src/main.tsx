@@ -49,12 +49,15 @@ function App({ initial }: { initial: Store }) {
   });
 
   // Save shortly after changes (not on every keystroke), and right away when the page is hidden.
+  // Throttled, not debounced: a stream of network updates must never postpone the save forever.
   const warned = useRef(false);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
-    const t = setTimeout(() => {
-      if (!save(S) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: 'Sauvegarde impossible sur ce navigateur : la partie sera perdue en cas de fermeture.' })); }
+    if (saveTimer.current !== null) return;
+    saveTimer.current = setTimeout(() => {
+      saveTimer.current = null;
+      if (!save(current) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: 'Sauvegarde impossible sur ce navigateur : la partie sera perdue en cas de fermeture.' })); }
     }, 250);
-    return () => clearTimeout(t);
   }, [S]);
   useEffect(() => {
     const flush = () => { if (document.visibilityState === 'hidden') save(current); };

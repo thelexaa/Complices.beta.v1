@@ -86,7 +86,7 @@ export function Coup({ S, set }: Props) {
 
   if (ui.step === 'pass') {
     const p = k.players[ui.turn];
-    return <Pass p={p} why="Tu vas découvrir ta cible et ta mission." onReady={() => up((u) => ({ ...u, step: 'secret' }))} />;
+    return <Pass p={p} why="Tu vas découvrir ta cible et ta mission." onReady={() => up((u) => ({ ...u, step: 'secret' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
   }
   if (ui.step === 'secret' || ui.step === 'mission') {
     const p = ui.step === 'secret' ? k.players[ui.turn] : P(ui.sel)!;
@@ -97,7 +97,7 @@ export function Coup({ S, set }: Props) {
       })} />;
   }
   if (ui.step === 'mpass') {
-    return <Pass p={P(ui.sel)!} why="Ta mission s’affiche, cache l’écran." onReady={() => up((u) => ({ ...u, step: 'mission' }))} />;
+    return <Pass p={P(ui.sel)!} why="Ta mission s’affiche, cache l’écran." onReady={() => up((u) => ({ ...u, step: 'mission' }))} onPause={() => up(dash)} />;
   }
   if (ui.step === 'who') {
     const title = ui.intent === 'mission' ? 'Qui veut voir sa mission ?' : ui.intent === 'out' ? 'Qui s’est fait piéger ?' : 'Qui accuse ?';

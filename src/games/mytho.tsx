@@ -7,7 +7,7 @@ import { pick } from '../core/util';
 import { QUESTIONS } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
-import { byId, Chip, Pass, Podium, QText, QuitTop, Scores, Top } from '../ui/kit';
+import { byId, Chip, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
 import { mask, shareCard, PUBLIC_URL } from '../ui/share';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
@@ -208,7 +208,7 @@ export function Mytho({ S, set }: Props) {
         </div>
       );
     case 'pass':
-      return <Pass p={cur!} why="Tu vas écrire ta réponse en secret." onReady={() => up((u) => ({ ...u, step: 'write' }))} />;
+      return <Pass p={cur!} why="Tu vas écrire ta réponse en secret." onReady={() => up((u) => ({ ...u, step: 'write' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
     case 'write': {
       const isTarget = r.targetId === cur!.id;
       return (
@@ -243,7 +243,7 @@ export function Mytho({ S, set }: Props) {
         </div>
       );
     case 'vpass':
-      return <Pass p={cur!} why="Tu vas voter en secret." onReady={() => up((u) => ({ ...u, step: 'vote' }))} />;
+      return <Pass p={cur!} why="Tu vas voter en secret." onReady={() => up((u) => ({ ...u, step: 'vote' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
     case 'vote':
       return (
         <div class="stack-lg">
@@ -273,7 +273,7 @@ export function Mytho({ S, set }: Props) {
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
           <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} />
-          <button class="btn block" onClick={() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' }))}>
+          <button class="btn block" onClick={tapOnce(() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' })))}>
             {last ? 'Voir les points' : 'Réponse suivante'}
           </button>
           <p class="counter center">Révélation {ui.rev + 1} sur {items.length}</p>

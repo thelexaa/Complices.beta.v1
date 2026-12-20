@@ -60,7 +60,7 @@ export function Invites({ S, set }: Props) {
 
   if (ui.step === 'pass') {
     const p = pl[ui.turn];
-    return <Pass p={p} why="Trois questions sur toi, réponds en secret." onReady={() => up((u) => ({ ...u, step: 'answer' }))} />;
+    return <Pass p={p} why="Trois questions sur toi, réponds en secret." onReady={() => up((u) => ({ ...u, step: 'answer' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
   }
 
   if (ui.step === 'answer') {

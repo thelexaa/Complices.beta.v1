@@ -38,12 +38,13 @@ try {
     await page.goto(BASE);
     await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
     await audit(page, `${theme}: accueil vide`);
-    await click(page, 'Ajouter les joueurs');
+    await page.locator('.gamecard.g-synchro').click();
     await audit(page, `${theme}: joueurs`);
     await click(page, 'Remplir avec 4 joueurs de démo');
-    await click(page, 'C’est bon');
+    await click(page, 'Jouer à Synchro');
+    await page.getByRole('button', { name: /Accueil/ }).first().click();
     await audit(page, `${theme}: accueil`);
-    for (const g of ['mytho', 'synchro', 'trait', 'invites', 'coup']) {
+    for (const g of ['mytho', 'meche', 'ecart', 'synchro', 'trait', 'invites', 'coup']) {
       await page.locator(`.gamecard.g-${g}`).click();
       await audit(page, `${theme}: réglages ${g}`);
       await page.getByRole('button', { name: /Accueil/ }).first().click();

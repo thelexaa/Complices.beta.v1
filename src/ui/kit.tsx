@@ -24,7 +24,28 @@ export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentC
 }
 
 /** The signature screen: a full-screen ticket that hides the previous player's secrets. */
-export function Pass({ p, why, onReady, cta }: { p: Player; why?: string; onReady: () => void; cta?: string }) {
+/** A button that ignores taps for a moment after it appears (screens that pop up mid-action). */
+export function ArmedButton({ delay = 1200, cls = 'btn block', onClick, children }: { delay?: number; cls?: string; onClick: () => void; children: ComponentChildren }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setArmed(true), delay); return () => clearTimeout(t); }, []);
+  return <button class={cls} disabled={!armed} onClick={() => armed && onClick()}>{children}</button>;
+}
+
+let lastTap = 0;
+/**
+ * For buttons that move through a sequence (reveal cards): a second tap within 450 ms is
+ * ignored, even if the screen re-rendered in between, so no card is ever skipped.
+ */
+export function tapOnce(fn: () => void): () => void {
+  return () => {
+    const now = Date.now();
+    if (now - lastTap < 450) return;
+    lastTap = now;
+    fn();
+  };
+}
+
+export function Pass({ p, why, onReady, cta, onPause }: { p: Player; why?: string; onReady: () => void; cta?: string; onPause?: () => void }) {
   const btn = useRef<HTMLButtonElement>(null);
   // A quick double tap on the previous screen must not go through the ticket:
   // the button only arms itself after a short delay.
@@ -38,11 +59,13 @@ export function Pass({ p, why, onReady, cta }: { p: Player; why?: string; onRead
     <div class="passwrap">
       <div class="ticket" role="region" aria-label={`Passe le téléphone à ${p.name}`}>
         <div class="to">Passe le téléphone à</div>
-        <div class="name">{p.name}</div>
+        <div class="name" role="heading" aria-level={1}>{p.name}</div>
         <div class="hint"><span class="swatch" style={{ background: p.color }} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
         <div class="perf" />
         <button ref={btn} class="btn paper-btn block" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
+      {/* Armed like the main button: a double tap on the previous screen must not land here. */}
+      {onPause && <button class="link center on-table" style={{ alignSelf: 'center', color: 'var(--on-table)' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}
     </div>
   );
 }

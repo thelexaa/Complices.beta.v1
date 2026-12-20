@@ -43,10 +43,9 @@ async function main() {
 
   log('host opens a room');
   const host = await open(BASE + Q);
-  await click(host, 'Ajouter les joueurs');
-  await click(host, 'Remplir avec 4 joueurs de démo');
-  await click(host, 'C’est bon');
   await host.locator('.gamecard.g-mytho').click();
+  await click(host, 'Remplir avec 4 joueurs de démo');
+  await click(host, 'Jouer à Mytho');
   await click(host, 'Jouer chacun sur son téléphone');
   await host.getByTestId('room-code').waitFor();
   const code = (await host.getByTestId('room-code').innerText()).trim().toLowerCase();
@@ -88,13 +87,16 @@ async function main() {
   await shot(guests[1], '41-web-guest-reveal');
   while (await host.getByRole('button', { name: 'Réponse suivante' }).count()) await click(host, 'Réponse suivante');
   await click(host, 'Voir les points');
+  // The app saves at most 250 ms after a change (and at once when the page is hidden).
+  await host.waitForTimeout(1000);
   await guests[0].getByRole('heading', { name: 'Les points' }).waitFor({ timeout: 15000 });
 
   log('host opens the app in a new tab and is still a player');
   const tab = await host.context().newPage();
   tab.on('pageerror', (e) => errors.push(`[${step}] pageerror: ${e.message}`));
   await tab.goto(BASE + Q);
-  await tab.getByRole('heading', { name: 'Les points' }).waitFor({ timeout: 15000 });
+  await tab.getByRole('heading', { name: 'Les points' }).waitFor({ timeout: 15000 })
+    .catch(async (e) => { throw new Error(e.message.split('\n')[0] + ' ; écran : ' + (await tab.locator('main').innerText()).slice(0, 160).replace(/\n/g, ' | ')); });
   await tab.waitForTimeout(2000);
   if (await tab.getByText('Cette partie a commencé sans toi').count()) throw new Error('host lost its seat in a second tab');
   await browser.close();

@@ -3,7 +3,7 @@ import './meche.css';
 import { alive, mecheExplode, mecheNew, mechePass, mecheRound, type MecheLevel, type MecheMode, type MechePrompt, type MecheState } from '../core/meche';
 import { MECHE_PROMPTS } from '../content/meche';
 import type { Props } from '../store';
-import { beep, byId, Chip, Pass, QuitTop, Top } from '../ui/kit';
+import { ArmedButton, beep, byId, Chip, Pass, QuitTop, Top } from '../ui/kit';
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
 const FUSE_SPEED = typeof location !== 'undefined' && location.hostname === 'localhost' && /[?&]fastfuse\b/.test(location.search) ? 25 : 1;
@@ -192,7 +192,7 @@ export function Meche({ S, set }: Props) {
     return (
       <div class="stack-lg">
         {quit}
-        <Pass p={holder} cta="Allumer la mèche" why={`Manche ${s.round}. Tout le monde regarde, la mèche part au tap.`}
+        <Pass p={holder} onPause={() => set((s) => ({ ...s, screen: 'home' }))} cta="Allumer la mèche" why={`Manche ${s.round}. Tout le monde regarde, la mèche part au tap.`}
           onReady={() => { beep(660, 80); elapsedRef.current = 0; up((u) => ({ ...u, step: 'play', elapsed: 0 })); }} />
       </div>
     );
@@ -226,7 +226,7 @@ export function Meche({ S, set }: Props) {
         {s.mode === 'solo'
           ? <div>{loser.name} : <Lives n={s.lives[loser.id] ?? 0} /></div>
           : <div>Point pour l’{TEAM[1 - (teamOf(loser.id) ?? 0)].toLowerCase()}</div>}
-        <button class="btn paper-btn block" onClick={next}>{s.over ? 'Voir le résultat' : 'Manche suivante'}</button>
+        <ArmedButton cls="btn paper-btn block" onClick={next}>{s.over ? 'Voir le résultat' : 'Manche suivante'}</ArmedButton>
       </div>
     );
   }

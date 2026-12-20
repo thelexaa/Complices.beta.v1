@@ -171,7 +171,12 @@ export function Host({ S, set }: Props) {
   const h = S.host?.h;
   const [notice, setNotice] = useState('');
   const { ref, kind, online } = useTransport(h?.code, me.cid, 'host', (peers) =>
-    set((s) => (s.host ? { ...s, host: { h: fold(pruneLobby(s.host.h, peers, s.me.cid), peers) } } : s)),
+    set((s) => {
+      if (!s.host) return s;
+      const h = fold(pruneLobby(s.host.h, peers, s.me.cid), peers);
+      // Nothing changed: keep the same state object (no re-render, no save).
+      return h === s.host.h ? s : { ...s, host: { h } };
+    }),
   (c) => {
     if (c !== 'taken') return;
     set((s) => (s.host && !s.host.h.game ? { ...s, host: { h: { ...s.host.h, code: newCode() } } } : s));
