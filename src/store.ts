@@ -47,7 +47,7 @@ export const PACKS: Pack[] = [
 ];
 
 export const PASSES = [
-  { id: 'pass24', name: 'Pass soirée 24 h', price: '1,99 €', desc: 'Tous les packs pendant 24 heures. Un seul achat pour tout le groupe.' },
+  { id: 'pass24', name: 'Pass soirée 24 h', price: '2,49 €', desc: 'Tous les packs pendant 24 heures. Un seul achat pour tout le groupe.' },
   { id: 'lifetime', name: 'Pass à vie', price: '5,99 €', desc: 'Tous les packs, présents et à venir, sur ce téléphone.' },
 ];
 

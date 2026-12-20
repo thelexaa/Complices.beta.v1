@@ -45,7 +45,7 @@ export function ecartNew(players: Player[], roundsPerPlayer: 1 | 2, rnd: Rnd = M
 }
 
 /** Starts the next round: picks an unused dilemma (recycles once the pool is exhausted). */
-export function ecartRound(s: EcartState, pool: Dilemma[], rnd: Rnd = Math.random): EcartState {
+export function ecartRound(s: EcartState, pool: Dilemma[], rnd: Rnd = Math.random, seen: readonly string[] = []): EcartState {
   if (s.over || !pool.length) return s;
   let fresh = pool.filter((d) => !s.used.includes(d.id));
   let used = s.used;
@@ -54,9 +54,13 @@ export function ecartRound(s: EcartState, pool: Dilemma[], rnd: Rnd = Math.rando
     used = used.filter((id) => !ids.has(id));
     fresh = pool;
   }
-  const d = shuffle(fresh, rnd)[0];
+  const unseen = fresh.filter((x) => !seen.includes(x.id));
+  const d = shuffle(unseen.length ? unseen : fresh, rnd)[0];
   return { ...s, dilemma: d, used: [...used, d.id], devin: s.order[s.index % s.order.length], guess: null, actual: null, alone: null };
 }
+
+/** « Seul contre tous » only makes sense when exactly one voter is alone on a side. */
+export const aloneEligible = (actual: number, nVoters: number): boolean => nVoters >= 3 && (actual === 1 || actual === nVoters - 1);
 
 export const voters = (s: EcartState): number => Math.max(0, s.players.length - 1);
 

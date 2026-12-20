@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { seeded } from '../src/core/util';
 import type { Player } from '../src/core/mytho';
-import { alive, mecheExplode, mecheNew, mechePass, mecheRound, type MechePrompt } from '../src/core/meche';
+import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type MechePrompt } from '../src/core/meche';
 import { MECHE_PROMPTS } from '../src/content/meche';
 
 const P: Player[] = ['Ana', 'Ben', 'Cléo', 'Dan', 'Eva', 'Fab'].map((n, i) => ({ id: 'p' + i, name: n, color: '#000' }));
@@ -69,6 +69,19 @@ describe('meche engine', () => {
     s = mecheRound(s, pool, rnd);
     expect(s.prompt).not.toBeNull();
     expect(s.used).toHaveLength(1);
+  });
+  it('prefers prompts not seen in other games, then falls back', () => {
+    const pool = POOL.slice(0, 5);
+    const seen = pool.slice(0, 4).map((p) => p.id);
+    for (let i = 0; i < 20; i++) expect(mecheRound(mecheNew(P, 'solo', seeded(i)), pool, seeded(i), seen).prompt!.id).toBe(pool[4].id);
+    const all = pool.map((p) => p.id);
+    expect(mecheRound(mecheNew(P, 'solo', seeded(1)), pool, seeded(1), all).prompt).not.toBeNull();
+  });
+  it('gives 2 lives above 8 players, 3 otherwise', () => {
+    const many: Player[] = Array.from({ length: 9 }, (_, i) => ({ id: 'q' + i, name: 'Q' + i, color: '#000' }));
+    expect(Object.values(mecheNew(many, 'solo', seeded(1)).lives)).toEqual(Array(9).fill(2));
+    expect(Object.values(mecheNew(many.slice(0, 8), 'solo', seeded(1)).lives)).toEqual(Array(8).fill(3));
+    expect(mecheLives(12)).toBe(2);
   });
   it('fuse stays within 15 s and 45 s', () => {
     const rnd = seeded(11);

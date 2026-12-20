@@ -198,7 +198,8 @@ async function main() {
   await click(page, 'Pronostic fait');
   await page.getByText('Combien ont choisi A ?').waitFor({ timeout: 8000 });
   await click(page, 'Valider', { exact: true });
-  await click(page, 'Personne', { exact: true });
+  // « Seul contre tous » is skipped unless exactly one voter is alone on a side.
+  if (await page.getByRole('button', { name: 'Personne', exact: true }).count()) await click(page, 'Personne', { exact: true });
   await shot(page, '39-ecart-result');
   await page.getByRole('button', { name: /Accueil/ }).first().click();
 

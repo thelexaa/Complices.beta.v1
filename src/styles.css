@@ -104,6 +104,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .row.end { justify-content: flex-end; }
 .row.between { justify-content: space-between; }
 .stack > * + * { margin-top: 12px; }
+/* Labels inside a card always start their own line (after an inline button, for instance). */
+.stack > strong { display: block; }
 .stack-lg > * + * { margin-top: 22px; }
 .grow { flex: 1; }
 .center { text-align: center; }

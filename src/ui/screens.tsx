@@ -26,7 +26,7 @@ export function Home({ S, set }: Props) {
     <div>
       <div class="brand">
         <h1>Complices</h1>
-        <p>Sept jeux de soirée. Un seul téléphone, que l’on se passe.</p>
+        <p>{GAME_IDS.length} jeux de soirée. Un seul téléphone, que l’on se passe.</p>
       </div>
       <div class="roster on-table">
         {S.players.length > 0 ? (

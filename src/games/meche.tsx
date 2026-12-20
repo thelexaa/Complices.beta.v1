@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import './meche.css';
-import { alive, mecheExplode, mecheNew, mechePass, mecheRound, type MecheLevel, type MecheMode, type MechePrompt, type MecheState } from '../core/meche';
+import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type MecheLevel, type MecheMode, type MechePrompt, type MecheState } from '../core/meche';
 import { MECHE_PROMPTS } from '../content/meche';
 import type { Props } from '../store';
-import { ArmedButton, beep, byId, Chip, Pass, QuitTop, Top } from '../ui/kit';
+import { ArmedButton, beep, byId, Chip, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
 const FUSE_SPEED = typeof location !== 'undefined' && location.hostname === 'localhost' && /[?&]fastfuse\b/.test(location.search) ? 25 : 1;
@@ -17,6 +17,8 @@ export interface MecheUI {
   s: MecheState | null;
   /** Elapsed fuse time at the last pause, pass or explosion. */
   elapsed: number;
+  /** « Autre thème » uses in the current round. */
+  rerolls?: number;
 }
 
 const LEVELS: { id: MecheLevel; label: string }[] = [
@@ -27,7 +29,7 @@ const MAX_CUSTOM = 30;
 
 const pool = (u: MecheUI): MechePrompt[] => [
   ...MECHE_PROMPTS.filter((p) => u.levels.includes(p.level)),
-  ...(u.levels.includes('perso') ? u.custom.map((text, i) => ({ id: 'perso' + i, text, level: 'perso' as const })) : []),
+  ...(u.levels.includes('perso') ? u.custom.map((text) => ({ id: 'perso:' + text, text, level: 'perso' as const })) : []),
 ];
 
 /** Delay between ticks: 900 ms at the start down to 220 ms after 40 s, whatever the fuse. */
@@ -57,8 +59,8 @@ function boomSound() {
   } catch { /* no audio */ }
 }
 
-function Lives({ n }: { n: number }) {
-  return <span class="mc-dots" role="img" aria-label={`${n} vie${n > 1 ? 's' : ''}`}>{[0, 1, 2].map((i) => <span key={i} class={'mc-dot' + (i < n ? ' on' : '')} />)}</span>;
+function Lives({ n, max = 3 }: { n: number; max?: number }) {
+  return <span class="mc-dots" role="img" aria-label={`${n} vie${n > 1 ? 's' : ''}`}>{Array.from({ length: max }, (_, i) => i).map((i) => <span key={i} class={'mc-dot' + (i < n ? ' on' : '')} />)}</span>;
 }
 
 export function Meche({ S, set }: Props) {
@@ -71,6 +73,7 @@ export function Meche({ S, set }: Props) {
   // A round found in 'play' on mount comes from a reload: ask before restarting the fuse.
   const [reloaded, setReloaded] = useState(ui.step === 'play');
   const [draft, setDraft] = useState('');
+  const bigRef = useRef<HTMLButtonElement>(null);
   const playing = ui.step === 'play' && !reloaded;
 
   const pause = () => up((u) => ({ ...u, step: 'paused', elapsed: elapsedRef.current }));
@@ -91,7 +94,9 @@ export function Meche({ S, set }: Props) {
         try { navigator.vibrate?.(400); } catch { /* unsupported */ }
         up((x) => (x.s ? { ...x, s: mecheExplode(x.s), step: 'boom', elapsed: 0 } : x));
       } else if (elapsedRef.current >= nextTick) {
-        if (!u.mute) beep(880, 40);
+        if (!u.mute) beep(880, 40, 0.22);
+        const b = bigRef.current;
+        if (b) { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); }
         nextTick = elapsedRef.current + tickGap(elapsedRef.current);
       }
     }, 50);
@@ -100,6 +105,12 @@ export function Meche({ S, set }: Props) {
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', vis); };
   }, [playing]);
 
+  /** Starts a round (or swaps the prompt) and records the picked prompt in `seen.meche`. */
+  const go = (mk: (u: MecheUI, seen: string[]) => MecheUI) => set((st) => {
+    const u = mk(st.meche ?? ui, st.seen.meche ?? []);
+    const id = u.s?.prompt?.id;
+    return { ...st, meche: u, seen: id && !(st.seen.meche ?? []).includes(id) ? { ...st.seen, meche: [...(st.seen.meche ?? []), id].slice(-400) } : st.seen };
+  });
   const s = ui.s;
   const holder = s ? byId(s.players, s.holder) : undefined;
 
@@ -111,12 +122,14 @@ export function Meche({ S, set }: Props) {
       return { ...u, levels: on ? u.levels.filter((x) => x !== l) : [...u.levels, l] };
     });
     const add = () => {
-      const t = draft.trim().slice(0, 60);
-      if (!t || ui.custom.length >= MAX_CUSTOM || ui.custom.includes(t)) return;
+      const t = draft.replace(/\s+/g, ' ').trim().slice(0, 60);
+      const key = (x: string) => x.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!t || ui.custom.length >= MAX_CUSTOM || ui.custom.some((c) => key(c) === key(t))) return;
       up((u) => ({ ...u, custom: [...u.custom, t] }));
       setDraft('');
     };
     const canStart = enough && pool(ui).length > 0;
+    const needCustom = enough && pool(ui).length === 0;
     return (
       <div class="stack-lg">
         <Top title="La Mèche" onBack={home} />
@@ -150,12 +163,12 @@ export function Meche({ S, set }: Props) {
               </div>
               <p class="muted">Exemple de répartition. Les équipes sont tirées au sort quand tu allumes la mèche, et le téléphone passe d’une équipe à l’autre. Première équipe à 5 points.</p>
             </>
-          ) : <p class="muted">3 vies chacun. Le dernier en jeu gagne.</p>}
+          ) : <p class="muted">{mecheLives(S.players.length)} vies chacun. Le dernier en jeu gagne.</p>}
           <strong>Niveaux</strong>
           <div class="options">
             {LEVELS.map((l) => <button key={l.id} class="option" aria-pressed={ui.levels.includes(l.id)} onClick={() => toggle(l.id)}>{l.label}</button>)}
           </div>
-          <p class="muted">Corsé : des contraintes de lettres. Épicé : des thèmes coquins mais jamais méchants.</p>
+          <p class="muted">Corsé : des contraintes de lettres. Épicé : des thèmes gênants mais jamais méchants.</p>
           {ui.levels.includes('perso') && (
             <div class="stack">
               <div class="row">
@@ -177,8 +190,9 @@ export function Meche({ S, set }: Props) {
         <button class="btn pink block sticky-cta" disabled={!canStart} onClick={() => {
           elapsedRef.current = 0;
           setReloaded(false);
-          up((u) => ({ ...u, s: mecheRound(mecheNew(S.players, u.mode), pool(u)), step: 'ready', elapsed: 0 }));
+          go((u, seen) => ({ ...u, s: mecheRound(mecheNew(S.players, u.mode), pool(u), Math.random, seen), step: 'ready', elapsed: 0, rerolls: 0 }));
         }}>Allumer la mèche</button>
+        {needCustom && <p class="counter center" role="alert">Ajoute au moins un thème perso, ou active un autre niveau.</p>}
       </div>
     );
   }
@@ -194,6 +208,13 @@ export function Meche({ S, set }: Props) {
         {quit}
         <Pass p={holder} onPause={() => set((s) => ({ ...s, screen: 'home' }))} cta="Allumer la mèche" why={`Manche ${s.round}. Tout le monde regarde, la mèche part au tap.`}
           onReady={() => { beep(660, 80); elapsedRef.current = 0; up((u) => ({ ...u, step: 'play', elapsed: 0 })); }} />
+        <div class="paper center stack">
+          <span class="kind">Thème</span>
+          <div class="mc-prompt">{s.prompt?.text ?? 'Dis un mot'}</div>
+          {(ui.rerolls ?? 0) < 2 && pool(ui).length > 1 && (
+            <button class="ghost" onClick={() => go((u, seen) => (u.s ? { ...u, s: mecheRound({ ...u.s, round: u.s.round - 1 }, pool(u), Math.random, seen), rerolls: (u.rerolls ?? 0) + 1 } : u))}>Autre thème</button>
+          )}
+        </div>
       </div>
     );
   }
@@ -212,11 +233,11 @@ export function Meche({ S, set }: Props) {
   }
 
   if (ui.step === 'boom') {
-    const next = () => up((u) => {
+    const next = () => go((u, seen) => {
       if (!u.s) return u;
       if (u.s.over) return { ...u, step: 'end' };
       elapsedRef.current = 0;
-      return { ...u, s: mecheRound(u.s, pool(u)), step: 'ready', elapsed: 0 };
+      return { ...u, s: mecheRound(u.s, pool(u), Math.random, seen), step: 'ready', elapsed: 0, rerolls: 0 };
     });
     const loser = byId(s.players, s.lastLoser ?? s.holder) ?? holder;
     return (
@@ -224,7 +245,7 @@ export function Meche({ S, set }: Props) {
         <div class="bigword">Boum !</div>
         <div class="mc-holder">{loser.name} perd la manche</div>
         {s.mode === 'solo'
-          ? <div>{loser.name} : <Lives n={s.lives[loser.id] ?? 0} /></div>
+          ? <div>{loser.name} : <Lives n={s.lives[loser.id] ?? 0} max={mecheLives(s.players.length)} /></div>
           : <div>Point pour l’{TEAM[1 - (teamOf(loser.id) ?? 0)].toLowerCase()}</div>}
         <ArmedButton cls="btn paper-btn block" onClick={next}>{s.over ? 'Voir le résultat' : 'Manche suivante'}</ArmedButton>
       </div>
@@ -234,7 +255,7 @@ export function Meche({ S, set }: Props) {
   if (ui.step === 'end') {
     const w = s.winner;
     const name = !w ? 'Personne' : w.kind === 'player' ? byId(s.players, w.id)?.name ?? '' : TEAM[w.team];
-    const again = () => { elapsedRef.current = 0; up((u) => ({ ...u, s: mecheRound(mecheNew(S.players, u.mode), pool(u)), step: 'ready', elapsed: 0 })); };
+    const again = () => { elapsedRef.current = 0; go((u, seen) => ({ ...u, s: mecheRound(mecheNew(S.players, u.mode), pool(u), Math.random, seen), step: 'ready', elapsed: 0, rerolls: 0 })); };
     return (
       <div class="stack-lg">
         <Top title="La Mèche" onBack={() => up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 }))} backLabel="Réglages" />
@@ -265,12 +286,17 @@ export function Meche({ S, set }: Props) {
       <div class="paper center stack">
         <span class="kind">Manche {s.round}</span>
         <div class="mc-prompt">{s.prompt?.text ?? 'Dis un mot'}</div>
-        <div class="mc-holder"><Chip p={holder} /></div>
+        <div class="mc-name">{holder.name}</div>
         {s.mode === 'solo'
-          ? <div class="row" style={{ justifyContent: 'center' }}>{s.order.map((id) => <span key={id} title={byId(s.players, id)?.name}><Lives n={s.lives[id]} /></span>)}</div>
-          : <strong>{TEAM[0]} {s.teamScores[0]} / {s.teamScores[1]} {TEAM[1]}</strong>}
+          ? <div class="row" style={{ justifyContent: 'center' }}><Lives n={s.lives[holder.id] ?? 0} max={mecheLives(s.players.length)} /><span>{left} joueurs en jeu</span></div>
+          : (
+            <div class="stack">
+              <strong class="mc-team-tag" style={{ background: s.teams[holder.id] === 0 ? 'var(--pink)' : 'var(--mint)' }}>{TEAM[s.teams[holder.id] ?? 0]}</strong>
+              <span>{TEAM[0]} {s.teamScores[0]}, {TEAM[1]} {s.teamScores[1]}</span>
+            </div>
+          )}
       </div>
-      <button class="btn pink block mc-big" onClick={() => up((u) => (u.s ? { ...u, s: mechePass(u.s), elapsed: elapsedRef.current } : u))}>Réponse donnée, je passe</button>
+      <button ref={bigRef} class="btn pink block mc-big" onClick={() => tapOnce(() => up((u) => (u.s ? { ...u, s: mechePass(u.s), elapsed: elapsedRef.current } : u)))()}>Réponse donnée, je passe</button>
       <div class="row" style={{ justifyContent: 'center' }}>
         <button class="ghost" aria-pressed={ui.mute} onClick={() => up((u) => ({ ...u, mute: !u.mute }))}>{ui.mute ? 'Son coupé' : 'Couper le son'}</button>
         <button class="ghost" onClick={pause}>Pause</button>

@@ -17,3 +17,9 @@
   .mc-boom { animation: mcFlash 0.5s steps(2, jump-none) 3; }
 }
 @keyframes mcFlash { 0% { background: #fff; } 100% { background: var(--red); } }
+.mc-name { font-family: var(--display); font-size: clamp(40px, 13vw, 64px); line-height: 1.05; word-break: break-word; }
+.mc-team-tag { display: inline-block; align-self: center; padding: 4px 14px; border: 3px solid var(--ink); border-radius: 12px; color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .mc-big.tick { animation: mcPulse 0.18s ease-out; }
+}
+@keyframes mcPulse { 0% { transform: scale(1.04); filter: brightness(1.25); } 100% { transform: scale(1); filter: none; } }

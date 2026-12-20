@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import './ecart.css';
-import { ecartGuess, ecartNew, ecartResolve, ecartRound, ranking, voters, type Dilemma, type EcartLevel, type EcartState } from '../core/ecart';
+import { aloneEligible, ecartGuess, ecartNew, ecartResolve, ecartRound, ranking, voters, type Dilemma, type EcartLevel, type EcartState } from '../core/ecart';
 import { DILEMMAS } from '../content/ecart';
 import type { Props } from '../store';
 import { beep, byId, Chip, Podium, QuitTop, Scores, Top } from '../ui/kit';
@@ -10,7 +10,9 @@ export interface EcartUI {
   step: 'setup' | 'guess' | 'count' | 'actual' | 'alone' | 'result' | 'end';
   s: EcartState;
   levels: EcartLevel[];
-  custom: { a: string; b: string }[];
+  custom: { a: string; b: string; id?: string }[];
+  /** « Autre dilemme » uses in the current round. */
+  rerolls?: number;
   rpp: 1 | 2;
 }
 
@@ -23,7 +25,7 @@ const LEVELS: { id: EcartLevel; label: string }[] = [
 function poolOf(u: Pick<EcartUI, 'levels' | 'custom'>): Dilemma[] {
   const base = DILEMMAS.filter((d) => u.levels.includes(d.level));
   const perso: Dilemma[] = u.levels.includes('perso')
-    ? u.custom.map((c, i) => ({ id: 'c' + i + c.a + c.b, a: c.a, b: c.b, level: 'perso' as const }))
+    ? u.custom.map((c, i) => ({ id: c.id ?? 'c' + i + c.a + c.b, a: c.a, b: c.b, level: 'perso' as const }))
     : [];
   return [...base, ...perso];
 }
@@ -32,6 +34,12 @@ export function Ecart({ S, set }: Props) {
   const ui: EcartUI = S.ecart ?? { step: 'setup', s: ecartNew(S.players, 2), levels: ['tranquille'], custom: [], rpp: 2 };
   const up = (f: (u: EcartUI) => EcartUI) => set((s) => ({ ...s, ecart: f(s.ecart ?? ui) }));
   const home = () => set((s) => ({ ...s, screen: 'home' }));
+  /** Draws a dilemma (new round or swap) and records it in `seen.ecart`. */
+  const go = (mk: (u: EcartUI, seen: string[]) => EcartUI) => set((s) => {
+    const u = mk(s.ecart ?? ui, s.seen.ecart ?? []);
+    const id = u.s.dilemma?.id;
+    return { ...s, ecart: u, seen: id && !(s.seen.ecart ?? []).includes(id) ? { ...s.seen, ecart: [...(s.seen.ecart ?? []), id].slice(-400) } : s.seen };
+  });
   const st = ui.s;
   const pl = st.players;
   const devin = byId(pl, st.devin);
@@ -51,9 +59,9 @@ export function Ecart({ S, set }: Props) {
         <div class="paper stack">
           <h2>Le Grand Écart</h2>
           <ol class="stack">
-            <li>Un dilemme apparaît. Le pronostiqueur devine combien de joueurs choisiront A.</li>
+            <li>Un dilemme apparaît. Le pronostiqueur devine combien de joueurs choisiront A. Tout le monde vote, sauf le pronostiqueur.</li>
             <li>Au top, tout le monde vote en même temps : pouce en l’air pour A, pouce en bas pour B.</li>
-            <li>Le pronostiqueur compte. Pile juste : 3 points. À un près : 1 point. Seul contre tous : 2 points.</li>
+            <li>Un autre joueur compte. Pile juste : 3 points. À un près : 1 point. Seul contre tous : 2 points.</li>
           </ol>
         </div>
         <div class="paper stack">
@@ -65,17 +73,14 @@ export function Ecart({ S, set }: Props) {
           <div class="row">
             {LEVELS.map((l) => <button key={l.id} class="option" aria-pressed={ui.levels.includes(l.id)} onClick={() => toggle(l.id)}>{l.label}</button>)}
           </div>
+          <p class="muted">Parle parfois d’ex ou de crush : à éviter si quelqu’un est mal à l’aise.</p>
           {ui.levels.includes('perso') && <Custom ui={ui} up={up} />}
           <strong>Manches par joueur</strong>
           <div class="row">
             {([1, 2] as const).map((n) => <button key={n} class="option" aria-pressed={ui.rpp === n} onClick={() => up((u) => ({ ...u, rpp: n }))}>{n}</button>)}
           </div>
         </div>
-        <button class="btn pink block sticky-cta" disabled={!enough || pool.length === 0} onClick={() => set((s) => {
-          const p = poolOf(ui);
-          const g = ecartRound(ecartNew(s.players, ui.rpp), p);
-          return { ...s, ecart: { ...ui, s: g, step: 'guess' } };
-        })}>Commencer</button>
+        <button class="btn pink block sticky-cta" disabled={!enough || pool.length === 0} onClick={() => go((_, seen) => ({ ...ui, s: ecartRound(ecartNew(S.players, ui.rpp), poolOf(ui), Math.random, seen), step: 'guess', rerolls: 0 }))}>Commencer</button>
         {pool.length === 0 && <p class="counter center" role="alert">Ajoute au moins un dilemme perso ou choisis un autre niveau.</p>}
       </div>
     );
@@ -98,7 +103,8 @@ export function Ecart({ S, set }: Props) {
   );
 
   if (ui.step === 'guess') {
-    return <Guess key={st.index} head={head} cards={cards} who={devin.name} max={voters(st)} onDone={(n) => {
+    const other = (ui.rerolls ?? 0) < 2 && poolOf(ui).length > 1 ? () => go((u, seen) => ({ ...u, s: ecartRound(u.s, poolOf(u), Math.random, seen), rerolls: (u.rerolls ?? 0) + 1 })) : undefined;
+    return <Guess key={st.index} head={head} cards={cards} who={devin.name} max={voters(st)} other={other} onDone={(n) => {
       beep(523);
       up((u) => ({ ...u, s: ecartGuess(u.s, n), step: 'count' }));
     }} />;
@@ -109,13 +115,16 @@ export function Ecart({ S, set }: Props) {
       <div class="stack-lg">
         {head}
         <Countdown onDone={() => up((u) => ({ ...u, step: 'actual' }))} />
+        <p class="ecart-remind">Tout le monde vote, sauf {devin.name}.</p>
         <p class="ecart-remind">Pouce en l’air : A. Pouce en bas : B.</p>
       </div>
     );
   }
 
   if (ui.step === 'actual') {
-    return <Actual key={st.index} head={head} who={devin.name} max={voters(st)} onDone={(n) => up((u) => ({ ...u, s: { ...u.s, actual: n }, step: 'alone' }))} />;
+    return <Actual key={st.index} head={head} who={devin.name} max={voters(st)} onDone={(n) => up((u) => (aloneEligible(n, voters(u.s))
+      ? { ...u, s: { ...u.s, actual: n }, step: 'alone' }
+      : { ...u, s: ecartResolve(u.s, n, null), step: 'result' }))} />;
   }
 
   if (ui.step === 'alone') {
@@ -153,7 +162,7 @@ export function Ecart({ S, set }: Props) {
           {al && <p>Seul contre tous : {al.name}, +{h.aloneGain}.</p>}
         </div>
         <div class="paper"><Scores players={pl} scores={st.scores} gains={gains} /></div>
-        <button class="btn pink block" onClick={() => up((u) => u.s.over ? { ...u, step: 'end' } : { ...u, s: ecartRound(u.s, poolOf(u)), step: 'guess' })}>
+        <button class="btn pink block" onClick={() => go((u, seen) => u.s.over ? { ...u, step: 'end' } : { ...u, s: ecartRound(u.s, poolOf(u), Math.random, seen), step: 'guess', rerolls: 0 })}>
           {st.over ? 'Voir le podium' : st.index === st.total - 1 ? 'Dernière manche, points doublés' : 'Manche suivante'}
         </button>
       </div>
@@ -185,12 +194,13 @@ function Stepper({ n, max, set, label }: { n: number; max: number; set: (n: numb
   );
 }
 
-function Guess({ head, cards, who, max, onDone }: { head: JSX.Element; cards: JSX.Element; who: string; max: number; onDone: (n: number) => void }) {
+function Guess({ head, cards, who, max, other, onDone }: { head: JSX.Element; cards: JSX.Element; who: string; max: number; other?: () => void; onDone: (n: number) => void }) {
   const [n, setN] = useState(Math.floor(max / 2));
   return (
     <div class="stack-lg">
       {head}
       {cards}
+      {other && <button class="ghost center" onClick={other}>Autre dilemme</button>}
       <div class="paper center stack">
         <h2>{who}, combien choisiront A ?</h2>
         <Stepper n={n} max={max} set={setN} label="de joueurs pour A" />
@@ -207,7 +217,7 @@ function Actual({ head, who, max, onDone }: { head: JSX.Element; who: string; ma
       {head}
       <div class="paper center stack">
         <h2>Combien ont choisi A ?</h2>
-        <p class="muted">{who} compte les pouces en l’air.</p>
+        <p class="muted">Un joueur autre que {who} compte les pouces A et saisit le total.</p>
         <Stepper n={n} max={max} set={setN} label="de joueurs ayant choisi A" />
       </div>
       <button class="btn mint block" onClick={() => onDone(n)}>Valider</button>
@@ -241,9 +251,9 @@ function Custom({ ui, up }: { ui: EcartUI; up: (f: (u: EcartUI) => EcartUI) => v
     <div class="ecart-add">
       <label>Option A<input class="field" value={a} maxLength={50} onInput={(e) => setA((e.target as HTMLInputElement).value)} /></label>
       <label>Option B<input class="field" value={b} maxLength={50} onInput={(e) => setB((e.target as HTMLInputElement).value)} /></label>
-      <button class="ghost" disabled={!ok} onClick={() => { up((u) => ({ ...u, custom: [...u.custom, { a: a.trim().slice(0, 50), b: b.trim().slice(0, 50) }] })); setA(''); setB(''); }}>Ajouter ce dilemme</button>
+      <button class="ghost" disabled={!ok} onClick={() => { up((u) => ({ ...u, custom: [...u.custom, { a: a.trim().slice(0, 50), b: b.trim().slice(0, 50), id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }] })); setA(''); setB(''); }}>Ajouter ce dilemme</button>
       {ui.custom.map((c, i) => (
-        <div class="ecart-item" key={i}>
+        <div class="ecart-item" key={c.id ?? i}>
           <span>{c.a} ou {c.b}</span>
           <button class="ghost" aria-label={`Retirer ${c.a} ou ${c.b}`} onClick={() => up((u) => ({ ...u, custom: u.custom.filter((_, j) => j !== i) }))}>Retirer</button>
         </div>

@@ -44,7 +44,8 @@ function App({ initial }: { initial: Store }) {
     let next = fn(prev);
     // Leaving a game never leaves a secret on screen for whoever resumes it later.
     if (prev.screen !== next.screen) next = privacyReset(next);
-    if (next !== prev) next = { ...next, rev: prev.rev + 1 };
+    // Time-based revision: two tabs that started from the same state never tie.
+    if (next !== prev) next = { ...next, rev: Math.max(prev.rev + 1, Date.now()) };
     return next;
   });
 

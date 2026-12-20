@@ -1,6 +1,6 @@
 # Complices
 
-Cinq jeux de soirée sur un seul téléphone, que l'on se passe : **Mytho**, **Spécial Invités**, **Synchro**, **Trait pour Trait** et **Coup Monté**. Prototype bêta.
+Sept jeux de soirée sur un seul téléphone, que l'on se passe : **Mytho**, **La Mèche**, **Le Grand Écart**, **Spécial Invités**, **Synchro**, **Trait pour Trait** et **Coup Monté**. Prototype bêta 1.1 (voir `docs/CHANGELOG.md`).
 
 ## Jouer
 
@@ -20,7 +20,7 @@ Mytho se joue aussi **chacun sur son téléphone** : l'hôte ouvre une salle, le
 ```bash
 npm ci
 npm run dev          # serveur de développement
-npm run check        # types, tests, builds et tests de bout en bout (Playwright)
+npm run check        # types, linter, tests, simulations, builds, parcours, scénarios limites, accessibilité, test en ligne
 npm run build:web    # version site web dans dist-web/
 ```
 

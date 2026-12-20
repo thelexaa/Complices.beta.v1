@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { seeded } from '../src/core/util';
 import type { Player } from '../src/core/mytho';
-import { ecartGuess, ecartNew, ecartResolve, ecartRound, ranking, voters, type Dilemma, type EcartState } from '../src/core/ecart';
+import { aloneEligible, ecartGuess, ecartNew, ecartResolve, ecartRound, ranking, voters, type Dilemma, type EcartState } from '../src/core/ecart';
 import { DILEMMAS } from '../src/content/ecart';
 
 const mk = (n: number): Player[] => Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: 'J' + i, color: '#000' }));
@@ -87,6 +87,20 @@ describe('ecart', () => {
       s = ecartResolve(ecartGuess(s, 0), 0, null);
     }
     expect(new Set(ids).size).toBe(16);
+  });
+
+  it('prefers dilemmas not seen in other games', () => {
+    const seen = pool.slice(1).map((d) => d.id);
+    for (let i = 0; i < 10; i++) expect(ecartRound(ecartNew(mk(4), 2, seeded(i)), pool, seeded(i), seen).dilemma!.id).toBe('d0');
+    expect(ecartRound(ecartNew(mk(4), 2, seeded(1)), pool, seeded(1), pool.map((d) => d.id)).dilemma).not.toBeNull();
+  });
+
+  it('asks « seul contre tous » only when one voter is alone on a side', () => {
+    expect(aloneEligible(1, 4)).toBe(true);
+    expect(aloneEligible(3, 4)).toBe(true);
+    expect(aloneEligible(2, 4)).toBe(false);
+    expect(aloneEligible(0, 4)).toBe(false);
+    expect(aloneEligible(1, 2)).toBe(false);
   });
 
   it('ends after total rounds and caps total at 16', () => {

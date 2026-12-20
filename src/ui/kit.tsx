@@ -65,7 +65,7 @@ export function Pass({ p, why, onReady, cta, onPause }: { p: Player; why?: strin
         <button ref={btn} class="btn paper-btn block" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
       {/* Armed like the main button: a double tap on the previous screen must not land here. */}
-      {onPause && <button class="link center on-table" style={{ alignSelf: 'center', color: 'var(--on-table)' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}
+      {onPause && <button class="link center on-table" style={{ alignSelf: 'center', color: 'var(--on-table)', marginTop: '28px' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}
     </div>
   );
 }
@@ -164,7 +164,8 @@ export function Podium({ ranked }: { ranked: { player: Player; score: number }[]
 
 let audio: AudioContext | null = null;
 /** Short beep. Must be first called from a click. */
-export function beep(freq = 660, ms = 140): void {
+/** Short beep. `gain` 0.06 is discreet; party games use up to 0.25 to be heard over a noisy room. */
+export function beep(freq = 660, ms = 140, gain = 0.06): void {
   try {
     audio ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
     // After a call or a switch of app, iOS leaves the context suspended: wake it up.
@@ -173,7 +174,7 @@ export function beep(freq = 660, ms = 140): void {
     const g = audio.createGain();
     o.frequency.value = freq;
     o.type = 'square';
-    g.gain.value = 0.06;
+    g.gain.value = gain;
     o.connect(g).connect(audio.destination);
     o.start();
     o.stop(audio.currentTime + ms / 1000);

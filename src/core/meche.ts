@@ -26,6 +26,8 @@ export interface MecheState {
 }
 
 export const MECHE_LIVES = 3;
+/** Shorter games for big groups: 2 lives above 8 players. */
+export const mecheLives = (n: number): number => (n > 8 ? 2 : MECHE_LIVES);
 export const MECHE_TARGET = 5;
 export const FUSE_MIN = 15000;
 export const FUSE_MAX = 45000;
@@ -34,7 +36,7 @@ export function mecheNew(players: Player[], mode: MecheMode, rnd: Rnd = Math.ran
   const order = shuffle(players.map((p) => p.id), rnd);
   const teams: Record<string, 0 | 1> = {};
   const lives: Record<string, number> = {};
-  order.forEach((id, i) => { teams[id] = (i % 2) as 0 | 1; lives[id] = MECHE_LIVES; });
+  order.forEach((id, i) => { teams[id] = (i % 2) as 0 | 1; lives[id] = mecheLives(players.length); });
   return {
     players, mode, order, teams, lives, teamScores: [0, 0], target: MECHE_TARGET, round: 0,
     prompt: null, holder: order[0] ?? '', fuseMs: FUSE_MIN, passes: 0, used: [], lastLoser: null,
@@ -47,10 +49,13 @@ export function alive(s: MecheState): string[] {
   return s.mode === 'solo' ? s.order.filter((id) => (s.lives[id] ?? 0) > 0) : s.order.slice();
 }
 
-export function mecheRound(s: MecheState, pool: MechePrompt[], rnd: Rnd = Math.random): MecheState {
+/** Picks a prompt unused in this game and not in `seen` (other games) when possible, then falls back. */
+export function mecheRound(s: MecheState, pool: MechePrompt[], rnd: Rnd = Math.random, seen: readonly string[] = []): MecheState {
   let free = pool.filter((p) => !s.used.includes(p.id));
   let used = s.used;
   if (!free.length) { free = pool; used = []; }
+  const fresh = free.filter((p) => !seen.includes(p.id));
+  if (fresh.length) free = fresh;
   const prompt = free.length ? free[Math.floor(rnd() * free.length)] : null;
   const fuseMs = FUSE_MIN + Math.floor(rnd() * (FUSE_MAX - FUSE_MIN + 1));
   const al = alive(s);
