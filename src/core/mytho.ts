@@ -167,7 +167,9 @@ export function startVote(state: MythoState, rnd: Rnd = Math.random): MythoState
   for (const [pid, text] of Object.entries(r.answers)) {
     if (pid === r.targetId) continue;
     if (isTruth(r, text)) {
-      if (!found.includes(pid) && !(r.attempted ?? []).includes(pid)) found.push(pid);
+      // Facts are settled at submit time (first try only); in a potin, a lie that matches the
+      // target's truth (written before it) still earns the found bonus.
+      if (!found.includes(pid) && r.question.kind === 'potin') found.push(pid);
       continue;
     }
     const same = lies.find((o) => similar(o.text, text));

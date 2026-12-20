@@ -120,6 +120,16 @@ describe('mytho round, potin', () => {
     s = scoreRound(s);
     expect(s.scores[t]).toBe(3);
   });
+  it('a liar who wrote the target’s truth before the target still earns the found bonus', () => {
+    let s = startRound(newGame(P, 3), POTIN, seeded(7));
+    const t = s.round!.targetId!;
+    const [o1, o2] = P.map((p) => p.id).filter((id) => id !== t);
+    s = submitAnswer(s, o1, 'caissier de nuit').state;
+    s = submitAnswer(s, t, 'Caissier de nuit').state;
+    s = submitAnswer(s, o2, 'clown').state;
+    s = startVote(s, seeded(1));
+    expect(s.round!.found).toEqual([o1]);
+  });
   it('spreads potin targets across players', () => {
     const rnd = seeded(3);
     let s = newGame(P, 6);

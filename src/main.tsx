@@ -52,8 +52,12 @@ function App({ initial }: { initial: Store }) {
   // Throttled, not debounced: a stream of network updates must never postpone the save forever.
   const warned = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Set once another tab has written: from then on every change is saved immediately. */
+  const otherTabs = useRef(false);
   useEffect(() => {
     if (saveTimer.current !== null) return;
+    // Another tab may be open: save at once so it never adopts an older state than ours.
+    if (otherTabs.current) { save(current); return; }
     saveTimer.current = setTimeout(() => {
       saveTimer.current = null;
       if (!save(current) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: 'Sauvegarde impossible sur ce navigateur : la partie sera perdue en cas de fermeture.' })); }
@@ -71,9 +75,10 @@ function App({ initial }: { initial: Store }) {
     if (localDemo()) return;
     const onStorage = (e: StorageEvent) => {
       if (e.key !== KEY || !e.newValue) return;
+      otherTabs.current = true;
       try {
         const other = restore(JSON.parse(e.newValue));
-        setS((s) => (other.rev > s.rev ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast } : s));
+        setS((s) => (other.rev > s.rev && saveTimer.current === null ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast } : s));
       } catch { /* ignore a torn write */ }
     };
     window.addEventListener('storage', onStorage);
