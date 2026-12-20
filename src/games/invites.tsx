@@ -26,7 +26,7 @@ export function Invites({ S, set }: Props) {
   const up = (f: (u: InvitesUI) => InvitesUI) => set((s) => ({ ...s, invites: f(s.invites ?? ui) }));
   const home = () => set((s) => ({ ...s, screen: 'home' }));
   const pl = ui.players;
-  const quit = <QuitTop title="Spécial Invités" onQuit={() => up((u) => ({ ...u, step: 'intro' }))} />;
+  const quit = <QuitTop title="Spécial Invités" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'intro' }))} />;
 
   if (ui.step === 'intro') {
     const enough = S.players.length >= 3;
@@ -38,22 +38,22 @@ export function Invites({ S, set }: Props) {
           <p>Le quiz dont vous êtes les questions. Chacun répond en secret à trois questions sur lui-même. Ensuite, le téléphone devient un plateau de jeu télé : « Qui a répondu ça ? »</p>
         </div>
         <div class="paper stack">
-          <strong>Dans la version complète</strong>
-          <p>L’hôte envoie un lien la veille, sur le groupe WhatsApp de la soirée. Chacun répond chez soi en deux minutes, sans installer d’appli. Le soir même, le quiz est prêt.</p>
-          <button class="ghost" onClick={() => set((s) => ({ ...s, toast: 'Démo : ce lien ouvrira un questionnaire web, sans compte.' }))}>Voir le lien d’invitation (démo)</button>
-        </div>
-        <div class="paper stack">
           <strong>Ce soir, sur place</strong>
           <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
           {!enough && <p role="alert">Il faut au moins 3 joueurs (idéalement 4 ou plus).</p>}
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
         </div>
-        <button class="btn block" disabled={!enough} style={{ background: 'var(--orange)' }} onClick={() => set((s) => {
+        <button class="btn block sticky-cta" disabled={!enough} style={{ background: 'var(--orange)' }} onClick={() => set((s) => {
           const qs = shuffle(INVITES_QUESTIONS);
           const common = qs.slice(0, 2);
           const personal = Object.fromEntries(s.players.map((p, i) => [p.id, qs[2 + (i % (qs.length - 2))]]));
           return { ...s, invites: { ...ui, step: 'pass', players: s.players, common, personal, answers: [], turn: 0, show: [], idx: 0, scores: Object.fromEntries(s.players.map((p) => [p.id, 0])) } };
         })}>Répondre aux questions</button>
+        <div class="paper stack">
+          <strong>Bientôt : les réponses avant la soirée</strong>
+          <p>L’hôte enverra un lien la veille, sur le groupe de la soirée. Chacun répondra chez soi en deux minutes, sans installer d’appli. Le soir même, le quiz sera prêt.</p>
+          <button class="ghost" onClick={() => set((s) => ({ ...s, toast: 'Démo : ce lien ouvrira un questionnaire web, sans compte.' }))}>Voir le lien d’invitation (démo)</button>
+        </div>
       </div>
     );
   }

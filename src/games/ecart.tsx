@@ -1,0 +1,254 @@
+import type { JSX } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
+import './ecart.css';
+import { ecartGuess, ecartNew, ecartResolve, ecartRound, ranking, voters, type Dilemma, type EcartLevel, type EcartState } from '../core/ecart';
+import { DILEMMAS } from '../content/ecart';
+import type { Props } from '../store';
+import { beep, byId, Chip, Podium, QuitTop, Scores, Top } from '../ui/kit';
+
+export interface EcartUI {
+  step: 'setup' | 'guess' | 'count' | 'actual' | 'alone' | 'result' | 'end';
+  s: EcartState;
+  levels: EcartLevel[];
+  custom: { a: string; b: string }[];
+  rpp: 1 | 2;
+}
+
+const LEVELS: { id: EcartLevel; label: string }[] = [
+  { id: 'tranquille', label: 'Tranquille' },
+  { id: 'epice', label: 'Épicé' },
+  { id: 'perso', label: 'Perso' },
+];
+
+function poolOf(u: Pick<EcartUI, 'levels' | 'custom'>): Dilemma[] {
+  const base = DILEMMAS.filter((d) => u.levels.includes(d.level));
+  const perso: Dilemma[] = u.levels.includes('perso')
+    ? u.custom.map((c, i) => ({ id: 'c' + i + c.a + c.b, a: c.a, b: c.b, level: 'perso' as const }))
+    : [];
+  return [...base, ...perso];
+}
+
+export function Ecart({ S, set }: Props) {
+  const ui: EcartUI = S.ecart ?? { step: 'setup', s: ecartNew(S.players, 2), levels: ['tranquille'], custom: [], rpp: 2 };
+  const up = (f: (u: EcartUI) => EcartUI) => set((s) => ({ ...s, ecart: f(s.ecart ?? ui) }));
+  const home = () => set((s) => ({ ...s, screen: 'home' }));
+  const st = ui.s;
+  const pl = st.players;
+  const devin = byId(pl, st.devin);
+  const d = st.dilemma;
+
+  if (ui.step === 'setup' || !d || !devin) {
+    const enough = S.players.length >= 3 && S.players.length <= 12;
+    const pool = poolOf(ui);
+    const toggle = (l: EcartLevel) => up((u) => {
+      const has = u.levels.includes(l);
+      if (has && u.levels.length === 1) return u;
+      return { ...u, levels: has ? u.levels.filter((x) => x !== l) : [...u.levels, l] };
+    });
+    return (
+      <div class="stack-lg">
+        <Top title="Le Grand Écart" onBack={home} />
+        <div class="paper stack">
+          <h2>Le Grand Écart</h2>
+          <ol class="stack">
+            <li>Un dilemme apparaît. Le pronostiqueur devine combien de joueurs choisiront A.</li>
+            <li>Au top, tout le monde vote en même temps : pouce en l’air pour A, pouce en bas pour B.</li>
+            <li>Le pronostiqueur compte. Pile juste : 3 points. À un près : 1 point. Seul contre tous : 2 points.</li>
+          </ol>
+        </div>
+        <div class="paper stack">
+          <strong>Joueurs</strong>
+          <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
+          {!enough && <p role="alert">Il faut entre 3 et 12 joueurs.</p>}
+          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
+          <strong>Niveaux de dilemmes</strong>
+          <div class="row">
+            {LEVELS.map((l) => <button key={l.id} class="option" aria-pressed={ui.levels.includes(l.id)} onClick={() => toggle(l.id)}>{l.label}</button>)}
+          </div>
+          {ui.levels.includes('perso') && <Custom ui={ui} up={up} />}
+          <strong>Manches par joueur</strong>
+          <div class="row">
+            {([1, 2] as const).map((n) => <button key={n} class="option" aria-pressed={ui.rpp === n} onClick={() => up((u) => ({ ...u, rpp: n }))}>{n}</button>)}
+          </div>
+        </div>
+        <button class="btn pink block sticky-cta" disabled={!enough || pool.length === 0} onClick={() => set((s) => {
+          const p = poolOf(ui);
+          const g = ecartRound(ecartNew(s.players, ui.rpp), p);
+          return { ...s, ecart: { ...ui, s: g, step: 'guess' } };
+        })}>Commencer</button>
+        {pool.length === 0 && <p class="counter center" role="alert">Ajoute au moins un dilemme perso ou choisis un autre niveau.</p>}
+      </div>
+    );
+  }
+
+  const quit = <QuitTop title="Le Grand Écart" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: ecartNew(S.players, u.rpp) }))} />;
+  const last = st.index === st.total - 1;
+  const cards = (
+    <div class="stack">
+      <div class="ecart-card a"><span class="kind">A</span><br />{d.a}</div>
+      <p class="ecart-ou">ou</p>
+      <div class="ecart-card b"><span class="kind">B</span><br />{d.b}</div>
+    </div>
+  );
+  const head = (
+    <>
+      {quit}
+      <p class="counter center">Manche {Math.min(st.index + 1, st.total)} sur {st.total}{last ? ', points doublés' : ''}</p>
+    </>
+  );
+
+  if (ui.step === 'guess') {
+    return <Guess key={st.index} head={head} cards={cards} who={devin.name} max={voters(st)} onDone={(n) => {
+      beep(523);
+      up((u) => ({ ...u, s: ecartGuess(u.s, n), step: 'count' }));
+    }} />;
+  }
+
+  if (ui.step === 'count') {
+    return (
+      <div class="stack-lg">
+        {head}
+        <Countdown onDone={() => up((u) => ({ ...u, step: 'actual' }))} />
+        <p class="ecart-remind">Pouce en l’air : A. Pouce en bas : B.</p>
+      </div>
+    );
+  }
+
+  if (ui.step === 'actual') {
+    return <Actual key={st.index} head={head} who={devin.name} max={voters(st)} onDone={(n) => up((u) => ({ ...u, s: { ...u.s, actual: n }, step: 'alone' }))} />;
+  }
+
+  if (ui.step === 'alone') {
+    const others = pl.filter((p) => p.id !== st.devin);
+    const done = (id: string | null) => up((u) => ({ ...u, s: ecartResolve(u.s, u.s.actual ?? 0, id), step: 'result' }));
+    return (
+      <div class="stack-lg">
+        {head}
+        <div class="paper stack">
+          <h2>Quelqu’un est seul contre tous ?</h2>
+          <p class="muted">Un seul joueur du côté A ou du côté B, tous les autres de l’autre côté. Touche-le pour lui donner 2 points.</p>
+          <div class="row">
+            {others.map((p) => <button key={p.id} class="option" onClick={() => done(p.id)}><Chip p={p} /></button>)}
+          </div>
+        </div>
+        <button class="btn paper-btn block" onClick={() => done(null)}>Personne</button>
+      </div>
+    );
+  }
+
+  if (ui.step === 'result') {
+    const h = st.history[st.history.length - 1];
+    const diff = Math.abs(h.guess - h.actual);
+    const verdict = diff === 0 ? 'Dans le mille !' : diff === 1 ? 'À un près' : 'Raté';
+    const al = byId(pl, h.alone ?? undefined);
+    const gains: Record<string, number> = { [h.devin]: h.gain };
+    if (h.alone) gains[h.alone] = h.aloneGain;
+    return (
+      <div class="stack-lg">
+        <Top title="Le Grand Écart" onBack={home} />
+        <div class="paper center stack">
+          <div class="bigword">{verdict}</div>
+          <p>{devin.name} avait pronostiqué {h.guess}. Réel : {h.actual}.</p>
+          <p>{h.gain > 0 ? `+${h.gain} pour ${devin.name}.` : `Rien pour ${devin.name}.`}</p>
+          {al && <p>Seul contre tous : {al.name}, +{h.aloneGain}.</p>}
+        </div>
+        <div class="paper"><Scores players={pl} scores={st.scores} gains={gains} /></div>
+        <button class="btn pink block" onClick={() => up((u) => u.s.over ? { ...u, step: 'end' } : { ...u, s: ecartRound(u.s, poolOf(u)), step: 'guess' })}>
+          {st.over ? 'Voir le podium' : st.index === st.total - 1 ? 'Dernière manche, points doublés' : 'Manche suivante'}
+        </button>
+      </div>
+    );
+  }
+
+  const ranked = ranking(st);
+  return (
+    <div class="stack-lg">
+      <Top title="Le Grand Écart" onBack={home} />
+      <div class="paper stack">
+        <h2>Fin de partie</h2>
+        <Podium ranked={ranked} />
+        <Scores players={pl} scores={st.scores} />
+      </div>
+      <button class="btn pink block" onClick={() => set((s) => ({ ...s, ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Rejouer</button>
+      <button class="btn paper-btn block" onClick={() => set((s) => ({ ...s, screen: 'home', ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Accueil</button>
+    </div>
+  );
+}
+
+function Stepper({ n, max, set, label }: { n: number; max: number; set: (n: number) => void; label: string }) {
+  return (
+    <div class="ecart-stepper">
+      <button aria-label={'Moins ' + label} disabled={n <= 0} onClick={() => set(n - 1)}>−</button>
+      <output aria-live="polite">{n}</output>
+      <button aria-label={'Plus ' + label} disabled={n >= max} onClick={() => set(n + 1)}>+</button>
+    </div>
+  );
+}
+
+function Guess({ head, cards, who, max, onDone }: { head: JSX.Element; cards: JSX.Element; who: string; max: number; onDone: (n: number) => void }) {
+  const [n, setN] = useState(Math.floor(max / 2));
+  return (
+    <div class="stack-lg">
+      {head}
+      {cards}
+      <div class="paper center stack">
+        <h2>{who}, combien choisiront A ?</h2>
+        <Stepper n={n} max={max} set={setN} label="de joueurs pour A" />
+      </div>
+      <button class="btn pink block" onClick={() => onDone(n)}>Pronostic fait</button>
+    </div>
+  );
+}
+
+function Actual({ head, who, max, onDone }: { head: JSX.Element; who: string; max: number; onDone: (n: number) => void }) {
+  const [n, setN] = useState(0);
+  return (
+    <div class="stack-lg">
+      {head}
+      <div class="paper center stack">
+        <h2>Combien ont choisi A ?</h2>
+        <p class="muted">{who} compte les pouces en l’air.</p>
+        <Stepper n={n} max={max} set={setN} label="de joueurs ayant choisi A" />
+      </div>
+      <button class="btn mint block" onClick={() => onDone(n)}>Valider</button>
+    </div>
+  );
+}
+
+function Countdown({ onDone }: { onDone: () => void }) {
+  const [n, setN] = useState(3);
+  useEffect(() => {
+    const ts = [
+      setTimeout(() => { setN(2); beep(523); }, 800),
+      setTimeout(() => { setN(1); beep(523); }, 1600),
+      setTimeout(() => { setN(0); beep(1046, 300); }, 2400),
+      setTimeout(onDone, 3600),
+    ];
+    return () => ts.forEach(clearTimeout);
+  }, []);
+  return (
+    <div class="center" aria-live="assertive">
+      <div key={n} class={'count count-anim' + (n === 0 ? ' go' : '')}>{n === 0 ? 'Votez !' : n}</div>
+    </div>
+  );
+}
+
+function Custom({ ui, up }: { ui: EcartUI; up: (f: (u: EcartUI) => EcartUI) => void }) {
+  const [a, setA] = useState('');
+  const [b, setB] = useState('');
+  const ok = a.trim() !== '' && b.trim() !== '' && ui.custom.length < 30;
+  return (
+    <div class="ecart-add">
+      <label>Option A<input class="field" value={a} maxLength={50} onInput={(e) => setA((e.target as HTMLInputElement).value)} /></label>
+      <label>Option B<input class="field" value={b} maxLength={50} onInput={(e) => setB((e.target as HTMLInputElement).value)} /></label>
+      <button class="ghost" disabled={!ok} onClick={() => { up((u) => ({ ...u, custom: [...u.custom, { a: a.trim().slice(0, 50), b: b.trim().slice(0, 50) }] })); setA(''); setB(''); }}>Ajouter ce dilemme</button>
+      {ui.custom.map((c, i) => (
+        <div class="ecart-item" key={i}>
+          <span>{c.a} ou {c.b}</span>
+          <button class="ghost" aria-label={`Retirer ${c.a} ou ${c.b}`} onClick={() => up((u) => ({ ...u, custom: u.custom.filter((_, j) => j !== i) }))}>Retirer</button>
+        </div>
+      ))}
+      {ui.custom.length === 0 && <small>Aucun dilemme perso pour l’instant.</small>}
+    </div>
+  );
+}

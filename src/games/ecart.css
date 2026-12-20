@@ -1,0 +1,16 @@
+.ecart-card { display: block; width: 100%; padding: 22px 16px; border: 3px solid var(--ink); border-radius: 16px; box-shadow: var(--hard); font-family: var(--display); font-size: clamp(28px, 8vw, 40px); line-height: 1.15; text-align: center; color: var(--ink); word-break: break-word; }
+.ecart-card.a { background: var(--mint); }
+.ecart-card.b { background: var(--orange); }
+.ecart-ou { text-align: center; font-family: var(--display); font-size: 28px; color: var(--on-table-soft, var(--paper)); margin: 0; }
+.ecart-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.ecart-stepper button { min-width: 64px; min-height: 64px; font-size: 36px; line-height: 1; font-family: var(--display); border: 3px solid var(--ink); border-radius: 16px; background: var(--ticket); color: var(--ink); box-shadow: var(--hard); cursor: pointer; }
+.ecart-stepper button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.ecart-stepper button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.ecart-stepper output { min-width: 90px; text-align: center; font-family: var(--display); font-size: 72px; line-height: 1; color: var(--ink); }
+.ecart-remind { text-align: center; font-weight: 800; font-size: 20px; }
+.ecart-who { min-height: 48px; }
+.ecart-add { display: grid; gap: 8px; }
+.ecart-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .ecart-stepper button:active { transform: none; }
+}

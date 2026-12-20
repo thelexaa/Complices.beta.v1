@@ -132,7 +132,8 @@ export function traitResolve(s: TraitState, fakerGuessedWord: boolean): TraitSta
   if (caught && !fakerGuessedWord) {
     for (const p of s.players) if (p.id !== s.fakerId) scores[p.id] += 1;
   } else {
-    scores[s.fakerId] += 2;
+    // In big groups the faker is caught more often: reward a success accordingly.
+    scores[s.fakerId] += s.players.length >= 7 ? 3 : 2;
   }
   return { ...s, scores, fakerGuessOk: caught ? fakerGuessedWord : null, done: true };
 }

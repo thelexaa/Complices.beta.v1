@@ -1,7 +1,7 @@
 import { render } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useErrorBoundary, useRef, useState } from 'preact/hooks';
 import './styles.css';
-import { load, save, type Store } from './store';
+import { bump, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
 import { Home, Paywall, Players, Shop } from './ui/screens';
 import { Toast } from './ui/kit';
 import { Mytho } from './games/mytho';
@@ -10,16 +10,106 @@ import { Synchro } from './games/synchro';
 import { Trait } from './games/trait';
 import { Invites } from './games/invites';
 import { Coup } from './games/coup';
+import { Meche } from './games/meche';
+import { Ecart } from './games/ecart';
+
+declare const __NET__: string;
+
+const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, host: Host, join: Join, synchro: Synchro, trait: Trait, invites: Invites, coup: Coup, meche: Meche, ecart: Ecart };
+const isGame = (x: string): x is GameId => (GAME_IDS as string[]).includes(x);
+const localDemo = () => /[?&]local\b/.test(location.search);
 
 let current: Store;
+
+/** Shown instead of a screen that crashed: the app stays usable and the faulty game can be reset. */
+function Crash({ S, set, reset }: { S: Store; set: (fn: (s: Store) => Store) => void; reset: () => void }) {
+  return (
+    <div class="stack-lg" style={{ paddingTop: '40px' }}>
+      <div class="paper stack">
+        <h1 class="display" style={{ fontSize: '30px' }}>Cet écran a planté</h1>
+        <p>La partie de cet écran ne peut pas être reprise. Les joueurs, les achats et les autres parties sont conservés.</p>
+        <button class="btn block" onClick={() => { set((s) => ({ ...s, ...(isGame(S.screen) ? { [S.screen]: null } : {}), host: S.screen === 'host' ? null : s.host, guest: S.screen === 'join' ? null : s.guest, screen: 'home' })); reset(); }}>
+          Revenir à l’accueil
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function App({ initial }: { initial: Store }) {
   const [S, setS] = useState<Store>(initial);
   current = S;
-  const set = (fn: (s: Store) => Store) => setS((prev) => { const next = fn(prev); save(next); return next; });
-  useEffect(() => { window.scrollTo(0, 0); }, [S.screen, (S.mytho?.step ?? '') + (S.trait?.step ?? '') + (S.coup?.step ?? '') + (S.invites?.step ?? '') + (S.synchro?.step ?? '')]);
+  const [error, resetError] = useErrorBoundary();
+  const set = (fn: (s: Store) => Store) => setS((prev) => {
+    let next = fn(prev);
+    // Leaving a game never leaves a secret on screen for whoever resumes it later.
+    if (prev.screen !== next.screen) next = privacyReset(next);
+    if (next !== prev) next = { ...next, rev: prev.rev + 1 };
+    return next;
+  });
+
+  // Save shortly after changes (not on every keystroke), and right away when the page is hidden.
+  const warned = useRef(false);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (!save(S) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: 'Sauvegarde impossible sur ce navigateur : la partie sera perdue en cas de fermeture.' })); }
+    }, 250);
+    return () => clearTimeout(t);
+  }, [S]);
+  useEffect(() => {
+    const flush = () => { if (document.visibilityState === 'hidden') save(current); };
+    window.addEventListener('pagehide', () => save(current));
+    document.addEventListener('visibilitychange', flush);
+    return () => document.removeEventListener('visibilitychange', flush);
+  }, []);
+
+  // Two tabs on the same phone: adopt the other tab's newer games instead of overwriting them.
+  useEffect(() => {
+    if (localDemo()) return;
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== KEY || !e.newValue) return;
+      try {
+        const other = restore(JSON.parse(e.newValue));
+        setS((s) => (other.rev > s.rev ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast } : s));
+      } catch { /* ignore a torn write */ }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  // Counters for the beta, focus for screen readers, screen kept awake during games.
+  const prevScreen = useRef(S.screen);
+  const step = [S.mytho, S.trait, S.coup, S.invites, S.synchro, S.meche, S.ecart].map((x) => (x as { step?: string } | null)?.step ?? '').join('|');
+  useEffect(() => {
+    if (prevScreen.current !== S.screen && isGame(S.screen)) setS((s) => ({ ...s, stats: bump(s.stats, 'games', S.screen) }));
+    prevScreen.current = S.screen;
+    window.scrollTo(0, 0);
+    const h = document.querySelector<HTMLElement>('main h1');
+    h?.focus({ preventScroll: true });
+  }, [S.screen, step]);
+  const lastSheet = useRef<string | null>(null);
+  useEffect(() => {
+    if (S.sheet && S.sheet !== lastSheet.current) setS((s) => ({ ...s, stats: bump(s.stats, 'paywall', S.sheet!) }));
+    lastSheet.current = S.sheet;
+  }, [S.sheet]);
+  useWakeLock(isGame(S.screen) || S.screen === 'host' || S.screen === 'join');
+
+  // Website: the Android back button pauses the game instead of leaving the site.
+  useEffect(() => {
+    if (__NET__ !== 'peer') return;
+    try {
+      if (S.screen !== 'home' && history.state?.complices !== 1) history.pushState({ complices: 1 }, '');
+    } catch { /* history unavailable */ }
+  }, [S.screen]);
+  useEffect(() => {
+    if (__NET__ !== 'peer') return;
+    const onPop = () => set((s) => (s.screen === 'home' ? s : { ...s, screen: 'home', sheet: null }));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  if (error) return <main><Crash S={S} set={set} reset={resetError} /></main>;
   const props = { S, set };
-  const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, host: Host, join: Join, synchro: Synchro, trait: Trait, invites: Invites, coup: Coup };
   const Screen = screens[S.screen] ?? Home;
   return (
     <>
@@ -30,8 +120,35 @@ function App({ initial }: { initial: Store }) {
   );
 }
 
+function useWakeLock(on: boolean) {
+  useEffect(() => {
+    if (!on) return;
+    type Sentinel = { release: () => Promise<void> };
+    let lock: Sentinel | null = null;
+    let alive = true;
+    const request = async () => {
+      try {
+        const wl = (navigator as unknown as { wakeLock?: { request: (t: 'screen') => Promise<Sentinel> } }).wakeLock;
+        const l = await wl?.request('screen');
+        if (!alive) { await l?.release(); return; }
+        lock = l ?? null;
+      } catch { /* not allowed here: the screen may dim */ }
+    };
+    const again = () => { if (document.visibilityState === 'visible') void request(); };
+    void request();
+    document.addEventListener('visibilitychange', again);
+    return () => { alive = false; document.removeEventListener('visibilitychange', again); void lock?.release().catch(() => {}); };
+  }, [on]);
+}
+
 /** One identity per tab, so two tabs of the same browser can be two players in the demo room. */
 function tabIdentity(s: Store): Store {
+  // Only the same-browser demo (?local) needs one identity per tab. Elsewhere the saved
+  // identity must survive a closed tab, or the host would lose its seat in its own game.
+  if (!localDemo()) {
+    const hostId = s.host?.h.lobby[0]?.id;
+    return hostId && hostId !== s.me.cid ? { ...s, me: { ...s.me, cid: hostId } } : s;
+  }
   let cid: string | null = null;
   let known = false;
   try {
@@ -41,12 +158,13 @@ function tabIdentity(s: Store): Store {
   } catch { cid = s.me.cid; known = true; }
   const next = { ...s, me: { ...s.me, cid: cid ?? s.me.cid } };
   // A fresh tab must not resume another tab's room as host or guest.
-  if (!known && (next.screen === 'host' || next.screen === 'join')) return { ...next, screen: 'home', guest: null };
+  if (!known) return { ...next, screen: next.screen === 'host' || next.screen === 'join' ? 'home' : next.screen, guest: null, host: null };
   return next;
 }
 
 function start(hot: unknown) {
-  const s = tabIdentity(load(hot));
+  let s = tabIdentity(load(hot));
+  s = { ...s, stats: { ...s.stats, opens: s.stats.opens + 1 } };
   const m = /^#salle-([a-z]{4})$/.exec(location.hash);
   if (m) {
     s.screen = 'join';

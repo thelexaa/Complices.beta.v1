@@ -1,3 +1,6 @@
+/** Public address of the game, printed on shared images. */
+export const PUBLIC_URL = 'https://thelexaa.github.io/Complices.beta.v1/';
+
 /** Draws a 9:16 share image and returns it as a data URL (shown in an <img> so people can long-press to save). */
 export interface ShareInput {
   game: string;
@@ -89,11 +92,15 @@ export function shareCard(input: ShareInput): string {
     for (const l of quote) { ctx.fillText(l, x + 60, yy); yy += 70; }
   }
   // Footer just under the card.
-  const footY = Math.min(H - 120, y + h + 150);
+  const footY = Math.min(H - 200, y + h + 130);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fffaf0';
   ctx.font = `700 44px ${body}`;
   ctx.fillText('Jeux de soirée, un téléphone suffit', W / 2, footY);
+  ctx.font = `800 38px ${body}`;
+  ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
+  ctx.font = `34px ${display}`;
+  ctx.fillText('beta by TheLeXaa', W / 2, footY + 115);
   return c.toDataURL('image/png');
 }
 

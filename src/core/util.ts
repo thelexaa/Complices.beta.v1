@@ -65,11 +65,14 @@ export function similar(a: string, b: string): boolean {
   const y = normalize(b);
   if (!x || !y) return false;
   if (x === y) return true;
+  // Numbers must match exactly: « 36 minutes » is not « 38 minutes ».
+  if (/\d/.test(x) || /\d/.test(y)) return false;
   const longest = Math.max(x.length, y.length);
   if (longest < 4) return false;
   return levenshtein(x, y) <= Math.floor(longest / 5);
 }
 
 export function fill(template: string, name: string): string {
-  return template.replace(/\{nom\}/g, name);
+  // A function replacement, so a name like « $& » is inserted literally.
+  return template.replace(/\{nom\}/g, () => name);
 }

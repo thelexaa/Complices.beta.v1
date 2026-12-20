@@ -6,6 +6,7 @@ import {
 import { pick } from '../core/util';
 import { MISSIONS } from '../content/others';
 import { owns, type Props } from '../store';
+import { Offer } from '../ui/screens';
 import { Hold, Pass, QuitTop, Top } from '../ui/kit';
 
 export interface CoupUI {
@@ -71,7 +72,7 @@ export function Coup({ S, set }: Props) {
           </div>
           <p class="muted"><small>Jamais de contact physique, d’alcool ni de gage humiliant. Chaque joueur peut refuser une mission.</small></p>
         </div>
-        <button class="btn block" disabled={!enough} onClick={() => set((s) => ({
+        <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => ({
           ...s, coup: { ...ui, k: killerNew(s.players, MISSIONS, ui.level, Date.now()), step: 'pass', turn: 0 },
         }))}>Distribuer les missions</button>
       </div>
@@ -81,7 +82,7 @@ export function Coup({ S, set }: Props) {
   const alive = k.players.filter((p) => p.alive);
   const ghosts = k.players.filter((p) => !p.alive);
   const P = (id: string | null) => k.players.find((p) => p.id === id);
-  const quit = <QuitTop title="Coup Monté" label="Arrêter" onQuit={() => up((u) => ({ ...u, step: 'setup', k: null }))} />;
+  const quit = <QuitTop title="Coup Monté" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', k: null }))} />;
 
   if (ui.step === 'pass') {
     const p = k.players[ui.turn];
@@ -208,6 +209,7 @@ export function Coup({ S, set }: Props) {
             ))}
           </div>
         </div>
+        <Offer S={S} set={set} pack="culottees" />
         <div class="paper stack">
           <strong>Le film de la soirée</strong>
           <div class="log">{k.log.map((l, i) => <div key={i}><strong>+{since(k.startedAt, l.at)}</strong> {l.text}</div>)}</div>
@@ -229,15 +231,15 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
   k: KillerState; quit: JSX.Element; alive: KillerState['players']; ghosts: KillerState['players'];
   act: (i: 'mission' | 'out' | 'accuse') => void; flash: () => void; end: () => void;
 }) {
-  const [, tick] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
   const [askEnd, setAskEnd] = useState(false);
-  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 15000); return () => clearInterval(t); }, []);
-  const double = k.doubleUntil > Date.now();
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(t); }, []);
+  const double = k.doubleUntil > now;
   return (
     <div class="stack-lg">
       {quit}
       <div class="row between on-table">
-        <span>Partie lancée depuis {since(k.startedAt)}</span>
+        <span>Partie lancée depuis {since(k.startedAt, now)}</span>
         {double && <span class="pill" style={{ background: 'var(--ticket)', color: 'var(--ink)' }}>Points doubles</span>}
       </div>
       <div class="dash-grid">
@@ -282,7 +284,7 @@ function SecretMission({ name, target, text, onNext, quit }: { name: string; tar
         <div class="secret-word">{target}</div>
         <p style={{ marginTop: '12px' }}><strong>Ta mission :</strong> {text}</p>
       </Hold>
-      <button class="btn block" disabled={!seen} onClick={onNext}>J’ai retenu</button>
+      <button class="btn block" disabled={!seen} onClick={onNext}>J’ai retenu, je rends le téléphone</button>
     </div>
   );
 }

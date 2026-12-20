@@ -80,8 +80,8 @@ async function main() {
     await click(p, 'Valider en secret');
   }
   for (const p of [host, guests[0], guests[1]]) {
-    await p.locator('.option').first().waitFor({ timeout: 15000 });
-    await p.locator('.option').first().click();
+    await p.locator('.option:not([disabled])').first().waitFor({ timeout: 15000 });
+    await p.locator('.option:not([disabled])').first().click();
     await click(p, 'Voter en secret');
   }
   await guests[1].getByTestId('reveal').waitFor({ timeout: 15000 });
@@ -89,6 +89,14 @@ async function main() {
   while (await host.getByRole('button', { name: 'Réponse suivante' }).count()) await click(host, 'Réponse suivante');
   await click(host, 'Voir les points');
   await guests[0].getByRole('heading', { name: 'Les points' }).waitFor({ timeout: 15000 });
+
+  log('host opens the app in a new tab and is still a player');
+  const tab = await host.context().newPage();
+  tab.on('pageerror', (e) => errors.push(`[${step}] pageerror: ${e.message}`));
+  await tab.goto(BASE + Q);
+  await tab.getByRole('heading', { name: 'Les points' }).waitFor({ timeout: 15000 });
+  await tab.waitForTimeout(2000);
+  if (await tab.getByText('Cette partie a commencé sans toi').count()) throw new Error('host lost its seat in a second tab');
   await browser.close();
 }
 

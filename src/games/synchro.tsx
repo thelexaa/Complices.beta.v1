@@ -46,8 +46,9 @@ export function Synchro({ S, set }: Props) {
             {SYNCHRO_RULES.map((r) => <button key={r} class="option" aria-pressed={ui.rule === r} onClick={() => up((u) => ({ ...u, rule: r }))}>{r}</button>)}
           </div>
         </div>
-        <button class="btn pink block" disabled={!enough} onClick={() => set((s) => {
-          const base = s.synchro && s.synchro.s.players.length === s.players.length ? s.synchro : { ...ui, s: synchroNew(s.players) };
+        <button class="btn pink block sticky-cta" disabled={!enough} onClick={() => set((s) => {
+          const ids = (ps: { id: string }[]) => ps.map((p) => p.id).sort().join();
+          const base = s.synchro && ids(s.synchro.s.players) === ids(s.players) ? s.synchro : { ...ui, s: synchroNew(s.players) };
           const st = synchroStart(base.s, synchroNextPair(base.s));
           return { ...s, synchro: { ...base, rule: ui.rule, s: st, step: 'duel', start: pick(SYNCHRO_STARTS) } };
         })}>Premier duel</button>
@@ -55,7 +56,7 @@ export function Synchro({ S, set }: Props) {
     );
   }
 
-  const quit = <QuitTop title="Synchro" onQuit={() => up((u) => ({ ...u, step: 'setup', s: { ...u.s, current: null } }))} />;
+  const quit = <QuitTop title="Synchro" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: { ...u.s, current: null } }))} />;
   const lastWords = c.words[c.words.length - 1];
 
   if (ui.step === 'duel') {
@@ -172,7 +173,7 @@ function Judge({ a, b, onJudge, quit }: { a: string; b: string; onJudge: (match:
         </div>
       </div>
       <button class="btn mint block" onClick={() => onJudge(true, wa.trim(), wb.trim())}>Même mot !</button>
-      <button class="btn paper-btn block" onClick={() => onJudge(false, wa.trim(), wb.trim())}>Pas le même, on réessaie</button>
+      <button class="ghost" style={{ width: '100%', minHeight: '52px' }} onClick={() => onJudge(false, wa.trim(), wb.trim())}>Pas le même, on réessaie</button>
     </div>
   );
 }

@@ -57,14 +57,14 @@ async function main() {
   const page = await newPage(ctx);
   await page.getByRole('heading', { name: 'Complices' }).waitFor();
   await shot(page, '01-home-empty');
-  await click(page, 'Ajouter les joueurs');
+  // Choosing a game first leads to the players, then straight into that game.
+  await page.locator('.gamecard.g-mytho').click();
+  await shot(page, '01b-players');
   await click(page, 'Remplir avec 4 joueurs de démo');
-  await click(page, 'C’est bon');
-  await shot(page, '02-home');
+  await click(page, 'Jouer à Mytho');
 
   /* ---------------- Mytho, pass and play ---------------- */
   log('mytho setup');
-  await page.locator('.gamecard.g-mytho').click();
   await click(page, '5', { exact: true });
   await shot(page, '03-mytho-setup');
   await click(page, 'Lancer la partie');
@@ -90,7 +90,7 @@ async function main() {
     while (await page.locator('.ticket').count()) {
       await passReady(page);
       if (round === 0) await shot(page, '05-mytho-vote');
-      await page.locator('.option').first().click();
+      await page.locator('.option:not([disabled])').first().click();
       await click(page, 'Voter en secret');
     }
     let guard = 0;
@@ -101,12 +101,13 @@ async function main() {
     }
     await click(page, 'Voir les points');
     if (round === 0) await shot(page, '07-mytho-scores');
-    if (round < 4) await click(page, 'Manche suivante');
+    if (round < 4) await page.getByRole('button', { name: /Manche suivante|Dernière manche/ }).click();
   }
   await click(page, 'Voir le podium');
   await page.waitForTimeout(300);
   await shot(page, '08-mytho-end');
   await click(page, 'Accueil');
+  await shot(page, '02-home');
 
   /* ---------------- Synchro ---------------- */
   log('synchro');
@@ -150,6 +151,7 @@ async function main() {
     for (let k = 1; k <= 8; k++) await page.mouse.move(x0 + k * 9, y0 + Math.sin(k + i) * 30 + k * 4);
     await page.mouse.up();
     if (i === 5) await shot(page, '14-trait-draw');
+    await click(page, 'Valider mon trait');
   }
   await page.getByRole('heading', { name: 'Qui est le faussaire ?' }).waitFor();
   await page.locator('.choice-grid .option').first().click();
@@ -160,6 +162,43 @@ async function main() {
   await page.waitForTimeout(400);
   await shot(page, '16-trait-result');
   await click(page, 'Accueil');
+
+  /* ---------------- La Mèche (fast fuse on localhost) ---------------- */
+  log('meche');
+  await page.goto(BASE + '?fastfuse');
+  await page.locator('.gamecard.g-meche').click();
+  await shot(page, '33-meche-setup');
+  await click(page, 'Allumer la mèche');
+  for (let r = 0; r < 2; r++) {
+    await passReady(page);
+    await page.getByRole('button', { name: 'Réponse donnée, je passe' }).waitFor();
+    if (r === 0) await shot(page, '34-meche-play');
+    for (let k = 0; k < 3 && await page.getByRole('button', { name: 'Réponse donnée, je passe' }).count(); k++) {
+      await page.getByRole('button', { name: 'Réponse donnée, je passe' }).click({ timeout: 2000 }).catch(() => {});
+    }
+    await page.getByText('Boum !').first().waitFor({ timeout: 10000 });
+    if (r === 0) await shot(page, '35-meche-boom');
+    await page.getByRole('button', { name: /Manche suivante|Voir le résultat/ }).click();
+  }
+  // Pause from the top bar, then the home screen offers to resume.
+  await passReady(page);
+  await page.getByRole('button', { name: /Pause/ }).first().click();
+  await click(page, 'Pause, retour à l’accueil');
+  await page.locator('.gamecard.g-meche .resume').waitFor();
+  await shot(page, '36-home-resume');
+
+  /* ---------------- Le Grand Écart ---------------- */
+  log('ecart');
+  await page.locator('.gamecard.g-ecart').click();
+  await shot(page, '37-ecart-setup');
+  await click(page, 'Commencer');
+  await shot(page, '38-ecart-guess');
+  await click(page, 'Pronostic fait');
+  await page.getByText('Combien ont choisi A ?').waitFor({ timeout: 8000 });
+  await click(page, 'Valider', { exact: true });
+  await click(page, 'Personne', { exact: true });
+  await shot(page, '39-ecart-result');
+  await page.getByRole('button', { name: /Accueil/ }).first().click();
 
   /* ---------------- Spécial Invités ---------------- */
   log('invites');
@@ -235,9 +274,11 @@ async function main() {
 
   /* ---------------- Online Mytho across three tabs ---------------- */
   log('online host');
-  await click(page, 'Jouer chacun sur son téléphone');
+  // The same-browser demo room (?local): one identity per tab.
   const host = page;
   await host.goto(BASE + '?local');
+  if (await host.locator('.gamecard.g-mytho').count()) await host.locator('.gamecard.g-mytho').click();
+  await click(host, 'Jouer chacun sur son téléphone');
   await host.getByTestId('room-code').waitFor();
   const code = (await host.getByTestId('room-code').innerText()).trim().toLowerCase();
   await host.locator('#hostname').fill('Inès');
@@ -264,8 +305,8 @@ async function main() {
   await shot(guests[1], '30-online-guest-wait');
   log('online vote');
   for (const p of [host, guests[0], guests[1]]) {
-    await p.locator('.option').first().waitFor({ timeout: 10000 });
-    await p.locator('.option').first().click();
+    await p.locator('.option:not([disabled])').first().waitFor({ timeout: 10000 });
+    await p.locator('.option:not([disabled])').first().click();
     await click(p, 'Voter en secret');
   }
   log('online reveal');

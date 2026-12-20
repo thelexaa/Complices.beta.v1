@@ -1,0 +1,19 @@
+.mc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mc-prompt { font-family: var(--display); font-size: clamp(44px, 14vw, 84px); line-height: 1.05; word-break: break-word; }
+.mc-holder { font-family: var(--display); font-size: clamp(26px, 8vw, 40px); }
+.mc-big { min-height: 120px; font-size: clamp(22px, 6vw, 30px); }
+.mc-dots { display: inline-flex; gap: 5px; vertical-align: middle; }
+.mc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+.mc-dot.on { background: var(--red); }
+.mc-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mc-team { border: 3px solid var(--ink); border-radius: 14px; padding: 8px; }
+.mc-team > * + * { margin-top: 6px; }
+.mc-steps { padding-left: 22px; margin: 0; }
+.mc-steps li + li { margin-top: 6px; }
+.mc-boom { position: fixed; inset: 0; z-index: 50; background: var(--red); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; }
+.mc-boom .bigword { font-size: clamp(64px, 24vw, 140px); }
+.mc-boom .btn { max-width: 420px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mc-boom { animation: mcFlash 0.5s steps(2, jump-none) 3; }
+}
+@keyframes mcFlash { 0% { background: #fff; } 100% { background: var(--red); } }

@@ -9,6 +9,8 @@ export interface Question {
   text: string;
   /** Facts only: the true answer. */
   truth?: string;
+  /** Facts only: other accepted wordings of the truth. */
+  truthAlt?: string[];
   /** Ready-made lies for the "Mens pour moi" button. */
   decoys: string[];
   source?: { label: string; url: string };
@@ -26,6 +28,8 @@ export interface Round {
   answers: Record<string, string>;
   /** Players whose lie turned out to be the truth. */
   found: string[];
+  /** Players who already submitted once this round (the found bonus only counts on a first try). */
+  attempted?: string[];
   options: Option[];
   votes: Record<string, string>;
   gains: Record<string, number>;
@@ -63,10 +67,13 @@ export function nextQuestion(
   state: MythoState,
   mode: 'faits' | 'potins' | 'melange',
   rnd: Rnd = Math.random,
+  /** Questions seen in earlier games: avoided while fresh ones remain. */
+  seen: readonly string[] = [],
 ): Question {
   const n = state.history.length;
   const want: Question['kind'] = mode === 'faits' ? 'fait' : mode === 'potins' ? 'potin' : n % 2 === 0 ? 'fait' : 'potin';
-  let candidates = pool.filter((q) => q.kind === want && !state.usedIds.includes(q.id));
+  let candidates = pool.filter((q) => q.kind === want && !state.usedIds.includes(q.id) && !seen.includes(q.id));
+  if (!candidates.length) candidates = pool.filter((q) => q.kind === want && !state.usedIds.includes(q.id));
   if (!candidates.length) candidates = pool.filter((q) => q.kind === want);
   if (!candidates.length) candidates = pool.slice();
   return shuffle(candidates, rnd)[0];
@@ -104,7 +111,14 @@ export function startRound(state: MythoState, question: Question, rnd: Rnd = Mat
   };
 }
 
-export type SubmitResult = 'ok' | 'truth' | 'empty';
+export type SubmitResult = 'ok' | 'truth' | 'truth-again' | 'empty';
+
+/** Does this text give away the truth of the round? */
+export function isTruth(r: Round, text: string): boolean {
+  if (!r.truth) return false;
+  if (similar(text, r.truth)) return true;
+  return r.question.kind === 'fait' && (r.question.truthAlt ?? []).some((t) => similar(text, t));
+}
 
 /** Records a player's answer. In a potin round the targeted player writes the truth. */
 export function submitAnswer(state: MythoState, playerId: string, raw: string): { state: MythoState; result: SubmitResult } {
@@ -114,13 +128,17 @@ export function submitAnswer(state: MythoState, playerId: string, raw: string): 
   if (r.targetId === playerId) {
     return { state: { ...state, round: { ...r, truth: text, answers: { ...r.answers, [playerId]: text } } }, result: 'ok' };
   }
-  if (r.question.kind === 'fait' && similar(text, r.truth)) {
-    const found = r.found.includes(playerId) ? r.found : [...r.found, playerId];
+  const attempted = r.attempted ?? [];
+  const first = !attempted.includes(playerId);
+  const tried = first ? [...attempted, playerId] : attempted;
+  if (r.question.kind === 'fait' && isTruth(r, text)) {
+    // Only a first try earns the bonus: no fishing for the truth by guessing again and again.
+    const found = first && !r.found.includes(playerId) ? [...r.found, playerId] : r.found;
     const answers = { ...r.answers };
     delete answers[playerId];
-    return { state: { ...state, round: { ...r, found, answers } }, result: 'truth' };
+    return { state: { ...state, round: { ...r, found, answers, attempted: tried } }, result: first ? 'truth' : 'truth-again' };
   }
-  return { state: { ...state, round: { ...r, answers: { ...r.answers, [playerId]: text } } }, result: 'ok' };
+  return { state: { ...state, round: { ...r, answers: { ...r.answers, [playerId]: text }, attempted: tried } }, result: 'ok' };
 }
 
 /** Who still has to write. Players who found the truth must write a lie anyway. */
@@ -148,8 +166,8 @@ export function startVote(state: MythoState, rnd: Rnd = Math.random): MythoState
   const found = r.found.slice();
   for (const [pid, text] of Object.entries(r.answers)) {
     if (pid === r.targetId) continue;
-    if (r.truth && similar(text, r.truth)) {
-      if (!found.includes(pid)) found.push(pid);
+    if (isTruth(r, text)) {
+      if (!found.includes(pid) && !(r.attempted ?? []).includes(pid)) found.push(pid);
       continue;
     }
     const same = lies.find((o) => similar(o.text, text));
@@ -180,7 +198,7 @@ export function missingVotes(state: MythoState): string[] {
   return voters(state).filter((id) => !(id in r.votes));
 }
 
-export const POINTS = { truthVote: 2, foundAlone: 2, perFooled: 1 };
+export const POINTS = { truthVote: 2, foundAlone: 2, perFooled: 1, targetCap: 3 };
 
 /** Scores the round. The last round counts double. */
 export function scoreRound(state: MythoState): MythoState {
@@ -200,8 +218,11 @@ export function scoreRound(state: MythoState): MythoState {
   }
   for (const pid of r.found) gains[pid] += POINTS.foundAlone;
   if (r.targetId) {
-    const fooled = Object.values(r.votes).filter((v) => v !== truth.id).length;
-    gains[r.targetId] += fooled * POINTS.perFooled;
+    // The target scores for each fooled voter only if somebody still found the truth:
+    // an absurd « truth » that fools everyone earns nothing. Capped at 3.
+    const votes = Object.values(r.votes);
+    const fooled = votes.filter((v) => v !== truth.id).length;
+    if (votes.some((v) => v === truth.id)) gains[r.targetId] += Math.min(POINTS.targetCap, fooled * POINTS.perFooled);
   }
   for (const k of Object.keys(gains)) gains[k] *= mult;
   const scores = { ...state.scores };

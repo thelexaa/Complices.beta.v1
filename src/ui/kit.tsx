@@ -6,7 +6,7 @@ export function Top({ title, onBack, backLabel = 'Accueil', right }: { title: st
   return (
     <header class="topbar">
       <div class="slot">{onBack && <button class="back" onClick={onBack}>‹ {backLabel}</button>}</div>
-      <div class="title">{title}</div>
+      <h1 class="title" tabIndex={-1}>{title}</h1>
       <div class="slot right">{right}</div>
     </header>
   );
@@ -26,7 +26,14 @@ export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentC
 /** The signature screen: a full-screen ticket that hides the previous player's secrets. */
 export function Pass({ p, why, onReady, cta }: { p: Player; why?: string; onReady: () => void; cta?: string }) {
   const btn = useRef<HTMLButtonElement>(null);
-  useEffect(() => { btn.current?.focus(); }, [p.id]);
+  // A quick double tap on the previous screen must not go through the ticket:
+  // the button only arms itself after a short delay.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    setArmed(false);
+    const t = setTimeout(() => { setArmed(true); btn.current?.focus(); }, 650);
+    return () => clearTimeout(t);
+  }, [p.id]);
   return (
     <div class="passwrap">
       <div class="ticket" role="region" aria-label={`Passe le téléphone à ${p.name}`}>
@@ -34,7 +41,7 @@ export function Pass({ p, why, onReady, cta }: { p: Player; why?: string; onRead
         <div class="name">{p.name}</div>
         <div class="hint"><span class="swatch" style={{ background: p.color }} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
         <div class="perf" />
-        <button ref={btn} class="btn paper-btn block" onClick={onReady}>{cta ?? `C’est moi, ${p.name}`}</button>
+        <button ref={btn} class="btn paper-btn block" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
     </div>
   );
@@ -45,6 +52,13 @@ export function Hold({ children, label = 'Maintiens le doigt ici pour voir ton s
   const [on, setOn] = useState(false);
   const show = () => { setOn(true); onSeen?.(); };
   const hide = () => setOn(false);
+  // A phone call, a switch to another app or a lost focus must hide the secret at once.
+  useEffect(() => {
+    const off = () => setOn(false);
+    document.addEventListener('visibilitychange', off);
+    window.addEventListener('blur', off);
+    return () => { document.removeEventListener('visibilitychange', off); window.removeEventListener('blur', off); };
+  }, []);
   return (
     <div
       class={'hold' + (on ? ' on' : '')}
@@ -54,12 +68,14 @@ export function Hold({ children, label = 'Maintiens le doigt ici pour voir ton s
       onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); show(); }}
       onPointerUp={hide}
       onPointerCancel={hide}
+      onPointerLeave={hide}
+      onBlur={hide}
       onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); show(); } }}
       onKeyUp={hide}
       onContextMenu={(e) => e.preventDefault()}
       data-testid="hold"
     >
-      {on ? <div>{children}</div> : <strong>{label}</strong>}
+      {on ? <div aria-live="polite">{children}</div> : <strong>{label}</strong>}
     </div>
   );
 }
@@ -78,7 +94,8 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
 }
 
 export function Toast({ msg, onDone }: { msg: string; onDone: () => void }) {
-  useEffect(() => { const t = setTimeout(onDone, 2800); return () => clearTimeout(t); }, [msg]);
+  // Long messages stay longer: they are often read aloud to the group.
+  useEffect(() => { const t = setTimeout(onDone, Math.max(2800, msg.length * 65)); return () => clearTimeout(t); }, [msg]);
   return <div class="toast" role="status">{msg}</div>;
 }
 
@@ -88,7 +105,7 @@ export function QText({ text }: { text: string }) {
   return (
     <span>
       {parts.map((part, i) => (
-        <span key={i}>{part}{i < parts.length - 1 && <span class="blank" aria-label="blanc" />}</span>
+        <span key={i}>{part}{i < parts.length - 1 && <span class="blank"><span class="sr">(blanc)</span></span>}</span>
       ))}
     </span>
   );
@@ -127,6 +144,8 @@ let audio: AudioContext | null = null;
 export function beep(freq = 660, ms = 140): void {
   try {
     audio ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    // After a call or a switch of app, iOS leaves the context suspended: wake it up.
+    if (audio.state === 'suspended') void audio.resume();
     const o = audio.createOscillator();
     const g = audio.createGain();
     o.frequency.value = freq;
@@ -141,20 +160,23 @@ export function beep(freq = 660, ms = 140): void {
 export const byId = (players: Player[], id: string | undefined) => players.find((p) => p.id === id);
 
 /** Top bar whose back button asks before leaving a game in progress (window.confirm is blocked in artifacts). */
-export function QuitTop({ title, onQuit, label = 'Quitter' }: { title: string; onQuit: () => void; label?: string }) {
+/**
+ * Top bar of a game in progress. With `onPause`, leaving keeps the game (resumable from the
+ * home screen) and abandoning needs a second, explicit choice.
+ */
+export function QuitTop({ title, onQuit, onPause, label }: { title: string; onQuit: () => void; onPause?: () => void; label?: string }) {
   const [ask, setAsk] = useState(false);
   return (
     <>
-      <Top title={title} onBack={() => setAsk(true)} backLabel={label} />
+      <Top title={title} onBack={() => setAsk(true)} backLabel={label ?? (onPause ? 'Pause' : 'Quitter')} />
       {ask && (
         <Sheet label="Quitter la partie" onClose={() => setAsk(false)}>
           <div class="stack">
-            <h3>Quitter la partie ?</h3>
-            <p>La partie en cours sera perdue.</p>
-            <div class="row">
-              <button class="btn red grow" onClick={() => { setAsk(false); onQuit(); }}>Quitter</button>
-              <button class="ghost grow" onClick={() => setAsk(false)}>Continuer à jouer</button>
-            </div>
+            <h3>{onPause ? 'Faire une pause ?' : 'Quitter la partie ?'}</h3>
+            <p>{onPause ? 'La partie reste en mémoire : tu la retrouves depuis l’accueil.' : 'La partie en cours sera perdue.'}</p>
+            {onPause && <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>Pause, retour à l’accueil</button>}
+            <button class="ghost" style={{ width: '100%' }} onClick={() => setAsk(false)}>Continuer à jouer</button>
+            <button class={onPause ? 'link' : 'btn red block'} onClick={() => { setAsk(false); onQuit(); }}>{onPause ? 'Abandonner la partie' : 'Quitter'}</button>
           </div>
         </Sheet>
       )}

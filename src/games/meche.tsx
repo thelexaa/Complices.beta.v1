@@ -1,0 +1,281 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import './meche.css';
+import { alive, mecheExplode, mecheNew, mechePass, mecheRound, type MecheLevel, type MecheMode, type MechePrompt, type MecheState } from '../core/meche';
+import { MECHE_PROMPTS } from '../content/meche';
+import type { Props } from '../store';
+import { beep, byId, Chip, Pass, QuitTop, Top } from '../ui/kit';
+
+/** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
+const FUSE_SPEED = typeof location !== 'undefined' && location.hostname === 'localhost' && /[?&]fastfuse\b/.test(location.search) ? 25 : 1;
+
+export interface MecheUI {
+  step: 'setup' | 'ready' | 'play' | 'paused' | 'boom' | 'end';
+  mode: MecheMode;
+  levels: MecheLevel[];
+  custom: string[];
+  mute: boolean;
+  s: MecheState | null;
+  /** Elapsed fuse time at the last pause, pass or explosion. */
+  elapsed: number;
+}
+
+const LEVELS: { id: MecheLevel; label: string }[] = [
+  { id: 'facile', label: 'Facile' }, { id: 'corse', label: 'Corsé' }, { id: 'epice', label: 'Épicé' }, { id: 'perso', label: 'Perso' },
+];
+const TEAM = ['Équipe 1', 'Équipe 2'];
+const MAX_CUSTOM = 30;
+
+const pool = (u: MecheUI): MechePrompt[] => [
+  ...MECHE_PROMPTS.filter((p) => u.levels.includes(p.level)),
+  ...(u.levels.includes('perso') ? u.custom.map((text, i) => ({ id: 'perso' + i, text, level: 'perso' as const })) : []),
+];
+
+/** Delay between ticks: 900 ms at the start down to 220 ms after 40 s, whatever the fuse. */
+export const tickGap = (elapsed: number) => 900 - 680 * Math.min(1, elapsed / 40000);
+
+let ctx: AudioContext | null = null;
+function boomSound() {
+  try {
+    ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const n = Math.floor(ctx.sampleRate * 0.4);
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = 0.3;
+    src.connect(g).connect(ctx.destination);
+    src.start();
+    const o = ctx.createOscillator();
+    const og = ctx.createGain();
+    o.frequency.value = 70;
+    og.gain.value = 0.3;
+    o.connect(og).connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + 0.6);
+  } catch { /* no audio */ }
+}
+
+function Lives({ n }: { n: number }) {
+  return <span class="mc-dots" role="img" aria-label={`${n} vie${n > 1 ? 's' : ''}`}>{[0, 1, 2].map((i) => <span key={i} class={'mc-dot' + (i < n ? ' on' : '')} />)}</span>;
+}
+
+export function Meche({ S, set }: Props) {
+  const ui: MecheUI = S.meche ?? { step: 'setup', mode: 'solo', levels: ['facile', 'corse'], custom: [], mute: false, s: null, elapsed: 0 };
+  const up = (f: (u: MecheUI) => MecheUI) => set((s) => ({ ...s, meche: f(s.meche ?? ui) }));
+  const home = () => set((s) => ({ ...s, screen: 'home' }));
+  const elapsedRef = useRef(ui.elapsed);
+  const latestRef = useRef(ui);
+  useEffect(() => { latestRef.current = ui; });
+  // A round found in 'play' on mount comes from a reload: ask before restarting the fuse.
+  const [reloaded, setReloaded] = useState(ui.step === 'play');
+  const [draft, setDraft] = useState('');
+  const playing = ui.step === 'play' && !reloaded;
+
+  const pause = () => up((u) => ({ ...u, step: 'paused', elapsed: elapsedRef.current }));
+
+  useEffect(() => {
+    if (!playing) return;
+    let last = performance.now();
+    let nextTick = elapsedRef.current;
+    const id = setInterval(() => {
+      const now = performance.now();
+      elapsedRef.current += (now - last) * FUSE_SPEED;
+      last = now;
+      const u = latestRef.current;
+      if (!u.s) return;
+      if (elapsedRef.current >= u.s.fuseMs) {
+        clearInterval(id);
+        boomSound();
+        try { navigator.vibrate?.(400); } catch { /* unsupported */ }
+        up((x) => (x.s ? { ...x, s: mecheExplode(x.s), step: 'boom', elapsed: 0 } : x));
+      } else if (elapsedRef.current >= nextTick) {
+        if (!u.mute) beep(880, 40);
+        nextTick = elapsedRef.current + tickGap(elapsedRef.current);
+      }
+    }, 50);
+    const vis = () => { if (document.hidden) pause(); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', vis); };
+  }, [playing]);
+
+  const s = ui.s;
+  const holder = s ? byId(s.players, s.holder) : undefined;
+
+  if (ui.step === 'setup' || !s || !holder) {
+    const enough = S.players.length >= 3;
+    const toggle = (l: MecheLevel) => up((u) => {
+      const on = u.levels.includes(l);
+      if (on && u.levels.length === 1) return u;
+      return { ...u, levels: on ? u.levels.filter((x) => x !== l) : [...u.levels, l] };
+    });
+    const add = () => {
+      const t = draft.trim().slice(0, 60);
+      if (!t || ui.custom.length >= MAX_CUSTOM || ui.custom.includes(t)) return;
+      up((u) => ({ ...u, custom: [...u.custom, t] }));
+      setDraft('');
+    };
+    const canStart = enough && pool(ui).length > 0;
+    return (
+      <div class="stack-lg">
+        <Top title="La Mèche" onBack={home} />
+        <div class="paper stack">
+          <h2>La Mèche</h2>
+          <ol class="mc-steps">
+            <li>Une mèche cachée brûle. Le téléphone affiche un thème.</li>
+            <li>Dis une réponse à voix haute, puis tape le gros bouton et passe le téléphone.</li>
+            <li>Pas de répétition. Celui qui tient le téléphone quand ça explose perd la manche.</li>
+          </ol>
+        </div>
+        <div class="paper stack">
+          <strong>Joueurs</strong>
+          <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
+          {!enough && <p role="alert">Il faut au moins 3 joueurs (jusqu’à 12).</p>}
+          <button class="ghost" onClick={() => set((x) => ({ ...x, screen: 'players' }))}>Modifier les joueurs</button>
+          <strong>Mode</strong>
+          <div class="options">
+            <button class="option" aria-pressed={ui.mode === 'solo'} onClick={() => up((u) => ({ ...u, mode: 'solo' }))}>Chacun pour soi</button>
+            <button class="option" aria-pressed={ui.mode === 'equipes'} onClick={() => up((u) => ({ ...u, mode: 'equipes' }))}>En équipes</button>
+          </div>
+          {ui.mode === 'equipes' ? (
+            <>
+              <div class="mc-teams">
+                {[0, 1].map((t) => (
+                  <div key={t} class="mc-team">
+                    <strong>{TEAM[t]}</strong>
+                    {S.players.filter((_, i) => i % 2 === t).map((p) => <div key={p.id}><Chip p={p} /></div>)}
+                  </div>
+                ))}
+              </div>
+              <p class="muted">Exemple de répartition. Les équipes sont tirées au sort quand tu allumes la mèche, et le téléphone passe d’une équipe à l’autre. Première équipe à 5 points.</p>
+            </>
+          ) : <p class="muted">3 vies chacun. Le dernier en jeu gagne.</p>}
+          <strong>Niveaux</strong>
+          <div class="options">
+            {LEVELS.map((l) => <button key={l.id} class="option" aria-pressed={ui.levels.includes(l.id)} onClick={() => toggle(l.id)}>{l.label}</button>)}
+          </div>
+          <p class="muted">Corsé : des contraintes de lettres. Épicé : des thèmes coquins mais jamais méchants.</p>
+          {ui.levels.includes('perso') && (
+            <div class="stack">
+              <div class="row">
+                <input class="field grow" placeholder="Ton propre thème" value={draft} maxLength={60} aria-label="Ton propre thème"
+                  onInput={(e) => setDraft((e.target as HTMLInputElement).value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') add(); }} style={{ flexBasis: '55%' }} />
+                <button class="btn small paper-btn" disabled={!draft.trim() || ui.custom.length >= MAX_CUSTOM} onClick={add}>Ajouter</button>
+              </div>
+              {ui.custom.length === 0 && <p class="muted">Aucun thème perso pour l’instant (30 au maximum).</p>}
+              {ui.custom.map((t, i) => (
+                <div key={t} class="row between">
+                  <span>{t}</span>
+                  <button class="ghost" aria-label={`Retirer ${t}`} onClick={() => up((u) => ({ ...u, custom: u.custom.filter((_, j) => j !== i) }))}>Retirer</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <button class="btn pink block sticky-cta" disabled={!canStart} onClick={() => {
+          elapsedRef.current = 0;
+          setReloaded(false);
+          up((u) => ({ ...u, s: mecheRound(mecheNew(S.players, u.mode), pool(u)), step: 'ready', elapsed: 0 }));
+        }}>Allumer la mèche</button>
+      </div>
+    );
+  }
+
+  const quit = <QuitTop title="La Mèche"
+    onPause={() => set((s) => ({ ...s, screen: 'home', meche: s.meche && s.meche.step === 'play' ? { ...s.meche, step: 'paused', elapsed: elapsedRef.current } : s.meche }))}
+    onQuit={() => { elapsedRef.current = 0; up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 })); }} />;
+  const teamOf = (id: string) => s.teams[id];
+
+  if (ui.step === 'ready') {
+    return (
+      <div class="stack-lg">
+        {quit}
+        <Pass p={holder} cta="Allumer la mèche" why={`Manche ${s.round}. Tout le monde regarde, la mèche part au tap.`}
+          onReady={() => { beep(660, 80); elapsedRef.current = 0; up((u) => ({ ...u, step: 'play', elapsed: 0 })); }} />
+      </div>
+    );
+  }
+
+  if (ui.step === 'paused' || (ui.step === 'play' && reloaded)) {
+    return (
+      <div class="stack-lg">
+        {quit}
+        <div class="paper center stack">
+          <h2>Pause</h2>
+          <p>La mèche est suspendue. Au tour de {holder.name}.</p>
+        </div>
+        <button class="btn mint block" onClick={() => { setReloaded(false); up((u) => ({ ...u, step: 'play' })); }}>Reprendre</button>
+      </div>
+    );
+  }
+
+  if (ui.step === 'boom') {
+    const next = () => up((u) => {
+      if (!u.s) return u;
+      if (u.s.over) return { ...u, step: 'end' };
+      elapsedRef.current = 0;
+      return { ...u, s: mecheRound(u.s, pool(u)), step: 'ready', elapsed: 0 };
+    });
+    const loser = byId(s.players, s.lastLoser ?? s.holder) ?? holder;
+    return (
+      <div class="mc-boom" role="alert">
+        <div class="bigword">Boum !</div>
+        <div class="mc-holder">{loser.name} perd la manche</div>
+        {s.mode === 'solo'
+          ? <div>{loser.name} : <Lives n={s.lives[loser.id] ?? 0} /></div>
+          : <div>Point pour l’{TEAM[1 - (teamOf(loser.id) ?? 0)].toLowerCase()}</div>}
+        <button class="btn paper-btn block" onClick={next}>{s.over ? 'Voir le résultat' : 'Manche suivante'}</button>
+      </div>
+    );
+  }
+
+  if (ui.step === 'end') {
+    const w = s.winner;
+    const name = !w ? 'Personne' : w.kind === 'player' ? byId(s.players, w.id)?.name ?? '' : TEAM[w.team];
+    const again = () => { elapsedRef.current = 0; up((u) => ({ ...u, s: mecheRound(mecheNew(S.players, u.mode), pool(u)), step: 'ready', elapsed: 0 })); };
+    return (
+      <div class="stack-lg">
+        <Top title="La Mèche" onBack={() => up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 }))} backLabel="Réglages" />
+        <div class="paper center stack">
+          <div class="bigword">{name} gagne !</div>
+          {s.mode === 'equipes' && <p>{s.teamScores[0]} à {s.teamScores[1]}</p>}
+        </div>
+        <div class="paper stack">
+          <strong>Les explosions</strong>
+          {s.history.map((h, i) => (
+            <div key={i} class="row between">
+              <span>{i + 1}. {h.prompt}</span>
+              <span class="muted">{byId(s.players, h.loser)?.name}, {h.passes} passe{h.passes > 1 ? 's' : ''}</span>
+            </div>
+          ))}
+        </div>
+        <button class="btn pink block" onClick={again}>Rejouer</button>
+        <button class="btn paper-btn block" onClick={() => { up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 })); home(); }}>Accueil</button>
+      </div>
+    );
+  }
+
+  // play
+  const left = alive(s).length;
+  return (
+    <div class="stack-lg">
+      {quit}
+      <div class="paper center stack">
+        <span class="kind">Manche {s.round}</span>
+        <div class="mc-prompt">{s.prompt?.text ?? 'Dis un mot'}</div>
+        <div class="mc-holder"><Chip p={holder} /></div>
+        {s.mode === 'solo'
+          ? <div class="row" style={{ justifyContent: 'center' }}>{s.order.map((id) => <span key={id} title={byId(s.players, id)?.name}><Lives n={s.lives[id]} /></span>)}</div>
+          : <strong>{TEAM[0]} {s.teamScores[0]} / {s.teamScores[1]} {TEAM[1]}</strong>}
+      </div>
+      <button class="btn pink block mc-big" onClick={() => up((u) => (u.s ? { ...u, s: mechePass(u.s), elapsed: elapsedRef.current } : u))}>Réponse donnée, je passe</button>
+      <div class="row" style={{ justifyContent: 'center' }}>
+        <button class="ghost" aria-pressed={ui.mute} onClick={() => up((u) => ({ ...u, mute: !u.mute }))}>{ui.mute ? 'Son coupé' : 'Couper le son'}</button>
+        <button class="ghost" onClick={pause}>Pause</button>
+      </div>
+      <p class="mc-sr" aria-live="polite">Au tour de {holder.name}. {left} en jeu.</p>
+    </div>
+  );
+}

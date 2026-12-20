@@ -13,6 +13,8 @@ export interface Transport {
   onPeers(fn: (peers: Peer[]) => void): () => void;
   connected(): boolean;
   onConnection(fn: (ok: boolean) => void): () => void;
+  /** Optional (peer transport): 'taken' = host id already used, 'unreachable' = host not reachable. */
+  onProblem?(fn: (code: 'taken' | 'unreachable') => void): () => void;
   leave(): void;
 }
 
@@ -32,6 +34,7 @@ export function localTransport(room: string, selfId: string): Transport {
     const { from, presence, bye } = e.data ?? {};
     if (!from || from === selfId) return;
     if (bye) { others.delete(from); notify(); return; }
+    if (!presence || typeof presence !== 'object' || Array.isArray(presence)) return;
     const prev = others.get(from);
     others.set(from, { presence, at: Date.now() });
     if (!prev) send();
@@ -81,9 +84,9 @@ export function roomAvailable(): Promise<boolean> {
       try {
         // The runtime may attach window.claude slightly after the page starts.
         for (let i = 0; i < 30 && !window.claude?.use; i++) await new Promise((r) => setTimeout(r, 100));
-        const use = window.claude?.use;
-        if (!use) return null;
-        return ((await use('room')) as RoomApi | null) ?? null;
+        const api = window.claude;
+        if (!api?.use) return null;
+        return ((await api.use('room')) as RoomApi | null) ?? null;
       } catch {
         return null;
       }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { seeded, similar, normalize } from '../src/core/util';
+import { seeded, similar, normalize, fill } from '../src/core/util';
 import {
   newGame, startRound, submitAnswer, startVote, castVote, scoreRound, votable, voters,
   missingAnswers, missingVotes, revealOrder, isLastRound, nextQuestion, type Question, type Player,
@@ -14,6 +14,14 @@ const FAIT: Question = { id: 'f1', kind: 'fait', text: 'Les flamants roses sont 
 const POTIN: Question = { id: 'p1', kind: 'potin', text: 'Le pire job de {nom} : ___', decoys: [], pack: 'free' };
 
 describe('util', () => {
+  it('requires numbers to match exactly', () => {
+    expect(similar('38 minutes', '36 minutes')).toBe(false);
+    // Strict on purpose: numeric answers rely on truthAlt for accepted variants.
+    expect(similar('38 minutes', '38 minutes !')).toBe(true);
+  });
+  it('inserts names literally', () => {
+    expect(fill('Le pire job de {nom}', '$&')).toBe('Le pire job de $&');
+  });
   it('normalizes accents, case and articles', () => {
     expect(normalize("L'Élan")).toBe('elan');
     expect(normalize('les  Crevettes !')).toBe('crevettes');
@@ -36,6 +44,18 @@ describe('mytho round, fact', () => {
     s = submitAnswer(s, 'b', 'le soleil').state;
     s = submitAnswer(s, 'c', 'Le Soleil').state;
     expect(missingAnswers(s)).toEqual([]);
+  });
+  it('gives the found bonus only on a first try', () => {
+    let t = startRound(newGame(P, 3), FAIT, seeded(4));
+    t = submitAnswer(t, 'b', 'le soleil').state;
+    const again = submitAnswer(t, 'b', 'leur alimentation');
+    expect(again.result).toBe('truth-again');
+    expect(again.state.round!.found).toEqual([]);
+  });
+  it('accepts alternative wordings of the truth', () => {
+    const q = { ...FAIT, truthAlt: ['ce qu’ils mangent'] };
+    const r = submitAnswer(startRound(newGame(P, 3), q, seeded(5)), 'a', 'Ce qu’ils mangent');
+    expect(r.result).toBe('truth');
   });
   it('merges duplicate lies and forbids voting for your own lie', () => {
     s = startVote(s, rnd);
@@ -80,9 +100,25 @@ describe('mytho round, potin', () => {
     s = castVote(s, others[0], puces.id);
     s = castVote(s, others[1], clown.id);
     s = scoreRound(s); // last round => x2
-    expect(s.scores[t]).toBe(4);
+    // Nobody found the target's truth: the target earns nothing (no reward for an absurd « truth »).
+    expect(s.scores[t]).toBe(0);
     expect(s.scores[others[0]]).toBe(2);
     expect(isLastRound(s)).toBe(true);
+  });
+  it('the target scores per fooled voter when someone found the truth, capped at 3', () => {
+    const many: Player[] = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id, name: id, color: '#000' }));
+    let s = startRound(newGame(many, 3), POTIN, seeded(11));
+    const t = s.round!.targetId!;
+    const rest = many.map((p) => p.id).filter((id) => id !== t);
+    s = submitAnswer(s, t, 'la vérité').state;
+    rest.forEach((id, i) => { s = submitAnswer(s, id, 'mensonge numéro ' + i).state; });
+    s = startVote(s, seeded(2));
+    const truth = s.round!.options.find((o) => o.truth)!;
+    const lie = s.round!.options.find((o) => !o.truth && o.authors[0] === rest[0])!;
+    s = castVote(s, rest[0], truth.id);
+    for (const id of rest.slice(1)) s = castVote(s, id, lie.id);
+    s = scoreRound(s);
+    expect(s.scores[t]).toBe(3);
   });
   it('spreads potin targets across players', () => {
     const rnd = seeded(3);

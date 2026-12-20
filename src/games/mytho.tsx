@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   castVote, isLastRound, newGame, nextQuestion, ranking, revealOrder, scoreRound, startRound, startVote, submitAnswer,
-  votable, voters, type MythoState, type Player, type Question,
+  voters, type MythoState, type Player, type Question,
 } from '../core/mytho';
 import { pick } from '../core/util';
 import { QUESTIONS } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
+import { Offer } from '../ui/screens';
 import { byId, Chip, Pass, Podium, QText, QuitTop, Scores, Top } from '../ui/kit';
-import { mask, shareCard } from '../ui/share';
+import { mask, shareCard, PUBLIC_URL } from '../ui/share';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
 
@@ -19,7 +20,7 @@ export interface MythoUI {
   game: MythoState | null;
   order: string[];
   turn: number;
-  note: 'truth' | null;
+  note: 'truth' | 'again' | null;
   rev: number;
 }
 
@@ -46,11 +47,14 @@ export function buildPool(S: Store, packs: string[]): Question[] {
 
 const rotate = <T,>(arr: T[], n: number) => (arr.length ? [...arr.slice(n % arr.length), ...arr.slice(0, n % arr.length)] : arr);
 
-function newRound(S: Store, ui: MythoUI): MythoUI {
+/** Starts the next round, preferring questions never seen in earlier games. */
+function nextMytho(S: Store, ui: MythoUI): Store {
   const g = ui.game!;
-  const q = nextQuestion(buildPool(S, ui.packs), g, ui.mode);
+  const seen = S.seen.mytho ?? [];
+  const q = nextQuestion(buildPool(S, ui.packs), g, ui.mode, Math.random, seen);
   const game = startRound(g, q);
-  return { ...ui, game, step: 'intro', order: rotate(game.players.map((p) => p.id), game.history.length), turn: 0, note: null, rev: 0 };
+  const mytho: MythoUI = { ...ui, game, step: 'intro', order: rotate(game.players.map((p) => p.id), game.history.length), turn: 0, note: null, rev: 0 };
+  return { ...S, mytho, seen: { ...S.seen, mytho: [...seen.filter((id) => id !== q.id), q.id].slice(-400) } };
 }
 
 /* ------------------------------ shared pieces ------------------------------ */
@@ -69,7 +73,7 @@ export function QuestionCard({ text, kind, index, total, target }: { text: strin
 }
 
 export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmit }: {
-  me: Player; kind: 'fait' | 'potin'; isTarget: boolean; targetName?: string; decoys: string[]; note: 'truth' | null; onSubmit: (t: string) => void;
+  me: Player; kind: 'fait' | 'potin'; isTarget: boolean; targetName?: string; decoys: string[]; note: 'truth' | 'again' | null; onSubmit: (t: string) => void;
 }) {
   const [text, setText] = useState('');
   const submit = () => { if (text.trim()) { onSubmit(text); setText(''); } };
@@ -81,11 +85,12 @@ export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmi
       {note === 'truth' && (
         <p role="alert"><strong>Bien vu, c’est la vraie réponse !</strong> Tu gagnes 2 points. Écris maintenant un mensonge pour piéger les autres.</p>
       )}
+      {note === 'again' && <p role="alert"><strong>C’est encore la vraie réponse.</strong> Pas de nouveau bonus : écris un mensonge.</p>}
       <textarea id="answer" class="field" maxLength={80} value={text} placeholder={isTarget ? 'La vérité, rien que la vérité' : 'Un mensonge qui sonne vrai'}
         onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
       <div class="row between">
         {!isTarget && decoys.length > 0 ? (
-          <button class="ghost" onClick={() => setText(pick(decoys))}>Mens pour moi</button>
+          <button class="btn paper-btn small" onClick={() => setText(pick(decoys))}>Mens pour moi</button>
         ) : <span />}
         <small>{text.length}/80</small>
       </div>
@@ -94,14 +99,17 @@ export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmi
   );
 }
 
-export function VoteList({ title, options, onVote }: { title: string; options: { id: string; text: string }[]; onVote: (id: string) => void }) {
+/** `mine` marks the voter's own lie: shown (so every voter sees the same list) but not votable. */
+export function VoteList({ title, options, onVote }: { title: string; options: { id: string; text: string; mine?: boolean }[]; onVote: (id: string) => void }) {
   const [sel, setSel] = useState<string | null>(null);
   return (
     <div class="paper stack">
       <strong>{title}</strong>
       <div class="options" role="radiogroup">
         {options.map((o) => (
-          <button key={o.id} class="option" role="radio" aria-checked={sel === o.id} aria-pressed={sel === o.id} onClick={() => setSel(o.id)}>{o.text}</button>
+          <button key={o.id} class="option" role="radio" disabled={o.mine} aria-checked={sel === o.id} aria-pressed={sel === o.id} onClick={() => setSel(o.id)}>
+            {o.text}{o.mine && <span class="tag">Ta réponse</span>}
+          </button>
         ))}
       </div>
       <button class="btn block" disabled={!sel} onClick={() => sel && onVote(sel)}>Voter en secret</button>
@@ -133,7 +141,28 @@ export function RevealCard({ item, kind, source }: { item: RevealItem; kind: 'fa
   );
 }
 
-export function ShareBlock({ game, color, headline, ranked, quote }: { game: string; color: string; headline: string; ranked: { player: Player; score: number }[]; quote?: { label: string; text: string } }) {
+/** Native share sheet when the browser can share files (website on a phone); hidden otherwise. */
+export function ShareButton({ url, name, onShare }: { url: string; name: string; onShare?: () => void }) {
+  const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
+  const [file, setFile] = useState<File | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch(url).then((r) => r.blob()).then((b) => {
+      const f = new File([b], name, { type: 'image/png' });
+      if (alive && nav.canShare?.({ files: [f] })) setFile(f);
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, [url]);
+  if (!file) return null;
+  return (
+    <button class="btn block" onClick={async () => {
+      onShare?.();
+      try { await nav.share({ files: [file], title: 'Complices', text: `On a joué à Complices : ${PUBLIC_URL}` }); } catch { /* cancelled */ }
+    }}>Partager l’image</button>
+  );
+}
+
+export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { game: string; color: string; headline: string; ranked: { player: Player; score: number }[]; quote?: { label: string; text: string }; onShare?: () => void }) {
   const [names, setNames] = useState(false);
   const url = useMemo(
     () => shareCard({ game, color, headline, lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: r.score + ' pts' })), quote }),
@@ -144,6 +173,7 @@ export function ShareBlock({ game, color, headline, ranked, quote }: { game: str
       <strong>Image à partager</strong>
       <p class="muted">Appui long sur l’image pour l’enregistrer, puis partagez-la en story.</p>
       {url && <img src={url} alt="Image de résultat à partager" />}
+      {url && <ShareButton url={url} name="complices-mytho.png" onShare={onShare} />}
       <label class="row"><input type="checkbox" checked={names} onChange={(e) => setNames((e.target as HTMLInputElement).checked)} /> Afficher les prénoms sur l’image</label>
     </div>
   );
@@ -152,7 +182,8 @@ export function ShareBlock({ game, color, headline, ranked, quote }: { game: str
 /* --------------------------------- game ---------------------------------- */
 
 export function Mytho({ S, set }: Props) {
-  const ui: MythoUI = S.mytho ?? { step: 'setup', mode: 'melange', packs: ['free'], total: 8, game: null, order: [], turn: 0, note: null, rev: 0 };
+  // Big groups get shorter games: each round costs two passes of the phone per player.
+  const ui: MythoUI = S.mytho ?? { step: 'setup', mode: 'melange', packs: ['free'], total: S.players.length >= 7 ? 5 : 8, game: null, order: [], turn: 0, note: null, rev: 0 };
   const up = (f: (u: MythoUI) => MythoUI) => set((s) => ({ ...s, mytho: f(s.mytho ?? ui) }));
   const g = ui.game;
   const r = g?.round;
@@ -162,7 +193,7 @@ export function Mytho({ S, set }: Props) {
     return <Setup S={S} set={set} ui={ui} up={up} />;
   }
 
-  const quit = <QuitTop title="Mytho" onQuit={() => up((u) => ({ ...u, step: 'setup', game: null }))} />;
+  const quit = <QuitTop title="Mytho" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', game: null }))} />;
 
   switch (ui.step) {
     case 'intro':
@@ -171,7 +202,9 @@ export function Mytho({ S, set }: Props) {
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} target={byId(g.players, r.targetId)} />
           <p class="center">Chacun va écrire une réponse en secret{r.targetId ? `, et ${byId(g.players, r.targetId)?.name} écrira la vraie` : ''}. Ensuite, tout le monde vote pour la réponse qu’il croit vraie.</p>
+          {r.targetId && <p class="center"><small>La cible marque 1 point par joueur piégé, seulement si quelqu’un trouve sa vraie réponse.</small></p>}
           <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'pass' }))}>On écrit !</button>
+          <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => nextMytho(s, { ...s.mytho!, game: { ...s.mytho!.game!, round: null } }))}>Changer de question</button>
         </div>
       );
     case 'pass':
@@ -186,6 +219,7 @@ export function Mytho({ S, set }: Props) {
             onSubmit={(t) => up((u) => {
               const res = submitAnswer(u.game!, cur!.id, t);
               if (res.result === 'truth') return { ...u, game: res.state, note: 'truth' };
+              if (res.result === 'truth-again') return { ...u, game: res.state, note: 'again' };
               if (res.result === 'empty') return u;
               const turn = u.turn + 1;
               return { ...u, game: res.state, note: null, turn, step: turn >= u.order.length ? 'written' : 'pass' };
@@ -215,7 +249,7 @@ export function Mytho({ S, set }: Props) {
         <div class="stack-lg">
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
-          <VoteList key={cur!.id} title={`${cur!.name}, laquelle est la vraie ?`} options={votable(g, cur!.id)}
+          <VoteList key={cur!.id} title={`${cur!.name}, laquelle est la vraie ?`} options={r.options.map((o) => ({ id: o.id, text: o.text, mine: !o.truth && o.authors.includes(cur!.id) }))}
             onVote={(id) => up((u) => {
               const game = castVote(u.game!, cur!.id, id);
               const turn = u.turn + 1;
@@ -239,7 +273,7 @@ export function Mytho({ S, set }: Props) {
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
           <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} />
-          <button class="btn block" onClick={() => up((u) => ({ ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' }))}>
+          <button class="btn block" onClick={() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' }))}>
             {last ? 'Voir les points' : 'Réponse suivante'}
           </button>
           <p class="counter center">Révélation {ui.rev + 1} sur {items.length}</p>
@@ -260,7 +294,9 @@ export function Mytho({ S, set }: Props) {
           {isLastRound(g) ? (
             <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir le podium</button>
           ) : (
-            <button class="btn block" onClick={() => set((s) => ({ ...s, mytho: newRound(s, s.mytho!) }))}>Manche suivante</button>
+            <button class="btn block" onClick={() => set((s) => (s.mytho?.step === 'scores' ? nextMytho(s, s.mytho) : s))}>
+              {g.history.length === g.total - 1 ? 'Dernière manche, points doublés' : 'Manche suivante'}
+            </button>
           )}
         </div>
       );
@@ -284,9 +320,11 @@ export function Mytho({ S, set }: Props) {
             </div>
           )}
           <ShareBlock game="Mytho" color="#ffd23a" headline={`${ranked[0].player.name} remporte la partie`} ranked={ranked}
-            quote={g.best ? { label: 'Le mytho de la soirée', text: g.best.text } : undefined} />
+            quote={g.best ? { label: 'Le mytho de la soirée', text: g.best.text } : undefined}
+            onShare={() => set((s) => ({ ...s, stats: { ...s.stats, shares: s.stats.shares + 1 } }))} />
+          <Offer S={S} set={set} pack="dossiers" />
           <div class="row">
-            <button class="btn grow" onClick={() => set((s) => ({ ...s, mytho: newRound(s, { ...ui, game: newGame(s.players, ui.total) }) }))}>Rejouer</button>
+            <button class="btn grow" onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Rejouer</button>
             <button class="ghost grow" onClick={leave}>Accueil</button>
           </div>
         </div>
@@ -363,10 +401,7 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
           </div>
         </div>
       )}
-      <button class="btn block" disabled={!enough} onClick={() => set((s) => {
-        const base: MythoUI = { ...ui, game: newGame(s.players, ui.total) };
-        return { ...s, mytho: newRound(s, base) };
-      })}>Lancer la partie</button>
+      <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Lancer la partie</button>
       <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => ({ ...s, screen: 'host' }))}>Jouer chacun sur son téléphone (bêta)</button>
     </div>
   );

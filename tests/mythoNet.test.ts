@@ -24,12 +24,12 @@ describe('online mytho', () => {
     expect(JSON.stringify(pub(h))).not.toContain('sa tête');
 
     // Ann writes the truth by chance: she is told (fd) and must write again.
-    h = fold(h, [guest('cann', { a: { r: 0, t: 'Sa tête' } }), guest('cbob', { a: { r: 0, t: 'ses pattes' } })]);
+    h = fold(h, [guest('cann', { a: { g: h.gid, r: 0, t: 'Sa tête' } }), guest('cbob', { a: { g: h.gid, r: 0, t: 'ses pattes' } })]);
     expect(pub(h).fd).toEqual(['cann']);
     expect(pub(h).dn).toEqual(['cbob']);
     // Same presence delivered again: not re-applied.
-    h = fold(h, [guest('cann', { a: { r: 0, t: 'Sa tête' } })]);
-    h = fold(h, [guest('cann', { a: { r: 0, t: 'sa carapace' } })]);
+    h = fold(h, [guest('cann', { a: { g: h.gid, r: 0, t: 'Sa tête' } })]);
+    h = fold(h, [guest('cann', { a: { g: h.gid, r: 0, t: 'sa carapace' } })]);
     h = { ...h, game: submitAnswer(h.game!, 'chost', 'son ventre').state };
     h = advance(h);
     const p = pub(h);
@@ -39,9 +39,9 @@ describe('online mytho', () => {
     const lieBob = h.game!.round!.options.find((o) => o.text === 'ses pattes')!;
     // Ann cannot vote for her own lie.
     const lieAnn = h.game!.round!.options.find((o) => o.text === 'sa carapace')!;
-    h = fold(h, [guest('cann', { v: { r: 0, o: lieAnn.id } })]);
+    h = fold(h, [guest('cann', { v: { g: h.gid, r: 0, o: lieAnn.id } })]);
     expect(pub(h).dn).toEqual([]);
-    h = fold(h, [guest('cann', { v: { r: 0, o: truth.id } }), guest('cbob', { v: { r: 0, o: truth.id } })]);
+    h = fold(h, [guest('cann', { v: { g: h.gid, r: 0, o: truth.id } }), guest('cbob', { v: { g: h.gid, r: 0, o: truth.id } })]);
     h = { ...h, game: castVote(h.game!, 'chost', lieBob.id) };
     h = advance(h);
     const r = pub(h);
@@ -70,5 +70,61 @@ describe('online mytho', () => {
     let h = fold(hostNew('abcd', me), [guest('cann'), guest('cbob')]);
     h = pruneLobby(h, [guest('cann')], 'chost');
     expect(h.lobby.map((p) => p.id)).toEqual(['chost', 'cann']);
+  });
+
+  it('ignores answers and votes from a previous game', () => {
+    let h = fold(hostNew('abcd', me), [guest('cann'), guest('cbob')]);
+    h = hostStart({ ...h, total: 1, mode: 'faits' }, POOL);
+    const gidA = h.gid;
+    h = fold(h, [guest('cann', { a: { g: gidA, r: 0, t: 'ses pattes' } })]);
+    expect(pub(h).dn).toEqual(['cann']);
+    h = hostStart({ ...h, game: null }, POOL);
+    expect(h.gid).not.toBe(gidA);
+    h = fold(h, [guest('cann', { a: { g: gidA, r: 0, t: 'sa queue' } })]);
+    expect(pub(h).dn).toEqual([]);
+    h = fold(h, [guest('cann', { a: { g: h.gid, r: 0, t: 'sa queue' } })]);
+    expect(pub(h).dn).toEqual(['cann']);
+  });
+
+  it('does not leak the truth in the vote phase', () => {
+    let h = fold(hostNew('abcd', me), [guest('cann'), guest('cbob')]);
+    h = hostStart({ ...h, total: 1, mode: 'faits' }, POOL);
+    h = fold(h, [guest('cann', { a: { g: h.gid, r: 0, t: 'ses pattes' } }), guest('cbob', { a: { g: h.gid, r: 0, t: 'sa queue 2' } })]);
+    h = advance({ ...h, game: submitAnswer(h.game!, 'chost', 'son ventre').state });
+    const p = pub(h);
+    expect(p.ph).toBe('vote');
+    for (const o of p.op) expect(Object.keys(o).sort()).toEqual(['id', 't']);
+    expect(JSON.stringify(p)).not.toContain('"tr"');
+    expect('src' in p).toBe(false);
+  });
+
+  it('binds one cid to one peer', () => {
+    const at = (peer: string, cid: string): Peer => ({ id: peer, isMe: false, presence: { role: 'guest', cid, name: cid } });
+    let h = fold(hostNew('abcd', me), [at('p1', 'cann')]);
+    expect(h.lobby.map((p) => p.id)).toEqual(['chost', 'cann']);
+    const evil = { ...at('p2', 'cann'), presence: { role: 'guest', cid: 'cann', name: 'Evil' } };
+    h = fold(h, [at('p1', 'cann'), evil]);
+    expect(h.lobby[1].name).toBe('cann');
+    h = fold(h, [at('p1', 'cann'), at('p1', 'cbob')]);
+    expect(h.lobby.map((p) => p.id)).toEqual(['chost', 'cann']);
+    // p1 left, the same cid comes back from a new peer (reload).
+    h = fold(h, [evil]);
+    expect(h.lobby[1].name).toBe('Evil');
+  });
+
+  it('keeps presence under the byte budget with emoji answers', () => {
+    let h = fold(hostNew('abcd', me), Array.from({ length: 9 }, (_, i) => guest('c' + 'abcdefghi'[i])));
+    h = hostStart({ ...h, mode: 'faits' }, POOL);
+    for (const p of h.lobby) h = { ...h, game: submitAnswer(h.game!, p.id, '😀'.repeat(40) + p.id).state };
+    h = advance(h, true);
+    expect(pub(h).ph).toBe('vote');
+    const bytes = (x: unknown) => new TextEncoder().encode(JSON.stringify(x)).length;
+    expect(bytes(fit(pub(h)))).toBeLessThanOrEqual(3800);
+    for (const o of h.game!.round!.options) h = { ...h, game: castVote(h.game!, h.lobby.find((p) => !o.authors.includes(p.id) && !(p.id in h.game!.round!.votes))?.id ?? 'chost', o.id) };
+    h = advance(h, true);
+    for (let i = 0; i < 6; i++) {
+      expect(bytes(fit({ ...pub(h), rvi: i }))).toBeLessThanOrEqual(3800);
+      expect(bytes(fit({ ...pub(h), rvi: i }, 900))).toBeLessThanOrEqual(3800);
+    }
   });
 });

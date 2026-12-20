@@ -9,6 +9,9 @@ import type { Peer, Transport } from './transport';
 
 const PREFIX = 'complices-v1-';
 const MAX_BYTES = 8192;
+const MAX_CONNS = 12;
+const BEAT_MS = 5000;
+const SILENCE_MS = 15000;
 
 /** Tests may point signalling to a local server, but only when the page itself runs on localhost. */
 function options(): Partial<PeerOptions> {
@@ -28,6 +31,9 @@ export async function peerTransport(room: string, selfId: string, role: 'host' |
   let closed = false;
   const listeners = new Set<(p: Peer[]) => void>();
   const connListeners = new Set<(ok: boolean) => void>();
+  const probListeners = new Set<(c: 'taken' | 'unreachable') => void>();
+  const problem = (c: 'taken' | 'unreachable') => probListeners.forEach((f) => f(c));
+  const onProblem = (fn: (c: 'taken' | 'unreachable') => void) => { probListeners.add(fn); return () => { probListeners.delete(fn); }; };
   const setOk = (v: boolean) => { if (ok !== v) { ok = v; connListeners.forEach((f) => f(v)); } };
   let peer: PeerT | null = null;
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -39,25 +45,35 @@ export async function peerTransport(room: string, selfId: string, role: 'host' |
     const list = (): Peer[] => [{ id: selfId, isMe: true, presence: mine }, ...[...pres].map(([id, p]) => ({ id, isMe: false, presence: p }))];
     const notify = () => { const l = list(); listeners.forEach((f) => f(l)); };
     const sendHost = (c: DataConnection) => { if (c.open) c.send({ t: 'host', p: mine }); };
+    const live = new Set<DataConnection>();
+    const beat = setInterval(() => conns.forEach(sendHost), BEAT_MS);
     let tries = 0;
     const start = () => {
       const p = new Peer(hostId, options());
       peer = p;
       p.on('open', () => { tries = 0; setOk(true); });
-      p.on('disconnected', () => { if (!closed) later(() => p.reconnect(), 1500); });
+      p.on('disconnected', () => { if (closed) return; setOk(false); later(() => { if (!p.destroyed) p.reconnect(); }, 1500); });
       p.on('error', (err) => {
         // After a reload the server may still hold our id for a few seconds.
-        if (err.type === 'unavailable-id' && tries < 8) { tries++; p.destroy(); later(start, 2500); return; }
+        if (err.type === 'unavailable-id') {
+          if (tries < 8) { tries++; p.destroy(); later(start, 2500); } else { setOk(false); problem('taken'); p.destroy(); tries = 0; later(start, 5000); }
+          return;
+        }
         if (err.type === 'network' || err.type === 'server-error' || err.type === 'socket-error') setOk(false);
       });
       p.on('connection', (c) => {
+        if (live.size >= MAX_CONNS) { c.on('open', () => c.close()); c.close(); return; }
+        live.add(c);
         c.on('open', () => { conns.set(c.peer, c); sendHost(c); });
         c.on('data', (d) => {
           if (!isObj(d) || d.t !== 'presence' || !isObj(d.p) || !small(d.p)) return;
           pres.set(c.peer, { ...d.p });
           notify();
         });
-        const drop = () => { conns.delete(c.peer); if (pres.delete(c.peer)) notify(); };
+        const drop = () => {
+          live.delete(c);
+          if (conns.get(c.peer) === c) { conns.delete(c.peer); if (pres.delete(c.peer)) notify(); }
+        };
         c.on('close', drop);
         c.on('error', drop);
       });
@@ -70,7 +86,8 @@ export async function peerTransport(room: string, selfId: string, role: 'host' |
       onPeers(fn) { listeners.add(fn); return () => listeners.delete(fn); },
       connected: () => ok,
       onConnection(fn) { connListeners.add(fn); fn(ok); return () => connListeners.delete(fn); },
-      leave() { closed = true; timers.forEach(clearTimeout); conns.forEach((c) => c.close()); peer?.destroy(); listeners.clear(); },
+      onProblem,
+      leave() { closed = true; clearInterval(beat); timers.forEach(clearTimeout); conns.forEach((c) => c.close()); peer?.destroy(); listeners.clear(); },
     };
   }
 
@@ -81,20 +98,38 @@ export async function peerTransport(room: string, selfId: string, role: 'host' |
   const notify = () => { const l = list(); listeners.forEach((f) => f(l)); };
   const p = new Peer(options());
   peer = p;
+  let lastMsg = 0;
+  const lose = () => { if (hostPres) { hostPres = null; notify(); } };
+  const watch = setInterval(() => {
+    if (conn && hostPres && Date.now() - lastMsg > SILENCE_MS) {
+      const c = conn;
+      conn = null;
+      lose();
+      setOk(false);
+      c.close();
+      later(connect, 1000);
+    }
+  }, 3000);
+  const expect = () => later(() => { if (!ok) problem('unreachable'); }, SILENCE_MS);
+  expect();
   const connect = () => {
     if (closed || p.destroyed) return;
     if (p.disconnected) { p.reconnect(); return; }
     const c = p.connect(hostId, { reliable: true });
     conn = c;
-    c.on('open', () => { setOk(true); c.send({ t: 'presence', p: mine }); });
+    lastMsg = Date.now();
+    later(() => { if (conn === c && !c.open) { conn = null; c.close(); problem('unreachable'); later(connect, 1000); } }, SILENCE_MS);
+    c.on('open', () => { lastMsg = Date.now(); setOk(true); c.send({ t: 'presence', p: mine }); });
     c.on('data', (d) => {
       if (!isObj(d) || d.t !== 'host' || !isObj(d.p)) return;
+      lastMsg = Date.now();
       hostPres = d.p;
       notify();
     });
     const lost = () => {
       if (conn !== c) return;
       conn = null;
+      lose();
       setOk(false);
       later(connect, 2000);
     };
@@ -105,7 +140,7 @@ export async function peerTransport(room: string, selfId: string, role: 'host' |
   p.on('disconnected', () => later(() => { if (!p.destroyed) p.reconnect(); }, 1500));
   p.on('error', (err) => {
     // Host not there yet (or reloading): try again.
-    if (err.type === 'peer-unavailable') { conn = null; setOk(false); later(connect, 2500); }
+    if (err.type === 'peer-unavailable') { conn = null; lose(); setOk(false); later(connect, 2500); }
   });
   return {
     kind: 'peer',
@@ -114,6 +149,7 @@ export async function peerTransport(room: string, selfId: string, role: 'host' |
     onPeers(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     connected: () => ok,
     onConnection(fn) { connListeners.add(fn); fn(ok); return () => connListeners.delete(fn); },
-    leave() { closed = true; timers.forEach(clearTimeout); conn?.close(); p.destroy(); listeners.clear(); },
+    onProblem,
+    leave() { closed = true; clearInterval(watch); timers.forEach(clearTimeout); conn?.close(); p.destroy(); listeners.clear(); },
   };
 }

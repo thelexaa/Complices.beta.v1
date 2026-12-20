@@ -5,6 +5,7 @@ import { pick } from '../core/util';
 import { TRAIT_WORDS } from '../content/others';
 import type { Props } from '../store';
 import { byId, Chip, Hold, Pass, QuitTop, Scores, Top } from '../ui/kit';
+import { ShareButton } from './mytho';
 
 export interface TraitUI {
   step: 'setup' | 'pass' | 'secret' | 'draw' | 'accuse' | 'reveal' | 'result';
@@ -14,7 +15,7 @@ export interface TraitUI {
   rounds: number;
 }
 
-const INK = ['#ff3b3b', '#2340ff', '#11a36a', '#ff8a2a', '#b03adf', '#14123a', '#e6007e', '#0097b2', '#8a5a00', '#6b7a00'];
+const INK = ['#ff3b3b', '#2340ff', '#11a36a', '#ff8a2a', '#b03adf', '#14123a', '#e6007e', '#0097b2', '#8a5a00', '#6b7a00', '#5b6b8c', '#d4a000'];
 const SIZE = 1000;
 
 export function strokeColor(t: TraitState, id: string): string {
@@ -63,12 +64,13 @@ function Board({ strokes, color, active, onStroke, replayKey }: { strokes: Strok
     return [Math.round(((e.clientX - r.left) / r.width) * SIZE), Math.round(((e.clientY - r.top) / r.height) * SIZE), Math.round(performance.now())];
   };
   const down = (e: PointerEvent) => {
-    if (!active) return;
+    // One finger only: a second finger or the palm must not join the stroke.
+    if (!active || !e.isPrimary || cur.current) return;
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     cur.current = [pos(e)];
   };
   const move = (e: PointerEvent) => {
-    if (!cur.current) return;
+    if (!cur.current || !e.isPrimary) return;
     const p = pos(e);
     const prev = cur.current[cur.current.length - 1];
     if (Math.hypot(p[0] - prev[0], p[1] - prev[1]) < 3) return;
@@ -77,7 +79,8 @@ function Board({ strokes, color, active, onStroke, replayKey }: { strokes: Strok
     ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
   };
-  const up = () => {
+  const up = (e?: PointerEvent) => {
+    if (e && !e.isPrimary) return;
     const pts = cur.current;
     cur.current = null;
     if (pts && pts.length >= 2) onStroke?.(pts.map(([x, y, t]) => [x, y, t - pts[0][2]] as [number, number, number]));
@@ -97,9 +100,18 @@ export function Trait({ S, set }: Props) {
   const t = ui.t;
   const start = () => set((s) => {
     const u = s.trait ?? ui;
-    const sameTable = u.t && u.t.players.length === s.players.length;
+    // Same table only if it is exactly the same people, not just the same number.
+    const ids = (ps: { id: string }[]) => ps.map((p) => p.id).sort().join();
+    const sameTable = !!u.t && ids(u.t.players) === ids(s.players);
     const scores = sameTable ? u.scores : {};
-    return { ...s, trait: { ...u, t: traitNew(s.players, pick(TRAIT_WORDS), scores), step: 'pass', turn: 0, scores, rounds: sameTable ? u.rounds : 0 } };
+    const seen = s.seen.trait ?? [];
+    const fresh = TRAIT_WORDS.filter((w) => !seen.includes(w.word));
+    const word = pick(fresh.length ? fresh : TRAIT_WORDS);
+    return {
+      ...s,
+      seen: { ...s.seen, trait: fresh.length ? [...seen, word.word] : [word.word] },
+      trait: { ...u, t: traitNew(s.players, word, scores), step: 'pass', turn: 0, scores, rounds: sameTable ? u.rounds : 0 },
+    };
   });
 
   if (ui.step === 'setup' || !t) {
@@ -118,13 +130,13 @@ export function Trait({ S, set }: Props) {
           {!enough && <p role="alert">Il faut au moins 3 joueurs (idéalement 4 ou plus).</p>}
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
         </div>
-        <button class="btn block" disabled={!enough} onClick={start}>Distribuer les mots</button>
+        <button class="btn block sticky-cta" disabled={!enough} onClick={start}>Distribuer les mots</button>
       </div>
     );
   }
 
   const pl = t.players;
-  const quit = <QuitTop title="Trait pour Trait" onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
+  const quit = <QuitTop title="Trait pour Trait" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
 
   if (ui.step === 'pass') {
     const p = byId(pl, t.order[ui.turn])!;
@@ -152,23 +164,11 @@ export function Trait({ S, set }: Props) {
     const id = traitCurrent(t);
     const p = byId(pl, id ?? '');
     if (!p) return <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'accuse' }))}>Continuer</button>;
-    const lap = Math.floor(t.turn / t.order.length) + 1;
-    return (
-      <div class="stack">
-        {quit}
-        <div class="turnbar">
-          <span class="swatch" style={{ background: strokeColor(t, p.id) }} />
-          <div class="grow"><strong>{p.name} dessine</strong><br /><small>Un seul trait, sans lever le doigt. Catégorie : {t.category}.</small></div>
-          <span class="counter">Tour {lap} sur {t.laps}</span>
-        </div>
-        <Board strokes={t.strokes} color={strokeColor(t, p.id)} active
-          onStroke={(pts) => up((u) => {
-            const nt = traitAddStroke(u.t!, { by: p.id, color: strokeColor(u.t!, p.id), pts });
-            return { ...u, t: nt, step: traitCurrent(nt) ? 'draw' : 'accuse' };
-          })} />
-        <p class="muted center"><small>Ensuite, passe le téléphone à la personne suivante.</small></p>
-      </div>
-    );
+    return <DrawStep key={t.turn} t={t} quit={quit} onCommit={(pts) => up((u) => {
+      if (!u.t || u.t.turn !== t.turn) return u;
+      const nt = traitAddStroke(u.t, { by: p.id, color: strokeColor(u.t, p.id), pts });
+      return { ...u, t: nt, step: traitCurrent(nt) ? 'draw' : 'accuse' };
+    })} />;
   }
   if (ui.step === 'accuse') {
     return (
@@ -223,6 +223,43 @@ export function Trait({ S, set }: Props) {
   return <Result t={t} ui={ui} onNext={start} onHome={() => set((s) => ({ ...s, screen: 'home', trait: { ...(s.trait ?? ui), step: 'setup' } }))} />;
 }
 
+const strokeLength = (pts: [number, number, number][]) =>
+  pts.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+
+/** One player's turn: draw, then confirm or redo, so an accidental touch never ends the turn. */
+function DrawStep({ t, quit, onCommit }: { t: TraitState; quit: JSX.Element; onCommit: (pts: [number, number, number][]) => void }) {
+  const id = traitCurrent(t)!;
+  const p = byId(t.players, id)!;
+  const color = strokeColor(t, id);
+  const [pending, setPending] = useState<[number, number, number][] | null>(null);
+  const [short, setShort] = useState(false);
+  const lap = Math.floor(t.turn / t.order.length) + 1;
+  const last = t.turn + 1 >= t.order.length * t.laps;
+  const next = byId(t.players, t.order[(t.turn + 1) % t.order.length]);
+  return (
+    <div class="stack">
+      {quit}
+      <div class="drawer-banner" aria-live="polite">
+        <span class="swatch" style={{ background: color }} />
+        <div class="grow"><div class="who">À toi, {p.name}</div><small>Un seul trait, sans lever le doigt. Catégorie : {t.category}.</small></div>
+        <span class="hint">Tour {lap} sur {t.laps}</span>
+      </div>
+      <Board strokes={pending ? [...t.strokes, { by: id, color, pts: pending }] : t.strokes} color={color} active={!pending}
+        onStroke={(pts) => { if (strokeLength(pts) < 60) { setShort(true); return; } setShort(false); setPending(pts); }} />
+      {short && <p role="alert" class="center on-table">Trait trop court : recommence en traçant franchement.</p>}
+      {pending ? (
+        <>
+          <div class="row">
+            <button class="btn grow" onClick={() => onCommit(pending)}>Valider mon trait</button>
+            <button class="ghost grow" onClick={() => setPending(null)}>Refaire</button>
+          </div>
+          {!last && next && <p class="center on-table">Puis passe le téléphone à {next.name}.</p>}
+        </>
+      ) : <p class="center on-table">Pose ton doigt et trace d’un seul geste.</p>}
+    </div>
+  );
+}
+
 function Secret({ name, content, onNext, quit }: { name: string; content: ComponentChildren; onNext: () => void; quit: JSX.Element }) {
   const [seen, setSeen] = useState(false);
   return (
@@ -274,6 +311,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
           <strong>Votre chef-d’œuvre</strong>
           <p class="muted">Appui long sur l’image pour l’enregistrer.</p>
           <img src={png} alt={`Dessin collectif : ${t.word}`} />
+          <ShareButton url={png} name="complices-dessin.png" />
         </div>
       )}
       <div class="row">

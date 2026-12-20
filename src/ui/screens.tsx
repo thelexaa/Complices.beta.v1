@@ -1,22 +1,32 @@
 import { useState } from 'preact/hooks';
-import { newPlayer, owns, PACKS, type Props, type Screen } from '../store';
+import {
+  bump, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES,
+  type GameId, type Props, type SetS,
+} from '../store';
 import { Chip, Sheet, Top } from './kit';
 
-const GAMES: { id: Screen; cls: string; name: string; pitch: string; meta: string }[] = [
-  { id: 'mytho', cls: 'g-mytho', name: 'Mytho', pitch: 'Inventez de fausses réponses, trouvez la vraie, piégez vos amis.', meta: '3 à 10' },
-  { id: 'invites', cls: 'g-invites', name: 'Spécial Invités', pitch: 'Le quiz dont vous êtes les questions.', meta: '3 à 12' },
-  { id: 'synchro', cls: 'g-synchro', name: 'Synchro', pitch: '3, 2, 1… dites le même mot, en même temps.', meta: '2 à 10' },
-  { id: 'trait', cls: 'g-trait', name: 'Trait pour Trait', pitch: 'Un dessin à plusieurs mains, et un faussaire qui ne connaît pas le mot.', meta: '3 à 10' },
-  { id: 'coup', cls: 'g-coup', name: 'Coup Monté', pitch: 'Une cible, une mission secrète, toute la soirée pour la piéger.', meta: '3 à 12' },
-];
+const CARDS: Record<GameId, { cls: string; pitch: string; meta: string }> = {
+  mytho: { cls: 'g-mytho', pitch: 'Inventez de fausses réponses, trouvez la vraie, piégez vos amis.', meta: '3 à 12 joueurs, 20 min' },
+  meche: { cls: 'g-meche', pitch: 'Une réponse et on passe le téléphone, avant que ça explose.', meta: '3 à 12 joueurs, 10 min' },
+  ecart: { cls: 'g-ecart', pitch: 'Un dilemme, un pronostic : qui connaît vraiment le groupe ?', meta: '3 à 12 joueurs, 15 min' },
+  invites: { cls: 'g-invites', pitch: 'Le quiz dont vous êtes les questions.', meta: '3 à 12 joueurs, 25 min' },
+  synchro: { cls: 'g-synchro', pitch: '3, 2, 1… dites le même mot, en même temps.', meta: '2 à 12 joueurs, 10 min' },
+  trait: { cls: 'g-trait', pitch: 'Un dessin à plusieurs mains, et un faussaire qui ne connaît pas le mot.', meta: '3 à 12 joueurs, 15 min' },
+  coup: { cls: 'g-coup', pitch: 'Une cible, une mission secrète, toute la soirée pour la piéger.', meta: '3 à 12 joueurs, toute la soirée' },
+};
+
+/** Opens a game, or the players screen first when the group is too small for it. */
+export function openGame(set: SetS, g: GameId) {
+  set((s) => (s.players.length >= MIN_PLAYERS[g] ? { ...s, screen: g, pending: null } : { ...s, screen: 'players', pending: g }));
+}
 
 export function Home({ S, set }: Props) {
-  const go = (screen: Screen) => set((s) => ({ ...s, screen }));
+  const go = (screen: 'players' | 'join' | 'shop') => set((s) => ({ ...s, screen }));
   return (
     <div>
       <div class="brand">
         <h1>Complices</h1>
-        <p>Cinq jeux de soirée. Un seul téléphone, que l’on se passe.</p>
+        <p>Sept jeux de soirée. Un seul téléphone, que l’on se passe.</p>
       </div>
       <div class="roster on-table">
         {S.players.length > 0 ? (
@@ -26,15 +36,16 @@ export function Home({ S, set }: Props) {
             <button class="ghost" onClick={() => go('players')}>Modifier</button>
           </>
         ) : (
-          <button class="btn block" onClick={() => go('players')}>Ajouter les joueurs</button>
+          <p class="grow">Choisis un jeu : on te demandera ensuite les prénoms.</p>
         )}
       </div>
       <nav class="hand" aria-label="Jeux">
-        {GAMES.map((g) => (
-          <button key={g.id} class={'gamecard ' + g.cls} onClick={() => go(S.players.length ? g.id : 'players')}>
-            <span class="meta">{g.meta} joueurs</span>
-            <h2>{g.name}</h2>
-            <p>{g.pitch}</p>
+        {GAME_IDS.map((g) => (
+          <button key={g} class={'gamecard ' + CARDS[g].cls} onClick={() => openGame(set, g)}>
+            <span class="meta">{CARDS[g].meta}</span>
+            <h2>{GAME_NAMES[g]}</h2>
+            <p>{CARDS[g].pitch}</p>
+            {inProgress(S, g) && <span class="resume">Partie en cours : reprendre</span>}
           </button>
         ))}
       </nav>
@@ -50,18 +61,25 @@ export function Home({ S, set }: Props) {
 
 export function Players({ S, set }: Props) {
   const [name, setName] = useState('');
+  const [err, setErr] = useState('');
+  const pending = S.pending;
+  const need = pending ? MIN_PLAYERS[pending] : 2;
+  const missing = Math.max(0, need - S.players.length);
   const add = () => {
     const n = name.trim();
     if (!n || S.players.length >= 12) return;
+    if (nameTaken(n, S.players)) { setErr('Ce prénom est déjà pris : ajoute une initiale.'); return; }
     set((s) => ({ ...s, players: [...s.players, newPlayer(n, s.players)] }));
     setName('');
+    setErr('');
   };
+  const done = () => set((s) => ({ ...s, screen: s.pending ?? 'home', pending: null }));
   return (
     <div class="stack-lg">
-      <Top title="Joueurs" onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
+      <Top title="Joueurs" onBack={() => set((s) => ({ ...s, screen: 'home', pending: null }))} />
       <div class="paper stack">
         <h2>Qui joue ce soir ?</h2>
-        {S.players.length === 0 && <p>Ajoutez au moins 3 prénoms pour profiter de tous les jeux.</p>}
+        {S.players.length === 0 && <p>Tape un prénom puis Entrée, et recommence pour chaque joueur.</p>}
         {S.players.map((p) => (
           <div class="row between" key={p.id}>
             <Chip p={p} />
@@ -69,9 +87,11 @@ export function Players({ S, set }: Props) {
           </div>
         ))}
         <form class="row" onSubmit={(e) => { e.preventDefault(); add(); }}>
-          <input class="field grow" placeholder="Prénom" maxLength={14} value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} aria-label="Prénom du joueur" />
+          <input class="field grow" placeholder="Prénom" maxLength={14} value={name} autoFocus enterKeyHint="next"
+            onInput={(e) => { setName((e.target as HTMLInputElement).value); setErr(''); }} aria-label="Prénom du joueur" aria-describedby="name-err" />
           <button class="btn small" type="submit" disabled={!name.trim() || S.players.length >= 12}>Ajouter</button>
         </form>
+        <p id="name-err" class="hint" role="alert">{err}</p>
         {S.players.length >= 12 && <p class="muted">12 joueurs maximum.</p>}
       </div>
       {S.players.length === 0 && (
@@ -81,15 +101,13 @@ export function Players({ S, set }: Props) {
           return { ...s, players };
         })}>Remplir avec 4 joueurs de démo</button>
       )}
-      <button class="btn block" disabled={S.players.length < 2} onClick={() => set((s) => ({ ...s, screen: 'home' }))}>C’est bon</button>
+      <button class="btn block" disabled={missing > 0} onClick={done}>
+        {pending ? `Jouer à ${GAME_NAMES[pending]}` : 'C’est bon'}
+      </button>
+      {missing > 0 && <p class="center on-table">Encore {missing} prénom{missing > 1 ? 's' : ''}{pending ? ` pour ${GAME_NAMES[pending]}` : ''}.</p>}
     </div>
   );
 }
-
-const PASSES = [
-  { id: 'pass24', name: 'Pass soirée 24 h', price: '1,49 €', desc: 'Tout débloqué pendant 24 heures. Un seul achat pour tout le groupe.' },
-  { id: 'lifetime', name: 'Pass à vie', price: '7,99 €', desc: 'Tous les packs, présents et à venir.' },
-];
 
 export function buy(id: string, set: Props['set']) {
   set((s) => {
@@ -97,7 +115,7 @@ export function buy(id: string, set: Props['set']) {
     if (id === 'pass24') ent.passUntil = Date.now() + 24 * 3600 * 1000;
     else if (id === 'lifetime') ent.lifetime = true;
     else ent.packs = [...new Set([...ent.packs, id])];
-    return { ...s, ent, sheet: null, toast: 'Achat simulé : débloqué.' };
+    return { ...s, ent, sheet: null, stats: bump(s.stats, 'purchases', id), toast: 'Achat simulé : c’est débloqué.' };
   });
 }
 
@@ -117,14 +135,17 @@ function Checkout({ item, onConfirm, onClose }: { item: { name: string; price: s
 
 export function Shop({ S, set }: Props) {
   const [checkout, setCheckout] = useState<string | null>(null);
+  const [resetAsk, setResetAsk] = useState(false);
+  const [now] = useState(() => Date.now());
   const item = [...PACKS, ...PASSES].find((x) => x.id === checkout);
-  const passLeft = S.ent.passUntil - Date.now();
+  const passLeft = S.ent.passUntil - now;
+  const statsJson = JSON.stringify({ ...S.stats, players: S.players.length }, null, 1);
   return (
     <div class="stack-lg">
       <Top title="Boutique" onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
       <div class="paper stack">
         <h2>Les passes</h2>
-        <p class="muted">Un seul payeur suffit : tout le monde joue sur son téléphone.</p>
+        <p class="muted">Un seul achat pour tout le groupe : sur le téléphone qu’on se passe, et pour toute la salle quand chacun rejoint Mytho en ligne.</p>
         {PASSES.map((p) => {
           const active = p.id === 'lifetime' ? S.ent.lifetime : passLeft > 0;
           return (
@@ -140,13 +161,33 @@ export function Shop({ S, set }: Props) {
         <h2>Les packs</h2>
         {PACKS.map((p) => (
           <div class="pack" key={p.id}>
-            <h3>{p.name}</h3><span class="price">{p.price}</span>
+            <h3>{p.name}</h3><span class="price">{p.soon ? 'Bientôt' : p.price}</span>
             <small>{p.game} : {p.desc}</small>
-            {p.soon ? <span class="lock">Bientôt</span> : owns(S.ent, p.id) ? <span class="owned">Débloqué</span> : <button class="btn small" onClick={() => setCheckout(p.id)}>Acheter</button>}
+            {p.soon ? (
+              <button class="ghost" aria-pressed={(S.stats.interests[p.id] ?? 0) > 0}
+                onClick={() => set((s) => ({ ...s, stats: bump(s.stats, 'interests', p.id), toast: 'Noté : merci, ça nous aide à choisir le prochain pack.' }))}>
+                {(S.stats.interests[p.id] ?? 0) > 0 ? 'Intérêt noté' : 'Ça m’intéresse'}
+              </button>
+            ) : owns(S.ent, p.id, now) ? <span class="owned">Débloqué</span> : <button class="btn small" onClick={() => setCheckout(p.id)}>Acheter</button>}
           </div>
         ))}
       </div>
-      <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => ({ ...s, ent: { packs: [], passUntil: 0, lifetime: false }, toast: 'Achats de démo réinitialisés.' }))}>Réinitialiser les achats de démo</button>
+      <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone (sauf pendant une partie en ligne).</p>
+      <details class="paper stack">
+        <summary><strong>Mesures de la bêta</strong></summary>
+        <p class="muted">Ces compteurs restent sur ce téléphone. Copie-les pour les envoyer après une soirée de test.</p>
+        <textarea class="field statbox" readOnly value={statsJson} aria-label="Mesures de la bêta" />
+        <button class="ghost" onClick={async () => {
+          try { await navigator.clipboard.writeText(statsJson); set((s) => ({ ...s, toast: 'Mesures copiées.' })); }
+          catch { set((s) => ({ ...s, toast: 'Copie impossible ici : sélectionne le texte à la main.' })); }
+        }}>Copier les mesures</button>
+        {resetAsk ? (
+          <div class="row">
+            <button class="btn red grow" onClick={() => { set((s) => ({ ...s, ent: { packs: [], passUntil: 0, lifetime: false }, toast: 'Achats de démo réinitialisés.' })); setResetAsk(false); }}>Oui, tout réinitialiser</button>
+            <button class="ghost grow" onClick={() => setResetAsk(false)}>Annuler</button>
+          </div>
+        ) : <button class="link" onClick={() => setResetAsk(true)}>Réinitialiser les achats de démo</button>}
+      </details>
       {item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
     </div>
   );
@@ -157,17 +198,41 @@ export function Paywall({ S, set }: Props) {
   const pack = PACKS.find((p) => p.id === S.sheet);
   if (!pack) return null;
   const close = () => set((s) => ({ ...s, sheet: null }));
+  const pass = PASSES[0];
+  const life = PASSES[1];
   return (
     <Sheet label={`Débloquer ${pack.name}`} onClose={close}>
       <div class="stack">
         <span class="pill">{pack.game}</span>
         <h3>{pack.name}</h3>
         <p>{pack.desc}</p>
-        <button class="btn block" onClick={() => buy(pack.id, set)}>Débloquer pour {pack.price} (démo)</button>
-        <button class="btn paper-btn block" onClick={() => buy('pass24', set)}>Pass soirée 24 h, tout débloqué : 1,49 € (démo)</button>
-        <p class="muted"><small>Paiement simulé : rien n’est débité.</small></p>
+        {pack.samples && (
+          <div class="stack">
+            <strong>Par exemple</strong>
+            {pack.samples.map((x) => <p key={x} class="hint">« {x} »</p>)}
+          </div>
+        )}
+        <button class="btn block" onClick={() => buy(pass.id, set)}>Tout débloquer ce soir : {pass.price} (démo)</button>
+        <button class="btn paper-btn block" onClick={() => buy(pack.id, set)}>Seulement ce pack, pour toujours : {pack.price} (démo)</button>
+        <button class="link" onClick={() => buy(life.id, set)}>Ou le pass à vie, tous les packs : {life.price} (démo)</button>
+        <p class="muted"><small>Paiement simulé : rien n’est débité. Un seul achat suffit pour tout le groupe.</small></p>
         <button class="ghost" style={{ width: '100%' }} onClick={close}>Plus tard</button>
       </div>
     </Sheet>
+  );
+}
+
+/** Discreet offer after a finished game, shown at most once per session. */
+export function Offer({ S, set, pack }: Props & { pack: string }) {
+  const p = PACKS.find((x) => x.id === pack);
+  if (!p || S.offered || owns(S.ent, pack)) return null;
+  return (
+    <div class="paper offer">
+      <div><strong>Envie de pimenter la prochaine ?</strong><br /><small>{p.name} : {p.samples?.[0] ? `« ${p.samples[0]} »` : p.desc}</small></div>
+      <div class="row">
+        <button class="btn small" onClick={() => set((s) => ({ ...s, offered: true, sheet: pack, stats: bump(s.stats, 'paywall', pack) }))}>Voir</button>
+        <button class="link" aria-label="Fermer l’offre" onClick={() => set((s) => ({ ...s, offered: true }))}>Non merci</button>
+      </div>
+    </div>
   );
 }
