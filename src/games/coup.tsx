@@ -128,7 +128,7 @@ export function Coup({ S, set }: Props) {
           <h3>{v.name}, tu confirmes ?</h3>
           <p>Tu t’es fait piéger : ton chasseur marque des points et récupère ta cible et ta mission. Tu deviens un fantôme, tu peux encore observer et témoigner.</p>
         </div>
-        <button class="btn red block" disabled={!h} onClick={() => {
+        <button class="btn red block sticky-cta" disabled={!h} onClick={() => {
           up((u) => dash({ ...u, k: killerEliminate(u.k!, v.id, MISSIONS, Date.now()) }));
           if (h) toast(`${h.name} a eu ${v.name}. ${h.name}, va consulter ta nouvelle mission.`);
         }}>Oui, je me suis fait avoir</button>
@@ -210,15 +210,15 @@ export function Coup({ S, set }: Props) {
             ))}
           </div>
         </div>
-        <Offer S={S} set={set} pack="culottees" />
         <div class="paper stack">
           <strong>Le film de la soirée</strong>
           <div class="log">{k.log.map((l, i) => <div key={i}><strong>+{since(k.startedAt, l.at)}</strong> {l.text}</div>)}</div>
         </div>
-        <div class="row">
+        <div class="row sticky-cta">
           <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'setup', k: null }))}>Nouvelle partie</button>
           <button class="ghost grow" onClick={() => set((s) => ({ ...s, screen: 'home', coup: { ...ui, step: 'setup', k: null } }))}>Accueil</button>
         </div>
+        <Offer S={S} set={set} pack="culottees" />
       </div>
     );
   }
@@ -254,18 +254,20 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
         {alive.map((p) => (
           <div class="player-line" key={p.id}>
             <span class="chip"><Dot p={p} />{p.name}</span>
-            <span class="shields grow" aria-label={`${p.shields} boucliers`}>{'◆'.repeat(p.shields)}{'◇'.repeat(2 - p.shields)}</span>
+            <span class="shields grow" role="img" aria-label={`${p.shields} boucliers`}>{[0, 1].map((i) => (
+              <svg key={i} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3L21 12L12 21L3 12z" fill={i < p.shields ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /></svg>
+            ))}</span>
             <strong>{p.points} pts</strong>
           </div>
         ))}
-        {ghosts.length > 0 && <><strong>Fantômes</strong>{ghosts.map((p) => <div class="player-line dead" key={p.id}>{p.name}<span class="grow" /><strong>{p.points} pts</strong></div>)}</>}
+        {ghosts.length > 0 && <><strong>Fantômes</strong>{ghosts.map((p) => <div class="player-line dead" key={p.id}>{p.name}<small class="grow">éliminé</small><strong>{p.points} pts</strong></div>)}</>}
       </div>
       <div class="paper stack">
         <strong>Journal</strong>
         <div class="log">{k.log.slice().reverse().map((l, i) => <div key={i}><strong>+{since(k.startedAt, l.at)}</strong> {l.text}</div>)}</div>
       </div>
       {askEnd ? (
-        <div class="row">
+        <div class="row sticky-cta">
           <button class="btn red grow" onClick={end}>Terminer maintenant</button>
           <button class="ghost grow" onClick={() => setAskEnd(false)}>Annuler</button>
         </div>
@@ -285,7 +287,7 @@ function SecretMission({ name, target, text, onNext, quit }: { name: string; tar
         <div class="secret-word">{target}</div>
         <p style={{ marginTop: '12px' }}><strong>Ta mission :</strong> {text}</p>
       </Hold>
-      <button class="btn block" disabled={!seen} onClick={onNext}>J’ai retenu, je rends le téléphone</button>
+      <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>J’ai retenu, je rends le téléphone</button>
     </div>
   );
 }

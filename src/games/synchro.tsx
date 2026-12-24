@@ -86,7 +86,7 @@ export function Synchro({ S, set }: Props) {
           )}
           <p><span class="pill">{ui.rule}</span></p>
         </div>
-        <button class="btn pink block" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>3, 2, 1… Top !</button>
+        <button class="btn pink block sticky-cta" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>3, 2, 1… Top !</button>
         <p class="counter center">Essai {c.rounds + 1} sur {SYNCHRO_MAX}</p>
       </div>
     );
@@ -113,7 +113,7 @@ export function Synchro({ S, set }: Props) {
             <p class="muted">{[ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))].join(', puis ')}</p>
           )}
         </div>
-        <button class="btn pink block" onClick={newDuel}>Duel suivant</button>
+        <button class="btn pink block sticky-cta" onClick={newDuel}>Duel suivant</button>
         <button class="ghost" style={{ width: '100%' }} onClick={() => up((u) => ({ ...u, step: 'board' }))}>Tableau des duos</button>
       </div>
     );
@@ -135,7 +135,7 @@ export function Synchro({ S, set }: Props) {
           </div>
         ))}
       </div>
-      <button class="btn pink block" onClick={newDuel}>Duel suivant</button>
+      <button class="btn pink block sticky-cta" onClick={newDuel}>Duel suivant</button>
     </div>
   );
 }
@@ -172,7 +172,7 @@ function Judge({ a, b, onJudge, quit }: { a: string; b: string; onJudge: (match:
           <input class="field grow" placeholder={`Mot de ${b}`} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
         </div>
       </div>
-      <button class="btn mint block" onClick={() => onJudge(true, wa.trim(), wb.trim())}>Même mot !</button>
+      <button class="btn mint block sticky-cta" onClick={() => onJudge(true, wa.trim(), wb.trim())}>Même mot !</button>
       <button class="ghost" style={{ width: '100%', minHeight: '52px' }} onClick={() => onJudge(false, wa.trim(), wb.trim())}>Pas le même, on réessaie</button>
     </div>
   );

@@ -65,7 +65,9 @@ for (const [name, T] of Object.entries(themes)) {
   const edge = T['--cta-border'] === 'transparent' ? c('--cta-bg') : c('--cta-border');
   check('CTA edge on --bg', edge, c('--bg'), 3);
   check('--on-bad on --bad', c('--on-bad'), c('--bad'), 4.5);
-  check('white on --boom-bg', [255, 255, 255, 1], c('--boom-bg'), 4.5);
+  // Boom: both states of the flash (no state under 4.5:1), and the button text on its cream fill.
+  for (const k of ['--boom-bg', '--boom-bg-2']) check(`white on ${k}`, [255, 255, 255, 1], c(k), 4.5);
+  check('boom button text', parse('#1B1613'), parse('#FFF4E4'), 4.5);
   check('--toast-fg on --toast-bg', c('--toast-fg'), c('--toast-bg'), 4.5);
   for (const x of games) {
     const gel = c('--g-' + x);
@@ -73,6 +75,13 @@ for (const [name, T] of Object.entries(themes)) {
     // Halo behind the passing screen (38 % gel over the surface) and the page cone.
     const halo = mix(gel, c('--surface'), 0.38);
     check(`--text on halo ${x}`, c('--text'), halo, 4.5);
+    // Game card: the gel veil on the surface, then the projected gobo (the worst case is under the text).
+    const card = mix(gel, c('--surface'), parseFloat(T['--tint']) / 100);
+    const proj = mix(gel, card, parseFloat(T['--proj']));
+    for (const [what, bgc] of [['card', card], ['card+gobo', proj]]) {
+      for (const k of ['--text', '--text-soft']) check(`${k} on ${what} ${x}`, c(k), bgc, 4.5);
+      check(`--gt-${x} on ${what}`, c('--gt-' + x), bgc, 4.5);
+    }
     const cone = mix(gel, c('--bg'), parseFloat(T['--cone']));
     check(`--text on cone ${x}`, c('--text'), cone, 4.5);
     check(`--text-soft on cone ${x}`, c('--text-soft'), cone, 4.5);

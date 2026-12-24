@@ -75,7 +75,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
         <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} />
         <RevealCard key={p.rvi} kind={p.k} source={o.tr ? QUESTIONS.find((x) => x.id === p.qid)?.source : undefined}
           item={{ text: o.t, truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
-        {host ? <button class="btn block" onClick={host.nextCard}>{last ? 'Voir les points' : 'Réponse suivante'}</button> : <p class="center muted">L’hôte révèle les réponses.</p>}
+        {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? 'Voir les points' : 'Réponse suivante'}</button> : <p class="center muted">L’hôte révèle les réponses.</p>}
       </div>
     );
   }
@@ -90,7 +90,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
           <Scores players={pl} scores={scores} gains={gains} />
         </div>
         {host ? (
-          p.ri + 1 >= p.tot ? <button class="btn block" onClick={host.end}>Voir le podium</button> : <button class="btn block" onClick={host.nextRound}>Manche suivante</button>
+          p.ri + 1 >= p.tot ? <button class="btn block sticky-cta" onClick={host.end}>Voir le podium</button> : <button class="btn block sticky-cta" onClick={host.nextRound}>Manche suivante</button>
         ) : <p class="center muted">L’hôte lance la suite.</p>}
       </div>
     );
@@ -204,7 +204,7 @@ export function Host({ S, set }: Props) {
           end: () => upH((x) => ({ ...x, after: 'end' })),
         }} />
       {p.ph === 'end' && (
-        <div class="row">
+        <div class="row sticky-cta">
           <button class="btn grow" onClick={() => upH((x) => ({ ...hostNew(x.code, x.lobby[0]), bind: x.bind, lobby: x.lobby, mode: x.mode, total: x.total }))}>Nouvelle partie</button>
           <button class="ghost grow" onClick={close}>Fermer la salle</button>
         </div>
@@ -258,7 +258,7 @@ function Lobby({ S, set, h, notice, kind, online, upH, close }: Props & { h: Hos
         </div>
         <p class="muted"><small>Packs actifs pour toute la salle : {['Découverte', ...PACKS.filter((x) => !x.soon && owns(S.ent, x.id)).map((x) => x.name)].join(', ')}</small></p>
       </div>
-      <button class="btn block" disabled={h.lobby.length < 3} onClick={() => upH((x, s) => hostStart(x, buildPool(s, s.mytho?.packs ?? ['free'])))}>Lancer la partie</button>
+      <button class="btn block sticky-cta" disabled={h.lobby.length < 3} onClick={() => upH((x, s) => hostStart(x, buildPool(s, s.mytho?.packs ?? ['free'])))}>Lancer la partie</button>
       <Connection kind={kind} online={online} />
     </div>
   );
@@ -287,7 +287,7 @@ function JoinForm({ S, set }: Props) {
           onInput={(e) => setCode((e.target as HTMLInputElement).value.toLowerCase().replace(/[^a-z]/g, ''))} />
         <label class="lbl" for="name">Ton prénom</label>
         <input id="name" class="field" maxLength={14} value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
-        <button class="btn block" disabled={!ok} onClick={() => set((s) => ({ ...s, me: { ...s.me, name: name.trim() }, guest: { code, joined: true } }))}>Entrer dans la salle</button>
+        <button class="btn block sticky-cta" disabled={!ok} onClick={() => set((s) => ({ ...s, me: { ...s.me, name: name.trim() }, guest: { code, joined: true } }))}>Entrer dans la salle</button>
       </div>
     </div>
   );

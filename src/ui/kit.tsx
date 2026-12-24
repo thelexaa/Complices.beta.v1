@@ -62,7 +62,6 @@ export function Pass({ p, why, onReady, cta, onPause }: { p: Player; why?: strin
         <div class="to">Passe le téléphone à</div>
         <div class="name" role="heading" aria-level={1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
         <div class="hint"><Dot p={p} size={40} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
-        <div class="perf" />
         <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
       {/* Armed like the main button: a double tap on the previous screen must not land here. */}
@@ -102,6 +101,11 @@ export function Hold({ children, label = 'Maintiens le doigt ici pour voir ton s
       {on ? <div aria-live="polite">{children}</div> : <strong>{label}</strong>}
     </div>
   );
+}
+
+/** The « lumières » moment: 450 ms, only for a verdict. CSS hides it under reduced motion. */
+export function Lumieres() {
+  return <div class="lumieres" aria-hidden="true" />;
 }
 
 export function Sheet({ onClose, children, label }: { onClose: () => void; children: ComponentChildren; label: string }) {
@@ -166,7 +170,7 @@ export function Podium({ ranked }: { ranked: { player: Player; score: number }[]
     x ? (
       <div class={'step ' + cls}>
         <div class="n">{x.player.name}</div>
-        <div>{x.score} pts</div>
+        <div class="sc">{x.score} pts</div>
         <small style={{ color: 'inherit' }}>{place}</small>
       </div>
     ) : <div />;

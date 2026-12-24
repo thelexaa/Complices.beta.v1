@@ -4,6 +4,7 @@ import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type 
 import { MECHE_PROMPTS } from '../content/meche';
 import type { Props } from '../store';
 import { ArmedButton, beep, byId, Chip, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
+import { Dot } from '../ui/Dot';
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
 const FUSE_SPEED = typeof location !== 'undefined' && location.hostname === 'localhost' && /[?&]fastfuse\b/.test(location.search) ? 25 : 1;
@@ -74,6 +75,7 @@ export function Meche({ S, set }: Props) {
   const [reloaded, setReloaded] = useState(ui.step === 'play');
   const [draft, setDraft] = useState('');
   const bigRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const playing = ui.step === 'play' && !reloaded;
 
   const pause = () => up((u) => ({ ...u, step: 'paused', elapsed: elapsedRef.current }));
@@ -95,8 +97,8 @@ export function Meche({ S, set }: Props) {
         up((x) => (x.s ? { ...x, s: mecheExplode(x.s), step: 'boom', elapsed: 0 } : x));
       } else if (elapsedRef.current >= nextTick) {
         if (!u.mute) beep(880, 40, 0.22);
-        const b = bigRef.current;
-        if (b) { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); }
+        // The pulse is visual: it runs on the prompt card whatever the sound setting.
+        for (const b of [bigRef.current, cardRef.current]) if (b) { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); }
         nextTick = elapsedRef.current + tickGap(elapsedRef.current);
       }
     }, 50);
@@ -227,7 +229,7 @@ export function Meche({ S, set }: Props) {
           <h2>Pause</h2>
           <p>La mèche est suspendue. Au tour de {holder.name}.</p>
         </div>
-        <button class="btn mint block" onClick={() => { setReloaded(false); up((u) => ({ ...u, step: 'play' })); }}>Reprendre</button>
+        <button class="btn mint block sticky-cta" onClick={() => { setReloaded(false); up((u) => ({ ...u, step: 'play' })); }}>Reprendre</button>
       </div>
     );
   }
@@ -243,6 +245,7 @@ export function Meche({ S, set }: Props) {
     return (
       <div class="mc-boom" role="alert">
         <div class="bigword">Boum !</div>
+        <Dot p={loser} size={72} />
         <div class="mc-holder">{loser.name} perd la manche</div>
         {s.mode === 'solo'
           ? <div>{loser.name} : <Lives n={s.lives[loser.id] ?? 0} max={mecheLives(s.players.length)} /></div>
@@ -272,32 +275,34 @@ export function Meche({ S, set }: Props) {
             </div>
           ))}
         </div>
-        <button class="btn pink block" onClick={again}>Rejouer</button>
-        <button class="btn paper-btn block" onClick={() => { up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 })); home(); }}>Accueil</button>
+        <div class="stack sticky-cta">
+          <button class="btn pink block" onClick={again}>Rejouer</button>
+          <button class="btn paper-btn block" onClick={() => { up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 })); home(); }}>Accueil</button>
+        </div>
       </div>
     );
   }
 
-  // play
+  // play: one column, exactly the screen high, no scrolling.
   const left = alive(s).length;
   return (
-    <div class="stack-lg">
+    <div class="mc-play">
       {quit}
-      <div class="paper center stack">
+      <div class="mc-card" ref={cardRef}>
         <span class="kind">Manche {s.round}</span>
         <div class="mc-prompt">{s.prompt?.text ?? 'Dis un mot'}</div>
-        <div class="mc-name">{holder.name}</div>
-        {s.mode === 'solo'
-          ? <div class="row" style={{ justifyContent: 'center' }}><Lives n={s.lives[holder.id] ?? 0} max={mecheLives(s.players.length)} /><span>{left} joueurs en jeu</span></div>
-          : (
-            <div class="stack">
-              <strong class="mc-team-tag">{TEAM[s.teams[holder.id] ?? 0]}</strong>
-              <span>{TEAM[0]} {s.teamScores[0]}, {TEAM[1]} {s.teamScores[1]}</span>
-            </div>
-          )}
+      </div>
+      <div class="mc-who">
+        <Dot p={holder} size={40} />
+        <div class="mc-whotxt">
+          <div class="mc-name">{holder.name}</div>
+          {s.mode === 'solo'
+            ? <div class="mc-info"><Lives n={s.lives[holder.id] ?? 0} max={mecheLives(s.players.length)} /><span>{left} joueurs en jeu</span></div>
+            : <div class="mc-info"><strong class="mc-team-tag">{TEAM[s.teams[holder.id] ?? 0]}</strong><span>{s.teamScores[0]} à {s.teamScores[1]}</span></div>}
+        </div>
       </div>
       <button ref={bigRef} class="btn pink block mc-big" onClick={() => tapOnce(() => up((u) => (u.s ? { ...u, s: mechePass(u.s), elapsed: elapsedRef.current } : u)))()}>Réponse donnée, je passe</button>
-      <div class="row" style={{ justifyContent: 'center' }}>
+      <div class="row mc-tools">
         <button class="ghost" aria-pressed={ui.mute} onClick={() => up((u) => ({ ...u, mute: !u.mute }))}>{ui.mute ? 'Son coupé' : 'Couper le son'}</button>
         <button class="ghost" onClick={pause}>Pause</button>
       </div>

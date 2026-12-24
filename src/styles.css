@@ -7,10 +7,10 @@
   --ok: #0A7344; --bad: #C42A1C; --on-bad: #FFFFFF; --focus: #2B3BE8; --dot-ring: #1E1A2B;
   --scrim: rgba(30, 26, 43, 0.5); --toast-bg: #1E1A2B; --toast-fg: #FFF4E4;
   --elev: 0 8px 24px -10px rgba(30, 26, 43, 0.25);
-  --cone: 0.14; --canvas-filter: none;
+  --cone: 0.14; --proj: 0.11; --tint: 7%; --canvas-filter: none;
   --gt-mytho: #8A4B00; --gt-meche: #C02A1B; --gt-ecart: #00716B; --gt-invites: #B8206B; --gt-synchro: #2447C4; --gt-trait: #2B7509; --gt-coup: #6A3DC4;
   color-scheme: light;
-  --on-gel: #1B1613; --cta-bg: #FFC83D; --boom-bg: #B3261A;
+  --on-gel: #1B1613; --cta-bg: #FFC83D; --boom-bg: #B3261A; --boom-bg-2: #8E1C12;
   --g-mytho: #FF9F1C; --g-meche: #FF4D3D; --g-ecart: #19D3C5; --g-invites: #FF5CA8; --g-synchro: #4D7CFF; --g-trait: #9BE15D; --g-coup: #B58CFF;
   --display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
   --body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -24,8 +24,8 @@
   --ok: #5BE0A0; --bad: #FF6B5B; --on-bad: #1B1613; --focus: #FFC83D; --dot-ring: rgba(255, 244, 228, 0.45);
   --scrim: rgba(10, 7, 5, 0.62); --toast-bg: #FFF4E4; --toast-fg: #1B1613;
   --elev: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
-  --cone: 0.18; --canvas-filter: brightness(0.9);
-  --gt-mytho: #FF9F1C; --gt-meche: #FF7060; --gt-ecart: #19D3C5; --gt-invites: #FF5CA8; --gt-synchro: #7C9DFF; --gt-trait: #9BE15D; --gt-coup: #B58CFF;
+  --cone: 0.18; --proj: 0.14; --tint: 0%; --canvas-filter: brightness(0.9);
+  --gt-mytho: #FF9F1C; --gt-meche: #FF7060; --gt-ecart: #19D3C5; --gt-invites: #FF66AE; --gt-synchro: #7C9DFF; --gt-trait: #9BE15D; --gt-coup: #B58CFF;
   color-scheme: dark;
 }
 
@@ -37,8 +37,8 @@
   --ok: #5BE0A0; --bad: #FF6B5B; --on-bad: #1B1613; --focus: #FFC83D; --dot-ring: rgba(255, 244, 228, 0.45);
   --scrim: rgba(10, 7, 5, 0.62); --toast-bg: #FFF4E4; --toast-fg: #1B1613;
   --elev: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
-  --cone: 0.18; --canvas-filter: brightness(0.9);
-  --gt-mytho: #FF9F1C; --gt-meche: #FF7060; --gt-ecart: #19D3C5; --gt-invites: #FF5CA8; --gt-synchro: #7C9DFF; --gt-trait: #9BE15D; --gt-coup: #B58CFF;
+  --cone: 0.18; --proj: 0.14; --tint: 0%; --canvas-filter: brightness(0.9);
+  --gt-mytho: #FF9F1C; --gt-meche: #FF7060; --gt-ecart: #19D3C5; --gt-invites: #FF66AE; --gt-synchro: #7C9DFF; --gt-trait: #9BE15D; --gt-coup: #B58CFF;
   color-scheme: dark;
   }
 }
@@ -50,7 +50,7 @@
   --ok: #0A7344; --bad: #C42A1C; --on-bad: #FFFFFF; --focus: #2B3BE8; --dot-ring: #1E1A2B;
   --scrim: rgba(30, 26, 43, 0.5); --toast-bg: #1E1A2B; --toast-fg: #FFF4E4;
   --elev: 0 8px 24px -10px rgba(30, 26, 43, 0.25);
-  --cone: 0.14; --canvas-filter: none;
+  --cone: 0.14; --proj: 0.11; --tint: 7%; --canvas-filter: none;
   --gt-mytho: #8A4B00; --gt-meche: #C02A1B; --gt-ecart: #00716B; --gt-invites: #B8206B; --gt-synchro: #2447C4; --gt-trait: #2B7509; --gt-coup: #6A3DC4;
   color-scheme: light;
 }
@@ -92,7 +92,10 @@ body::before {
   background: radial-gradient(ellipse 110% 55% at 50% -8%, color-mix(in srgb, var(--gel) calc(var(--cone) * 100%), transparent), transparent 72%);
 }
 
-#app { max-width: 560px; margin: 0 auto; min-height: 100vh; padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+#app { display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+
+#app > main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#app > main > div { flex: 1; display: flex; flex-direction: column; }
 
 h1, h2, h3, .display { font-family: var(--display); font-weight: 800; line-height: 1.1; margin: 0; }
 h2 { font-size: 28px; }
@@ -205,12 +208,19 @@ label.lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6p
 
 .hand { display: grid; gap: 12px; margin: 12px 0 8px; }
 .gamecard {
+  position: relative; overflow: hidden; isolation: isolate;
   display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start;
   width: 100%; min-height: 96px; padding: 14px 16px; text-align: left; cursor: pointer;
   border: 0; border-radius: 28px; background: var(--surface); color: var(--text);
   box-shadow: inset 0 3px 0 var(--gel), var(--elev);
   transition: transform 0.08s var(--ease);
 }
+@supports (color: color-mix(in srgb, red 1%, blue)) {
+  .gamecard { background: color-mix(in srgb, var(--gel) var(--tint), var(--surface)); }
+}
+/* The gobo projected on the card: the stencil enlarged, cropped by the right edge, in the gel colour. */
+.gamecard .proj { position: absolute; z-index: -1; right: -52px; top: 50%; width: 150px; height: 150px; margin-top: -75px; color: var(--gel); opacity: var(--proj); pointer-events: none; }
+.gamecard .proj svg { display: block; width: 100%; height: 100%; }
 .gamecard:active { transform: scale(0.985); }
 @media (hover: hover) { .gamecard:hover { transform: translateY(-2px); } }
 .gamecard .gobo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gel); color: var(--on-gel); margin-top: 2px; }
@@ -238,12 +248,14 @@ label.lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6p
   position: relative; display: flex; flex-direction: column; text-align: center; color: var(--text);
   flex: 1 1 auto; min-height: min(560px, calc(100vh - 140px)); min-height: min(560px, calc(100dvh - 140px));
   padding: 34px 22px 24px; border-radius: 40px; box-shadow: var(--elev);
-  background: radial-gradient(closest-side at 50% 34%, color-mix(in srgb, var(--gel) 38%, transparent), transparent), var(--surface);
+  background: var(--surface); overflow: hidden;
 }
+/* The halo sits behind the first name, centred on it. */
+.ticket .name { position: relative; isolation: isolate; }
+.ticket .name::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 130%; height: 190%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--gel) 38%, transparent), transparent); }
 .ticket .to { font-weight: 700; font-size: 22px; }
 .ticket .name { font-family: var(--display); font-weight: 800; font-size: clamp(34px, calc(86vw / (var(--n, 6) * 0.6)), 76px); line-height: 1.05; margin: 18px 0 14px; overflow-wrap: anywhere; }
-.ticket .perf { border-top: 2px dashed var(--line-strong); margin: 22px -22px 18px; }
-.ticket .hint { font-size: 15px; color: var(--text); }
+.ticket .hint { font-size: 15px; color: var(--text); margin-bottom: 18px; }
 .ticket .hint .dot { margin: 0 auto 8px; display: block; }
 .ticket .btn { margin-top: auto; }
 
@@ -275,11 +287,15 @@ label.lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6p
 .reveal-card { position: relative; overflow: hidden; }
 .reveal-card .answer { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.1; margin: 6px 0 14px; }
 .stamp {
-  display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 11vw, 44px); padding: 6px 16px; border: 4px solid currentColor; border-radius: 12px;
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 11vw, 44px); padding: 6px 16px; border: 4px solid currentColor; border-radius: 12px;
   transform: rotate(-6deg); margin: 6px 0 10px;
 }
 .stamp.lie { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
 .stamp.truth { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+/* The word carries the verdict; the pictogram backs it up, so colour is never alone. */
+.stamp::before { content: ''; flex: none; width: 0.8em; height: 0.8em; background: currentColor; -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; }
+.stamp.lie::before { -webkit-mask-image: var(--cross); mask-image: var(--cross); }
+:root { --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .reveal-in { animation: flipIn 0.24s var(--ease) both; }
 .stamp-in { animation: stampIn 0.4s var(--ease) both; }
 .voters-in > * { animation: popIn 0.2s both; }
@@ -298,7 +314,8 @@ label.lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6p
 
 .podium { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: 8px; text-align: center; margin: 14px 0; }
 .podium .step { border-radius: 20px 20px 4px 4px; background: var(--surface-2); color: var(--text); padding: 12px 4px; overflow-wrap: anywhere; }
-.podium .step .n { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.1; overflow-wrap: anywhere; }
+.podium .step .sc { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.15; }
+.podium .step .n { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.1; padding: 0 4px; overflow-wrap: anywhere; }
 .podium .s1 { background: var(--gel); color: var(--on-gel); min-height: 150px; }
 .podium .s2 { min-height: 118px; }
 .podium .s3 { min-height: 96px; }
@@ -317,7 +334,7 @@ label.lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6p
 
 /* ---------- Synchro ---------- */
 
-.bigword { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 13vw, 72px); line-height: 1; overflow-wrap: anywhere; }
+.bigword { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 10.5vw, 64px); line-height: 1; overflow-wrap: anywhere; }
 .count { font-family: var(--display); font-weight: 800; font-size: clamp(120px, 40vw, 200px); line-height: 1; color: var(--gel-text); }
 .count.go { color: var(--ok); }
 .count-anim { animation: countPop 0.9s ease both; }
@@ -338,8 +355,9 @@ label.lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6p
 .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .player-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 2px dashed var(--line); }
 .player-line:last-child { border-bottom: 0; }
-.player-line.dead { opacity: 0.6; text-decoration: line-through; }
-.shields { letter-spacing: 2px; font-weight: 800; }
+.player-line.dead { opacity: 0.75; text-decoration: line-through; }
+.player-line.dead small { text-decoration: none; }
+.shields { display: inline-flex; gap: 4px; }
 .log { max-height: 220px; overflow: auto; font-size: 15px; }
 .log div { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -384,4 +402,25 @@ details > summary { min-height: 48px; display: flex; align-items: center; cursor
   .brand h1 { font-size: 48px; }
 }
 
+/* Main call to action: at the bottom of a short screen, pinned to the screen edge on a long one. */
 .sticky-cta { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 5; }
+button.sticky-cta { box-shadow: 0 0 14px 10px var(--bg); }
+button.sticky-cta[disabled] { box-shadow: 0 0 14px 10px var(--bg); }
+div.sticky-cta { padding: 12px 0 10px; background: linear-gradient(transparent, var(--bg) 28%); }
+.stack-lg > .stack-lg { flex: 1; display: flex; flex-direction: column; }
+.stack-lg > .sticky-cta { margin-top: auto; }
+.stack-lg > :has(+ .sticky-cta) { margin-bottom: 22px; }
+
+/* Verdict moment (450 ms): the room dims, a disc of light stays on the stamp. Transform and opacity only. */
+.lumieres { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 42%, transparent 0 22%, var(--scrim) 68%); animation: lumieres 0.45s ease-out both; }
+@keyframes lumieres { 0% { opacity: 0; transform: scale(1.35); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .lumieres { display: none; } }
+
+/* Results: the share image is folded away; the legend names each stroke of the drawing. */
+details.sharecard > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+details.sharecard > summary::-webkit-details-marker { display: none; }
+details.sharecard > summary::after { content: ''; margin-left: auto; width: 10px; height: 10px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg); }
+details.sharecard[open] > summary::after { transform: rotate(-135deg); }
+details.sharecard[open] > summary { margin-bottom: 12px; }
+.legend { gap: 8px; margin-top: 10px; }
+.legend .chip { font-size: 15px; }

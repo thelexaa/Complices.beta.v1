@@ -4,7 +4,7 @@ import './ecart.css';
 import { aloneEligible, ecartGuess, ecartNew, ecartResolve, ecartRound, ranking, voters, type Dilemma, type EcartLevel, type EcartState } from '../core/ecart';
 import { DILEMMAS } from '../content/ecart';
 import type { Props } from '../store';
-import { beep, byId, Chip, Podium, QuitTop, Scores, Top } from '../ui/kit';
+import { beep, byId, Chip, Lumieres, Podium, QuitTop, Scores, Top } from '../ui/kit';
 
 export interface EcartUI {
   step: 'setup' | 'guess' | 'count' | 'actual' | 'alone' | 'result' | 'end';
@@ -140,7 +140,7 @@ export function Ecart({ S, set }: Props) {
             {others.map((p) => <button key={p.id} class="option" onClick={() => done(p.id)}><Chip p={p} /></button>)}
           </div>
         </div>
-        <button class="btn paper-btn block" onClick={() => done(null)}>Personne</button>
+        <button class="btn paper-btn block sticky-cta" onClick={() => done(null)}>Personne</button>
       </div>
     );
   }
@@ -156,13 +156,14 @@ export function Ecart({ S, set }: Props) {
       <div class="stack-lg">
         <Top title="Le Grand Écart" onBack={home} />
         <div class="paper center stack">
+          <Lumieres />
           <div class="bigword">{verdict}</div>
           <p>{devin.name} avait pronostiqué {h.guess}. Réel : {h.actual}.</p>
           <p>{h.gain > 0 ? `+${h.gain} pour ${devin.name}.` : `Rien pour ${devin.name}.`}</p>
           {al && <p>Seul contre tous : {al.name}, +{h.aloneGain}.</p>}
         </div>
         <div class="paper"><Scores players={pl} scores={st.scores} gains={gains} /></div>
-        <button class="btn pink block" onClick={() => go((u, seen) => u.s.over ? { ...u, step: 'end' } : { ...u, s: ecartRound(u.s, poolOf(u), Math.random, seen), step: 'guess', rerolls: 0 })}>
+        <button class="btn pink block sticky-cta" onClick={() => go((u, seen) => u.s.over ? { ...u, step: 'end' } : { ...u, s: ecartRound(u.s, poolOf(u), Math.random, seen), step: 'guess', rerolls: 0 })}>
           {st.over ? 'Voir le podium' : st.index === st.total - 1 ? 'Dernière manche, points doublés' : 'Manche suivante'}
         </button>
       </div>
@@ -178,8 +179,10 @@ export function Ecart({ S, set }: Props) {
         <Podium ranked={ranked} />
         <Scores players={pl} scores={st.scores} />
       </div>
-      <button class="btn pink block" onClick={() => set((s) => ({ ...s, ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Rejouer</button>
-      <button class="btn paper-btn block" onClick={() => set((s) => ({ ...s, screen: 'home', ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Accueil</button>
+      <div class="stack sticky-cta">
+        <button class="btn pink block" onClick={() => set((s) => ({ ...s, ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Rejouer</button>
+        <button class="btn paper-btn block" onClick={() => set((s) => ({ ...s, screen: 'home', ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Accueil</button>
+      </div>
     </div>
   );
 }
@@ -205,7 +208,7 @@ function Guess({ head, cards, who, max, other, onDone }: { head: JSX.Element; ca
         <h2>{who}, combien choisiront A ?</h2>
         <Stepper n={n} max={max} set={setN} label="de joueurs pour A" />
       </div>
-      <button class="btn pink block" onClick={() => onDone(n)}>Pronostic fait</button>
+      <button class="btn pink block sticky-cta" onClick={() => onDone(n)}>Pronostic fait</button>
     </div>
   );
 }
@@ -220,7 +223,7 @@ function Actual({ head, who, max, onDone }: { head: JSX.Element; who: string; ma
         <p class="muted">Un joueur autre que {who} compte les pouces A et saisit le total.</p>
         <Stepper n={n} max={max} set={setN} label="de joueurs ayant choisi A" />
       </div>
-      <button class="btn mint block" onClick={() => onDone(n)}>Valider</button>
+      <button class="btn mint block sticky-cta" onClick={() => onDone(n)}>Valider</button>
     </div>
   );
 }

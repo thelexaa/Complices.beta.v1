@@ -81,7 +81,7 @@ export function Invites({ S, set }: Props) {
           <h2>Le show peut commencer</h2>
           <p>Donnez le téléphone à la personne qui anime. Elle lit chaque réponse à voix haute, la salle devine, puis elle révèle.</p>
         </div>
-        <button class="btn block" onClick={() => up((u) => ({ ...u, show: buildShow(u.answers), idx: 0, step: 'show' }))}>Lancer le show</button>
+        <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, show: buildShow(u.answers), idx: 0, step: 'show' }))}>Lancer le show</button>
       </div>
     );
   }
@@ -94,7 +94,7 @@ export function Invites({ S, set }: Props) {
       const idx = u.idx + 1;
       return { ...u, scores, idx, step: idx >= u.show.length ? 'end' : 'show' };
     });
-    if (!item) return <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir les scores</button>;
+    if (!item) return <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir les scores</button>;
     return (
       <div class="stack-lg">
         {quit}
@@ -113,7 +113,7 @@ export function Invites({ S, set }: Props) {
         <Podium ranked={ranked} />
         <Scores players={pl} scores={ui.scores} />
       </div>
-      <div class="row">
+      <div class="row sticky-cta">
         <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'intro' }))}>Nouvelle partie</button>
         <button class="ghost grow" onClick={() => set((s) => ({ ...s, screen: 'home', invites: { ...ui, step: 'intro' } }))}>Accueil</button>
       </div>
@@ -140,7 +140,7 @@ function AnswerForm({ p, qs, onDone, quit }: { p: Player; qs: Q[]; onDone: (t: s
         ))}
         <p class="muted"><small>Au moins deux réponses. Soyez précis : plus c’est vrai, plus c’est drôle.</small></p>
       </div>
-      <button class="btn block" disabled={filled < 2} onClick={() => onDone(texts)}>Valider en secret</button>
+      <button class="btn block sticky-cta" disabled={filled < 2} onClick={() => onDone(texts)}>Valider en secret</button>
     </div>
   );
 }
@@ -169,9 +169,9 @@ function Qui({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'qui' 
         )}
       </div>
       {!shown ? (
-        <button class="btn block" onClick={() => setShown(true)}>Révéler</button>
+        <button class="btn block sticky-cta" onClick={() => setShown(true)}>Révéler</button>
       ) : (
-        <button class="btn block" onClick={() => onNext(found.length ? Object.fromEntries(found.map((id) => [id, 1])) : { [author.id]: 2 })}>
+        <button class="btn block sticky-cta" onClick={() => onNext(found.length ? Object.fromEntries(found.map((id) => [id, 1])) : { [author.id]: 2 })}>
           {found.length ? 'Valider' : 'Personne n’a trouvé'}
         </button>
       )}
@@ -198,8 +198,8 @@ function Duel({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'duel
         </div>
         {!shown ? <small>Qui a écrit quoi ? {L.name} et {R.name} ont répondu à la même question.</small> : <small>À main levée : quelle réponse est la meilleure ? Elle rapporte 2 points.</small>}
       </div>
-      {!shown ? <button class="btn block" onClick={() => setShown(true)}>Révéler</button> : (
-        <div class="row">
+      {!shown ? <button class="btn block sticky-cta" onClick={() => setShown(true)}>Révéler</button> : (
+        <div class="row sticky-cta">
           <button class="btn grow" onClick={() => onNext({ [L.id]: 2 })}>{L.name}</button>
           <button class="btn grow" onClick={() => onNext({ [R.id]: 2 })}>{R.name}</button>
         </div>

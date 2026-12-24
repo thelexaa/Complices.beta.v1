@@ -48,6 +48,7 @@ export function Home({ S, set }: Props) {
       <nav class="hand" aria-label="Jeux">
         {GAME_IDS.map((g) => (
           <button key={g} class={'gamecard ' + CARDS[g].cls + (inProgress(S, g) ? ' live' : '') + (g === 'mytho' && first ? ' first' : '')} onClick={() => openGame(set, g)}>
+            <span class="proj" aria-hidden="true"><Gobo game={g} /></span>
             <span class="gobo" aria-hidden="true"><Gobo game={g} /></span>
             <span class="gc-body">
               {g === 'mytho' && first && <span class="first-tag">Pour commencer</span>}

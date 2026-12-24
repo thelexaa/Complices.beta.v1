@@ -7,8 +7,8 @@ import { pick } from '../core/util';
 import { QUESTIONS } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
-import { byId, Chip, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
-import { mask, shareCard, PUBLIC_URL } from '../ui/share';
+import { byId, Chip, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
+import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
 
@@ -94,7 +94,7 @@ export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmi
         ) : <span />}
         <small>{text.length}/80</small>
       </div>
-      <button class="btn block" disabled={!text.trim()} onClick={submit}>Valider en secret</button>
+      <button class="btn block sticky-cta" disabled={!text.trim()} onClick={submit}>Valider en secret</button>
     </div>
   );
 }
@@ -112,7 +112,7 @@ export function VoteList({ title, options, onVote }: { title: string; options: {
           </button>
         ))}
       </div>
-      <button class="btn block" disabled={!sel} onClick={() => sel && onVote(sel)}>Voter en secret</button>
+      <button class="btn block sticky-cta" disabled={!sel} onClick={() => sel && onVote(sel)}>Voter en secret</button>
     </div>
   );
 }
@@ -122,6 +122,7 @@ export interface RevealItem { text: string; truth: boolean; authors: Player[]; v
 export function RevealCard({ item, kind, source }: { item: RevealItem; kind: 'fait' | 'potin'; source?: { label: string; url: string } }) {
   return (
     <div class="paper reveal-card reveal-in stack" data-testid="reveal">
+      <Lumieres />
       <small>{item.voters.length === 0 ? 'Personne n’a voté pour' : item.voters.length === 1 ? '1 vote pour' : `${item.voters.length} votes pour`}</small>
       <div class="answer">« {item.text} »</div>
       <div class="row voters-in">{item.voters.map((p) => <Chip key={p.id} p={p} />)}</div>
@@ -164,18 +165,23 @@ export function ShareButton({ url, name, onShare }: { url: string; name: string;
 
 export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { game: string; color: string; headline: string; ranked: { player: Player; score: number }[]; quote?: { label: string; text: string }; onShare?: () => void }) {
   const [names, setNames] = useState(false);
+  // The drawing waits for the fonts; once they are there it is drawn a second time.
+  const [fonts, setFonts] = useState(0);
+  useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
   const url = useMemo(
     () => shareCard({ game, color, headline, lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: r.score + ' pts' })), quote }),
-    [names, ranked, headline],
+    [names, ranked, headline, fonts],
   );
   return (
-    <div class="paper stack sharecard">
-      <strong>Image à partager</strong>
+    <details class="paper sharecard">
+      <summary><strong>Image à partager</strong></summary>
+      <div class="stack">
       <p class="muted">Appui long sur l’image pour l’enregistrer, puis partagez-la en story.</p>
       {url && <img src={url} alt="Image de résultat à partager" />}
       {url && <ShareButton url={url} name="complices-mytho.png" onShare={onShare} />}
       <label class="row"><input type="checkbox" checked={names} onChange={(e) => setNames((e.target as HTMLInputElement).checked)} /> Afficher les prénoms sur l’image</label>
-    </div>
+      </div>
+    </details>
   );
 }
 
@@ -203,7 +209,7 @@ export function Mytho({ S, set }: Props) {
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} target={byId(g.players, r.targetId)} />
           <p class="center">Chacun va écrire une réponse en secret{r.targetId ? `, et ${byId(g.players, r.targetId)?.name} écrira la vraie` : ''}. Ensuite, tout le monde vote pour la réponse qu’il croit vraie.</p>
           {r.targetId && <p class="center"><small>La cible marque 1 point par joueur piégé, seulement si quelqu’un trouve sa vraie réponse.</small></p>}
-          <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'pass' }))}>On écrit !</button>
+          <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'pass' }))}>On écrit !</button>
           <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => nextMytho(s, { ...s.mytho!, game: { ...s.mytho!.game!, round: null } }))}>Changer de question</button>
         </div>
       );
@@ -236,7 +242,7 @@ export function Mytho({ S, set }: Props) {
             <h2>Toutes les réponses sont là</h2>
             <p>Place au vote. Chacun choisit en secret la réponse qu’il croit vraie. Impossible de voter pour son propre mensonge.</p>
           </div>
-          <button class="btn block" onClick={() => up((u) => {
+          <button class="btn block sticky-cta" onClick={() => up((u) => {
             const game = startVote(u.game!);
             return { ...u, game, order: rotate(voters(game), game.history.length + 1), turn: 0, step: 'vpass' };
           })}>Passer au vote</button>
@@ -273,7 +279,7 @@ export function Mytho({ S, set }: Props) {
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
           <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} />
-          <button class="btn block" onClick={tapOnce(() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' })))}>
+          <button class="btn block sticky-cta" onClick={tapOnce(() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' })))}>
             {last ? 'Voir les points' : 'Réponse suivante'}
           </button>
           <p class="counter center">Révélation {ui.rev + 1} sur {items.length}</p>
@@ -292,9 +298,9 @@ export function Mytho({ S, set }: Props) {
             {ignored.length > 0 && <p class="muted">Personne n’a cru : {ignored.map((o) => `« ${o.text} »`).join(', ')}.</p>}
           </div>
           {isLastRound(g) ? (
-            <button class="btn block" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir le podium</button>
+            <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir le podium</button>
           ) : (
-            <button class="btn block" onClick={() => set((s) => (s.mytho?.step === 'scores' ? nextMytho(s, s.mytho) : s))}>
+            <button class="btn block sticky-cta" onClick={() => set((s) => (s.mytho?.step === 'scores' ? nextMytho(s, s.mytho) : s))}>
               {g.history.length === g.total - 1 ? 'Dernière manche, points doublés' : 'Manche suivante'}
             </button>
           )}
@@ -319,14 +325,14 @@ export function Mytho({ S, set }: Props) {
               <p>Signé {g.best.authors.map((id) => byId(g.players, id)?.name).join(' et ')}, a piégé {g.best.fooled} joueur{g.best.fooled > 1 ? 's' : ''}.</p>
             </div>
           )}
+          <div class="row sticky-cta">
+            <button class="btn grow" onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Rejouer</button>
+            <button class="ghost grow" onClick={leave}>Accueil</button>
+          </div>
           <ShareBlock game="Mytho" color="#ffd23a" headline={`${ranked[0].player.name} remporte la partie`} ranked={ranked}
             quote={g.best ? { label: 'Le mytho de la soirée', text: g.best.text } : undefined}
             onShare={() => set((s) => ({ ...s, stats: { ...s.stats, shares: s.stats.shares + 1 } }))} />
           <Offer S={S} set={set} pack="dossiers" />
-          <div class="row">
-            <button class="btn grow" onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Rejouer</button>
-            <button class="ghost grow" onClick={leave}>Accueil</button>
-          </div>
         </div>
       );
     }

@@ -1,7 +1,7 @@
 import { shapeOf } from '../store';
 
 // Twelve shapes on a 24 x 24 grid, one per player colour. Inline SVG: no Unicode glyph, no emoji fallback.
-const SHAPES = [
+export const SHAPES = [
   'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z',
   'M12 3L22 20H2z',
   'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z',

@@ -26,6 +26,13 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
   return out;
 }
 
+/** Loads the two fonts the image uses; the canvas needs them ready before it draws. */
+export function shareFonts(): Promise<unknown> {
+  if (typeof document === 'undefined' || !document.fonts) return Promise.resolve();
+  return Promise.all([document.fonts.load('800 86px "Bricolage Grotesque"'), document.fonts.load('700 54px "Atkinson Hyperlegible Next"')]).catch(() => {});
+}
+void shareFonts();
+
 export function shareCard(input: ShareInput): string {
   const W = 1080, H = 1920;
   const c = document.createElement('canvas');
@@ -34,11 +41,9 @@ export function shareCard(input: ShareInput): string {
   if (!ctx) return '';
   const display = '"Bricolage Grotesque", "Arial Black", sans-serif';
   const body = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
-  // Table
-  ctx.fillStyle = '#2340ff';
+  // Stage: the dark room, no pattern.
+  ctx.fillStyle = '#1B1613';
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  for (let y = 7; y < H; y += 28) for (let x = 7; x < W; x += 28) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); }
   // Card: measure the content first so the card fits it.
   const x = 90, w = W - 180;
   let y = 330;
@@ -51,22 +56,14 @@ export function shareCard(input: ShareInput): string {
   // Centre brand + card + footer vertically.
   y = Math.max(330, Math.round((H - h) / 2 + 40));
   // Brand
-  ctx.save();
-  ctx.translate(W / 2, y - 130);
-  ctx.rotate(-0.05);
-  ctx.font = `800 140px ${display}`;
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#14123a';
-  ctx.fillText('Complices', 8, 8);
-  ctx.fillStyle = '#fffaf0';
-  ctx.fillText('Complices', 0, 0);
-  ctx.restore();
-  ctx.fillStyle = '#14123a';
-  roundRect(ctx, x + 14, y + 14, w, h, 40); ctx.fill();
+  ctx.font = `800 140px ${display}`;
+  ctx.fillStyle = '#FFF4E4';
+  ctx.fillText('Complices', W / 2, y - 130);
+  // Card in the gel colour of the game.
   ctx.fillStyle = input.color;
   roundRect(ctx, x, y, w, h, 40); ctx.fill();
-  ctx.lineWidth = 8; ctx.strokeStyle = '#14123a'; ctx.stroke();
-  ctx.fillStyle = '#14123a';
+  ctx.fillStyle = '#1B1613';
   ctx.textAlign = 'left';
   ctx.font = `800 44px ${body}`;
   ctx.fillText(input.game, x + 60, y + 100);
@@ -94,7 +91,7 @@ export function shareCard(input: ShareInput): string {
   // Footer just under the card.
   const footY = Math.min(H - 200, y + h + 130);
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#fffaf0';
+  ctx.fillStyle = '#FFF4E4';
   ctx.font = `700 44px ${body}`;
   ctx.fillText('Jeux de soirée, un téléphone suffit', W / 2, footY);
   ctx.font = `800 38px ${body}`;
