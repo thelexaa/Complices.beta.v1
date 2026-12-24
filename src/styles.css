@@ -109,6 +109,8 @@ a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Titles receive focus by script on each screen change (screen readers start there): not interactive, no ring. */
+[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; }
 
 /* ---------- Buttons ---------- */
 
