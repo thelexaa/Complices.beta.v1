@@ -173,7 +173,7 @@ export function Shop({ S, set }: Props) {
         {PASSES.map((p) => {
           const active = p.id === 'lifetime' ? S.ent.lifetime : passLeft > 0;
           return (
-            <div class="pack" key={p.id}>
+            <div class="pack pass" key={p.id}>
               <h3>{p.name}</h3><span class="price">{p.price}</span>
               <small>{p.desc}</small>
               {active ? <span class="owned">{p.id === 'pass24' ? `Actif encore ${Math.ceil(passLeft / 3600000)} h` : 'Actif'}</span> : <button class="btn small" onClick={() => setCheckout(p.id)}>Acheter</button>}

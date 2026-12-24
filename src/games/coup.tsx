@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import {
   accuseChoices, hunterOf, killerAccuse, killerEliminate, killerEnd, killerFlash, killerNew, type FlashEvent, type KillerState,
 } from '../core/others';
-import { pick } from '../core/util';
+import { deNom, pick, ptsText, rankLabel, ranks } from '../core/util';
 import { MISSIONS } from '../content/others';
 import { owns, type Props } from '../store';
 import { Offer } from '../ui/screens';
@@ -39,7 +39,8 @@ export function Coup({ S, set }: Props) {
   const ui: CoupUI = S.coup ?? { step: 'setup', k: null, level: 1, turn: 0, intent: null, sel: null, target: null, choices: [] };
   const up = (f: (u: CoupUI) => CoupUI) => set((s) => ({ ...s, coup: f(s.coup ?? ui) }));
   const home = () => set((s) => ({ ...s, screen: 'home' }));
-  const toast = (msg: string) => set((s) => ({ ...s, toast: msg }));
+  // No toast once the game is over: the end screen is already the news.
+  const toast = (msg: string) => set((s) => ({ ...s, toast: s.coup?.k?.over ? null : msg }));
   const k = ui.k;
   const dash = (u: CoupUI): CoupUI => ({ ...u, step: 'dash', intent: null, sel: null, target: null, choices: [] });
 
@@ -130,7 +131,7 @@ export function Coup({ S, set }: Props) {
         </div>
         <button class="btn red block sticky-cta" disabled={!h} onClick={() => {
           up((u) => dash({ ...u, k: killerEliminate(u.k!, v.id, MISSIONS, Date.now()) }));
-          if (h) toast(`${h.name} a eu ${v.name}. ${h.name}, va consulter ta nouvelle mission.`);
+          if (h) toast(`${h.name} a piégé ${v.name}. ${h.name}, va consulter ta nouvelle mission.`);
         }}>Oui, je me suis fait avoir</button>
       </div>
     );
@@ -159,7 +160,7 @@ export function Coup({ S, set }: Props) {
       <div class="stack-lg">
         <Top title="Coup Monté" onBack={() => up(dash)} backLabel="Retour" />
         <div class="paper stack">
-          <h3>Quelle est la mission de {acc.name} ?</h3>
+          <h3>Quelle est la mission {deNom(acc.name)} ?</h3>
           <div class="options">
             {ui.choices.map((id) => (
               <button key={id} class="option" onClick={() => {
@@ -201,7 +202,10 @@ export function Coup({ S, set }: Props) {
     const ranked = k.players.slice().sort((a, b) => b.points - a.points);
     const scorers = ranked.filter((p) => p.points > 0);
     const idle = ranked.filter((p) => p.points <= 0);
-    const feats = k.log.filter((l) => /a éliminé|démasqué|dernier survivant/.test(l.text));
+    const rk = ranks(ranked.map((p) => p.points));
+    const rankOf = (p: (typeof ranked)[number]) => { const r = rk[ranked.indexOf(p)]; return rankLabel(r, rk.filter((x) => x === r).length > 1); };
+    const winners = scorers.filter((p) => p.points === scorers[0]?.points);
+    const feats = k.log.filter((l) => /a piégé|démasqué|dernier survivant/.test(l.text));
     return (
       <div class="stack-lg">
         <Top title="Coup Monté" onBack={() => set((s) => ({ ...s, screen: 'home', coup: { ...ui, step: 'setup', k: null } }))} />
@@ -210,13 +214,13 @@ export function Coup({ S, set }: Props) {
           {scorers[0] && (
             <div class="winner g-coup" role="status">
               <Dot p={scorers[0]} size={72} />
-              <div class="who">{scorers[0].name}</div>
-              <div>gagne avec {scorers[0].points} pt{scorers[0].points > 1 ? 's' : ''}</div>
+              <div class="who">{winners.map((p) => p.name).join(' et ')}</div>
+              <div>{winners.length > 1 ? 'gagnent ex æquo' : 'gagne'} avec {ptsText(scorers[0].points)}</div>
             </div>
           )}
           <div class="scores">
-            {scorers.slice(1).map((p) => (
-              <div class="score-row" key={p.id}><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>fantôme</small>}<span class="pts">{p.points}</span></div>
+            {scorers.slice(winners.length).map((p) => (
+              <div class="score-row" key={p.id}><small class="rk">{rankOf(p)}</small><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>fantôme</small>}<span class="pts">{ptsText(p.points)}</span></div>
             ))}
           </div>
           {idle.length > 0 && <p class="muted">Sans point : {idle.map((p) => p.name).join(', ')}.</p>}
@@ -268,10 +272,10 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
             <span class="shields grow" role="img" aria-label={`${p.shields} boucliers`}>{[0, 1].map((i) => (
               <svg key={i} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3L21 12L12 21L3 12z" fill={i < p.shields ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /></svg>
             ))}</span>
-            <strong>{p.points} pts</strong>
+            <strong>{ptsText(p.points)}</strong>
           </div>
         ))}
-        {ghosts.length > 0 && <><strong>Fantômes</strong>{ghosts.map((p) => <div class="player-line dead" key={p.id}>{p.name}<small class="grow">éliminé</small><strong>{p.points} pts</strong></div>)}</>}
+        {ghosts.length > 0 && <><strong>Fantômes</strong>{ghosts.map((p) => <div class="player-line dead" key={p.id}>{p.name}<small class="grow">éliminé</small><strong>{ptsText(p.points)}</strong></div>)}</>}
       </div>
       <div class="paper stack">
         <strong>Journal</strong>

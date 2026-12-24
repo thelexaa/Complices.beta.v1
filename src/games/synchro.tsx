@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { compatibility, compatLabel, duelScore, synchroNew, synchroNextPair, synchroRound, synchroStart, SYNCHRO_MAX, type SynchroState } from '../core/others';
-import { pick } from '../core/util';
+import { deNom, pick } from '../core/util';
 import { SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import type { Props } from '../store';
 import { beep, byId, Chip, QuitTop, Top } from '../ui/kit';
@@ -181,8 +181,8 @@ function Judge({ a, b, onJudge, quit }: { a: string; b: string; onJudge: (match:
         <h2>Même mot ?</h2>
         <p class="muted">Facultatif : notez vos mots pour les garder sous les yeux au prochain essai.</p>
         <div class="row">
-          <input class="field grow" placeholder={`Mot de ${a}`} value={wa} maxLength={30} onInput={(e) => setWa((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
-          <input class="field grow" placeholder={`Mot de ${b}`} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
+          <input class="field grow" placeholder={`Mot ${deNom(a)}`} value={wa} maxLength={30} onInput={(e) => setWa((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
+          <input class="field grow" placeholder={`Mot ${deNom(b)}`} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
         </div>
       </div>
       <button class="btn mint block sticky-cta" onClick={() => onJudge(true, wa.trim(), wb.trim())}>Même mot !</button>

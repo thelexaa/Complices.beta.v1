@@ -99,6 +99,16 @@ async function main() {
     .catch(async (e) => { throw new Error(e.message.split('\n')[0] + ' ; écran : ' + (await tab.locator('main').innerText()).slice(0, 160).replace(/\n/g, ' | ')); });
   await tab.waitForTimeout(2000);
   if (await tab.getByText('Cette partie a commencé sans toi').count()) throw new Error('host lost its seat in a second tab');
+
+  log('browser back during a game goes home and never leaves the app');
+  const back = await open(BASE + Q);
+  await back.locator('.gamecard.g-synchro').click();
+  await click(back, 'Remplir avec 4 joueurs de démo');
+  await click(back, 'Jouer à Synchro');
+  await back.locator('h1', { hasText: 'Synchro' }).waitFor();
+  await back.goBack();
+  await back.getByRole('button', { name: 'Boutique' }).waitFor({ timeout: 5000 });
+  if (!back.url().startsWith(BASE)) throw new Error('back left the app: ' + back.url());
   await browser.close();
 }
 

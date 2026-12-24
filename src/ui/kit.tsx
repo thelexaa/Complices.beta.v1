@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
+import { ptsText, rankLabel, ranks } from '../core/util';
 import { Dot } from './Dot';
 
 export function Top({ title, onBack, backLabel = 'Accueil', right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
@@ -148,7 +149,7 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
 
 export function Toast({ msg, onDone }: { msg: string; onDone: () => void }) {
   // Long messages stay longer: they are often read aloud to the group.
-  useEffect(() => { const t = setTimeout(onDone, Math.max(2800, msg.length * 65)); return () => clearTimeout(t); }, [msg]);
+  useEffect(() => { const t = setTimeout(onDone, Math.min(5000, Math.max(2800, msg.length * 65))); return () => clearTimeout(t); }, [msg]);
   return <div class="toast" role="status">{msg}</div>;
 }
 
@@ -158,38 +159,51 @@ export function QText({ text }: { text: string }) {
   return (
     <span>
       {parts.map((part, i) => (
-        <span key={i}>{part}{i < parts.length - 1 && <span class="blank"><span class="sr">(blanc)</span></span>}</span>
+        <span key={i}>{part}{i < parts.length - 1 && <span class="blank"><span class="sr">blanc à compléter</span></span>}</span>
       ))}
     </span>
   );
 }
 
-export function Scores({ players, scores, gains }: { players: Player[]; scores: Record<string, number>; gains?: Record<string, number> }) {
-  const sorted = players.slice().sort((a, b) => (scores[b.id] ?? 0) - (scores[a.id] ?? 0));
+export function Scores({ players, scores, gains, of }: { players: Player[]; scores: Record<string, number>; gains?: Record<string, number>; of?: Player[] }) {
+  const sc = (p: Player) => scores[p.id] ?? 0;
+  // `of`: the whole field, when `players` is only the tail of the ranking (after the podium).
+  const all = (of ?? players).slice().sort((a, b) => sc(b) - sc(a));
+  const rk = ranks(all.map(sc));
+  const sorted = players.slice().sort((a, b) => sc(b) - sc(a));
   return (
     <div class="scores">
-      {sorted.map((p) => (
-        <div class="score-row" key={p.id}>
-          <Chip p={p} />
-          {gains && <span class="gain">{gains[p.id] ? '+' + gains[p.id] : ''}</span>}
-          <span class="pts">{scores[p.id] ?? 0}</span>
-        </div>
-      ))}
+      {sorted.map((p) => {
+        const r = rk[all.findIndex((x) => x.id === p.id)];
+        return (
+          <div class="score-row" key={p.id}>
+            <small class="rk">{rankLabel(r, rk.filter((x) => x === r).length > 1)}</small>
+            <Chip p={p} />
+            {gains && <span class="gain">{gains[p.id] ? '+' + gains[p.id] : ''}</span>}
+            <span class="pts">{ptsText(sc(p))}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
+/** `ranked` is sorted high to low. Tied players share a rank, a label and a column height. */
 export function Podium({ ranked }: { ranked: { player: Player; score: number }[] }) {
-  const [a, b, c] = ranked;
-  const step = (x: typeof a | undefined, cls: string, place: string) =>
-    x ? (
-      <div class={'step ' + cls}>
+  const rk = ranks(ranked.map((r) => r.score));
+  const step = (i: number) => {
+    const x = ranked[i];
+    if (!x) return <div />;
+    const r = rk[i];
+    return (
+      <div class={'step s' + Math.min(r, 3)}>
         <div class="n">{x.player.name}</div>
-        <div class="sc">{x.score} pts</div>
-        <small style={{ color: 'inherit' }}>{place}</small>
+        <div class="sc">{ptsText(x.score)}</div>
+        <small style={{ color: 'inherit' }}>{rankLabel(r, rk.filter((y) => y === r).length > 1)}</small>
       </div>
-    ) : <div />;
-  return <div class="podium">{step(b, 's2', '2e')}{step(a, 's1', '1er')}{step(c, 's3', '3e')}</div>;
+    );
+  };
+  return <div class="podium">{step(1)}{step(0)}{step(2)}</div>;
 }
 
 let audio: AudioContext | null = null;

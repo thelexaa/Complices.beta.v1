@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-import type { Plugin } from 'vite';
+import type { HtmlTagDescriptor, Plugin } from 'vite';
 
 /**
  * Content files keep editorial QA fields (proof quotes, sample answers, vote tests, drawing hints…)
@@ -38,12 +38,33 @@ function stripContentQa(): Plugin {
   };
 }
 
+/** GitHub Pages build only: link previews (Open Graph), install as an app (manifest), home screen icon. */
+function webMeta(): Plugin {
+  const site = 'https://thelexaa.github.io/Complices.beta.v1/';
+  const title = 'Complices, jeux de soirée';
+  const desc = '7 jeux de soirée sur un seul téléphone qu’on se passe : bluff, dilemmes, dessin, missions secrètes. Gratuit, sans compte.';
+  return {
+    name: 'web-meta',
+    apply: () => process.env.NET === 'peer',
+    transformIndexHtml: (): HtmlTagDescriptor[] => [
+      ...[
+        ['og:type', 'website'], ['og:locale', 'fr_FR'], ['og:site_name', 'Complices'], ['og:title', title],
+        ['og:description', desc], ['og:url', site], ['og:image', site + 'og.jpg'], ['og:image:width', '1200'],
+        ['og:image:height', '630'], ['og:image:alt', 'Logo Complices : deux disques de lumière qui se croisent'],
+      ].map(([property, content]): HtmlTagDescriptor => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' })),
+      { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'manifest', href: './manifest.webmanifest' }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: './apple-touch-icon.png' }, injectTo: 'head' },
+    ],
+  };
+}
+
 export default defineConfig({
   define: {
     __SHARE_URL__: JSON.stringify(process.env.SHARE_URL ?? ''),
     __NET__: JSON.stringify(process.env.NET ?? 'room'),
   },
-  plugins: [stripContentQa(), preact(), viteSingleFile()],
+  plugins: [stripContentQa(), webMeta(), preact(), viteSingleFile()],
   build: { target: 'es2020', assetsInlineLimit: 100000000, cssCodeSplit: false, outDir: process.env.NET === 'peer' ? 'dist-web' : 'dist' },
   test: {
     include: ['tests/**/*.test.ts'],

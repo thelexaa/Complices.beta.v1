@@ -116,7 +116,7 @@ export function Invites({ S, set }: Props) {
       <div class="paper stack">
         <h2 class="center">Fin du show</h2>
         <Podium ranked={ranked} />
-        {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} scores={ui.scores} />}
+        {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} of={ranked.map((r) => r.player)} scores={ui.scores} />}
       </div>
       <div class="row sticky-cta">
         <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'intro' }))}>Nouvelle partie</button>

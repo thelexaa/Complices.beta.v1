@@ -28,6 +28,8 @@
 /* Boom: white text on a deep red, at least 6:1 in both states of the flash; no white ever. */
 .mc-boom { position: fixed; inset: 0; z-index: 50; background: var(--boom-bg); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; }
 .mc-boom .bigword { font-size: clamp(64px, 24vw, 140px); }
+.mc-boom .mc-loser { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 12vw, 64px); line-height: 1.05; overflow-wrap: anywhere; max-width: 100%; }
+.mc-boom .mc-holder { margin-top: -10px; }
 .mc-boom .btn, .mc-boom .btn[disabled] { max-width: 420px; background: #FFF4E4; color: #1B1613; border: 2px solid transparent; filter: none; box-shadow: none; }
 /* Waiting for the button to arm: dimmed label and a dashed frame, visible even without the gauge. */
 .mc-boom .btn[disabled] { cursor: wait; opacity: 0.72; border: 2px dashed #1B1613; }
@@ -39,6 +41,8 @@
 .mc-boom .mc-dot.on { background: #fff; border-color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .mc-boom { animation: mcFlash 0.5s steps(2, jump-none) 3; }
+  /* 300 ms shake of the content only (transform), the red background stays put. */
+  .mc-boom > * { animation: mcShake 0.3s linear both; }
 }
 @keyframes mcFlash { 0% { background: var(--boom-bg-2); } 100% { background: var(--boom-bg); } }
 
@@ -53,3 +57,4 @@
   100% { transform: scale(1); box-shadow: 0 0 0 14px transparent, var(--cta-shadow); }
 }
 @keyframes mcRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gel) 70%, transparent), 0 0 60px -10px var(--gel), var(--elev); } 100% { box-shadow: 0 0 0 16px transparent, 0 0 60px -10px var(--gel), var(--elev); } }
+@keyframes mcShake { 0%, 100% { transform: none; } 15% { transform: translate(-9px, 3px); } 30% { transform: translate(8px, -4px); } 45% { transform: translate(-7px, -2px); } 60% { transform: translate(6px, 3px); } 80% { transform: translate(-3px, 1px); } }

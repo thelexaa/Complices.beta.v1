@@ -1,6 +1,8 @@
 # Complices
 
-Sept jeux de soirée sur un seul téléphone, que l'on se passe : **Mytho**, **La Mèche**, **Le Grand Écart**, **Spécial Invités**, **Synchro**, **Trait pour Trait** et **Coup Monté**. Prototype bêta 1.1 (voir `docs/CHANGELOG.md`).
+Sept jeux de soirée sur un seul téléphone, que l'on se passe : **Mytho**, **La Mèche**, **Le Grand Écart**, **Spécial Invités**, **Synchro**, **Trait pour Trait** et **Coup Monté**. Version 1.2 (voir `docs/CHANGELOG.md`).
+
+Le contenu est entièrement réécrit : chaque fait est prouvé par une phrase de fr.wikipedia.org, les autres jeux ont de 50 à 160 entrées chacun. La charte graphique « Projecteur » donne à chaque jeu sa couleur de lumière, avec une ambiance Auto, Salon ou Jour. Accessibilité auditée : 0 violation sur 36 écrans.
 
 ## Jouer
 
@@ -11,7 +13,7 @@ Mytho se joue aussi **chacun sur son téléphone** : l'hôte ouvre une salle, le
 ## Limites de la bêta
 
 - Les achats de la boutique sont simulés : aucun paiement réel.
-- Les contenus sont des contenus de démonstration ; les faits insolites doivent être revérifiés.
+- Les contenus n'ont pas encore été testés en vrais soirées : les votes de l'Écart et les tailles de la Mèche sont des estimations.
 - Le serveur de mise en relation PeerJS est gratuit et sans garantie de disponibilité. Sur certains réseaux mobiles, la connexion directe peut échouer.
 - Les parties sont enregistrées uniquement dans le navigateur du téléphone.
 

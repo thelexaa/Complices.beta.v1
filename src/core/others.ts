@@ -247,7 +247,7 @@ export function killerEliminate(s: KillerState, victimId: string, pool: Mission[
   const pts = now < s.doubleUntil ? 4 : 2;
   let next = removeFromChain(s, victimId, pool, rnd, false);
   next.players = next.players.map((p) => (p.id === hunter.id ? { ...p, points: p.points + pts } : p));
-  next.log = [...s.log, { at: now, text: `${hunter.name} a éliminé ${nameOf(s, victimId)} (+${pts}).` }];
+  next.log = [...s.log, { at: now, text: `${hunter.name} a piégé ${nameOf(s, victimId)} (+${pts}).` }];
   next = finishIfOver(next, now);
   return next;
 }

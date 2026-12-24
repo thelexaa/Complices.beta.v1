@@ -21,6 +21,9 @@ const localDemo = () => /[?&]local\b/.test(location.search);
 
 let current: Store;
 
+/** Screen plus the step of every game: changes whenever the player moves on. */
+const where = (s: Store) => s.screen + '|' + [s.mytho, s.trait, s.coup, s.invites, s.synchro, s.meche, s.ecart].map((x) => (x as { step?: string } | null)?.step ?? '').join('|');
+
 /** Shown instead of a screen that crashed: the app stays usable and the faulty game can be reset. */
 function Crash({ S, set, reset }: { S: Store; set: (fn: (s: Store) => Store) => void; reset: () => void }) {
   return (
@@ -53,6 +56,8 @@ function App({ initial }: { initial: Store }) {
     let next = fn(prev);
     // Leaving a game never leaves a secret on screen for whoever resumes it later.
     if (prev.screen !== next.screen) next = privacyReset(next);
+    // A toast belongs to the screen or step that raised it: it goes when the screen or the step changes.
+    if (next.toast && next.toast === prev.toast && where(prev) !== where(next)) next = { ...next, toast: null };
     // Time-based revision: two tabs that started from the same state never tie.
     if (next !== prev) next = { ...next, rev: Math.max(prev.rev + 1, Date.now()) };
     return next;

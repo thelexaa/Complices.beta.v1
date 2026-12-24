@@ -79,3 +79,24 @@ export function fill(template: string, name: string): string {
   return template.replace(/\b(d|qu|lorsqu|puisqu)e(\s+)\{nom\}|\{nom\}/gi, (m, w?: string, sp?: string) =>
     w === undefined ? name : elide ? w + '’' + name : m.slice(0, w.length + 1) + sp + name);
 }
+
+/** « de {nom} » for interface text: « d’Inès », « de Hugo ». */
+export const deNom = (name: string): string => fill('de {nom}', name);
+
+/** Sports rank of scores already sorted high to low: 10, 8, 8, 5 gives 1, 2, 2, 4. */
+export function ranks(scores: number[]): number[] {
+  return scores.map((s) => scores.indexOf(s) + 1);
+}
+
+/** « 1er », « 2e », « 2e ex æquo ». */
+export function rankLabel(rank: number, tie: boolean): string {
+  return (rank === 1 ? '1er' : rank + 'e') + (tie ? ' ex æquo' : '');
+}
+
+/** « 0 pt », « 1 pt », « 3 pts ». */
+export const ptsText = (n: number): string => n + (Math.abs(n) > 1 ? ' pts' : ' pt');
+
+/** Same first name for the player list: case, accents and edge spaces ignored. */
+export function foldName(s: string): string {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('fr').replace(/\s+/g, ' ').trim();
+}

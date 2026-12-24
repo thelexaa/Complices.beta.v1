@@ -10,7 +10,7 @@ import {
 import { openTransport, type Peer, type Transport } from '../net/transport';
 import { COLORS, owns, PACKS, type Props, type SetS, type Store } from '../store';
 import { byId, Chip, Podium, Scores, Top, QuitTop } from '../ui/kit';
-import { buildPool, MODES, QuestionCard, RevealCard, ShareBlock, VoteList, WriteBox } from './mytho';
+import { buildPool, MODES, QuestionCard, RevealCard, ShareBlock, winLine, VoteList, WriteBox } from './mytho';
 
 export interface HostUI { h: HostGame }
 export interface GuestUI { code: string; joined: boolean }
@@ -73,7 +73,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     const fq = o.tr ? QUESTIONS.find((x) => x.id === p.qid) : undefined;
     return (
       <div class="stack-lg">
-        <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} />
+        <QuestionCard compact text={p.q} kind={p.k} index={p.ri} total={p.tot} />
         <RevealCard key={p.rvi} kind={p.k} source={fq?.source} note={fq?.note} caveat={fq?.caveat}
           item={{ text: o.t, truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
         {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? 'Voir les points' : 'Réponse suivante'}</button> : <p class="center muted">L’hôte révèle les réponses.</p>}
@@ -111,7 +111,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
             <p>Signé {p.best.au.map(name).join(' et ')}, a piégé {p.best.f} joueur{p.best.f > 1 ? 's' : ''}.</p>
           </div>
         )}
-        <ShareBlock game="Mytho" color="#ffd23a" headline={`${ranked[0].player.name} remporte la partie`} ranked={ranked}
+        <ShareBlock game="Mytho" color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
           quote={p.best ? { label: 'Le mytho de la soirée', text: p.best.t } : undefined} />
       </div>
     );
@@ -233,7 +233,7 @@ function Lobby({ S, set, h, notice, kind, online, upH, close }: Props & { h: Hos
         <p>Code de la salle</p>
         <div class="code" data-testid="room-code">{h.code.toUpperCase()}</div>
         <div class="qr"><img src={qr} alt="QR code pour rejoindre la salle" /></div>
-        <p class="muted"><small>Scannez le QR code, ou ouvrez Complices et touchez « Rejoindre une partie ».</small></p>
+        <p class="muted"><small>Scannez le QR code, ou ouvrez Complices et touchez « Rejoindre une salle ».</small></p>
         <button class="ghost" onClick={async () => {
           try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); }
         }}>{copied ? 'Lien copié' : 'Copier le lien'}</button>

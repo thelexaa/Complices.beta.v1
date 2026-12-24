@@ -2,9 +2,16 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import './meche.css';
 import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type MecheLevel, type MecheMode, type MechePrompt, type MecheState } from '../core/meche';
 import { MECHE_PROMPTS } from '../content/meche';
+import { deNom } from '../core/util';
 import type { Props } from '../store';
 import { ArmedButton, beep, byId, Chip, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
 import { Dot } from '../ui/Dot';
+
+/** A short buzz with the explosion, unless the phone asks for less motion. */
+function Buzz() {
+  useEffect(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(200); }, []);
+  return null;
+}
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
 const FUSE_SPEED = typeof location !== 'undefined' && location.hostname === 'localhost' && /[?&]fastfuse\b/.test(location.search) ? 25 : 1;
@@ -227,7 +234,7 @@ export function Meche({ S, set }: Props) {
         {quit}
         <div class="paper center stack">
           <h2>Pause</h2>
-          <p>La mèche est suspendue. Au tour de {holder.name}.</p>
+          <p>La mèche est suspendue. Au tour {deNom(holder.name)}.</p>
         </div>
         <button class="btn mint block sticky-cta" onClick={() => { setReloaded(false); up((u) => ({ ...u, step: 'play' })); }}>Reprendre</button>
       </div>
@@ -244,9 +251,11 @@ export function Meche({ S, set }: Props) {
     const loser = byId(s.players, s.lastLoser ?? s.holder) ?? holder;
     return (
       <div class="mc-boom" role="alert">
+        <Buzz />
         <div class="bigword">Boum !</div>
         <Dot p={loser} size={72} />
-        <div class="mc-holder">{loser.name} perd la manche</div>
+        <div class="mc-loser">{loser.name}</div>
+        <div class="mc-holder">perd la manche</div>
         {s.mode === 'solo'
           ? <div>{loser.name} : <Lives n={s.lives[loser.id] ?? 0} max={mecheLives(s.players.length)} /></div>
           : <div>Point pour l’{TEAM[1 - (teamOf(loser.id) ?? 0)].toLowerCase()}</div>}
@@ -306,7 +315,7 @@ export function Meche({ S, set }: Props) {
         <button class="ghost" aria-pressed={ui.mute} onClick={() => up((u) => ({ ...u, mute: !u.mute }))}>{ui.mute ? 'Son coupé' : 'Couper le son'}</button>
         <button class="ghost" onClick={pause}>Pause</button>
       </div>
-      <p class="mc-sr" aria-live="polite">Au tour de {holder.name}. {left} en jeu.</p>
+      <p class="mc-sr" aria-live="polite">Au tour {deNom(holder.name)}. {left} en jeu.</p>
     </div>
   );
 }

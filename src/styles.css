@@ -211,6 +211,12 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 
 .roster { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 18px 0 12px; padding: 8px 8px 8px 16px; border-radius: 20px; background: var(--surface-2); }
 .roster p { margin: 0; }
+.roster > .grow { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .roster { flex-wrap: wrap; row-gap: 8px; padding: 10px 12px; }
+  .roster > .grow { flex: 1 1 calc(100% - 120px); }
+  .roster > .ghost { margin-right: auto; }
+}
 .roster .dots { display: flex; }
 .roster .dots .dot + .dot { margin-left: -6px; }
 
@@ -218,7 +224,7 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 .gamecard {
   position: relative; overflow: hidden; isolation: isolate;
   display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start;
-  width: 100%; min-height: 96px; padding: 14px 16px; text-align: left; cursor: pointer;
+  width: 100%; min-width: 0; min-height: 96px; padding: 14px 16px; text-align: left; cursor: pointer;
   border: 0; border-radius: 28px; background: var(--surface); color: var(--text);
   box-shadow: inset 0 3px 0 var(--gel), var(--elev);
   transition: transform 0.08s var(--ease);
@@ -229,12 +235,16 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 /* The gobo projected on the card: the stencil enlarged, cropped by the right edge, in the gel colour. */
 .gamecard .proj { position: absolute; z-index: -1; right: -52px; top: 50%; width: 150px; height: 150px; margin-top: -75px; color: var(--gel); opacity: var(--proj); pointer-events: none; }
 .gamecard .proj svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 299px) {
+  .gamecard { grid-template-columns: 1fr; gap: 8px; }
+  .gamecard .gobo { margin-top: 0; }
+}
 .gamecard:active { transform: scale(0.985); }
 @media (hover: hover) { .gamecard:hover { transform: translateY(-2px); } }
 .gamecard .gobo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gel); color: var(--on-gel); margin-top: 2px; }
-.gamecard .gc-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.gamecard .gc-name { display: block; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; }
-.gamecard .gc-pitch { display: block; margin: 4px 0 0; font-size: 16px; color: var(--text-soft); }
+.gamecard .gc-body { display: flex; max-width: 100%; flex-direction: column; align-items: flex-start; min-width: 0; }
+.gamecard .gc-name { display: block; overflow-wrap: anywhere; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; }
+.gamecard .gc-pitch { display: block; overflow-wrap: anywhere; margin: 4px 0 0; font-size: 16px; color: var(--text-soft); }
 .gamecard .meta { display: block; font-size: 14px; font-weight: 700; color: var(--gel-text); }
 .gamecard .first-tag { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--gel); color: var(--on-gel); font-size: 14px; font-weight: 700; }
 .gamecard .resume { display: inline-flex; align-items: center; min-height: 36px; margin-top: 10px; padding: 0 14px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); border: 2px solid var(--cta-border); font-size: 15px; font-weight: 700; }
@@ -297,7 +307,14 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 
 /* Reveal: one orchestrated moment */
 .reveal-card { position: relative; overflow: hidden; }
-.reveal-card .answer { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.1; margin: 6px 0 14px; }
+.reveal-card .answer { text-wrap: balance; overflow-wrap: anywhere; font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.1; margin: 6px 0 14px; }
+/* During a reveal the question steps back: the answer and the stamp take the screen. */
+.paper.compact .q { font-size: clamp(18px, 5.2vw, 26px); }
+.paper.compact { padding: 12px 16px; }
+.paper.compact > * + * { margin-top: 6px; }
+.stack-lg > .reveal-card { margin-top: 12px; }
+.reveal-card .stamp { margin: 8px 0 6px; }
+.piege { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 9vw, 40px); line-height: 1.1; color: var(--gel-text); margin: 6px 0 2px; }
 .stamp {
   display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 11vw, 44px); padding: 6px 16px; border: 4px solid currentColor; border-radius: 12px;
   transform: rotate(-6deg); margin: 16px 0 12px; max-width: 100%; overflow-wrap: anywhere;
@@ -321,6 +338,7 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 
 .scores { display: grid; gap: 8px; }
 .score-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: var(--surface-2); }
+.score-row .rk { flex: none; min-width: 2.2em; font-size: 15px; font-weight: 700; color: var(--text-soft); }
 .score-row .pts { margin-left: auto; font-family: var(--display); font-weight: 800; font-size: 22px; }
 .score-row .gain { font-weight: 700; color: var(--ok); min-width: 3ch; text-align: right; }
 
@@ -343,7 +361,7 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 .sheet .link { margin-top: 12px; }
 .sheet .stack > .link:last-child { margin-top: 24px; }
 @keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } }
-.toast { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 50; pointer-events: none; background: var(--toast-bg); color: var(--toast-fg); padding: 14px 18px; border-radius: 20px; max-width: calc(100% - 32px); font-size: 16px; font-weight: 600; box-shadow: var(--elev); }
+.toast { position: fixed; left: 50%; top: calc(84px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 50; pointer-events: none; background: var(--toast-bg); color: var(--toast-fg); padding: 14px 18px; border-radius: 20px; max-width: calc(100% - 32px); font-size: 16px; font-weight: 600; box-shadow: var(--elev); }
 
 /* ---------- Synchro ---------- */
 
@@ -382,6 +400,9 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 
 .pack { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
 .pack h3 { font-size: 20px; font-weight: 700; }
+.pack small { font-size: 15px; color: var(--text-soft); }
+/* The two passes stand apart from the packs: an amber edge (the Mytho gel text colour, checked on every ground). */
+.pack.pass { padding-left: 12px; border-left: 4px solid var(--gt-mytho); }
 .pack .price { font-family: var(--display); font-weight: 800; font-size: 20px; }
 .owned { color: var(--ok); font-weight: 700; }
 .lock { font-weight: 700; color: var(--text-soft); }
@@ -457,3 +478,15 @@ details.soon > summary::-webkit-details-marker { display: none; }
 details.soon[open] > summary { margin-bottom: 12px; }
 .offer .row { flex-wrap: nowrap; flex: none; }
 .offer .link { white-space: nowrap; }
+
+/* Very narrow screens (zoom, small phones): nothing may push the page sideways. */
+@media (max-width: 340px) {
+  .homefoot { grid-template-columns: 1fr; }
+  .amb { flex-wrap: wrap; }
+  .amb [role='radiogroup'] { flex: 1 1 100%; }
+}
+
+/* A focused field scrolls clear of the sticky action bar instead of hiding under it. */
+.field { scroll-margin-bottom: 110px; }
+/* On a short screen the bar inside a card would cover the field above it: it stays in the flow. */
+@media (max-height: 600px) { .paper > button.sticky-cta { position: static; } }

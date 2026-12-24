@@ -2,14 +2,14 @@
 
 Ce fichier sert de mémoire entre les sessions de travail. Une nouvelle session commence par le lire, puis le met à jour en fin de session (état, décisions, prochaines étapes).
 
-Dernière mise à jour : 20 décembre 2026 (bêta 1.1).
+Dernière mise à jour : 24 décembre 2026 (version 1.2).
 
 ## Liens
 
 - Site (version de référence) : https://thelexaa.github.io/Complices.beta.v1/
 - Dépôt : https://github.com/thelexaa/Complices.beta.v1 (public, publication automatique à chaque envoi sur `main`)
 - Ancienne version sur claude.ai (page privée, jeu en ligne réservé aux comptes Claude invités) : https://claude.ai/artifact/RoKvPbCPGPEVzsVTKPXzDV
-- Études, plans et rapports d'audit : dépôt **privé** `thelexaa/complices-etudes` (à ajouter à la session pour les relire).
+- Études, plans et rapports d'audit : dépôt **privé** `thelexaa/complices-etudes` (à ajouter à la session pour les relire). Rapports de la v1.2 : `08-pipeline-v1.2/`. Le script `verify_quotes.py` y est aussi.
 - Détail des changements : `docs/CHANGELOG.md`.
 
 ## Comment on en est arrivé là
@@ -22,7 +22,19 @@ Dernière mise à jour : 20 décembre 2026 (bêta 1.1).
 6. 16 décembre 2026 : prototype V1 bêta des 5 jeux, sans service à compte ni clé d'API. Mise en ligne sur GitHub Pages, signature « beta by TheLeXaa ».
 7. 20 décembre 2026 : audit « œil neuf » par 5 agents indépendants (architecture, UX de soirée, game design, produit, QA adversaire), correctifs, 2 nouveaux jeux (La Mèche, Le Grand Écart), revue croisée par d'autres agents, revérification complète. Rapport complet dans le dépôt privé (« 07 - Audit œil neuf… »).
 
-## Contenu de la bêta 1.1
+8. 24 décembre 2026 : version 1.2. Contenu entièrement réécrit et sourcé, nouvelle charte « Projecteur », pipeline multi-agents (voir la section dédiée plus bas).
+
+## État actuel (version 1.2)
+
+- Contenu : faits prouvés par une phrase de fr.wikipedia.org (`quote`), vérifiée mot pour mot par `verify_quotes.py`. Faits contestés : `caveat` affiché avec la source. JSON dans `src/content/data/*.json`, validé par `tests/content.test.ts`, champs de contrôle retirés au build par `stripContentQa`.
+- Volumes : Mytho 50 faits et 40 potins gratuits, 20 potins « Dossiers », 21 questions « Famille & fêtes ». Invités 50 questions (25 en duel). Mèche 130 thèmes. Écart 105 dilemmes. Synchro 100 mots et 10 contraintes. Trait 160 mots. Coup Monté 90 missions.
+- Charte « Projecteur » : ambiance Auto / Salon / Jour, gélatine et gobo par jeu, polices embarquées, joueurs reconnus par une forme, un seul bouton ambre par écran.
+- Accessibilité : 288 paires de couleurs vérifiées, 36 écrans audités dans les deux thèmes, 0 violation.
+- Lighthouse en local : accessibilité 100, bonnes pratiques 100, SEO 100, performance 72 (serveur sans compression).
+- Pack « Limite limite » renommé « Après minuit ».
+- Détail : `docs/CHANGELOG.md`.
+
+## Contenu (socle de la bêta 1.1)
 
 - 7 jeux, tous jouables en se passant un seul téléphone : Mytho, La Mèche, Le Grand Écart, Spécial Invités, Synchro, Trait pour Trait, Coup Monté. Mytho se joue aussi chacun sur son téléphone (salle, code, QR, connexion directe PeerJS).
 - Pause et reprise de chaque partie depuis l'accueil ; écran de secours si un écran plante.
@@ -31,7 +43,7 @@ Dernière mise à jour : 20 décembre 2026 (bêta 1.1).
 
 ## Choix assumés
 
-- Nom, identité visuelle (table bleu cobalt, cartes papier, ticket jaune) et textes décidés en autonomie.
+- Nom, identité visuelle et textes décidés en autonomie. La table bleu cobalt, les cartes papier et le ticket jaune de la bêta 1.1 ont été remplacés par la charte « Projecteur » en 1.2.
 - Aucune donnée sur un serveur ; prénoms et parties restent sur le téléphone (hors partie en ligne).
 - Jamais d'incitation à boire, de contact physique ou de gage humiliant.
 - Les prix sont des hypothèses à tester en soirée (voir le rapport d'audit, expériences de monétisation).
@@ -39,16 +51,22 @@ Dernière mise à jour : 20 décembre 2026 (bêta 1.1).
 ## Limites connues
 
 - **Pas encore testé entre vrais téléphones sur des réseaux différents** (4G et Wi-Fi) : c'est le premier test à faire. Le serveur PeerJS gratuit et ses relais publics ne sont pas garantis.
-- Faits insolites : contenu de démo, à revérifier avant toute sortie publique.
+- Contenus jamais joués en vrai : les votes de l'Écart et les tailles de la Mèche sont des estimations.
+- Performance Lighthouse (72) mesurée en local seulement, sans compression. À remesurer en ligne.
+- Pas de test sur de vrais téléphones pour iOS, la vibration et `inert`.
+- Le zéro barré d'Atkinson Hyperlegible Next dans les scores : aucune option de la police ne l'enlève.
 - Spécial Invités : le lien d'invitation avant la soirée est simulé.
-- Reporté (voir rapport) : réglage d'ambiance global, manche « Mytho ou rien », Synchro en équipes, Spécial Invités sans saisie, serveur relais propre (exige un compte).
+- Reporté (voir rapport) : manche « Mytho ou rien », Synchro en équipes, Spécial Invités sans saisie, serveur relais propre (exige un compte). Le réglage d'ambiance global est fait en 1.2.
 
 ## Prochaines étapes
 
 1. Soirées de test réelles avec le site ; copier les « Mesures de la bêta » après chaque soirée.
-2. Test du mode en ligne entre téléphones sur des réseaux différents.
-3. Retours point par point (grille ci-dessous), puis corrections.
-4. Ensuite, selon le plan : contenus vérifiés, vrai paiement, appli mobile, lancement.
+2. Test du mode en ligne entre téléphones sur des réseaux différents, et test sur de vrais téléphones (iOS, vibration, `inert`).
+3. Mesurer la performance en ligne ; éventuellement sortir les polices du HTML unique pour le build web.
+4. Tests de jeu réels des contenus (votes de l'Écart, tailles de la Mèche).
+5. Retours point par point (grille ci-dessous), puis corrections.
+6. Pistes : rituel d'ouverture de partie, palmarès de soirée partageable, ton « régisseur » des libellés.
+7. Ensuite, selon le plan : vrai paiement, appli mobile, lancement.
 
 ## Grille de retours
 
@@ -63,6 +81,13 @@ Dernière mise à jour : 20 décembre 2026 (bêta 1.1).
 ## Pour travailler sur le code
 
 `npm run check` lance tout : types, linter, tests unitaires et simulations, builds, parcours complet des 7 jeux, scénarios limites, accessibilité et test en ligne à 3 navigateurs. Détails techniques : `CLAUDE.md` et `README.md`.
+
+## Pipeline de la version 1.2
+
+Pipeline multi-agents séquentiel. Chaque agent critique le précédent et aucun ne valide son propre travail. Rapports dans `complices-etudes/08-pipeline-v1.2/` (dépôt privé).
+
+- Contenu : A1 bible éditoriale, A2 auteurs, A3 critiques, A4 éditeurs, A5 intégration.
+- Design : B1 directeur artistique, B2 designer UX, B3 intégrateurs, B4a relecteur accessibilité, B4b second directeur artistique, B5 corrections, B6 revue « œil neuf » en jouant (avec les extensions UI Design Review et Game UI Design), B7 passe finale.
 
 ## Passe de corrections « Projecteur » (B5)
 

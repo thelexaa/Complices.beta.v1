@@ -1,5 +1,5 @@
 import type { Player } from './core/mytho';
-import { uid } from './core/util';
+import { foldName, uid } from './core/util';
 import type { MythoUI } from './games/mytho';
 import type { HostUI, GuestUI } from './games/mythoOnline';
 import type { SynchroUI } from './games/synchro';
@@ -47,12 +47,12 @@ export const PACKS: Pack[] = [
   {
     id: 'dossiers', game: 'Mytho', name: 'Potins & Dossiers', price: '2,99 €',
     desc: '20 questions piquantes sur vos amis, et l’éditeur pour écrire vos propres questions. Pour les groupes qui se connaissent bien : chacun peut demander une autre question.',
-    samples: ['Le classique que … dit avoir vu sans l’avoir vu : ___', 'Devant le plat raté d’un ami, … dit ___'],
+    samples: ['Le classique que Léa dit avoir vu sans l’avoir vu : ___', 'Devant le plat raté d’un ami, Léa dit ___'],
   },
   {
     id: 'fetes', game: 'Mytho', name: 'Famille & fêtes', price: '1,99 €',
     desc: 'Traditions de fêtes d’ici et d’ailleurs, vérifiées, et questions pour les repas de famille.',
-    samples: ['En Espagne, le 31 décembre, on mange un grain de ___ à chaque coup de minuit', 'Pendant la fête, … disparaît au moment de ___'],
+    samples: ['En Espagne, le 31 décembre, on mange un grain de ___ à chaque coup de minuit', 'Pendant la fête, Léa disparaît au moment de ___'],
   },
   {
     id: 'culottees', game: 'Coup Monté', name: 'Missions culottées', price: '1,99 €',
@@ -60,7 +60,7 @@ export const PACKS: Pack[] = [
     samples: ['Convaincs ta cible d’annoncer la suite de la soirée comme un présentateur', 'Pousse ta cible à commenter une scène banale comme un match'],
   },
   { id: 'popfr', game: 'Mytho', name: 'Pop culture FR', price: '', desc: 'Télé, chansons et mèmes français.', soon: true },
-  { id: 'trash', game: 'Mytho', name: 'Limite limite (18 +)', price: '', desc: 'Pour les groupes qui assument.', soon: true },
+  { id: 'trash', game: 'Mytho', name: 'Après minuit (18 +)', price: '', desc: 'Des questions plus osées, pour adultes. En préparation.', soon: true },
 ];
 
 export const PASSES = [
@@ -253,8 +253,8 @@ export function newPlayer(name: string, taken: Player[]): Player {
 }
 
 export function nameTaken(name: string, players: Player[]): boolean {
-  const n = clip(name, 14).toLocaleLowerCase('fr');
-  return players.some((p) => p.name.toLocaleLowerCase('fr') === n);
+  const n = foldName(clip(name, 14));
+  return players.some((p) => foldName(p.name) === n);
 }
 
 /** True when a game has a round in progress that can be resumed from the home screen. */

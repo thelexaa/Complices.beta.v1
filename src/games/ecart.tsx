@@ -178,7 +178,7 @@ export function Ecart({ S, set }: Props) {
       <div class="paper stack">
         <h2>Fin de partie</h2>
         <Podium ranked={ranked} />
-        {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} scores={st.scores} />}
+        {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} of={ranked.map((r) => r.player)} scores={st.scores} />}
       </div>
       <div class="stack sticky-cta">
         <button class="btn pink block" onClick={() => set((s) => ({ ...s, ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Rejouer</button>

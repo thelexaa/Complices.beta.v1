@@ -1,5 +1,56 @@
 # Journal des modifications
 
+## Version 1.2 (24 décembre 2026) : contenu vérifié et charte « Projecteur »
+
+### Contenu réécrit
+- Toute la bibliothèque est réécrite par un pipeline éditorial séquentiel : bible éditoriale, auteurs, critiques, éditeurs, vérification des faits, correction orthographique LanguageTool, relecture en jeu.
+- Mytho : 50 faits gratuits, 40 potins gratuits, 20 potins « Dossiers » et 21 questions « Famille & fêtes » (13 faits, 8 potins).
+- Spécial Invités : 50 questions, dont 25 en duel.
+- La Mèche : 130 thèmes (60 faciles, 40 corsés, 30 épicés).
+- Le Grand Écart : 105 dilemmes (70 tranquilles, 35 épicés).
+- Synchro : 100 mots et 10 contraintes.
+- Trait pour Trait : 160 mots en 10 catégories.
+- Coup Monté : 90 missions (30 par niveau), chacune avec sa règle de réussite.
+- Chaque fait est prouvé par une phrase de fr.wikipedia.org copiée dans `quote`. Le script `verify_quotes.py` (dépôt privé d'études) retrouve chaque citation mot pour mot dans l'article. Les faits contestés portent un `caveat`, affiché avec la source. Ce ne sont plus des faits « de démo à vérifier ».
+- Le contenu est en JSON dans `src/content/data/*.json`, avec des champs de contrôle éditorial (quote, checkedAt, sample, votes, features, theme, difficulty, kind…). `tests/content.test.ts` valide volumes, longueurs, formats et typographie. Le plugin Vite `stripContentQa` (`vite.config.ts`) retire ces champs du HTML publié.
+- Élision automatique du prénom (« d’Inès », « qu’Hugo ») dans le contenu (`fill`) et dans l'interface (`deNom`).
+
+### Nouveaux affichages
+- Mytho : une note « en plus » après certains faits.
+- Spécial Invités : un indice de réponse, et des duels tirés parmi les questions prévues pour ça.
+- Coup Monté : « Ce qui compte » sous chaque mission.
+- Le Grand Écart : une amorce de contexte.
+- Trait pour Trait : les synonymes acceptés.
+- Synchro, Invités et Trait : un historique anti-répétition par identifiant.
+
+### Charte graphique « Projecteur »
+- Fond sombre et chaud (Salon) ou lilas clair (Jour). Chaque jeu a sa gélatine (couleur de lumière) et son gobo (pictogramme projeté). Le logo est fait de deux disques de lumière qui se croisent.
+- Polices Bricolage Grotesque (titres) et Atkinson Hyperlegible Next (texte), embarquées en woff2, sans CDN.
+- Réglage Ambiance Auto / Salon / Jour, mémorisé.
+- Joueurs identifiés par une forme (12 formes en SVG) en plus de la couleur. Les anciennes couleurs sont migrées.
+- Boutons principaux collés en bas, à portée de pouce. Un seul bouton ambre par écran.
+- Moment « lumières » (450 ms) sur les verdicts de Mytho, Trait et Écart, absent en mouvement réduit.
+- La Mèche : sans défilement, pouls sans flash, Boum mis en scène (secousse, vibration, prénom du perdant).
+- Mytho : « N piégés ! » sur un mensonge réussi. Podiums avec égalités « ex æquo ».
+
+### Accessibilité
+- `e2e/contrast.mjs` vérifie 288 paires de couleurs.
+- `e2e/a11y.mjs` audite 36 écrans dans les deux thèmes, avec 0 violation.
+- Verdicts annoncés aux lecteurs d'écran, cibles de 48 px.
+
+### Corrections d'usage
+- Prénoms quasi identiques refusés (« Inès » et « ines »).
+- Toasts sous l'en-tête et effacés au changement d'écran.
+- Pack « Limite limite » renommé « Après minuit », pour ne pas reprendre le nom d'un jeu commercial.
+- Bouton Retour du navigateur testé dans le build web.
+
+### Build web
+- Build web uniquement (`webMeta` dans `vite.config.ts`) : aperçu de lien Open Graph (`public/og.jpg`), manifeste d'application installable, icônes. Les deux builds ont un favicon SVG et une meta description.
+- Lighthouse, mesuré en local avant le déploiement : accessibilité 100, bonnes pratiques 100, SEO 100. La performance (72 en local, serveur sans compression) sera remesurée en ligne.
+
+### Process
+- Pipeline multi-agents séquentiel : chaque agent critique le précédent, aucun ne valide son propre travail. Rapports dans le dépôt privé `complices-etudes/08-pipeline-v1.2/`.
+
 ## Bêta 1.1 (20 décembre 2026) : audit « œil neuf » et revérification
 
 ### Nouveaux jeux
