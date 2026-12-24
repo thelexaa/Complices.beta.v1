@@ -47,17 +47,17 @@ export const PACKS: Pack[] = [
   {
     id: 'dossiers', game: 'Mytho', name: 'Potins & Dossiers', price: '2,99 €',
     desc: '20 questions piquantes sur vos amis, et l’éditeur pour écrire vos propres questions. Pour les groupes qui se connaissent bien : chacun peut demander une autre question.',
-    samples: ['Le message que … regrette d’avoir envoyé : ___', 'Le pire premier rendez-vous de … : ___'],
+    samples: ['Le classique que … dit avoir vu sans l’avoir vu : ___', 'Devant le plat raté d’un ami, … dit ___'],
   },
   {
     id: 'fetes', game: 'Mytho', name: 'Famille & fêtes', price: '1,99 €',
-    desc: 'Traditions de Noël bizarres et questions pour les repas de famille.',
-    samples: ['Au Japon, le repas de Noël le plus populaire est ___', 'Le cadeau de Noël que … a fait semblant d’aimer : ___'],
+    desc: 'Traditions de fêtes d’ici et d’ailleurs, vérifiées, et questions pour les repas de famille.',
+    samples: ['En Espagne, le 31 décembre, on mange un grain de ___ à chaque coup de minuit', 'Pendant la fête, … disparaît au moment de ___'],
   },
   {
     id: 'culottees', game: 'Coup Monté', name: 'Missions culottées', price: '1,99 €',
-    desc: 'Le niveau 3 : 20 missions plus osées, toujours sans contact ni alcool.',
-    samples: ['Faire que ta cible chante un refrain en entier', 'Faire que ta cible te fasse une révérence'],
+    desc: 'Le niveau 3 : 30 missions plus culottées, toujours sans contact ni alcool.',
+    samples: ['Convaincs ta cible d’annoncer la suite de la soirée comme un présentateur', 'Pousse ta cible à commenter une scène banale comme un match'],
   },
   { id: 'popfr', game: 'Mytho', name: 'Pop culture FR', price: '', desc: 'Télé, chansons et mèmes français.', soon: true },
   { id: 'trash', game: 'Mytho', name: 'Limite limite (18 +)', price: '', desc: 'Pour les groupes qui assument.', soon: true },

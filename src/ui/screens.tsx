@@ -32,30 +32,26 @@ export function Home({ S, set }: Props) {
       <div class="brand">
         <Logo />
         <h1>Complices</h1>
-        <p>{GAME_IDS.length} jeux de soirée. Un seul téléphone, que l’on se passe.</p>
+        <p>{GAME_IDS.length} jeux de soirée sur un seul téléphone. Choisis-en un, on te demandera les prénoms.</p>
       </div>
-      <div class="roster on-table">
-        {S.players.length > 0 ? (
-          <>
-            <div class="dots" aria-hidden="true">{S.players.map((p) => <Dot key={p.id} p={p} size={28} />)}</div>
-            <span class="grow">{S.players.length} joueur{S.players.length > 1 ? 's' : ''} : {S.players.map((p) => p.name).join(', ')}</span>
-            <button class="ghost" onClick={() => go('players')}>Modifier</button>
-          </>
-        ) : (
-          <p class="grow">Choisis un jeu : on te demandera ensuite les prénoms.</p>
-        )}
-      </div>
+      {S.players.length > 0 && (
+        <div class="roster on-table">
+          <div class="dots" aria-hidden="true">{S.players.map((p) => <Dot key={p.id} p={p} size={28} />)}</div>
+          <span class="grow">{S.players.length} joueur{S.players.length > 1 ? 's' : ''} : {S.players.map((p) => p.name).join(', ')}</span>
+          <button class="ghost" onClick={() => go('players')}>Modifier</button>
+        </div>
+      )}
       <nav class="hand" aria-label="Jeux">
         {GAME_IDS.map((g) => (
-          <button key={g} class={'gamecard ' + CARDS[g].cls + (inProgress(S, g) ? ' live' : '') + (g === 'mytho' && first ? ' first' : '')} onClick={() => openGame(set, g)}>
+          <button key={g} class={'gamecard ' + CARDS[g].cls + (inProgress(S, g) ? ' live' : '') + (g === 'mytho' && first ? ' first' : '')} onClick={() => openGame(set, g)} aria-labelledby={`gc-${g}-n` + (inProgress(S, g) ? ` gc-${g}-r` : '')} aria-describedby={`gc-${g}-m gc-${g}-p`}>
             <span class="proj" aria-hidden="true"><Gobo game={g} /></span>
             <span class="gobo" aria-hidden="true"><Gobo game={g} /></span>
             <span class="gc-body">
               {g === 'mytho' && first && <span class="first-tag">Pour commencer</span>}
-              <span class="meta">{CARDS[g].meta}</span>
-              <h2>{GAME_NAMES[g]}</h2>
-              <p>{CARDS[g].pitch}</p>
-              {inProgress(S, g) && <span class="resume">Reprendre</span>}
+              <span class="meta" id={`gc-${g}-m`}>{CARDS[g].meta}</span>
+              <span class="gc-name" id={`gc-${g}-n`}>{GAME_NAMES[g]}</span>
+              <span class="gc-pitch" id={`gc-${g}-p`}>{CARDS[g].pitch}</span>
+              {inProgress(S, g) && <span class="resume" id={`gc-${g}-r`}>Reprendre</span>}
             </span>
           </button>
         ))}
@@ -255,10 +251,10 @@ export function Offer({ S, set, pack }: Props & { pack: string }) {
   const p = PACKS.find((x) => x.id === pack);
   if (!p || S.offered || owns(S.ent, pack)) return null;
   return (
-    <div class="paper offer">
+    <div class="offer">
       <div><strong>Envie de pimenter la prochaine ?</strong><br /><small>{p.name} : {p.samples?.[0] ? `« ${p.samples[0]} »` : p.desc}</small></div>
       <div class="row">
-        <button class="btn small" onClick={() => set((s) => ({ ...s, offered: true, sheet: pack, stats: bump(s.stats, 'paywall', pack) }))}>Voir</button>
+        <button class="btn small paper-btn" onClick={() => set((s) => ({ ...s, offered: true, sheet: pack, stats: bump(s.stats, 'paywall', pack) }))}>Voir</button>
         <button class="link" aria-label="Fermer l’offre" onClick={() => set((s) => ({ ...s, offered: true }))}>Non merci</button>
       </div>
     </div>

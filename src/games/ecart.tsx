@@ -58,11 +58,11 @@ export function Ecart({ S, set }: Props) {
         <Top title="Le Grand Écart" onBack={home} />
         <div class="paper stack">
           <h2>Le Grand Écart</h2>
-          <ol class="stack">
-            <li>Un dilemme apparaît. Le pronostiqueur devine combien de joueurs choisiront A. Tout le monde vote, sauf le pronostiqueur.</li>
-            <li>Au top, tout le monde vote en même temps : pouce en l’air pour A, pouce en bas pour B.</li>
-            <li>Un autre joueur compte. Pile juste : 3 points. À un près : 1 point. Seul contre tous : 2 points.</li>
-          </ol>
+          <ul class="rules">
+            <li><Pic d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z" />Le pronostiqueur devine combien de joueurs choisiront A. Les autres votent.</li>
+            <li><Pic d="M12 4v16M6 10l6-6l6 6" />Au top, tous votent ensemble : pouce en l’air pour A, en bas pour B.</li>
+            <li><Pic d="M4 12.5l5.5 5.5L20 6.5" />Un autre joueur compte. Pile juste : 3 points. À un près : 1 point. Seul contre tous : 2 points.</li>
+          </ul>
         </div>
         <div class="paper stack">
           <strong>Joueurs</strong>
@@ -156,7 +156,7 @@ export function Ecart({ S, set }: Props) {
     return (
       <div class="stack-lg">
         <Top title="Le Grand Écart" onBack={home} />
-        <div class="paper center stack">
+        <div class="paper center stack" role="status">
           <Lumieres />
           <div class="bigword">{verdict}</div>
           <p>{devin.name} avait pronostiqué {h.guess}. Réel : {h.actual}.</p>
@@ -178,7 +178,7 @@ export function Ecart({ S, set }: Props) {
       <div class="paper stack">
         <h2>Fin de partie</h2>
         <Podium ranked={ranked} />
-        <Scores players={pl} scores={st.scores} />
+        {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} scores={st.scores} />}
       </div>
       <div class="stack sticky-cta">
         <button class="btn pink block" onClick={() => set((s) => ({ ...s, ecart: { ...ui, step: 'setup', s: ecartNew(s.players, ui.rpp) } }))}>Rejouer</button>
@@ -186,6 +186,11 @@ export function Ecart({ S, set }: Props) {
       </div>
     </div>
   );
+}
+
+/** Small pictogram on a gel disc, for the rules. */
+function Pic({ d }: { d: string }) {
+  return <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d={d} /></svg></span>;
 }
 
 function Stepper({ n, max, set, label }: { n: number; max: number; set: (n: number) => void; label: string }) {

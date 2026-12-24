@@ -208,7 +208,7 @@ export function Meche({ S, set }: Props) {
     return (
       <div class="stack-lg">
         {quit}
-        <Pass p={holder} onPause={() => set((s) => ({ ...s, screen: 'home' }))} cta="Allumer la mèche" why={`Manche ${s.round}. Tout le monde regarde, la mèche part au tap.`}
+        <Pass sub p={holder} onPause={() => set((s) => ({ ...s, screen: 'home' }))} cta="Allumer la mèche" why={`Manche ${s.round}. Tout le monde regarde, la mèche part au tap.`}
           onReady={() => { beep(660, 80); elapsedRef.current = 0; up((u) => ({ ...u, step: 'play', elapsed: 0 })); }} />
         <div class="paper center stack">
           <span class="kind">Thème</span>

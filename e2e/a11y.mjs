@@ -56,11 +56,69 @@ try {
     await audit(page, `${theme}: écran passe le téléphone`);
     await page.locator('.ticket button').click();
     await audit(page, `${theme}: mytho écriture`);
+
+    // A sheet open over a game (pause or abandon), then back to the settings.
+    await page.getByRole('button', { name: /Pause/ }).first().click();
+    await audit(page, `${theme}: feuille Pause`);
+    await page.getByRole('button', { name: 'Abandonner la partie' }).click();
+
+    // Mytho: a verdict stamp, then the podium (5 rounds, 4 players).
+    await page.getByRole('button', { name: '5', exact: true }).click();
+    await click(page, 'Lancer la partie');
+    for (let round = 0; round < 5; round++) {
+      await click(page, 'On écrit !');
+      for (let i = 0; i < 4; i++) {
+        await page.locator('.ticket button').click();
+        const label = await page.locator('label[for=answer]').innerText();
+        await page.locator('#answer').fill(/VRAIE/.test(label) ? 'la vraie réponse ' + round : 'mensonge ' + i);
+        await click(page, 'Valider en secret');
+        if (await page.getByRole('alert').count()) { await page.locator('#answer').fill('autre mensonge ' + i); await click(page, 'Valider en secret'); }
+      }
+      await click(page, 'Passer au vote');
+      while (await page.locator('.ticket').count()) {
+        await page.locator('.ticket button').click();
+        await page.locator('.option:not([disabled])').first().click();
+        await click(page, 'Voter en secret');
+      }
+      let first = true;
+      while (await page.getByRole('button', { name: 'Réponse suivante' }).count()) {
+        if (round === 0 && first) await audit(page, `${theme}: mytho tampon`);
+        first = false;
+        await page.waitForTimeout(500);
+        await click(page, 'Réponse suivante');
+      }
+      await page.waitForTimeout(500);
+      await click(page, 'Voir les points');
+      if (round < 4) await page.getByRole('button', { name: /Manche suivante|Dernière manche/ }).click();
+    }
+    await click(page, 'Voir le podium');
+    await audit(page, `${theme}: mytho podium`);
+    await click(page, 'Accueil');
+
+    // La Mèche in play (normal fuse), with its sheet, then the boom screen (fast fuse).
+    await page.locator('.gamecard.g-meche').click();
+    await click(page, 'Allumer la mèche');
+    await page.locator('.ticket button').click();
+    await page.getByRole('button', { name: 'Réponse donnée, je passe' }).waitFor();
+    await audit(page, `${theme}: mèche en jeu`);
+    await page.getByRole('button', { name: /Pause/ }).first().click();
+    await page.getByRole('button', { name: 'Abandonner la partie' }).click();
+    await page.goto(BASE + '?fastfuse');
+    await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+    // The app resumes on the screen it was left on (the Mèche settings).
+    if (await page.locator('.gamecard.g-meche').count()) await page.locator('.gamecard.g-meche').click();
+    await click(page, 'Allumer la mèche');
+    await page.locator('.ticket button').click();
+    await page.getByText('Boum !').first().waitFor({ timeout: 15000 });
+    await page.waitForTimeout(1400);
+    const focused = await page.evaluate(() => document.activeElement?.textContent ?? '');
+    if (!/Manche suivante|Voir le résultat/.test(focused)) { console.error('BOUM: the focus did not reach the armed button'); failed = true; }
+    await audit(page, `${theme}: mèche boum`);
     await ctx.close();
   }
   await browser.close();
 } catch (e) {
-  console.error('A11Y RUN FAILED:', e.message.split('\n')[0]);
+  console.error('A11Y RUN FAILED:', e.message.split('\n').slice(0, 6).join(' / '));
   failed = true;
 } finally {
   server.kill();

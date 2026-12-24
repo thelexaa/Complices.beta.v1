@@ -199,20 +199,31 @@ export function Coup({ S, set }: Props) {
   }
   if (ui.step === 'end' || k.over) {
     const ranked = k.players.slice().sort((a, b) => b.points - a.points);
+    const scorers = ranked.filter((p) => p.points > 0);
+    const idle = ranked.filter((p) => p.points <= 0);
+    const feats = k.log.filter((l) => /a éliminé|démasqué|dernier survivant/.test(l.text));
     return (
       <div class="stack-lg">
         <Top title="Coup Monté" onBack={() => set((s) => ({ ...s, screen: 'home', coup: { ...ui, step: 'setup', k: null } }))} />
         <div class="paper stack">
           <h2 class="center">Fin de la partie</h2>
+          {scorers[0] && (
+            <div class="winner g-coup" role="status">
+              <Dot p={scorers[0]} size={72} />
+              <div class="who">{scorers[0].name}</div>
+              <div>gagne avec {scorers[0].points} pt{scorers[0].points > 1 ? 's' : ''}</div>
+            </div>
+          )}
           <div class="scores">
-            {ranked.map((p) => (
+            {scorers.slice(1).map((p) => (
               <div class="score-row" key={p.id}><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>fantôme</small>}<span class="pts">{p.points}</span></div>
             ))}
           </div>
+          {idle.length > 0 && <p class="muted">Sans point : {idle.map((p) => p.name).join(', ')}.</p>}
         </div>
         <div class="paper stack">
-          <strong>Le film de la soirée</strong>
-          <div class="log">{k.log.map((l, i) => <div key={i}><strong>+{since(k.startedAt, l.at)}</strong> {l.text}</div>)}</div>
+          <strong>{feats.length > 0 ? `Missions réussies : ${feats.length}` : 'Le film de la soirée'}</strong>
+          <div class="log">{(feats.length > 0 ? feats : k.log.slice(1)).map((l, i) => <div key={i}>{l.at - k.startedAt >= 60000 && <strong>+{since(k.startedAt, l.at)} </strong>}{l.text}</div>)}</div>
         </div>
         <div class="row sticky-cta">
           <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'setup', k: null }))}>Nouvelle partie</button>
@@ -245,7 +256,7 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
       </div>
       <div class="dash-grid">
         <button class="btn" onClick={() => act('mission')}>Voir ma mission</button>
-        <button class="btn red" onClick={() => act('out')}>Je me suis fait piéger</button>
+        <button class="btn outline-bad" onClick={() => act('out')}>Je me suis fait piéger</button>
         <button class="btn gel" onClick={() => act('accuse')}>J’accuse !</button>
         <button class="btn paper-btn" onClick={flash}>Événement flash</button>
       </div>
@@ -264,7 +275,7 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
       </div>
       <div class="paper stack">
         <strong>Journal</strong>
-        <div class="log">{k.log.slice().reverse().map((l, i) => <div key={i}><strong>+{since(k.startedAt, l.at)}</strong> {l.text}</div>)}</div>
+        <div class="log">{k.log.slice().reverse().map((l, i) => <div key={i}>{l.at - k.startedAt >= 60000 && <strong>+{since(k.startedAt, l.at)} </strong>}{l.text}</div>)}</div>
       </div>
       {askEnd ? (
         <div class="row sticky-cta">

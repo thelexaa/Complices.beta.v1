@@ -5,6 +5,7 @@ import { shuffle } from '../core/util';
 import { INVITES_QUESTIONS, type InviteQuestion } from '../content/others';
 import type { Player } from '../core/mytho';
 import type { Props } from '../store';
+import { Dot } from '../ui/Dot';
 import { byId, Chip, Pass, Podium, QuitTop, Scores, Top } from '../ui/kit';
 
 type Q = Pick<InviteQuestion, 'id' | 'text' | 'sample'>;
@@ -53,11 +54,11 @@ export function Invites({ S, set }: Props) {
           const used = [...common, ...Object.values(personal)].map((q) => q.id);
           return { ...s, seen: { ...s.seen, invites: [...seen.filter((id) => !used.includes(id)), ...used].slice(-400) }, invites: { ...ui, step: 'pass', players: s.players, common, personal, answers: [], turn: 0, show: [], idx: 0, scores: Object.fromEntries(s.players.map((p) => [p.id, 0])) } };
         })}>Répondre aux questions</button>
-        <div class="paper stack">
-          <strong>Bientôt : les réponses avant la soirée</strong>
+        <details class="paper stack soon">
+          <summary><strong>Bientôt : les réponses avant la soirée</strong></summary>
           <p>L’hôte enverra un lien la veille, sur le groupe de la soirée. Chacun répondra chez soi en deux minutes, sans installer d’appli. Le soir même, le quiz sera prêt.</p>
           <button class="ghost" onClick={() => set((s) => ({ ...s, toast: 'Démo : ce lien ouvrira un questionnaire web, sans compte.' }))}>Voir le lien d’invitation (démo)</button>
-        </div>
+        </details>
       </div>
     );
   }
@@ -115,7 +116,7 @@ export function Invites({ S, set }: Props) {
       <div class="paper stack">
         <h2 class="center">Fin du show</h2>
         <Podium ranked={ranked} />
-        <Scores players={pl} scores={ui.scores} />
+        {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} scores={ui.scores} />}
       </div>
       <div class="row sticky-cta">
         <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'intro' }))}>Nouvelle partie</button>
@@ -161,11 +162,11 @@ function Qui({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'qui' 
         <div class="q">« {item.answer.text} »</div>
         {shown && (
           <div class="stack">
-            <span class="stamp truth stamp-in">C’était {author.name}</span>
+            <div role="status"><span class="stamp truth stamp-in">C’était {author.name}</span></div>
             <strong>Qui avait trouvé ?</strong>
             <div class="choice-grid">
               {players.filter((p) => p.id !== author.id).map((p) => (
-                <button key={p.id} class="ghost" aria-pressed={found.includes(p.id)} onClick={() => setFound((f) => (f.includes(p.id) ? f.filter((x) => x !== p.id) : [...f, p.id]))}>{p.name}</button>
+                <button key={p.id} class="ghost" aria-pressed={found.includes(p.id)} onClick={() => setFound((f) => (f.includes(p.id) ? f.filter((x) => x !== p.id) : [...f, p.id]))}><Dot p={p} size={28} /><span class="pname">{p.name}</span></button>
               ))}
             </div>
             <small>Chaque bonne réponse rapporte 1 point. Si personne n’a trouvé, {author.name} gagne 2 points.</small>
@@ -204,8 +205,8 @@ function Duel({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'duel
       </div>
       {!shown ? <button class="btn block sticky-cta" onClick={() => setShown(true)}>Révéler</button> : (
         <div class="row sticky-cta">
-          <button class="btn grow" onClick={() => onNext({ [L.id]: 2 })}>{L.name}</button>
-          <button class="btn grow" onClick={() => onNext({ [R.id]: 2 })}>{R.name}</button>
+          <button class="btn paper-btn grow" onClick={() => onNext({ [L.id]: 2 })}>{L.name}</button>
+          <button class="btn paper-btn grow" onClick={() => onNext({ [R.id]: 2 })}>{R.name}</button>
         </div>
       )}
     </>

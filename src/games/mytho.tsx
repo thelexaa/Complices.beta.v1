@@ -31,9 +31,9 @@ export const MODES: { id: MythoMode; label: string; hint: string }[] = [
 ];
 
 export const MYTHO_PACKS = [
-  { id: 'free', name: 'Découverte', note: '30 faits et 40 potins' },
+  { id: 'free', name: 'Découverte', note: '50 faits et 40 potins' },
   { id: 'dossiers', name: 'Potins & Dossiers', note: '20 potins piquants et vos questions perso' },
-  { id: 'fetes', name: 'Famille & fêtes', note: '15 questions de fêtes' },
+  { id: 'fetes', name: 'Famille & fêtes', note: '21 questions de fêtes' },
 ];
 
 export function buildPool(S: Store, packs: string[]): Question[] {
@@ -64,7 +64,7 @@ export function QuestionCard({ text, kind, index, total, target }: { text: strin
     <div class="paper stack">
       <div class="row between">
         <span class={'kind ' + kind}>{kind === 'fait' ? 'Fait insolite' : 'Potin'}</span>
-        <span class="muted">Manche {index + 1} sur {total}{index === total - 1 ? ', points doublés' : ''}</span>
+        <span class="svc">Manche {index + 1} sur {total}{index === total - 1 ? ', points doublés' : ''}</span>
       </div>
       <div class="q"><QText text={text} /></div>
       {target && <p class="muted">Cette question parle de <strong>{target.name}</strong> : sa réponse est la vérité.</p>}
@@ -92,7 +92,7 @@ export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmi
         {!isTarget && decoys.length > 0 ? (
           <button class="btn paper-btn small" onClick={() => setText(pick(decoys))}>Mens pour moi</button>
         ) : <span />}
-        <small>{text.length}/80</small>
+        <span class="svc">{text.length}/80</span>
       </div>
       <button class="btn block sticky-cta" disabled={!text.trim()} onClick={submit}>Valider en secret</button>
     </div>
@@ -107,7 +107,7 @@ export function VoteList({ title, options, onVote }: { title: string; options: {
       <strong>{title}</strong>
       <div class="options" role="radiogroup">
         {options.map((o) => (
-          <button key={o.id} class="option" role="radio" disabled={o.mine} aria-checked={sel === o.id} aria-pressed={sel === o.id} onClick={() => setSel(o.id)}>
+          <button key={o.id} class="option" role="radio" disabled={o.mine} aria-checked={sel === o.id} onClick={() => setSel(o.id)}>
             {o.text}{o.mine && <span class="tag">Ta réponse</span>}
           </button>
         ))}
@@ -121,25 +121,27 @@ export interface RevealItem { text: string; truth: boolean; authors: Player[]; v
 
 export function RevealCard({ item, kind, source, note, caveat }: { item: RevealItem; kind: 'fait' | 'potin'; source?: { label: string; url: string }; note?: string; caveat?: string }) {
   return (
+    <>
+    <Lumieres />
     <div class="paper reveal-card reveal-in stack" data-testid="reveal">
-      <Lumieres />
-      <small>{item.voters.length === 0 ? 'Personne n’a voté pour' : item.voters.length === 1 ? '1 vote pour' : `${item.voters.length} votes pour`}</small>
+      <span class="svc">{item.voters.length === 0 ? 'Personne n’a voté pour' : item.voters.length === 1 ? '1 vote pour' : `${item.voters.length} votes pour`}</span>
       <div class="answer">« {item.text} »</div>
       <div class="row voters-in">{item.voters.map((p) => <Chip key={p.id} p={p} />)}</div>
       {item.truth ? (
-        <div>
+        <div role="status">
           <span class="stamp truth stamp-in">La vérité</span>
           {kind === 'potin' && item.authors[0] && <p>Signée {item.authors[0].name}.</p>}
           {note && <p class="mytho-note">{note}</p>}
-          {source && <p><small>Source : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{caveat ? ` (${caveat})` : ''}</small></p>}
+          {source && <p class="source"><small>Source : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{caveat ? ` (${caveat})` : ''}</small></p>}
         </div>
       ) : (
-        <div>
+        <div role="status">
           <span class="stamp lie stamp-in">Mensonge</span>
           <p>Inventé par {item.authors.map((a) => a.name).join(' et ')}{item.voters.length ? ` : +${item.voters.length} pt${item.voters.length > 1 ? 's' : ''}` : ''}.</p>
         </div>
       )}
     </div>
+    </>
   );
 }
 
@@ -317,7 +319,7 @@ export function Mytho({ S, set }: Props) {
           <div class="paper stack">
             <h2 class="center">Le podium</h2>
             <Podium ranked={ranked} />
-            <Scores players={g.players} scores={g.scores} />
+            {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} scores={g.scores} />}
           </div>
           {g.best && (
             <div class="paper stack">

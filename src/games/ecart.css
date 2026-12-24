@@ -1,7 +1,7 @@
 .ecart-card { display: block; width: 100%; padding: 14px 16px 16px; border-radius: 28px; box-shadow: var(--elev); font-family: var(--display); font-weight: 800; font-size: clamp(26px, 7.4vw, 38px); line-height: 1.15; text-align: center; color: var(--on-gel); overflow-wrap: anywhere; }
 .ecart-card.a { background: var(--g-ecart); }
 .ecart-card.b { background: var(--g-invites); }
-.ecart-ou { text-align: center; font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; color: var(--text-soft); margin: 0; }
+.ecart-ou { text-align: center; font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; color: var(--text-soft); margin: 12px 0; }
 .ecart-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .ecart-stepper button { min-width: 64px; min-height: 64px; font-size: 36px; line-height: 1; font-family: var(--display); font-weight: 800; border: 2px solid var(--cta-border); border-radius: 20px; background: var(--cta-bg); color: var(--cta-fg); cursor: pointer; }
 .ecart-stepper button:active { transform: scale(0.96); }

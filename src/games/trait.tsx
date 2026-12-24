@@ -64,7 +64,7 @@ function Legend({ strokes, players }: { strokes: Stroke[]; players: Player[] }) 
   const seen = [...new Map(strokes.map((s) => [s.by, s.color])).entries()];
   if (!seen.length) return null;
   return (
-    <div class="legend row" aria-label="Légende des traits">
+    <div class="legend row" role="group" aria-label="Légende des traits">
       {seen.map(([id, color]) => { const p = byId(players, id); return p ? <span key={id} class="chip"><Dot p={p} color={color} size={20} />{p.name}</span> : null; })}
     </div>
   );
@@ -229,8 +229,8 @@ export function Trait({ S, set }: Props) {
     return (
       <div class="stack-lg">
         {quit}
-        <div class="paper center stack reveal-in">
-          {caught && <Lumieres />}
+        {caught && <Lumieres />}
+        <div class="paper center stack reveal-in" role="status">
           <p>Le faussaire était…</p>
           <div class="bigword">{faker.name}</div>
           {caught ? (
@@ -248,7 +248,7 @@ export function Trait({ S, set }: Props) {
         {caught ? (
           <div class="row sticky-cta">
             <button class="btn mint grow" onClick={() => finish(true)}>Il a trouvé le mot</button>
-            <button class="btn paper-btn grow" onClick={() => finish(false)}>Raté</button>
+            <button class="btn paper-btn" onClick={() => finish(false)}>Raté</button>
           </div>
         ) : <button class="btn block sticky-cta" onClick={() => finish(false)}>Voir le résultat</button>}
       </div>
@@ -285,8 +285,8 @@ function DrawStep({ t, quit, onCommit }: { t: TraitState; quit: JSX.Element; onC
       {pending ? (
         <>
           <div class="row">
-            <button class="btn grow" onClick={() => onCommit(pending)}>Valider mon trait</button>
-            <button class="ghost grow" onClick={() => setPending(null)}>Refaire</button>
+            <button class="btn grow nowrap" onClick={() => onCommit(pending)}>Valider mon trait</button>
+            <button class="ghost" onClick={() => setPending(null)}>Refaire</button>
           </div>
           {!last && next && <p class="center on-table">Puis passe le téléphone à {next.name}.</p>}
         </>

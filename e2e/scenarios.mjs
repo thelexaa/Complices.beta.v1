@@ -192,6 +192,9 @@ await scenario('Paysage : le dessin tient dans l’écran', async () => {
   for (let i = 0; i < 4; i++) {
     await page.locator('.ticket button').click();
     const hold = page.getByTestId('hold');
+    // The screen resets its scroll after rendering: measure the hold once it has settled.
+    await page.waitForTimeout(250);
+    await page.evaluate(() => window.scrollTo(0, 0));
     const b = await hold.boundingBox();
     await page.mouse.move(b.x + 20, b.y + 20); await page.mouse.down(); await page.waitForTimeout(50); await page.mouse.up();
     await page.getByRole('button', { name: /J’ai retenu/ }).click();

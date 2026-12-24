@@ -28,8 +28,10 @@ export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentC
 /** A button that ignores taps for a moment after it appears (screens that pop up mid-action). */
 export function ArmedButton({ delay = 1200, cls = 'btn block', onClick, children }: { delay?: number; cls?: string; onClick: () => void; children: ComponentChildren }) {
   const [armed, setArmed] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setArmed(true), delay); return () => clearTimeout(t); }, []);
-  return <button class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => armed && onClick()}>{children}</button>;
+  const btn = useRef<HTMLButtonElement>(null);
+  // Like `Pass`: the focus lands on the button once it can be used (a screen with no title has none to take it).
+  useEffect(() => { const t = setTimeout(() => { setArmed(true); btn.current?.focus({ preventScroll: true }); }, delay); return () => clearTimeout(t); }, []);
+  return <button ref={btn} class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => armed && onClick()}>{children}</button>;
 }
 
 let lastTap = 0;
@@ -46,22 +48,23 @@ export function tapOnce(fn: () => void): () => void {
   };
 }
 
-export function Pass({ p, why, onReady, cta, onPause }: { p: Player; why?: string; onReady: () => void; cta?: string; onPause?: () => void }) {
+/** `sub`: the screen already has a title bar (its h1), so the name is a level-2 heading. */
+export function Pass({ p, why, onReady, cta, onPause, sub }: { p: Player; why?: string; onReady: () => void; cta?: string; onPause?: () => void; sub?: boolean }) {
   const btn = useRef<HTMLButtonElement>(null);
   // A quick double tap on the previous screen must not go through the ticket:
   // the button only arms itself after a short delay.
   const [armed, setArmed] = useState(false);
   useEffect(() => {
     setArmed(false);
-    const t = setTimeout(() => { setArmed(true); btn.current?.focus(); }, 650);
+    const t = setTimeout(() => { setArmed(true); btn.current?.focus({ preventScroll: true }); }, 650);
     return () => clearTimeout(t);
   }, [p.id]);
   return (
     <div class="passwrap">
       <div class="ticket" role="region" aria-label={`Passe le téléphone à ${p.name}`}>
         <div class="to">Passe le téléphone à</div>
-        <div class="name" role="heading" aria-level={1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
-        <div class="hint"><Dot p={p} size={40} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
+        <div class="name" role="heading" aria-level={sub ? 2 : 1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
+        <div class="hint"><Dot p={p} size={72} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
         <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
       {/* Armed like the main button: a double tap on the previous screen must not land here. */}
@@ -117,7 +120,19 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
     const h = el?.querySelector<HTMLElement>('h1, h2, h3');
     if (h) h.tabIndex = -1;
     (h ?? el?.querySelector<HTMLElement>('button') ?? el)?.focus({ preventScroll: true });
-    return () => { if (before?.isConnected) before.focus({ preventScroll: true }); };
+    // Everything around the dialog becomes inert (the dialog may itself sit inside <main>: only its siblings are).
+    const inerted: Element[] = [];
+    for (let n: Element | null = el?.parentElement ?? null; n && n !== document.body; n = n.parentElement) {
+      for (const sib of Array.from(n.parentElement?.children ?? [])) {
+        if (sib !== n && sib.tagName !== 'SCRIPT' && !sib.hasAttribute('inert')) { sib.setAttribute('inert', ''); inerted.push(sib); }
+      }
+    }
+    return () => {
+      inerted.forEach((x) => x.removeAttribute('inert'));
+      // If the element that opened the dialog is gone, the focus goes back to the screen title.
+      if (before?.isConnected) before.focus({ preventScroll: true });
+      else document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+    };
   }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };

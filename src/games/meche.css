@@ -15,21 +15,27 @@
 #app:has(.mc-play) > main { min-height: 0; }
 .mc-play { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
 .mc-play .topbar { margin-bottom: 0; min-height: 52px; }
-.mc-card { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow: auto; text-align: center; padding: 14px 16px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--elev); }
+.mc-card { flex: 1 1 0; min-height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow: auto; text-align: center; padding: 14px 16px; border-radius: 28px; background: var(--surface); border: 3px solid var(--gel); box-shadow: 0 0 60px -10px var(--gel), var(--elev); }
 .mc-who { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 12px; border-radius: 24px; background: var(--surface-2); }
 .mc-who .dot { flex: none; }
 .mc-whotxt { min-width: 0; }
 .mc-name { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 8vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
 .mc-info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 16px; color: var(--text-soft); }
-.mc-big { flex: none; min-height: clamp(120px, 26dvh, 220px); font-size: clamp(22px, 6vw, 30px); text-align: center; }
+.mc-big { flex: none; border-radius: 40px; min-height: clamp(120px, 26vh, 220px); min-height: clamp(120px, 26dvh, 220px); font-size: clamp(22px, 6vw, 30px); text-align: center; }
 .mc-tools { flex: none; justify-content: center; margin-top: 8px; }
 .mc-team-tag { display: inline-block; padding: 2px 12px; border: 2px solid var(--gel); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 15px; }
 
 /* Boom: white text on a deep red, at least 6:1 in both states of the flash; no white ever. */
 .mc-boom { position: fixed; inset: 0; z-index: 50; background: var(--boom-bg); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; }
 .mc-boom .bigword { font-size: clamp(64px, 24vw, 140px); }
-.mc-boom .btn, .mc-boom .btn[disabled] { max-width: 420px; background: #FFF4E4; color: #1B1613; border: 2px solid transparent; filter: none; }
-.mc-boom .btn[disabled] { cursor: wait; }
+.mc-boom .btn, .mc-boom .btn[disabled] { max-width: 420px; background: #FFF4E4; color: #1B1613; border: 2px solid transparent; filter: none; box-shadow: none; }
+/* Waiting for the button to arm: dimmed label and a dashed frame, visible even without the gauge. */
+.mc-boom .btn[disabled] { cursor: wait; opacity: 0.72; border: 2px dashed #1B1613; }
+.mc-boom :focus-visible { outline-color: #FFF4E4; }
+@media (max-height: 520px) {
+  #app:has(.mc-play) { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .mc-card { flex: none; }
+}
 .mc-boom .mc-dot.on { background: #fff; border-color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .mc-boom { animation: mcFlash 0.5s steps(2, jump-none) 3; }
@@ -41,5 +47,9 @@
   .mc-big.tick { animation: mcPulse 0.18s ease-out; }
   .mc-card.tick { animation: mcRing 0.4s ease-out; }
 }
-@keyframes mcPulse { 0% { transform: scale(1.04); filter: brightness(1.25); } 100% { transform: scale(1); filter: none; } }
-@keyframes mcRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gel) 70%, transparent), var(--elev); } 100% { box-shadow: 0 0 0 16px transparent, var(--elev); } }
+/* The pulse is a ring leaving the button (box-shadow) and a small scale: no change of brightness on a large surface. */
+@keyframes mcPulse {
+  0% { transform: scale(1.03); box-shadow: 0 0 0 0 color-mix(in srgb, var(--g-meche) 90%, transparent), var(--cta-shadow); }
+  100% { transform: scale(1); box-shadow: 0 0 0 14px transparent, var(--cta-shadow); }
+}
+@keyframes mcRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gel) 70%, transparent), 0 0 60px -10px var(--gel), var(--elev); } 100% { box-shadow: 0 0 0 16px transparent, 0 0 60px -10px var(--gel), var(--elev); } }

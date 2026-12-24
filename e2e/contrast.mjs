@@ -21,6 +21,11 @@ const themes = {
 const jourBlock = tokens(":root[data-amb='jour']");
 for (const k of Object.keys(jourBlock)) if (jourBlock[k] !== base[k]) { console.error(`CONTRAST: data-amb=jour differs from :root on ${k}`); process.exit(1); }
 
+// The dark block used when the phone is dark (no explicit choice) must carry the same values as the Salon block.
+const salonBlock = tokens(":root[data-amb='salon']");
+const mediaBlock = tokens(":root:not([data-theme]):not([data-amb='jour'])");
+for (const k of new Set([...Object.keys(salonBlock), ...Object.keys(mediaBlock)])) if (salonBlock[k] !== mediaBlock[k]) { console.error(`CONTRAST: the @media dark block differs from the Salon block on ${k}`); process.exit(1); }
+
 const COLORS = [...store.match(/export const COLORS = \[([^\]]+)\]/)[1].matchAll(/'(#[0-9a-f]{6})'/g)].map((m) => m[1]);
 
 const parse = (c) => {
@@ -61,6 +66,8 @@ for (const [name, T] of Object.entries(themes)) {
   check('--text on --field', c('--text'), c('--field'), 4.5);
   check('--cta-fg on --cta-bg', c('--cta-fg'), c('--cta-bg'), 4.5);
   check('--on-gel on --cta-bg', c('--on-gel'), c('--cta-bg'), 4.5);
+  // Disabled main button: the label stays at full strength on the faded fill.
+  check('--cta-fg on disabled CTA', c('--cta-fg'), mix(c('--cta-bg'), c('--bg'), 0.65), 4.5);
   // The CTA must stand out from the page: by its border (light) or by its fill (dark).
   const edge = T['--cta-border'] === 'transparent' ? c('--cta-bg') : c('--cta-border');
   check('CTA edge on --bg', edge, c('--bg'), 3);
@@ -68,12 +75,14 @@ for (const [name, T] of Object.entries(themes)) {
   // Boom: both states of the flash (no state under 4.5:1), and the button text on its cream fill.
   for (const k of ['--boom-bg', '--boom-bg-2']) check(`white on ${k}`, [255, 255, 255, 1], c(k), 4.5);
   check('boom button text', parse('#1B1613'), parse('#FFF4E4'), 4.5);
+  // Focus ring on the boom screen: cream on both states of the flash (the same in both themes).
+  for (const k of ['--boom-bg', '--boom-bg-2']) check(`boom focus ring on ${k}`, parse('#FFF4E4'), c(k), 3);
   check('--toast-fg on --toast-bg', c('--toast-fg'), c('--toast-bg'), 4.5);
   for (const x of games) {
     const gel = c('--g-' + x);
     check(`--on-gel on --g-${x}`, c('--on-gel'), gel, 4.5);
-    // Halo behind the passing screen (38 % gel over the surface) and the page cone.
-    const halo = mix(gel, c('--surface'), 0.38);
+    // Halo behind the passing screen (--halo of gel over the surface) and the page cone.
+    const halo = mix(gel, c('--surface'), parseFloat(T['--halo']) / 100);
     check(`--text on halo ${x}`, c('--text'), halo, 4.5);
     // Game card: the gel veil on the surface, then the projected gobo (the worst case is under the text).
     const card = mix(gel, c('--surface'), parseFloat(T['--tint']) / 100);

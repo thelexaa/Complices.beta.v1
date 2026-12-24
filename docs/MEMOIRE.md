@@ -63,3 +63,7 @@ Dernière mise à jour : 20 décembre 2026 (bêta 1.1).
 ## Pour travailler sur le code
 
 `npm run check` lance tout : types, linter, tests unitaires et simulations, builds, parcours complet des 7 jeux, scénarios limites, accessibilité et test en ligne à 3 navigateurs. Détails techniques : `CLAUDE.md` et `README.md`.
+
+## Passe de corrections « Projecteur » (B5)
+
+Pouls de La Mèche sans changement de luminosité (anneau + scale 1,03), focus et armement de l'écran Boum, verdicts en `role="status"`, « lumières » sorties des cartes animées, `Sheet` qui rend le reste inerte, cibles de 48 px, débordements à 320 px, script `data-amb` dans le `<head>`. Côté direction artistique : gélatine du jeu dans le cône et le filet de la barre, un seul bouton ambre par écran, podium en projecteur (liste limitée aux rangs 4 et suivants), passage recentré, accueil allégé. `contrast.mjs` vérifie le bloc sombre `@media`, le focus du Boum et le halo ; `a11y.mjs` audite 35 écrans (Mèche en jeu, Boum, feuille, tampon, podium). Limite connue : le zéro barré vient d'Atkinson Hyperlegible Next, aucune option de la police ne l'enlève.
