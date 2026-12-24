@@ -3,7 +3,7 @@ import type { Player } from './mytho';
 
 export type MecheMode = 'solo' | 'equipes';
 export type MecheLevel = 'facile' | 'corse' | 'epice' | 'perso';
-export interface MechePrompt { id: string; text: string; level: MecheLevel }
+export interface MechePrompt { id: string; text: string; level: MecheLevel; theme?: string }
 
 export interface MecheState {
   players: Player[];

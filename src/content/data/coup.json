@@ -1,0 +1,632 @@
+[
+ {
+  "id": "c-n1-01",
+  "level": 1,
+  "kind": "mot",
+  "text": "Amène ta cible à dire « courgette »",
+  "rule": "Elle dit « courgette », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-02",
+  "level": 1,
+  "kind": "mot",
+  "text": "Persuade ta cible de placer « pamplemousse » dans une phrase",
+  "rule": "Elle dit « pamplemousse » dans une phrase, sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-03",
+  "level": 1,
+  "kind": "mot",
+  "text": "Arrange-toi pour que ta cible dise « pantoufle »",
+  "rule": "Elle dit « pantoufle » ou « pantoufles », avant toi"
+ },
+ {
+  "id": "c-n1-04",
+  "level": 1,
+  "kind": "mot",
+  "text": "Obtiens que ta cible prononce « marmotte »",
+  "rule": "Elle dit « marmotte », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-05",
+  "level": 1,
+  "kind": "mot",
+  "text": "Débrouille-toi pour que ta cible lâche « trottinette »",
+  "rule": "Elle dit « trottinette » ou « trottinettes », avant toi"
+ },
+ {
+  "id": "c-n1-06",
+  "level": 1,
+  "kind": "mot",
+  "text": "Mène ta cible jusqu’au mot « accordéon »",
+  "rule": "Elle dit « accordéon », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-07",
+  "level": 1,
+  "kind": "mot",
+  "text": "Fais sortir « hérisson » de la bouche de ta cible",
+  "rule": "Elle dit « hérisson » ou « hérissons », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-08",
+  "level": 1,
+  "kind": "mot",
+  "text": "Glisse la discussion vers « cornichon » jusqu’à ce que ta cible le dise",
+  "rule": "Elle dit « cornichon » ou « cornichons », avant toi"
+ },
+ {
+  "id": "c-n1-09",
+  "level": 1,
+  "kind": "mot",
+  "text": "Incite ta cible à prononcer « toboggan »",
+  "rule": "Elle dit « toboggan », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-10",
+  "level": 1,
+  "kind": "mot",
+  "text": "Guide la conversation jusqu’à ce que ta cible dise « ouistiti »",
+  "rule": "Elle dit « ouistiti », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-11",
+  "level": 1,
+  "kind": "mot",
+  "text": "Entraîne ta cible à placer « ventouse » dans une phrase",
+  "rule": "Elle dit « ventouse » dans une phrase, sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-12",
+  "level": 1,
+  "kind": "mot",
+  "text": "Fais dire « cacahuète » à ta cible",
+  "rule": "Elle dit « cacahuète » ou « cacahuètes », sans que tu l’aies dit avant elle"
+ },
+ {
+  "id": "c-n1-13",
+  "level": 1,
+  "kind": "geste",
+  "text": "Pousse ta cible à claquer des doigts",
+  "rule": "Elle claque des doigts, une seule fois suffit"
+ },
+ {
+  "id": "c-n1-14",
+  "level": 1,
+  "kind": "geste",
+  "text": "Convaincs ta cible de lever les bras comme après un but",
+  "rule": "Elle lève les deux bras au-dessus de sa tête"
+ },
+ {
+  "id": "c-n1-15",
+  "level": 1,
+  "kind": "geste",
+  "text": "Invite ta cible à lever la main avant de parler",
+  "rule": "Elle lève la main, comme à l’école, puis prend la parole"
+ },
+ {
+  "id": "c-n1-16",
+  "level": 1,
+  "kind": "geste",
+  "text": "Fais lever le pouce à ta cible pour saluer l’idée de quelqu’un",
+  "rule": "Elle lève un pouce juste après une idée lancée par quelqu’un"
+ },
+ {
+  "id": "c-n1-17",
+  "level": 1,
+  "kind": "geste",
+  "text": "Charge ta cible de compter les personnes présentes, à voix haute",
+  "rule": "Elle compte à voix haute et annonce un total"
+ },
+ {
+  "id": "c-n1-18",
+  "level": 1,
+  "kind": "objet",
+  "text": "Fais lire à ta cible, à voix haute, une étiquette ou un emballage",
+  "rule": "Elle lit au moins une ligne imprimée, à voix haute"
+ },
+ {
+  "id": "c-n1-19",
+  "level": 1,
+  "kind": "objet",
+  "text": "Invite ta cible à décrire un objet de la pièce sans le nommer",
+  "rule": "Elle donne deux détails de l’objet sans prononcer son nom"
+ },
+ {
+  "id": "c-n1-20",
+  "level": 1,
+  "kind": "objet",
+  "text": "Encourage ta cible à baptiser un objet de la pièce",
+  "rule": "Elle lui donne un nom de son choix, à voix haute"
+ },
+ {
+  "id": "c-n1-21",
+  "level": 1,
+  "kind": "question",
+  "text": "Obtiens que ta cible te demande l’heure",
+  "rule": "Elle te demande l’heure, à voix haute"
+ },
+ {
+  "id": "c-n1-22",
+  "level": 1,
+  "kind": "question",
+  "text": "Amène ta cible à te demander quel est ton dessert préféré",
+  "rule": "Elle te demande ton dessert préféré, à voix haute"
+ },
+ {
+  "id": "c-n1-23",
+  "level": 1,
+  "kind": "question",
+  "text": "Pousse ta cible à te demander si tu préfères la mer ou la montagne",
+  "rule": "Elle te demande de choisir entre la mer et la montagne"
+ },
+ {
+  "id": "c-n1-24",
+  "level": 1,
+  "kind": "question",
+  "text": "Mène ta cible à demander comment s’écrit un mot",
+  "rule": "Elle demande l’orthographe d’un mot, à voix haute"
+ },
+ {
+  "id": "c-n1-25",
+  "level": 1,
+  "kind": "question",
+  "text": "Fais demander à ta cible quelle série tu regardes en ce moment",
+  "rule": "Elle te demande le titre d’une série que tu regardes"
+ },
+ {
+  "id": "c-n1-26",
+  "level": 1,
+  "kind": "question",
+  "text": "Incite ta cible à te demander ta dernière destination de vacances",
+  "rule": "Elle te demande où étaient tes dernières vacances, à voix haute"
+ },
+ {
+  "id": "c-n1-27",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Convaincs ta cible de s’asseoir par terre",
+  "rule": "Elle s’assoit au sol et y reste une minute"
+ },
+ {
+  "id": "c-n1-28",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Amène ta cible à s’asseoir à ta place",
+  "rule": "Elle s’assoit sur le siège que tu viens de libérer"
+ },
+ {
+  "id": "c-n1-29",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Conduis ta cible dans un coin de la pièce pour lui montrer un détail",
+  "rule": "Elle te suit jusqu’au coin et regarde ce que tu lui montres"
+ },
+ {
+  "id": "c-n1-30",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Invite ta cible à te dire ce qu’elle voit par la fenêtre",
+  "rule": "Elle cite deux choses qu’elle voit dehors, à voix haute"
+ },
+ {
+  "id": "c-n2-01",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Amène ta cible à dire « ça me rappelle quelque chose »",
+  "rule": "Elle dit la phrase, sérieusement ou en riant"
+ },
+ {
+  "id": "c-n2-02",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Fais commencer une phrase de ta cible par « honnêtement »",
+  "rule": "Une de ses phrases commence par « honnêtement »"
+ },
+ {
+  "id": "c-n2-03",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Pousse ta cible à répondre « ça m’étonnerait » à une idée",
+  "rule": "Elle dit « ça m’étonnerait » en réponse à quelqu’un"
+ },
+ {
+  "id": "c-n2-04",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Obtiens que ta cible dise « je n’y avais jamais pensé »",
+  "rule": "Elle dit la phrase, avec ou sans le « ne » de « je n’y avais »"
+ },
+ {
+  "id": "c-n2-05",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Débrouille-toi pour que ta cible réponde « on verra bien » à une question",
+  "rule": "Elle dit « on verra bien » en réponse à une question"
+ },
+ {
+  "id": "c-n2-06",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Persuade ta cible de dire « c’est pas faux »",
+  "rule": "Elle dit « c’est pas faux », sérieusement ou en riant"
+ },
+ {
+  "id": "c-n2-07",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Provoque un « je l’aurais parié » de la part de ta cible",
+  "rule": "Elle dit « je l’aurais parié » à propos d’une nouvelle ou d’un fait"
+ },
+ {
+  "id": "c-n2-08",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Incite ta cible à te dire « laisse-moi réfléchir »",
+  "rule": "Elle te dit « laisse-moi réfléchir » en réponse à une question"
+ },
+ {
+  "id": "c-n2-09",
+  "level": 2,
+  "kind": "geste",
+  "text": "Fais compter ta cible sur ses doigts, à voix haute",
+  "rule": "Elle compte jusqu’à cinq en dépliant les doigts"
+ },
+ {
+  "id": "c-n2-10",
+  "level": 2,
+  "kind": "geste",
+  "text": "Amène ta cible à mesurer quelque chose avec ses mains écartées",
+  "rule": "Elle écarte les mains pour montrer une taille, en parlant"
+ },
+ {
+  "id": "c-n2-11",
+  "level": 2,
+  "kind": "geste",
+  "text": "Mène ta cible à taper un rythme sur la table",
+  "rule": "Elle tape un rythme avec les mains pendant dix secondes"
+ },
+ {
+  "id": "c-n2-12",
+  "level": 2,
+  "kind": "geste",
+  "text": "Entraîne ta cible à siffler un air",
+  "rule": "Elle siffle un air, même faux, pendant cinq secondes au moins"
+ },
+ {
+  "id": "c-n2-13",
+  "level": 2,
+  "kind": "geste",
+  "text": "Arrange-toi pour que ta cible croise les doigts en parlant d’un souhait",
+  "rule": "Elle croise les doigts en évoquant un souhait ou une chance"
+ },
+ {
+  "id": "c-n2-14",
+  "level": 2,
+  "kind": "geste",
+  "text": "Convaincs ta cible de tracer dans l’air la forme d’un objet",
+  "rule": "Elle dessine une forme en l’air avec le doigt, en parlant"
+ },
+ {
+  "id": "c-n2-15",
+  "level": 2,
+  "kind": "geste",
+  "text": "Invite ta cible à expliquer, avec les mains, comment on fait un nœud de lacet",
+  "rule": "Elle mime les gestes avec les mains, en expliquant"
+ },
+ {
+  "id": "c-n2-16",
+  "level": 2,
+  "kind": "geste",
+  "text": "Persuade ta cible d’applaudir au ralenti, comme dans un film",
+  "rule": "Elle applaudit au moins cinq fois, un battement par seconde"
+ },
+ {
+  "id": "c-n2-17",
+  "level": 2,
+  "kind": "service",
+  "text": "Obtiens que ta cible aille te chercher un verre d’eau",
+  "rule": "Elle revient avec un verre d’eau pour toi"
+ },
+ {
+  "id": "c-n2-18",
+  "level": 2,
+  "kind": "service",
+  "text": "Amène ta cible à avancer une chaise à quelqu’un",
+  "rule": "Elle installe une chaise pour une autre personne"
+ },
+ {
+  "id": "c-n2-19",
+  "level": 2,
+  "kind": "service",
+  "text": "Pousse ta cible à ranger un objet qui traîne",
+  "rule": "Elle remet à sa place un objet qui traînait"
+ },
+ {
+  "id": "c-n2-20",
+  "level": 2,
+  "kind": "service",
+  "text": "Débrouille-toi pour que ta cible débarrasse une assiette qui n’est pas la sienne",
+  "rule": "Elle emporte une assiette ou un bol laissé par quelqu’un d’autre"
+ },
+ {
+  "id": "c-n2-21",
+  "level": 2,
+  "kind": "service",
+  "text": "Incite ta cible à proposer un jeu pour la suite de la soirée",
+  "rule": "Elle propose un jeu ou une activité au groupe, à voix haute"
+ },
+ {
+  "id": "c-n2-22",
+  "level": 2,
+  "kind": "service",
+  "text": "Charge ta cible de transmettre ton bonjour à quelqu’un d’autre",
+  "rule": "Elle passe ton bonjour à une autre personne, à voix haute"
+ },
+ {
+  "id": "c-n2-23",
+  "level": 2,
+  "kind": "service",
+  "text": "Fais choisir à ta cible, à ta place, entre deux options de ton choix",
+  "rule": "Elle tranche pour toi entre les deux options"
+ },
+ {
+  "id": "c-n2-24",
+  "level": 2,
+  "kind": "service",
+  "text": "Pousse ta cible à tenir la porte à quelqu’un",
+  "rule": "Elle tient la porte à une personne qui entre ou qui sort"
+ },
+ {
+  "id": "c-n2-25",
+  "level": 2,
+  "kind": "récit",
+  "text": "Fais raconter à ta cible un trajet qui a mal tourné",
+  "rule": "Elle raconte le trajet en quatre phrases au moins"
+ },
+ {
+  "id": "c-n2-26",
+  "level": 2,
+  "kind": "récit",
+  "text": "Amène ta cible à décrire un repas de cantine dont elle se souvient",
+  "rule": "Elle cite au moins trois plats ou détails du repas"
+ },
+ {
+  "id": "c-n2-27",
+  "level": 2,
+  "kind": "récit",
+  "text": "Pousse ta cible à raconter une colonie ou un voyage scolaire",
+  "rule": "Elle raconte un souvenir précis en trois phrases au moins"
+ },
+ {
+  "id": "c-n2-28",
+  "level": 2,
+  "kind": "récit",
+  "text": "Obtiens que ta cible résume le dernier film qu’elle a vu",
+  "rule": "Elle raconte l’histoire du film en trois phrases au moins"
+ },
+ {
+  "id": "c-n2-29",
+  "level": 2,
+  "kind": "récit",
+  "text": "Lance ta cible sur une rencontre avec un animal",
+  "rule": "Elle décrit l’animal et raconte ce qui s’est passé"
+ },
+ {
+  "id": "c-n2-30",
+  "level": 2,
+  "kind": "récit",
+  "text": "Arrange-toi pour que ta cible raconte la fois où elle a cherché un objet partout",
+  "rule": "Elle dit ce qu’elle cherchait et où elle l’a retrouvé"
+ },
+ {
+  "id": "c-n3-01",
+  "level": 3,
+  "kind": "performance",
+  "text": "Défie ta cible de chanter deux phrases d’une chanson",
+  "rule": "Elle chante deux phrases de suite, même faux ; fredonner ne compte pas"
+ },
+ {
+  "id": "c-n3-02",
+  "level": 3,
+  "kind": "performance",
+  "text": "Obtiens que ta cible récite quelques vers appris à l’école",
+  "rule": "Elle dit au moins deux vers de suite, même avec un trou de mémoire"
+ },
+ {
+  "id": "c-n3-03",
+  "level": 3,
+  "kind": "performance",
+  "text": "Amène ta cible à annoncer la météo de demain comme à la télé",
+  "rule": "Elle annonce le temps de demain à voix haute, devant deux personnes"
+ },
+ {
+  "id": "c-n3-04",
+  "level": 3,
+  "kind": "performance",
+  "text": "Incite ta cible à vanter un objet de la pièce comme au télé-achat",
+  "rule": "Elle fait trois phrases de vente au moins, devant deux personnes"
+ },
+ {
+  "id": "c-n3-05",
+  "level": 3,
+  "kind": "performance",
+  "text": "Pousse ta cible à commenter une scène banale comme un match",
+  "rule": "Elle commente en direct pendant dix secondes au moins"
+ },
+ {
+  "id": "c-n3-06",
+  "level": 3,
+  "kind": "performance",
+  "text": "Persuade ta cible d’imiter un cri d’animal en devinette",
+  "rule": "Elle imite le cri, et une personne trouve l’animal"
+ },
+ {
+  "id": "c-n3-07",
+  "level": 3,
+  "kind": "performance",
+  "text": "Débrouille-toi pour que ta cible dise un virelangue à toute vitesse",
+  "rule": "Elle va jusqu’au bout du virelangue, même avec des fautes"
+ },
+ {
+  "id": "c-n3-08",
+  "level": 3,
+  "kind": "performance",
+  "text": "Fais improviser à ta cible un discours de trente secondes",
+  "rule": "Elle parle trente secondes d’affilée, devant deux personnes"
+ },
+ {
+  "id": "c-n3-09",
+  "level": 3,
+  "kind": "performance",
+  "text": "Mène ta cible à raconter une blague",
+  "rule": "Elle va jusqu’à la chute, que la blague soit bonne ou non"
+ },
+ {
+  "id": "c-n3-10",
+  "level": 3,
+  "kind": "performance",
+  "text": "Convaincs ta cible d’annoncer la suite de la soirée comme un présentateur",
+  "rule": "Elle lance « mesdames et messieurs » avant l’annonce, devant deux personnes"
+ },
+ {
+  "id": "c-n3-11",
+  "level": 3,
+  "kind": "mime",
+  "text": "Fais mimer un film à ta cible devant deux personnes au moins",
+  "rule": "Quelqu’un a deviné le film, sans qu’elle parle"
+ },
+ {
+  "id": "c-n3-12",
+  "level": 3,
+  "kind": "mime",
+  "text": "Amène ta cible à mimer un métier pour une devinette",
+  "rule": "Quelqu’un a deviné le métier, sans qu’elle parle"
+ },
+ {
+  "id": "c-n3-13",
+  "level": 3,
+  "kind": "mime",
+  "text": "Encourage ta cible à mimer un animal du zoo",
+  "rule": "Quelqu’un a nommé l’animal, sans bruit de sa part"
+ },
+ {
+  "id": "c-n3-14",
+  "level": 3,
+  "kind": "mime",
+  "text": "Obtiens que ta cible mime un sport en moins d’une minute",
+  "rule": "Une personne trouve le sport avant la fin de la minute"
+ },
+ {
+  "id": "c-n3-15",
+  "level": 3,
+  "kind": "mime",
+  "text": "Arrange-toi pour que ta cible mime une recette de cuisine",
+  "rule": "Quelqu’un a nommé le plat mimé, sans qu’elle parle"
+ },
+ {
+  "id": "c-n3-16",
+  "level": 3,
+  "kind": "mime",
+  "text": "Entraîne ta cible à mimer comment on change une ampoule",
+  "rule": "Elle mime en silence, et une personne nomme l’action"
+ },
+ {
+  "id": "c-n3-17",
+  "level": 3,
+  "kind": "mime",
+  "text": "Invite ta cible à mimer une scène de plage",
+  "rule": "Une personne comprend qu’il s’agit de la plage"
+ },
+ {
+  "id": "c-n3-18",
+  "level": 3,
+  "kind": "mime",
+  "text": "Incite ta cible à mimer quelqu’un qui cherche ses clés partout",
+  "rule": "Quelqu’un a nommé les clés, avant la fin du mime"
+ },
+ {
+  "id": "c-n3-19",
+  "level": 3,
+  "kind": "mime",
+  "text": "Pousse ta cible à mimer une corvée ménagère",
+  "rule": "Une personne trouve laquelle, avant la fin du mime"
+ },
+ {
+  "id": "c-n3-20",
+  "level": 3,
+  "kind": "mime",
+  "text": "Persuade ta cible de mimer un instrument de musique",
+  "rule": "Une personne nomme l’instrument, sans bruit de sa part"
+ },
+ {
+  "id": "c-n3-21",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Fais jouer ta cible à pierre-feuille-ciseaux contre deux personnes",
+  "rule": "Deux manches jouées, une contre chaque personne"
+ },
+ {
+  "id": "c-n3-22",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Amène ta cible à lancer une partie de Jacques a dit",
+  "rule": "Deux personnes jouent, et elle donne au moins trois ordres"
+ },
+ {
+  "id": "c-n3-23",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Pousse ta cible à fredonner trois airs que le groupe doit deviner",
+  "rule": "Trois airs fredonnés, et le groupe a trouvé au moins un titre"
+ },
+ {
+  "id": "c-n3-24",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Obtiens que ta cible lance un compte à rebours collectif",
+  "rule": "Deux personnes au moins comptent avec elle de dix à zéro"
+ },
+ {
+  "id": "c-n3-25",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Débrouille-toi pour que ta cible fasse une ola autour de la table",
+  "rule": "Trois personnes, elle comprise, lèvent les bras l’une après l’autre"
+ },
+ {
+  "id": "c-n3-26",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Fais lancer à ta cible un vote du meilleur jour de la semaine",
+  "rule": "Deux personnes au moins votent à main levée"
+ },
+ {
+  "id": "c-n3-27",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Invite ta cible à faire deviner un animal en trois indices",
+  "rule": "Elle donne trois indices, et une personne trouve l’animal"
+ },
+ {
+  "id": "c-n3-28",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Lance ta cible dans un tour de table sur un souvenir de vacances",
+  "rule": "Deux personnes au moins ont répondu à son tour de table"
+ },
+ {
+  "id": "c-n3-29",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Pousse ta cible à apprendre une chorégraphie de trois gestes à d’autres",
+  "rule": "Trois personnes, elle comprise, font les trois gestes à la suite"
+ },
+ {
+  "id": "c-n3-30",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Convaincs ta cible de lancer une histoire racontée un mot à la fois",
+  "rule": "Trois personnes, elle comprise, ajoutent chacune un mot"
+ }
+]

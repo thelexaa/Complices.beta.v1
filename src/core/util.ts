@@ -72,7 +72,10 @@ export function similar(a: string, b: string): boolean {
   return levenshtein(x, y) <= Math.floor(longest / 5);
 }
 
+/** « de {nom} » -> « d’Inès » (also que / lorsque / puisque) before a vowel or h, not y. */
 export function fill(template: string, name: string): string {
-  // A function replacement, so a name like « $& » is inserted literally.
-  return template.replace(/\{nom\}/g, () => name);
+  const elide = /^[aeiouhàâäéèêëîïôöùûüœæ]/i.test(name);
+  // Function replacement, so a name like « $& » is inserted literally.
+  return template.replace(/\b(d|qu|lorsqu|puisqu)e(\s+)\{nom\}|\{nom\}/gi, (m, w?: string, sp?: string) =>
+    w === undefined ? name : elide ? w + '’' + name : m.slice(0, w.length + 1) + sp + name);
 }

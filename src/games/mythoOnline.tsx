@@ -70,10 +70,11 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     const o = p.rv[Math.min(p.rvi, p.rv.length - 1)];
     if (!o) return null;
     const last = p.rvi >= p.rv.length - 1;
+    const fq = o.tr ? QUESTIONS.find((x) => x.id === p.qid) : undefined;
     return (
       <div class="stack-lg">
         <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} />
-        <RevealCard key={p.rvi} kind={p.k} source={o.tr ? QUESTIONS.find((x) => x.id === p.qid)?.source : undefined}
+        <RevealCard key={p.rvi} kind={p.k} source={fq?.source} note={fq?.note} caveat={fq?.caveat}
           item={{ text: o.t, truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
         {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? 'Voir les points' : 'Réponse suivante'}</button> : <p class="center muted">L’hôte révèle les réponses.</p>}
       </div>

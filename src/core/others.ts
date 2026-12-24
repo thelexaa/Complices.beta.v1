@@ -180,7 +180,7 @@ export function buildShow(answers: InviteAnswer[], rnd: Rnd = Math.random): Show
 /* COUP MONTÉ : the Killer game.                                       */
 /* ------------------------------------------------------------------ */
 
-export interface Mission { id: string; text: string; level: 1 | 2 | 3 }
+export interface Mission { id: string; text: string; level: 1 | 2 | 3; rule?: string; kind?: string }
 
 export interface KillerPlayer { id: string; name: string; color: string; target: string | null; mission: string | null; alive: boolean; shields: number; points: number }
 

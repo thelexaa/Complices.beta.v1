@@ -31,9 +31,9 @@ export const MODES: { id: MythoMode; label: string; hint: string }[] = [
 ];
 
 export const MYTHO_PACKS = [
-  { id: 'free', name: 'Découverte', note: '30 faits et 24 potins' },
-  { id: 'dossiers', name: 'Potins & Dossiers', note: '10 potins piquants et vos questions perso' },
-  { id: 'fetes', name: 'Famille & fêtes', note: '9 questions de fêtes' },
+  { id: 'free', name: 'Découverte', note: '30 faits et 40 potins' },
+  { id: 'dossiers', name: 'Potins & Dossiers', note: '20 potins piquants et vos questions perso' },
+  { id: 'fetes', name: 'Famille & fêtes', note: '15 questions de fêtes' },
 ];
 
 export function buildPool(S: Store, packs: string[]): Question[] {
@@ -119,7 +119,7 @@ export function VoteList({ title, options, onVote }: { title: string; options: {
 
 export interface RevealItem { text: string; truth: boolean; authors: Player[]; voters: Player[] }
 
-export function RevealCard({ item, kind, source }: { item: RevealItem; kind: 'fait' | 'potin'; source?: { label: string; url: string } }) {
+export function RevealCard({ item, kind, source, note, caveat }: { item: RevealItem; kind: 'fait' | 'potin'; source?: { label: string; url: string }; note?: string; caveat?: string }) {
   return (
     <div class="paper reveal-card reveal-in stack" data-testid="reveal">
       <Lumieres />
@@ -130,7 +130,8 @@ export function RevealCard({ item, kind, source }: { item: RevealItem; kind: 'fa
         <div>
           <span class="stamp truth stamp-in">La vérité</span>
           {kind === 'potin' && item.authors[0] && <p>Signée {item.authors[0].name}.</p>}
-          {source && <p><small>Source : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> (contenu de démo à vérifier)</small></p>}
+          {note && <p class="mytho-note">{note}</p>}
+          {source && <p><small>Source : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{caveat ? ` (${caveat})` : ''}</small></p>}
         </div>
       ) : (
         <div>
@@ -278,7 +279,7 @@ export function Mytho({ S, set }: Props) {
         <div class="stack-lg">
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
-          <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} />
+          <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} note={r.question.note} caveat={r.question.caveat} />
           <button class="btn block sticky-cta" onClick={tapOnce(() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' })))}>
             {last ? 'Voir les points' : 'Réponse suivante'}
           </button>

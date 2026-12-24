@@ -90,6 +90,7 @@ export function Ecart({ S, set }: Props) {
   const last = st.index === st.total - 1;
   const cards = (
     <div class="stack">
+      {d.setup && <p class="ecart-setup">{d.setup}</p>}
       <div class="ecart-card a"><span class="kind">A</span><br />{d.a}</div>
       <p class="ecart-ou">ou</p>
       <div class="ecart-card b"><span class="kind">B</span><br />{d.b}</div>

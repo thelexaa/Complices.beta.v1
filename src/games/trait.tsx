@@ -139,11 +139,11 @@ export function Trait({ S, set }: Props) {
     const sameTable = !!u.t && ids(u.t.players) === ids(s.players);
     const scores = sameTable ? u.scores : {};
     const seen = s.seen.trait ?? [];
-    const fresh = TRAIT_WORDS.filter((w) => !seen.includes(w.word));
+    const fresh = TRAIT_WORDS.filter((w) => !seen.includes(w.id));
     const word = pick(fresh.length ? fresh : TRAIT_WORDS);
     return {
       ...s,
-      seen: { ...s.seen, trait: fresh.length ? [...seen, word.word] : [word.word] },
+      seen: { ...s.seen, trait: fresh.length ? [...seen, word.id] : [word.id] },
       trait: { ...u, t: traitNew(s.players, word, scores), step: 'pass', turn: 0, scores, rounds: sameTable ? u.rounds : 0 },
     };
   });
@@ -311,6 +311,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
   const [replay, setReplay] = useState<number | undefined>(undefined);
   const caught = t.accused === t.fakerId;
   const faker = byId(t.players, t.fakerId)!;
+  const alt = TRAIT_WORDS.find((w) => w.word === t.word)?.alt;
   const [fonts, setFonts] = useState(0);
   useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
   const png = useMemo(() => {
@@ -336,6 +337,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
       <div class="paper stack">
         <p>Le mot était</p>
         <div class="bigword">{t.word}</div>
+        {alt && <p class="muted">Accepté aussi : {alt.join(', ')}</p>}
         <p>{caught ? (t.fakerGuessOk ? `${faker.name} a été démasqué mais a deviné le mot : +2 pour le faussaire.` : `${faker.name} a été démasqué : +1 pour tous les autres.`) : `${faker.name} n’a pas été démasqué : +2 pour le faussaire.`}</p>
       </div>
       <Board strokes={t.strokes} players={t.players} color="#000" active={false} replayKey={replay} />

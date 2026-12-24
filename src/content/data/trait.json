@@ -1,0 +1,1801 @@
+[
+ {
+  "id": "t-girafe",
+  "word": "Girafe",
+  "category": "Animal sauvage",
+  "difficulty": 1,
+  "features": [
+   "long cou",
+   "taches",
+   "deux petites cornes"
+  ]
+ },
+ {
+  "id": "t-kangourou",
+  "word": "Kangourou",
+  "category": "Animal sauvage",
+  "difficulty": 1,
+  "features": [
+   "poche sur le ventre",
+   "longue queue",
+   "grandes pattes arrière"
+  ]
+ },
+ {
+  "id": "t-herisson",
+  "word": "Hérisson",
+  "category": "Animal sauvage",
+  "difficulty": 1,
+  "features": [
+   "dos plein de piques",
+   "museau pointu",
+   "corps en boule"
+  ]
+ },
+ {
+  "id": "t-zebre",
+  "word": "Zèbre",
+  "category": "Animal sauvage",
+  "difficulty": 1,
+  "features": [
+   "rayures",
+   "crinière dressée",
+   "sabots"
+  ]
+ },
+ {
+  "id": "t-crocodile",
+  "word": "Crocodile",
+  "category": "Animal sauvage",
+  "difficulty": 1,
+  "alt": [
+   "alligator"
+  ],
+  "features": [
+   "longue gueule à dents",
+   "dos à bosses",
+   "queue épaisse"
+  ]
+ },
+ {
+  "id": "t-suricate",
+  "word": "Suricate",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "features": [
+   "debout sur les pattes arrière",
+   "museau pointu",
+   "yeux cernés"
+  ]
+ },
+ {
+  "id": "t-morse",
+  "word": "Morse",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "features": [
+   "deux grandes défenses",
+   "moustaches",
+   "corps ramassé"
+  ]
+ },
+ {
+  "id": "t-castor",
+  "word": "Castor",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "features": [
+   "grandes dents",
+   "queue plate",
+   "tronc rongé"
+  ]
+ },
+ {
+  "id": "t-hibou",
+  "word": "Hibou",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "alt": [
+   "chouette"
+  ],
+  "features": [
+   "deux gros yeux ronds",
+   "aigrettes",
+   "perché sur une branche"
+  ]
+ },
+ {
+  "id": "t-ecureuil",
+  "word": "Écureuil",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "features": [
+   "queue en panache",
+   "joues rondes",
+   "noisette"
+  ]
+ },
+ {
+  "id": "t-flamant-rose",
+  "word": "Flamant rose",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "alt": [
+   "flamant"
+  ],
+  "features": [
+   "une patte repliée",
+   "cou en S",
+   "bec courbé"
+  ]
+ },
+ {
+  "id": "t-pieuvre",
+  "word": "Pieuvre",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "alt": [
+   "poulpe"
+  ],
+  "features": [
+   "tête ronde",
+   "huit tentacules qui ondulent",
+   "ventouses"
+  ]
+ },
+ {
+  "id": "t-panda",
+  "word": "Panda",
+  "category": "Animal sauvage",
+  "difficulty": 2,
+  "features": [
+   "taches autour des yeux",
+   "oreilles rondes",
+   "tige de bambou"
+  ]
+ },
+ {
+  "id": "t-narval",
+  "word": "Narval",
+  "category": "Animal sauvage",
+  "difficulty": 3,
+  "features": [
+   "longue corne torsadée",
+   "corps de baleine",
+   "nageoire"
+  ]
+ },
+ {
+  "id": "t-cochon",
+  "word": "Cochon",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 1,
+  "alt": [
+   "porc"
+  ],
+  "features": [
+   "queue en spirale",
+   "groin rond",
+   "oreilles tombantes"
+  ]
+ },
+ {
+  "id": "t-poule",
+  "word": "Poule",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 1,
+  "features": [
+   "crête",
+   "bec",
+   "queue en plumes"
+  ]
+ },
+ {
+  "id": "t-vache",
+  "word": "Vache",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 1,
+  "features": [
+   "taches",
+   "cornes",
+   "pis"
+  ]
+ },
+ {
+  "id": "t-lapin",
+  "word": "Lapin",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 1,
+  "features": [
+   "longues oreilles",
+   "queue en pompon",
+   "moustaches"
+  ]
+ },
+ {
+  "id": "t-canard",
+  "word": "Canard",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 1,
+  "features": [
+   "bec plat",
+   "pattes palmées",
+   "queue relevée"
+  ]
+ },
+ {
+  "id": "t-mouton",
+  "word": "Mouton",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "toison bouclée",
+   "museau foncé",
+   "pattes fines"
+  ]
+ },
+ {
+  "id": "t-ane",
+  "word": "Âne",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "oreilles très longues",
+   "museau clair",
+   "queue en pinceau"
+  ]
+ },
+ {
+  "id": "t-hamster",
+  "word": "Hamster",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "joues gonflées",
+   "roue",
+   "petites oreilles"
+  ]
+ },
+ {
+  "id": "t-perroquet",
+  "word": "Perroquet",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "bec crochu",
+   "longue queue",
+   "perchoir"
+  ]
+ },
+ {
+  "id": "t-chevre",
+  "word": "Chèvre",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "barbiche",
+   "cornes en arrière",
+   "sabots fendus"
+  ]
+ },
+ {
+  "id": "t-oie",
+  "word": "Oie",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "long cou",
+   "bec orange",
+   "ailes blanches"
+  ]
+ },
+ {
+  "id": "t-tortue",
+  "word": "Tortue",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "carapace en dôme",
+   "petite tête",
+   "quatre pattes courtes"
+  ]
+ },
+ {
+  "id": "t-paon",
+  "word": "Paon",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 3,
+  "features": [
+   "roue de plumes",
+   "longue traîne",
+   "petite crête"
+  ]
+ },
+ {
+  "id": "t-lama",
+  "word": "Lama",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 3,
+  "features": [
+   "long cou",
+   "oreilles pointues",
+   "laine épaisse"
+  ]
+ },
+ {
+  "id": "t-furet",
+  "word": "Furet",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 3,
+  "features": [
+   "corps très long",
+   "museau fin",
+   "pattes courtes"
+  ]
+ },
+ {
+  "id": "t-lampe",
+  "word": "Lampe",
+  "category": "Objet de la maison",
+  "difficulty": 1,
+  "features": [
+   "pied",
+   "abat-jour",
+   "fil"
+  ]
+ },
+ {
+  "id": "t-balai",
+  "word": "Balai",
+  "category": "Objet de la maison",
+  "difficulty": 1,
+  "features": [
+   "long manche",
+   "poils",
+   "brosse large"
+  ]
+ },
+ {
+  "id": "t-horloge",
+  "word": "Horloge",
+  "category": "Objet de la maison",
+  "difficulty": 1,
+  "alt": [
+   "pendule"
+  ],
+  "features": [
+   "cadran rond",
+   "deux aiguilles",
+   "balancier"
+  ]
+ },
+ {
+  "id": "t-echelle",
+  "word": "Échelle",
+  "category": "Objet de la maison",
+  "difficulty": 1,
+  "features": [
+   "deux montants",
+   "barreaux",
+   "pieds"
+  ]
+ },
+ {
+  "id": "t-chaise",
+  "word": "Chaise",
+  "category": "Objet de la maison",
+  "difficulty": 1,
+  "features": [
+   "dossier",
+   "assise",
+   "quatre pieds"
+  ]
+ },
+ {
+  "id": "t-aspirateur",
+  "word": "Aspirateur",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "features": [
+   "long tuyau",
+   "brosse plate",
+   "boîtier à roulettes"
+  ]
+ },
+ {
+  "id": "t-radiateur",
+  "word": "Radiateur",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "features": [
+   "lames verticales",
+   "robinet",
+   "fixé au mur"
+  ]
+ },
+ {
+  "id": "t-grille-pain",
+  "word": "Grille-pain",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "alt": [
+   "toaster"
+  ],
+  "features": [
+   "boîte",
+   "deux fentes",
+   "tartine qui dépasse"
+  ]
+ },
+ {
+  "id": "t-cintre",
+  "word": "Cintre",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "features": [
+   "crochet",
+   "triangle",
+   "barre"
+  ]
+ },
+ {
+  "id": "t-ventilateur",
+  "word": "Ventilateur",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "features": [
+   "hélice",
+   "cage ronde",
+   "pied"
+  ]
+ },
+ {
+  "id": "t-machine-a-laver",
+  "word": "Machine à laver",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "alt": [
+   "lave-linge"
+  ],
+  "features": [
+   "hublot rond",
+   "boîte carrée",
+   "bouton"
+  ]
+ },
+ {
+  "id": "t-tapis",
+  "word": "Tapis",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "features": [
+   "rectangle",
+   "franges",
+   "coins relevés"
+  ]
+ },
+ {
+  "id": "t-lustre",
+  "word": "Lustre",
+  "category": "Objet de la maison",
+  "difficulty": 3,
+  "features": [
+   "gouttes pendantes",
+   "branches",
+   "chaîne au plafond"
+  ]
+ },
+ {
+  "id": "t-porte-manteau",
+  "word": "Porte-manteau",
+  "category": "Objet de la maison",
+  "difficulty": 3,
+  "features": [
+   "pied",
+   "crochets",
+   "bras"
+  ]
+ },
+ {
+  "id": "t-sablier",
+  "word": "Sablier",
+  "category": "Objet de la maison",
+  "difficulty": 3,
+  "features": [
+   "deux ampoules",
+   "cou étroit",
+   "sable qui tombe"
+  ]
+ },
+ {
+  "id": "t-citron",
+  "word": "Citron",
+  "category": "Cuisine",
+  "difficulty": 1,
+  "features": [
+   "ovale",
+   "pointe aux deux bouts",
+   "rondelle"
+  ]
+ },
+ {
+  "id": "t-carotte",
+  "word": "Carotte",
+  "category": "Cuisine",
+  "difficulty": 1,
+  "features": [
+   "cône",
+   "fanes",
+   "stries"
+  ]
+ },
+ {
+  "id": "t-oeuf-au-plat",
+  "word": "Œuf au plat",
+  "category": "Cuisine",
+  "difficulty": 1,
+  "features": [
+   "blanc irrégulier",
+   "jaune rond",
+   "ombre sous le blanc"
+  ]
+ },
+ {
+  "id": "t-spaghetti",
+  "word": "Spaghetti",
+  "category": "Cuisine",
+  "difficulty": 1,
+  "alt": [
+   "pâtes"
+  ],
+  "features": [
+   "fils longs",
+   "fourchette",
+   "enroulés"
+  ]
+ },
+ {
+  "id": "t-poele",
+  "word": "Poêle",
+  "category": "Cuisine",
+  "difficulty": 1,
+  "features": [
+   "disque",
+   "long manche",
+   "bord bas"
+  ]
+ },
+ {
+  "id": "t-louche",
+  "word": "Louche",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "long manche",
+   "bol rond",
+   "bec"
+  ]
+ },
+ {
+  "id": "t-passoire",
+  "word": "Passoire",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "bol",
+   "trous",
+   "deux anses"
+  ]
+ },
+ {
+  "id": "t-fouet",
+  "word": "Fouet",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "manche",
+   "boucles de fil",
+   "poignée"
+  ]
+ },
+ {
+  "id": "t-brochette",
+  "word": "Brochette",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "tige",
+   "morceaux alignés",
+   "pointe"
+  ]
+ },
+ {
+  "id": "t-croissant",
+  "word": "Croissant",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "forme de lune",
+   "pointes",
+   "stries"
+  ]
+ },
+ {
+  "id": "t-pasteque",
+  "word": "Pastèque",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "rayures",
+   "tranche en triangle",
+   "pépins"
+  ]
+ },
+ {
+  "id": "t-artichaut",
+  "word": "Artichaut",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "écailles en tuiles",
+   "tige",
+   "forme de bulbe"
+  ]
+ },
+ {
+  "id": "t-rape",
+  "word": "Râpe",
+  "category": "Cuisine",
+  "difficulty": 2,
+  "features": [
+   "plaque percée",
+   "poignée",
+   "fromage"
+  ]
+ },
+ {
+  "id": "t-bretzel",
+  "word": "Bretzel",
+  "category": "Cuisine",
+  "difficulty": 3,
+  "features": [
+   "nœud",
+   "boucles croisées",
+   "gros grains"
+  ]
+ },
+ {
+  "id": "t-tajine",
+  "word": "Tajine",
+  "category": "Cuisine",
+  "difficulty": 3,
+  "features": [
+   "chapeau pointu",
+   "plat large",
+   "vapeur"
+  ]
+ },
+ {
+  "id": "t-mille-feuille",
+  "word": "Mille-feuille",
+  "category": "Cuisine",
+  "difficulty": 3,
+  "alt": [
+   "millefeuille"
+  ],
+  "features": [
+   "rectangle",
+   "couches empilées",
+   "glaçage en zigzag"
+  ]
+ },
+ {
+  "id": "t-basket",
+  "word": "Basket",
+  "category": "Sport et jeux",
+  "difficulty": 1,
+  "alt": [
+   "basketball"
+  ],
+  "features": [
+   "panier",
+   "ballon rond",
+   "filet"
+  ]
+ },
+ {
+  "id": "t-tennis",
+  "word": "Tennis",
+  "category": "Sport et jeux",
+  "difficulty": 1,
+  "features": [
+   "raquette",
+   "balle",
+   "filet au milieu"
+  ]
+ },
+ {
+  "id": "t-corde-a-sauter",
+  "word": "Corde à sauter",
+  "category": "Sport et jeux",
+  "difficulty": 1,
+  "features": [
+   "boucle",
+   "deux poignées",
+   "pieds levés"
+  ]
+ },
+ {
+  "id": "t-echecs",
+  "word": "Échecs",
+  "category": "Sport et jeux",
+  "difficulty": 1,
+  "features": [
+   "damier",
+   "pièce à tête",
+   "tour crénelée"
+  ]
+ },
+ {
+  "id": "t-trampoline",
+  "word": "Trampoline",
+  "category": "Sport et jeux",
+  "difficulty": 1,
+  "features": [
+   "cercle",
+   "toile tendue",
+   "personne en l’air"
+  ]
+ },
+ {
+  "id": "t-petanque",
+  "word": "Pétanque",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "boules",
+   "cochonnet",
+   "cercle au sol"
+  ]
+ },
+ {
+  "id": "t-escalade",
+  "word": "Escalade",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "paroi",
+   "prises",
+   "corde"
+  ]
+ },
+ {
+  "id": "t-ski",
+  "word": "Ski",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "deux planches",
+   "bâtons",
+   "pente"
+  ]
+ },
+ {
+  "id": "t-bowling",
+  "word": "Bowling",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "quilles en triangle",
+   "boule",
+   "piste"
+  ]
+ },
+ {
+  "id": "t-plongeon",
+  "word": "Plongeon",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "planche",
+   "saut",
+   "éclaboussure"
+  ]
+ },
+ {
+  "id": "t-skateboard",
+  "word": "Skateboard",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "planche",
+   "quatre roues",
+   "rampe"
+  ]
+ },
+ {
+  "id": "t-jonglage",
+  "word": "Jonglage",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "balles en arc",
+   "bras",
+   "mains"
+  ]
+ },
+ {
+  "id": "t-marelle",
+  "word": "Marelle",
+  "category": "Sport et jeux",
+  "difficulty": 2,
+  "features": [
+   "cases au sol",
+   "caillou",
+   "un pied levé"
+  ]
+ },
+ {
+  "id": "t-curling",
+  "word": "Curling",
+  "category": "Sport et jeux",
+  "difficulty": 3,
+  "features": [
+   "pierre ronde",
+   "balai",
+   "glace"
+  ]
+ },
+ {
+  "id": "t-mikado",
+  "word": "Mikado",
+  "category": "Sport et jeux",
+  "difficulty": 3,
+  "features": [
+   "baguettes en tas",
+   "une baguette tirée",
+   "main"
+  ]
+ },
+ {
+  "id": "t-pompier",
+  "word": "Pompier",
+  "category": "Métier",
+  "difficulty": 1,
+  "features": [
+   "casque",
+   "tuyau",
+   "échelle"
+  ]
+ },
+ {
+  "id": "t-boulanger",
+  "word": "Boulanger",
+  "category": "Métier",
+  "difficulty": 1,
+  "features": [
+   "toque",
+   "baguette",
+   "four"
+  ]
+ },
+ {
+  "id": "t-jardinier",
+  "word": "Jardinier",
+  "category": "Métier",
+  "difficulty": 1,
+  "features": [
+   "arrosoir",
+   "râteau",
+   "chapeau"
+  ]
+ },
+ {
+  "id": "t-peintre",
+  "word": "Peintre",
+  "category": "Métier",
+  "difficulty": 1,
+  "features": [
+   "pinceau",
+   "palette",
+   "chevalet"
+  ]
+ },
+ {
+  "id": "t-pilote",
+  "word": "Pilote",
+  "category": "Métier",
+  "difficulty": 1,
+  "features": [
+   "casquette",
+   "ailes",
+   "cockpit"
+  ]
+ },
+ {
+  "id": "t-facteur",
+  "word": "Facteur",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "sacoche",
+   "enveloppe",
+   "casquette"
+  ]
+ },
+ {
+  "id": "t-plombier",
+  "word": "Plombier",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "clé",
+   "tuyau",
+   "ventouse"
+  ]
+ },
+ {
+  "id": "t-ramoneur",
+  "word": "Ramoneur",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "cheminée",
+   "chapeau haut",
+   "brosse ronde"
+  ]
+ },
+ {
+  "id": "t-apiculteur",
+  "word": "Apiculteur",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "voile sur le visage",
+   "ruche",
+   "abeilles"
+  ]
+ },
+ {
+  "id": "t-bucheron",
+  "word": "Bûcheron",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "tronc",
+   "scie",
+   "chemise à carreaux"
+  ]
+ },
+ {
+  "id": "t-magicien",
+  "word": "Magicien",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "chapeau haut",
+   "baguette",
+   "lapin"
+  ]
+ },
+ {
+  "id": "t-astronaute",
+  "word": "Astronaute",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "casque en bulle",
+   "sac à dos",
+   "fusée"
+  ]
+ },
+ {
+  "id": "t-chef-d-orchestre",
+  "word": "Chef d’orchestre",
+  "category": "Métier",
+  "difficulty": 2,
+  "features": [
+   "baguette",
+   "bras levés",
+   "pupitre"
+  ]
+ },
+ {
+  "id": "t-sculpteur",
+  "word": "Sculpteur",
+  "category": "Métier",
+  "difficulty": 3,
+  "features": [
+   "bloc",
+   "ciseau",
+   "copeaux"
+  ]
+ },
+ {
+  "id": "t-scaphandrier",
+  "word": "Scaphandrier",
+  "category": "Métier",
+  "difficulty": 3,
+  "features": [
+   "casque rond",
+   "tuyau",
+   "bulles"
+  ]
+ },
+ {
+  "id": "t-jongleur",
+  "word": "Jongleur",
+  "category": "Métier",
+  "difficulty": 3,
+  "features": [
+   "trois balles",
+   "bras levés",
+   "chapeau"
+  ]
+ },
+ {
+  "id": "t-chateau",
+  "word": "Château",
+  "category": "Lieu ou monument",
+  "difficulty": 1,
+  "features": [
+   "tourelles",
+   "pont-levis",
+   "murs crénelés"
+  ]
+ },
+ {
+  "id": "t-phare",
+  "word": "Phare",
+  "category": "Lieu ou monument",
+  "difficulty": 1,
+  "features": [
+   "tour",
+   "faisceau",
+   "mer"
+  ]
+ },
+ {
+  "id": "t-moulin",
+  "word": "Moulin",
+  "category": "Lieu ou monument",
+  "difficulty": 1,
+  "features": [
+   "ailes",
+   "tour",
+   "toit"
+  ]
+ },
+ {
+  "id": "t-pont",
+  "word": "Pont",
+  "category": "Lieu ou monument",
+  "difficulty": 1,
+  "features": [
+   "arches",
+   "rivière",
+   "rambarde"
+  ]
+ },
+ {
+  "id": "t-pyramide",
+  "word": "Pyramide",
+  "category": "Lieu ou monument",
+  "difficulty": 1,
+  "features": [
+   "triangle",
+   "sable",
+   "soleil"
+  ]
+ },
+ {
+  "id": "t-gratte-ciel",
+  "word": "Gratte-ciel",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "rectangle haut",
+   "fenêtres en grille",
+   "antenne"
+  ]
+ },
+ {
+  "id": "t-tour-de-pise",
+  "word": "Tour de Pise",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "tour penchée",
+   "étages",
+   "arcades"
+  ]
+ },
+ {
+  "id": "t-grotte",
+  "word": "Grotte",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "entrée en arche",
+   "stalactites",
+   "ombre"
+  ]
+ },
+ {
+  "id": "t-cirque",
+  "word": "Cirque",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "chapiteau",
+   "mât",
+   "fanions"
+  ]
+ },
+ {
+  "id": "t-cabane",
+  "word": "Cabane",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "toit",
+   "planches",
+   "échelle"
+  ]
+ },
+ {
+  "id": "t-stade",
+  "word": "Stade",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "ovale",
+   "gradins",
+   "pelouse"
+  ]
+ },
+ {
+  "id": "t-tracteur",
+  "word": "Tracteur",
+  "category": "Transport et engin",
+  "difficulty": 1,
+  "features": [
+   "grosses roues arrière",
+   "cabine",
+   "pot d’échappement"
+  ]
+ },
+ {
+  "id": "t-helicoptere",
+  "word": "Hélicoptère",
+  "category": "Transport et engin",
+  "difficulty": 1,
+  "features": [
+   "hélice",
+   "queue",
+   "patins"
+  ]
+ },
+ {
+  "id": "t-trottinette",
+  "word": "Trottinette",
+  "category": "Transport et engin",
+  "difficulty": 1,
+  "features": [
+   "guidon",
+   "planche",
+   "deux roues"
+  ]
+ },
+ {
+  "id": "t-bateau",
+  "word": "Bateau",
+  "category": "Transport et engin",
+  "difficulty": 1,
+  "features": [
+   "coque",
+   "mât",
+   "vagues"
+  ]
+ },
+ {
+  "id": "t-camion",
+  "word": "Camion",
+  "category": "Transport et engin",
+  "difficulty": 1,
+  "features": [
+   "benne",
+   "cabine",
+   "roues"
+  ]
+ },
+ {
+  "id": "t-tramway",
+  "word": "Tramway",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "rails",
+   "fil au-dessus",
+   "wagon"
+  ]
+ },
+ {
+  "id": "t-telepherique",
+  "word": "Téléphérique",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "câble",
+   "cabine",
+   "montagne"
+  ]
+ },
+ {
+  "id": "t-pelleteuse",
+  "word": "Pelleteuse",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "bras articulé",
+   "godet",
+   "chenilles"
+  ]
+ },
+ {
+  "id": "t-traineau",
+  "word": "Traîneau",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "patins courbes",
+   "siège",
+   "cordes"
+  ]
+ },
+ {
+  "id": "t-canoe",
+  "word": "Canoë",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "forme étroite",
+   "pagaie",
+   "eau"
+  ]
+ },
+ {
+  "id": "t-fusee",
+  "word": "Fusée",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "pointe",
+   "ailerons",
+   "flamme"
+  ]
+ },
+ {
+  "id": "t-montgolfiere",
+  "word": "Montgolfière",
+  "category": "Transport et engin",
+  "difficulty": 3,
+  "features": [
+   "ballon rond",
+   "nacelle",
+   "cordes"
+  ]
+ },
+ {
+  "id": "t-betonniere",
+  "word": "Bétonnière",
+  "category": "Transport et engin",
+  "difficulty": 3,
+  "features": [
+   "tambour penché",
+   "roue",
+   "goulotte"
+  ]
+ },
+ {
+  "id": "t-arc-en-ciel",
+  "word": "Arc-en-ciel",
+  "category": "Nature et météo",
+  "difficulty": 1,
+  "features": [
+   "bandes courbes",
+   "deux nuages",
+   "pluie"
+  ]
+ },
+ {
+  "id": "t-neige",
+  "word": "Neige",
+  "category": "Nature et météo",
+  "difficulty": 1,
+  "features": [
+   "flocons",
+   "sol blanc",
+   "sapin"
+  ]
+ },
+ {
+  "id": "t-volcan",
+  "word": "Volcan",
+  "category": "Nature et météo",
+  "difficulty": 1,
+  "features": [
+   "cône",
+   "fumée",
+   "lave"
+  ]
+ },
+ {
+  "id": "t-cascade",
+  "word": "Cascade",
+  "category": "Nature et météo",
+  "difficulty": 1,
+  "features": [
+   "falaise",
+   "chute",
+   "écume"
+  ]
+ },
+ {
+  "id": "t-nuage",
+  "word": "Nuage",
+  "category": "Nature et météo",
+  "difficulty": 1,
+  "features": [
+   "contour bosselé",
+   "fond plat",
+   "pluie"
+  ]
+ },
+ {
+  "id": "t-tempete",
+  "word": "Tempête",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "vagues",
+   "éclair",
+   "vent"
+  ]
+ },
+ {
+  "id": "t-iceberg",
+  "word": "Iceberg",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "pointe émergée",
+   "partie immergée",
+   "mer"
+  ]
+ },
+ {
+  "id": "t-cactus",
+  "word": "Cactus",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "bras levés",
+   "piquants",
+   "pot"
+  ]
+ },
+ {
+  "id": "t-dune",
+  "word": "Dune",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "vague de sable",
+   "crête",
+   "palmier"
+  ]
+ },
+ {
+  "id": "t-tournesol",
+  "word": "Tournesol",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "cœur rond",
+   "pétales",
+   "tige"
+  ]
+ },
+ {
+  "id": "t-tornade",
+  "word": "Tornade",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "cône",
+   "spirale",
+   "débris"
+  ]
+ },
+ {
+  "id": "t-riviere",
+  "word": "Rivière",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "méandres",
+   "berges",
+   "pont"
+  ]
+ },
+ {
+  "id": "t-aurore-boreale",
+  "word": "Aurore boréale",
+  "category": "Nature et météo",
+  "difficulty": 3,
+  "features": [
+   "rideaux de lumière",
+   "montagne",
+   "étoiles"
+  ]
+ },
+ {
+  "id": "t-stalactite",
+  "word": "Stalactite",
+  "category": "Nature et météo",
+  "difficulty": 3,
+  "features": [
+   "pointes pendantes",
+   "plafond",
+   "gouttes"
+  ]
+ },
+ {
+  "id": "t-parasol",
+  "word": "Parasol",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 1,
+  "features": [
+   "toit rond",
+   "mât",
+   "sable"
+  ]
+ },
+ {
+  "id": "t-tente",
+  "word": "Tente",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 1,
+  "features": [
+   "triangle",
+   "piquets",
+   "entrée"
+  ]
+ },
+ {
+  "id": "t-cerf-volant",
+  "word": "Cerf-volant",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 1,
+  "features": [
+   "losange",
+   "queue",
+   "ficelle"
+  ]
+ },
+ {
+  "id": "t-chateau-de-sable",
+  "word": "Château de sable",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 1,
+  "features": [
+   "tourelles",
+   "créneaux",
+   "seau"
+  ]
+ },
+ {
+  "id": "t-boule-a-neige",
+  "word": "Boule à neige",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 1,
+  "features": [
+   "demi-sphère",
+   "socle",
+   "flocons"
+  ]
+ },
+ {
+  "id": "t-feu-d-artifice",
+  "word": "Feu d’artifice",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "gerbes",
+   "étoiles",
+   "traînées"
+  ]
+ },
+ {
+  "id": "t-bouee",
+  "word": "Bouée",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "anneau épais",
+   "trou",
+   "flotteur"
+  ]
+ },
+ {
+  "id": "t-toboggan",
+  "word": "Toboggan",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "échelle",
+   "pente",
+   "sol"
+  ]
+ },
+ {
+  "id": "t-carrousel",
+  "word": "Carrousel",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "toit en cône",
+   "barres",
+   "chevaux"
+  ]
+ },
+ {
+  "id": "t-marionnette",
+  "word": "Marionnette",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "fils",
+   "croix de bois",
+   "corps articulé"
+  ]
+ },
+ {
+  "id": "t-lampion",
+  "word": "Lampion",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "boule de papier",
+   "bâton",
+   "plis"
+  ]
+ },
+ {
+  "id": "t-feu-de-camp",
+  "word": "Feu de camp",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "flammes",
+   "bûches",
+   "cercle de pierres"
+  ]
+ },
+ {
+  "id": "t-canne-a-peche",
+  "word": "Canne à pêche",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 2,
+  "features": [
+   "canne",
+   "fil",
+   "flotteur"
+  ]
+ },
+ {
+  "id": "t-montagnes-russes",
+  "word": "Montagnes russes",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 3,
+  "features": [
+   "rail en vagues",
+   "wagon",
+   "boucle"
+  ]
+ },
+ {
+  "id": "t-diabolo",
+  "word": "Diabolo",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 3,
+  "features": [
+   "deux cônes",
+   "ficelle",
+   "deux bâtons"
+  ]
+ },
+ {
+  "id": "t-hippocampe",
+  "word": "Hippocampe",
+  "category": "Animal sauvage",
+  "difficulty": 3,
+  "features": [
+   "tête de cheval",
+   "ventre rond",
+   "queue enroulée"
+  ]
+ },
+ {
+  "id": "t-dromadaire",
+  "word": "Dromadaire",
+  "category": "Animal sauvage",
+  "alt": [
+   "chameau"
+  ],
+  "difficulty": 3,
+  "features": [
+   "une seule bosse",
+   "long cou",
+   "grandes pattes"
+  ]
+ },
+ {
+  "id": "t-cheval",
+  "word": "Cheval",
+  "category": "Animal de compagnie ou de ferme",
+  "difficulty": 2,
+  "features": [
+   "crinière",
+   "longue queue",
+   "sabots"
+  ]
+ },
+ {
+  "id": "t-fer-a-repasser",
+  "word": "Fer à repasser",
+  "category": "Objet de la maison",
+  "difficulty": 2,
+  "features": [
+   "semelle pointue",
+   "poignée",
+   "fil"
+  ]
+ },
+ {
+  "id": "t-baby-foot",
+  "word": "Baby-foot",
+  "category": "Sport et jeux",
+  "alt": [
+   "babyfoot"
+  ],
+  "difficulty": 3,
+  "features": [
+   "table",
+   "barres traversantes",
+   "joueurs alignés"
+  ]
+ },
+ {
+  "id": "t-puits",
+  "word": "Puits",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "margelle ronde",
+   "petit toit",
+   "seau et corde"
+  ]
+ },
+ {
+  "id": "t-piscine",
+  "word": "Piscine",
+  "category": "Lieu ou monument",
+  "difficulty": 2,
+  "features": [
+   "bassin rectangle",
+   "plongeoir",
+   "échelle"
+  ]
+ },
+ {
+  "id": "t-igloo",
+  "word": "Igloo",
+  "category": "Lieu ou monument",
+  "difficulty": 3,
+  "features": [
+   "dôme",
+   "blocs",
+   "entrée en tunnel"
+  ]
+ },
+ {
+  "id": "t-tour-de-controle",
+  "word": "Tour de contrôle",
+  "category": "Lieu ou monument",
+  "difficulty": 3,
+  "features": [
+   "tour étroite",
+   "grande vitre en haut",
+   "antenne"
+  ]
+ },
+ {
+  "id": "t-barrage",
+  "word": "Barrage",
+  "category": "Lieu ou monument",
+  "difficulty": 3,
+  "features": [
+   "mur épais",
+   "chute d’eau",
+   "vannes"
+  ]
+ },
+ {
+  "id": "t-sous-marin",
+  "word": "Sous-marin",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "coque en cigare",
+   "périscope",
+   "hublots"
+  ]
+ },
+ {
+  "id": "t-brouette",
+  "word": "Brouette",
+  "category": "Transport et engin",
+  "difficulty": 2,
+  "features": [
+   "une roue",
+   "bac",
+   "deux brancards"
+  ]
+ },
+ {
+  "id": "t-grue-de-chantier",
+  "word": "Grue de chantier",
+  "category": "Transport et engin",
+  "difficulty": 3,
+  "features": [
+   "mât",
+   "flèche",
+   "crochet"
+  ]
+ },
+ {
+  "id": "t-lune",
+  "word": "Lune",
+  "category": "Nature et météo",
+  "difficulty": 2,
+  "features": [
+   "croissant",
+   "cratères",
+   "étoiles"
+  ]
+ },
+ {
+  "id": "t-geyser",
+  "word": "Geyser",
+  "category": "Nature et météo",
+  "difficulty": 3,
+  "features": [
+   "jet vertical",
+   "bassin",
+   "vapeur"
+  ]
+ },
+ {
+  "id": "t-pedalo",
+  "word": "Pédalo",
+  "category": "Fêtes, vacances et loisirs",
+  "difficulty": 3,
+  "features": [
+   "deux flotteurs",
+   "siège",
+   "pédales"
+  ]
+ }
+]

@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "e-temp-01",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Arriver quand la fête commence",
+  "b": "Arriver quand la fête bat son plein",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-03",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Boucler ta valise la veille au soir",
+  "b": "Faire ta valise dix minutes avant le train",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-04",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Répondre aux messages dans la minute",
+  "b": "Répondre aux messages le lendemain",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-temp-05",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Dire la mauvaise nouvelle sans détour",
+  "b": "Dire la mauvaise nouvelle après un préambule",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-temp-06",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Suivre la recette à la lettre",
+  "b": "Cuisiner à l’œil et goûter en route",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-07",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Lire la notice avant de commencer",
+  "b": "Commencer et lire la notice si ça coince",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-09",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Choisir avant d’ouvrir la carte",
+  "b": "Changer d’avis au moment de commander",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-10",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Parler en premier dans un groupe",
+  "b": "Attendre que les autres aient fini",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-11",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Organiser toi-même la soirée",
+  "b": "Débarquer à la soirée des autres",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-15",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Refuser franchement dès la première demande",
+  "b": "Dire « on verra » et espérer qu’on oublie",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-16",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Monter une surprise pour un anniversaire",
+  "b": "Demander à la personne ce qu’elle veut",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-temp-17",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Remplir ton planning de la semaine",
+  "b": "Voir au jour le jour ce qui se présente",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-19",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Demander ton chemin à un passant",
+  "b": "Tourner dix minutes sans demander",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-21",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Changer de file dès que l’autre avance",
+  "b": "Rester dans ta file, quoi qu’il arrive",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-23",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Quitter la table dès la fin du repas",
+  "b": "Rester des heures à table après le café",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-24",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Finir un livre même s’il t’ennuie",
+  "b": "Abandonner un livre après vingt pages",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temp-25",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Raconter ta journée en détail",
+  "b": "Résumer ta journée en une phrase",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-26",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Donner ton avis sans qu’on te le demande",
+  "b": "Garder ton avis jusqu’à ce qu’on te le demande",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temp-27",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Commenter le film pendant la séance",
+  "b": "Regarder le film sans dire un mot",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-temp-28",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Parler longtemps au téléphone",
+  "b": "Régler ça en deux messages",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-maison-01",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Dormir fenêtre ouverte, même en hiver",
+  "b": "Dormir fenêtre fermée, même en été",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-maison-14",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Voir des amis arriver sans prévenir",
+  "b": "Demander qu’on te prévienne avant",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-maison-04",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Habiter au dernier étage, sans ascenseur",
+  "b": "Habiter au rez-de-chaussée, sur la rue",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-maison-05",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Garder ce qui pourrait resservir",
+  "b": "Jeter ce qui n’a pas servi depuis un an",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-maison-06",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Prendre ta douche le matin",
+  "b": "Prendre ta douche le soir",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-maison-07",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Une cuisine ouverte sur le salon",
+  "b": "Une cuisine fermée par une porte",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-maison-09",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Dîner à table, téléphones rangés",
+  "b": "Dîner sur le canapé devant un film",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-maison-11",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Peindre les murs de couleurs vives",
+  "b": "Garder des murs blancs et neutres",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-maison-12",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Faire les courses une fois par semaine",
+  "b": "Faire des mini-courses au fil des jours",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-maison-13",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Un repas mijoté pendant des heures",
+  "b": "Un repas prêt en dix minutes",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-voyage-01",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Réserver les hôtels avant de partir",
+  "b": "Chercher une chambre en arrivant",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-voyage-02",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Dormir sous la tente une semaine",
+  "b": "Dormir à l’hôtel une semaine",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-voyage-03",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Voyager de nuit, en train couchette",
+  "b": "Partir à cinq heures, en avion du matin",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-voyage-04",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Visiter trois villes en une semaine",
+  "b": "Rester une semaine dans un seul village",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-voyage-05",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Goûter le plat local sans demander",
+  "b": "Demander la composition avant de goûter",
+  "setup": "Au restaurant, dans un pays inconnu",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-voyage-06",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Te fier à l’appli de navigation",
+  "b": "Te fier à ton sens de l’orientation",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-voyage-07",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Voyager avec un seul sac cabine",
+  "b": "Voyager avec une valise en soute",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-voyage-08",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Revenir dans un endroit connu",
+  "b": "Partir vers un endroit inconnu",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-voyage-09",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Marcher deux heures pour une vue",
+  "b": "Rester en bas, à la terrasse du village",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-voyage-10",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Photographier tes repas en voyage",
+  "b": "Ne rien photographier en voyage",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-trav-02",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Rendre ton travail à la dernière minute",
+  "b": "Rendre ton travail trois jours avant",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-trav-03",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Travailler dans un silence complet",
+  "b": "Travailler avec de la musique",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-trav-04",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Travailler chez toi en pyjama",
+  "b": "Travailler au bureau avec les autres",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-trav-06",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Recevoir les consignes par écrit",
+  "b": "Recevoir les consignes à voix haute",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-trav-07",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Présenter le projet devant l’équipe",
+  "b": "Rédiger le compte rendu pour l’équipe",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-trav-08",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Déjeuner devant ton écran",
+  "b": "Déjeuner dehors avec l’équipe",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-trav-10",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Un seul gros projet, mené en solo",
+  "b": "Dix petits projets menés en équipe",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-trav-11",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Chercher par toi-même avant de demander",
+  "b": "Demander de l’aide dès que tu bloques",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-num-02",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Garder les notifications activées",
+  "b": "Couper les notifications, sauf les appels",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-num-03",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Écrire un message de dix lignes",
+  "b": "Envoyer un vocal de deux minutes",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-num-04",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Réserver en ligne même si c’est long",
+  "b": "Appeler pour réserver, même si ça sonne",
+  "setup": "Une table à réserver ce soir",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-num-06",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Recharger ton téléphone à moitié vide",
+  "b": "Attendre l’alerte rouge avant de charger",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-num-07",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Poster tes photos le jour même",
+  "b": "Garder tes photos pour toi",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-num-09",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Un seul mot de passe pour tes comptes",
+  "b": "Un mot de passe par site, noté sur papier",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-num-10",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Manger avec ton téléphone à côté",
+  "b": "Manger avec ton téléphone dans l’entrée",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-num-11",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Regarder une série d’une traite",
+  "b": "Étaler une série sur des semaines",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-fantaisie-05",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Une télécommande pour baisser le son des gens",
+  "b": "Une télécommande pour changer la météo",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-fantaisie-06",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Envoyer un double à tes réunions",
+  "b": "Envoyer un double faire tes courses",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-fantaisie-07",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Un salon qui se range seul",
+  "b": "Une vaisselle qui se lave seule",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-fantaisie-08",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Des écouteurs qui restent démêlés",
+  "b": "Des chaussettes qui restent par paires",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-fantaisie-09",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Reconnaître le fruit mûr du premier coup",
+  "b": "Deviner la file de caisse la plus rapide",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-fantaisie-10",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Un perroquet qui répète tes phrases en public",
+  "b": "Un chat qui commente tes choix à voix haute",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-fantaisie-11",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Une musique de film qui t’accompagne partout",
+  "b": "Un commentateur sportif qui raconte ta journée",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-fantaisie-12",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Siffler pour retrouver tes clés",
+  "b": "Siffler pour faire venir un taxi",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-temps-01",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Être du matin, debout à six heures",
+  "b": "Être du soir, au lit à deux heures",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temps-10",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Revivre une soirée réussie",
+  "b": "Tenter une soirée inédite",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temps-06",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Revoir un film déjà adoré",
+  "b": "Découvrir un film inconnu",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-temps-07",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Rester jusqu’à la dernière chanson",
+  "b": "Rentrer à minuit pour dormir",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-temps-08",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Tenir un carnet de souvenirs",
+  "b": "Faire confiance à ta mémoire",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-temps-09",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Lire la fin d’un livre en premier",
+  "b": "Découvrir la fin à la dernière page",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-gene-01",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Dire « toi aussi » à « bon appétit »",
+  "b": "Dire « merci » quand on te dit « pardon »",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-gene-02",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Te surprendre à parler en pleine rue",
+  "b": "Te surprendre à chanter en pleine rue",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-gene-03",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Appeler quelqu’un par un autre prénom",
+  "b": "Oublier un prénom au moment de présenter",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-gene-04",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Venir en costume à une soirée normale",
+  "b": "Venir en jean à une soirée costumée",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-gene-05",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Trébucher devant une terrasse pleine",
+  "b": "Heurter une porte vitrée devant la file",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-gene-06",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Laisser sonner ton téléphone en plein silence",
+  "b": "Faire sonner ton alarme en pleine réunion",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-gene-07",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Applaudir trop tôt à la fin d’un morceau",
+  "b": "Rire trop tard à la blague d’un autre",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-gene-08",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Tendre la main à qui te fait la bise",
+  "b": "Faire la bise à qui te tend la main",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-gene-09",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Lui dire bonjour encore une fois",
+  "b": "Faire semblant de chercher un produit",
+  "setup": "Tu recroises le même inconnu au supermarché",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-gene-10",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Répondre « oui » sans avoir entendu",
+  "b": "Faire répéter une troisième fois",
+  "setup": "Il y a du bruit, tu n’entends pas la question",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-gene-11",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Envoyer ton message dans le mauvais groupe",
+  "b": "Répondre à tous au lieu de répondre à un",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-gene-13",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Ne rien répondre quand on t’interroge",
+  "b": "Répondre n’importe quoi avec aplomb",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-amitie-02",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Annuler la soirée à la dernière minute",
+  "b": "Y aller quand même, à contrecœur",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-amitie-03",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Rappeler à un ami qu’il te doit un service",
+  "b": "Attendre qu’il y repense de lui-même",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-amitie-05",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Partir en week-end avec huit amis",
+  "b": "Partir en week-end avec un seul ami",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-amitie-06",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Un groupe de messagerie qui déborde",
+  "b": "Un groupe de messagerie endormi",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-amitie-09",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Soutenir un ami qui exagère",
+  "b": "Calmer un ami qui exagère",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-amitie-10",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Aider un ami à déménager un samedi",
+  "b": "T’excuser et lui offrir un repas",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-amitie-11",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Choisir le restaurant pour dix personnes",
+  "b": "Suivre le groupe sans donner ton avis",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-amitie-12",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Relancer le groupe à chaque fois",
+  "b": "Attendre qu’on vienne te relancer",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-amitie-13",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Piquer des frites dans l’assiette d’un ami",
+  "b": "Te faire piquer des frites par un ami",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-amitie-14",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Écrire un long message d’anniversaire",
+  "b": "Envoyer un court « bon anniv »",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-aveux-02",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Avouer que tu n’as pas lu le livre",
+  "b": "Improviser comme si tu l’avais lu",
+  "setup": "Le club de lecture se réunit demain soir",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-aveux-03",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Dire que tu as pris le mauvais chemin",
+  "b": "Prétendre que le détour était voulu",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-aveux-04",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Avouer que tu as cassé un objet chez un ami",
+  "b": "Racheter le même objet sans rien dire",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-aveux-08",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Reconnaître ton erreur devant le groupe",
+  "b": "Admettre ton erreur en privé, plus tard",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-aveux-09",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Dire à l’hôte que son plat est raté",
+  "b": "Finir ton assiette en disant que c’est bon",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-aveux-10",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Offrir un cadeau qu’on t’avait offert",
+  "b": "Offrir un cadeau acheté sur le chemin",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-aveux-11",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Redemander les règles pour la troisième fois",
+  "b": "Jouer en espérant comprendre en route",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-aveux-12",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Dire que tu connais déjà la blague",
+  "b": "Rire comme si c’était la première fois",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-fetes-01",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Lancer la chanson d’anniversaire",
+  "b": "Faire un discours improvisé",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-fetes-02",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Ouvrir tes cadeaux devant les invités",
+  "b": "Ouvrir tes cadeaux le lendemain",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "e-fetes-03",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Recevoir deux fois le même cadeau",
+  "b": "Offrir le même cadeau deux ans de suite",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "e-fetes-04",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Avoir ta place au bout de la table",
+  "b": "Avoir ta place entre deux inconnus",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "e-fetes-05",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Ouvrir la danse sur la piste",
+  "b": "Garder ta chaise jusqu’à la fin",
+  "votes": [
+   2,
+   4
+  ]
+ }
+]

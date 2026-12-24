@@ -2,7 +2,7 @@ import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { compatibility, compatLabel, duelScore, synchroNew, synchroNextPair, synchroRound, synchroStart, SYNCHRO_MAX, type SynchroState } from '../core/others';
 import { pick } from '../core/util';
-import { SYNCHRO_RULES, SYNCHRO_STARTS } from '../content/others';
+import { SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import type { Props } from '../store';
 import { beep, byId, Chip, QuitTop, Top } from '../ui/kit';
 
@@ -13,17 +13,29 @@ export interface SynchroUI {
   rule: string;
 }
 
+/** Rule by id; an unknown value (old save holding a label) falls back to the first rule. */
+const ruleOf = (id: string) => SYNCHRO_RULES.find((r) => r.id === id) ?? SYNCHRO_RULES[0];
+
+/** Draws a start word, preferring ids not seen yet, and records it in `seen.synchro`. */
+function drawStart(seen: string[]) {
+  const fresh = SYNCHRO_WORDS.filter((w) => !seen.includes(w.id));
+  const w = pick(fresh.length ? fresh : SYNCHRO_WORDS);
+  return { word: w.word, seen: (fresh.length ? [...seen, w.id] : [w.id]).slice(-400) };
+}
+
 export function Synchro({ S, set }: Props) {
-  const ui: SynchroUI = S.synchro ?? { step: 'setup', s: synchroNew(S.players), start: '', rule: SYNCHRO_RULES[0] };
+  const ui: SynchroUI = S.synchro ?? { step: 'setup', s: synchroNew(S.players), start: '', rule: SYNCHRO_RULES[0].id };
   const up = (f: (u: SynchroUI) => SynchroUI) => set((s) => ({ ...s, synchro: f(s.synchro ?? ui) }));
   const home = () => set((s) => ({ ...s, screen: 'home' }));
   const c = ui.s.current;
   const pl = ui.s.players;
   const A = byId(pl, c?.a);
   const B = byId(pl, c?.b);
-  const newDuel = () => up((u) => {
+  const newDuel = () => set((st) => {
+    const u = st.synchro ?? ui;
+    const d = drawStart(st.seen.synchro ?? []);
     const s = synchroStart(u.s, synchroNextPair(u.s));
-    return { ...u, s, step: 'duel', start: pick(SYNCHRO_STARTS) };
+    return { ...st, seen: { ...st.seen, synchro: d.seen }, synchro: { ...u, s, step: 'duel', start: d.word } };
   });
 
   if (ui.step === 'setup' || !c || !A || !B) {
@@ -43,14 +55,15 @@ export function Synchro({ S, set }: Props) {
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
           <strong>Contrainte</strong>
           <div class="options">
-            {SYNCHRO_RULES.map((r) => <button key={r} class="option" aria-pressed={ui.rule === r} onClick={() => up((u) => ({ ...u, rule: r }))}>{r}</button>)}
+            {SYNCHRO_RULES.map((r) => <button key={r.id} class="option" aria-pressed={ruleOf(ui.rule).id === r.id} onClick={() => up((u) => ({ ...u, rule: r.id }))}>{r.label}</button>)}
           </div>
         </div>
         <button class="btn pink block sticky-cta" disabled={!enough} onClick={() => set((s) => {
           const ids = (ps: { id: string }[]) => ps.map((p) => p.id).sort().join();
           const base = s.synchro && ids(s.synchro.s.players) === ids(s.players) ? s.synchro : { ...ui, s: synchroNew(s.players) };
           const st = synchroStart(base.s, synchroNextPair(base.s));
-          return { ...s, synchro: { ...base, rule: ui.rule, s: st, step: 'duel', start: pick(SYNCHRO_STARTS) } };
+          const d = drawStart(s.seen.synchro ?? []);
+          return { ...s, seen: { ...s.seen, synchro: d.seen }, synchro: { ...base, rule: ruleOf(ui.rule).id, s: st, step: 'duel', start: d.word } };
         })}>Premier duel</button>
       </div>
     );
@@ -84,7 +97,7 @@ export function Synchro({ S, set }: Props) {
           ) : (
             <p>Pensez à vos deux derniers mots, et cherchez le mot qui les relie.</p>
           )}
-          <p><span class="pill">{ui.rule}</span></p>
+          <p><span class="pill">{ruleOf(ui.rule).short}</span></p>
         </div>
         <button class="btn pink block sticky-cta" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>3, 2, 1… Top !</button>
         <p class="counter center">Essai {c.rounds + 1} sur {SYNCHRO_MAX}</p>

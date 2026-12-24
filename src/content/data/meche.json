@@ -1,0 +1,1822 @@
+[
+ {
+  "id": "m-alim-01",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Ce qu’on met sur une tartine",
+  "sample": [
+   "beurre",
+   "confiture",
+   "miel",
+   "pâte à tartiner",
+   "fromage frais"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-alim-03",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Ce qu’on mange avec les doigts",
+  "sample": [
+   "frites",
+   "pizza",
+   "chips",
+   "ailes de poulet",
+   "sushis"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-alim-05",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Un plat qu’on commande à emporter",
+  "sample": [
+   "pizza",
+   "sushis",
+   "burger",
+   "kebab",
+   "wok"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-06",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Ce qu’on grignote devant un film",
+  "sample": [
+   "pop-corn",
+   "chips",
+   "bonbons",
+   "chocolat",
+   "cacahuètes"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-10",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Ce qui traîne au fond du frigo",
+  "sample": [
+   "moutarde",
+   "restes",
+   "citron",
+   "yaourt",
+   "cornichons"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-09",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Une sauce qu’on met sur les frites",
+  "sample": [
+   "ketchup",
+   "mayonnaise",
+   "moutarde",
+   "barbecue",
+   "samouraï"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-11",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Un goûter d’enfance",
+  "sample": [
+   "petit-beurre",
+   "pain au chocolat",
+   "compote",
+   "tartine",
+   "gâteau au yaourt"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-12",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Un plat de cantine",
+  "sample": [
+   "poisson pané",
+   "purée",
+   "haricots verts",
+   "steak haché",
+   "semoule"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-02",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Un légume qu’on n’aimait pas enfant",
+  "sample": [
+   "brocoli",
+   "épinards",
+   "chou-fleur",
+   "endive",
+   "haricots verts"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-alim-13",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Un plat meilleur réchauffé",
+  "sample": [
+   "lasagnes",
+   "gratin",
+   "couscous",
+   "cassoulet",
+   "pot-au-feu"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-01",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Un bruit qui réveille la nuit",
+  "sample": [
+   "sirène",
+   "orage",
+   "voisin",
+   "chat",
+   "moustique"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-14",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Ce qui traîne sous un canapé",
+  "sample": [
+   "miettes",
+   "chaussette",
+   "télécommande",
+   "poussière",
+   "pièce"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-12",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Ce qui s’entasse dans un tiroir",
+  "sample": [
+   "piles",
+   "ficelle",
+   "élastique",
+   "scotch",
+   "ciseaux"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-maison-13",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Ce qu’on garde au cas où",
+  "sample": [
+   "cartons",
+   "câbles",
+   "boîtes",
+   "vis",
+   "sacs en plastique"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-maison-03",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Un produit de salle de bain",
+  "sample": [
+   "savon",
+   "shampoing",
+   "dentifrice",
+   "gel douche",
+   "crème"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-maison-04",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Un appareil qui bipe",
+  "sample": [
+   "micro-ondes",
+   "four",
+   "lave-linge",
+   "réveil",
+   "alarme"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-15",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Ce qu’on colle sur le frigo",
+  "sample": [
+   "aimant",
+   "photo",
+   "liste de courses",
+   "dessin",
+   "calendrier"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-07",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Une corvée qu’on remet à plus tard",
+  "sample": [
+   "vaisselle",
+   "repassage",
+   "fenêtres",
+   "rangement",
+   "poussière"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-16",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Ce qu’on cache quand des amis arrivent",
+  "sample": [
+   "linge sale",
+   "vaisselle",
+   "courrier",
+   "jouets",
+   "bazar"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-maison-09",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Ce qui encombre une table basse",
+  "sample": [
+   "télécommande",
+   "tasse",
+   "magazine",
+   "bougie",
+   "plaid"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-01",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Un animal qu’on croise en forêt",
+  "sample": [
+   "sanglier",
+   "écureuil",
+   "cerf",
+   "renard",
+   "hérisson"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-12",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Un animal qui pique ou qui mord",
+  "sample": [
+   "moustique",
+   "abeille",
+   "guêpe",
+   "serpent",
+   "requin"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-13",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Un animal qu’on voit au zoo",
+  "sample": [
+   "lion",
+   "girafe",
+   "singe",
+   "éléphant",
+   "panda"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-nature-14",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Ce qu’on met dans un sac de plage",
+  "sample": [
+   "serviette",
+   "crème solaire",
+   "pelle",
+   "ballon",
+   "lunettes"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-nature-09",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Un truc qu’on ramasse en balade",
+  "sample": [
+   "bâton",
+   "pomme de pin",
+   "caillou",
+   "châtaigne",
+   "champignon"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-10",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Une chose qu’on voit dans le ciel",
+  "sample": [
+   "nuage",
+   "avion",
+   "lune",
+   "étoile",
+   "arc-en-ciel"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-15",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Ce qui pousse dans un potager",
+  "sample": [
+   "tomate",
+   "salade",
+   "courgette",
+   "radis",
+   "haricot"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-16",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Ce qu’on emporte en randonnée",
+  "sample": [
+   "eau",
+   "casquette",
+   "sandwich",
+   "carte",
+   "bâtons"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-nature-05",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Une fleur",
+  "sample": [
+   "rose",
+   "tulipe",
+   "marguerite",
+   "coquelicot",
+   "pâquerette"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-nature-07",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Un fruit qui pousse sur un arbre",
+  "sample": [
+   "pomme",
+   "cerise",
+   "orange",
+   "prune",
+   "noix"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-lieux-01",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Un endroit où on fait la queue",
+  "sample": [
+   "boulangerie",
+   "poste",
+   "caisse",
+   "cinéma",
+   "aéroport"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-lieux-03",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Une ville française",
+  "sample": [
+   "Lyon",
+   "Bordeaux",
+   "Lille",
+   "Nantes",
+   "Strasbourg"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-lieux-04",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Un pays où on rêve de partir",
+  "sample": [
+   "Japon",
+   "Italie",
+   "Canada",
+   "Islande",
+   "Brésil"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-lieux-05",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Un magasin où on traîne des heures",
+  "sample": [
+   "librairie",
+   "jouets",
+   "papeterie",
+   "brocante",
+   "bricolage"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-lieux-06",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Ce qu’on visite en vacances",
+  "sample": [
+   "musée",
+   "château",
+   "cathédrale",
+   "plage",
+   "marché"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-lieux-08",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Un endroit où on entend de la musique",
+  "sample": [
+   "concert",
+   "voiture",
+   "supermarché",
+   "salle de sport",
+   "ascenseur"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-lieux-10",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Ce qui défile par la vitre d’un train",
+  "sample": [
+   "vaches",
+   "pylône",
+   "tunnel",
+   "village",
+   "rivière"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-lieux-11",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Ce qui s’achète sur un marché",
+  "sample": [
+   "fruits",
+   "fromage",
+   "poulet rôti",
+   "fleurs",
+   "olives"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-culture-01",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Un personnage de dessin animé",
+  "sample": [
+   "Mickey",
+   "Bugs Bunny",
+   "Titeuf",
+   "Bob l’éponge",
+   "Astérix"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-culture-03",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Une série télé",
+  "sample": [
+   "Friends",
+   "Lost",
+   "Les Simpson",
+   "Dix pour cent",
+   "Game of Thrones"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-culture-04",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Un instrument de musique",
+  "sample": [
+   "guitare",
+   "piano",
+   "batterie",
+   "flûte",
+   "violon"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-culture-07",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Un personnage de conte",
+  "sample": [
+   "Cendrillon",
+   "le loup",
+   "Pinocchio",
+   "Blanche-Neige",
+   "le Petit Poucet"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-culture-08",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Une chanson qu’on connaît par cœur",
+  "sample": [
+   "Aux Champs-Élysées",
+   "Alors on danse",
+   "Despacito",
+   "Dernière danse",
+   "Happy Birthday"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-culture-09",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Un film qu’on regarde en famille",
+  "sample": [
+   "Le Roi lion",
+   "Astérix",
+   "Shrek",
+   "Les Visiteurs",
+   "Toy Story"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-culture-02",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Un super-héros",
+  "sample": [
+   "Batman",
+   "Superman",
+   "Spider-Man",
+   "Hulk",
+   "Iron Man"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-culture-10",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Un film qu’on a vu dix fois",
+  "sample": [
+   "Titanic",
+   "Le Roi lion",
+   "Les Visiteurs",
+   "Taxi",
+   "Shrek"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-quot-01",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Un truc qu’on perd tout le temps",
+  "sample": [
+   "clés",
+   "chargeur",
+   "stylo",
+   "parapluie",
+   "gants"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-quot-10",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Un métier qu’on fait debout",
+  "sample": [
+   "caissier",
+   "boulanger",
+   "serveur",
+   "coiffeur",
+   "vendeur"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-quot-03",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Ce qu’on garde dans ses poches",
+  "sample": [
+   "clés",
+   "mouchoirs",
+   "téléphone",
+   "ticket",
+   "chewing-gum"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-quot-08",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Un vêtement qu’on porte à la maison",
+  "sample": [
+   "jogging",
+   "pyjama",
+   "chaussons",
+   "sweat",
+   "vieux t-shirt"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-quot-11",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Un cadeau d’anniversaire",
+  "sample": [
+   "livre",
+   "parfum",
+   "écharpe",
+   "bougie",
+   "chocolats"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-quot-12",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Ce qu’on voit dans une classe",
+  "sample": [
+   "tableau",
+   "craie",
+   "cartable",
+   "règle",
+   "horloge"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-quot-14",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Un truc qu’on emprunte sans le rendre",
+  "sample": [
+   "livre",
+   "parapluie",
+   "stylo",
+   "chargeur",
+   "outil"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-quot-13",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Un truc qu’on emporte au pique-nique",
+  "sample": [
+   "nappe",
+   "glacière",
+   "sandwichs",
+   "chips",
+   "plaid"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-mots-07",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Un jeu vidéo",
+  "sample": [
+   "Mario",
+   "Tetris",
+   "Minecraft",
+   "Zelda",
+   "FIFA"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-mots-12",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Un jeu de société",
+  "sample": [
+   "Monopoly",
+   "Uno",
+   "Cluedo",
+   "Scrabble",
+   "Dixit"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-mots-08",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Un mot qu’on dit quand on est content",
+  "sample": [
+   "youpi",
+   "super",
+   "chouette",
+   "bravo",
+   "nickel"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-mots-09",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Un mot qu’on répète trop souvent",
+  "sample": [
+   "carrément",
+   "du coup",
+   "en fait",
+   "genre",
+   "voilà"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-mots-11",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Un mot italien qu’on connaît",
+  "sample": [
+   "pizza",
+   "ciao",
+   "spaghetti",
+   "bravo",
+   "piano"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-mots-13",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Un mot anglais qu’on dit en français",
+  "sample": [
+   "cool",
+   "week-end",
+   "parking",
+   "ok",
+   "shopping"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-01",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un aliment qui commence par P",
+  "sample": [
+   "pain",
+   "poire",
+   "pâtes",
+   "poulet",
+   "pizza"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-24",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un aliment qui commence par S",
+  "sample": [
+   "sel",
+   "sucre",
+   "saumon",
+   "soupe",
+   "saucisson"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-25",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un aliment qui commence par B",
+  "sample": [
+   "beurre",
+   "banane",
+   "baguette",
+   "brioche",
+   "bonbon"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-23",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un aliment qui commence par M",
+  "sample": [
+   "miel",
+   "melon",
+   "moutarde",
+   "maïs",
+   "mozzarella"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-26",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un objet qui commence par T",
+  "sample": [
+   "table",
+   "tasse",
+   "tapis",
+   "tournevis",
+   "torche"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-27",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un objet qui commence par L",
+  "sample": [
+   "lampe",
+   "livre",
+   "lit",
+   "lunettes",
+   "loupe"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-29",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un objet qui commence par P",
+  "sample": [
+   "pelle",
+   "pot",
+   "panier",
+   "peigne",
+   "parapluie"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-36",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un objet qui commence par B",
+  "sample": [
+   "balai",
+   "bougie",
+   "bouteille",
+   "brosse",
+   "boîte"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-28",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un objet qui commence par C",
+  "sample": [
+   "chaise",
+   "clé",
+   "crayon",
+   "couteau",
+   "cintre"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-10",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un verbe qui commence par R",
+  "sample": [
+   "rire",
+   "rouler",
+   "ranger",
+   "rester",
+   "répondre"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-33",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un verbe qui commence par M",
+  "sample": [
+   "manger",
+   "marcher",
+   "mettre",
+   "monter",
+   "montrer"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-37",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un verbe qui commence par D",
+  "sample": [
+   "danser",
+   "dormir",
+   "donner",
+   "dire",
+   "demander"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-07",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un prénom qui commence par L",
+  "sample": [
+   "Léa",
+   "Louis",
+   "Lucas",
+   "Louise",
+   "Lola"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-34",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un prénom qui commence par M",
+  "sample": [
+   "Marie",
+   "Max",
+   "Manon",
+   "Mathieu",
+   "Margot"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-38",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un prénom qui commence par A",
+  "sample": [
+   "Alice",
+   "Antoine",
+   "Alex",
+   "Anna",
+   "Arthur"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-03",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un animal qui commence par C",
+  "sample": [
+   "chat",
+   "chien",
+   "cheval",
+   "cochon",
+   "canard"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-init-06",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un métier qui commence par P",
+  "sample": [
+   "pompier",
+   "plombier",
+   "policier",
+   "pilote",
+   "peintre"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-init-18",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un métier qui commence par C",
+  "sample": [
+   "coiffeur",
+   "cuisinier",
+   "charpentier",
+   "comptable",
+   "chauffeur"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-init-13",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un mot qui commence par F",
+  "sample": [
+   "fenêtre",
+   "fête",
+   "frère",
+   "fatigue",
+   "fraise"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-init-30",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Un mot qui commence par D",
+  "sample": [
+   "dimanche",
+   "demain",
+   "dehors",
+   "dessin",
+   "douche"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-sons-01",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un mot qui finit par le son « ou »",
+  "sample": [
+   "chou",
+   "trou",
+   "genou",
+   "hibou",
+   "caillou"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-sons-02",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Ce qui rime avec « chat »",
+  "sample": [
+   "bras",
+   "plat",
+   "repas",
+   "là",
+   "état"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-sons-03",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un nom qui finit par le son « on »",
+  "sample": [
+   "maison",
+   "avion",
+   "ballon",
+   "salon",
+   "citron"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-sons-04",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un nom qui finit par le son « é »",
+  "sample": [
+   "bébé",
+   "café",
+   "blé",
+   "clé",
+   "été"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-sons-05",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un nom qui finit par le son « eur »",
+  "sample": [
+   "cœur",
+   "peur",
+   "heure",
+   "fleur",
+   "couleur"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-sons-07",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un mot qui commence par le son « pa »",
+  "sample": [
+   "papa",
+   "panier",
+   "parc",
+   "pâtes",
+   "passer"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-sons-08",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un mot avec le son « ch » dedans",
+  "sample": [
+   "chat",
+   "vache",
+   "machine",
+   "bouche",
+   "cheval"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-sons-09",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Un mot qui commence par le son « ma »",
+  "sample": [
+   "maman",
+   "maison",
+   "marché",
+   "matin",
+   "machine"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-sons-13",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Ce qui rime avec « bateau »",
+  "sample": [
+   "cadeau",
+   "gâteau",
+   "chapeau",
+   "bureau",
+   "manteau"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-sons-12",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Ce qui rime avec « pain »",
+  "sample": [
+   "faim",
+   "main",
+   "matin",
+   "chemin",
+   "demain"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-syll-01",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un animal en deux syllabes",
+  "sample": [
+   "lapin",
+   "cheval",
+   "tigre",
+   "souris",
+   "canard"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-syll-03",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un prénom de deux syllabes",
+  "sample": [
+   "Marie",
+   "Thomas",
+   "Julie",
+   "Hugo",
+   "Lucas"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-syll-05",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un mot qui tient en une syllabe",
+  "sample": [
+   "pain",
+   "nuit",
+   "chat",
+   "vert",
+   "mer"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-syll-10",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un verbe de deux syllabes",
+  "sample": [
+   "courir",
+   "manger",
+   "dormir",
+   "parler",
+   "finir"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-syll-12",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un objet en deux syllabes",
+  "sample": [
+   "stylo",
+   "ballon",
+   "crayon",
+   "cadeau",
+   "balai"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-syll-13",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un mot de deux syllabes",
+  "sample": [
+   "maison",
+   "jardin",
+   "soleil",
+   "matin",
+   "cheval"
+  ],
+  "size": 100
+ },
+ {
+  "id": "m-syll-14",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un endroit de deux syllabes",
+  "sample": [
+   "jardin",
+   "marché",
+   "musée",
+   "salon",
+   "café"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-syll-15",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un vêtement en deux syllabes",
+  "sample": [
+   "manteau",
+   "bonnet",
+   "chapeau",
+   "collant",
+   "gilet"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-syll-16",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un aliment en deux syllabes",
+  "sample": [
+   "poulet",
+   "gâteau",
+   "bonbon",
+   "jambon",
+   "yaourt"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-syll-17",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Un nom avec un trait d’union",
+  "sample": [
+   "grille-pain",
+   "arc-en-ciel",
+   "porte-monnaie",
+   "week-end",
+   "chou-fleur"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-msg-01",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Une excuse pour répondre en retard",
+  "sample": [
+   "j’étais en réunion",
+   "plus de batterie",
+   "je n’avais pas vu",
+   "j’ai cru répondre",
+   "journée chargée"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-02",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Une formule de fin de message",
+  "sample": [
+   "bisous",
+   "merci",
+   "à toute",
+   "bonne soirée",
+   "bises"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-06",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Une phrase qui ouvre un vocal",
+  "sample": [
+   "alors voilà",
+   "salut c’est moi",
+   "bon alors",
+   "ça va ?",
+   "je te fais un vocal"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-09",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Une réponse qui ne répond à rien",
+  "sample": [
+   "ok",
+   "on verra",
+   "mdr",
+   "je regarde",
+   "haha"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-10",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Un nom de groupe de messagerie",
+  "sample": [
+   "Famille",
+   "Les copains",
+   "Vacances",
+   "Coloc",
+   "Anniv surprise"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-11",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Ce qu’on écrit quand on est en retard",
+  "sample": [
+   "j’arrive",
+   "cinq minutes",
+   "je suis devant",
+   "ça va être juste",
+   "je me gare"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-12",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Une appli qu’on ouvre sans raison",
+  "sample": [
+   "Instagram",
+   "WhatsApp",
+   "la météo",
+   "les mails",
+   "YouTube"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-msg-13",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Une photo qu’on poste pour faire envie",
+  "sample": [
+   "coucher de soleil",
+   "assiette",
+   "plage",
+   "piscine",
+   "paysage"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-01",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Un film qu’on dit avoir vu",
+  "sample": [
+   "Titanic",
+   "Le Parrain",
+   "Star Wars",
+   "Forrest Gump",
+   "Shining"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-02",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Une façon de quitter une soirée",
+  "sample": [
+   "bon j’y vais",
+   "demain je bosse",
+   "je vais rentrer",
+   "mon dernier métro",
+   "à bientôt"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-04",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Une excuse pour refuser une invitation",
+  "sample": [
+   "je suis claqué",
+   "j’ai un truc",
+   "ça tombe mal",
+   "je suis pris",
+   "pas ce soir"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-07",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Une promesse qu’on ne tient pas",
+  "sample": [
+   "on se rappelle",
+   "on se fait un resto",
+   "passe quand tu veux",
+   "je t’invite",
+   "je te dis ça"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-08",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Un sujet pour meubler un silence",
+  "sample": [
+   "la météo",
+   "les vacances",
+   "le trajet",
+   "le travail",
+   "la circulation"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-09",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Ce qu’on répond sans avoir compris",
+  "sample": [
+   "ah ouais",
+   "carrément",
+   "ah d’accord",
+   "exactement",
+   "pardon ?"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-10",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Une réponse qu’on donne à « ça va ? »",
+  "sample": [
+   "ça va et toi",
+   "pas mal",
+   "on fait aller",
+   "comme un lundi",
+   "tranquille"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-soc-12",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Un mensonge qu’on dit à son coiffeur",
+  "sample": [
+   "c’est parfait",
+   "j’adore",
+   "je viens bientôt",
+   "pas trop court",
+   "ça me va"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-02",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Un mot de réunion qui ne dit rien",
+  "sample": [
+   "synergie",
+   "process",
+   "enjeux",
+   "point d’étape",
+   "feuille de route"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-04",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Une phrase de fin de réunion",
+  "sample": [
+   "on fait un point",
+   "je vous envoie un compte rendu",
+   "des questions ?",
+   "merci à tous",
+   "on se rappelle"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-08",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Une façon de dire non au travail",
+  "sample": [
+   "pas ma priorité",
+   "je vois ça demain",
+   "j’ai trop de choses",
+   "plus tard",
+   "je vérifie"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-06",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Ce qu’on fait en visio, caméra coupée",
+  "sample": [
+   "manger",
+   "ranger",
+   "lire ses mails",
+   "se lever",
+   "répondre au téléphone"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-10",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Ce qu’on promet d’envoyer demain",
+  "sample": [
+   "le mail",
+   "le dossier",
+   "le devis",
+   "le lien",
+   "la facture"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-13",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Ce qu’on cache dans son bureau",
+  "sample": [
+   "chocolat",
+   "chaussons",
+   "mouchoirs",
+   "chargeur",
+   "bonbons"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-trav-14",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Ce qu’on dit sans avoir lu le mail",
+  "sample": [
+   "j’ai vu passer",
+   "je regarde ça",
+   "je suis dessus",
+   "pas encore",
+   "tu peux me le renvoyer ?"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-fam-01",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Une phrase de parent qu’on a reprise",
+  "sample": [
+   "ferme la porte",
+   "tu as vu l’heure ?",
+   "range ta chambre",
+   "mets une veste",
+   "c’est pas un hôtel"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-fam-02",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Un cadeau qu’on fait semblant d’adorer",
+  "sample": [
+   "des chaussettes",
+   "une bougie",
+   "un livre",
+   "une écharpe",
+   "un gel douche"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-fam-06",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Une phrase en entrant chez quelqu’un",
+  "sample": [
+   "ça sent bon",
+   "on est en retard ?",
+   "vous avez changé le canapé",
+   "quel monde",
+   "la route était longue"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-fam-07",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Un jeu qui se termine en dispute",
+  "sample": [
+   "Monopoly",
+   "belote",
+   "Scrabble",
+   "Uno",
+   "Cluedo"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-fam-09",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Une chanson qu’on danse aux mariages",
+  "sample": [
+   "Macarena",
+   "Sweet Caroline",
+   "Les Démons de minuit",
+   "Alors on danse",
+   "I Will Survive"
+  ],
+  "size": 60
+ },
+ {
+  "id": "m-fam-12",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Un cadeau qu’on a reçu et réoffert",
+  "sample": [
+   "bougie",
+   "écharpe",
+   "coffret",
+   "chocolats",
+   "livre"
+  ],
+  "size": 30
+ },
+ {
+  "id": "m-fam-13",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Ce qu’on pique avant de passer à table",
+  "sample": [
+   "olives",
+   "chips",
+   "fromage",
+   "saucisson",
+   "pain"
+  ],
+  "size": 30
+ }
+]

@@ -424,3 +424,7 @@ details.sharecard[open] > summary::after { transform: rotate(-135deg); }
 details.sharecard[open] > summary { margin-bottom: 12px; }
 .legend { gap: 8px; margin-top: 10px; }
 .legend .chip { font-size: 15px; }
+
+.mission-rule { margin-top: 8px; font-size: 16px; color: var(--text-soft); }
+.ecart-setup { margin: 0; font-size: 16px; text-align: center; color: var(--text-soft); }
+.mytho-note { margin-top: 8px; font-size: 16px; color: var(--text-soft); }

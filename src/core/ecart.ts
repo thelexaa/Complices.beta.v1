@@ -2,7 +2,7 @@ import { shuffle, type Rnd } from './util';
 import type { Player } from './mytho';
 
 export type EcartLevel = 'tranquille' | 'epice' | 'perso';
-export interface Dilemma { id: string; a: string; b: string; level: EcartLevel }
+export interface Dilemma { id: string; a: string; b: string; level: EcartLevel; setup?: string; theme?: string }
 
 export interface EcartHistory { dilemma: Dilemma; devin: string; guess: number; actual: number; gain: number; alone: string | null; aloneGain: number }
 

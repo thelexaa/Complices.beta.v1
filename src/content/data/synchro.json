@@ -1,0 +1,656 @@
+{
+ "words": [
+  {
+   "id": "s-plage",
+   "word": "Plage",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "s-orage",
+   "word": "Orage",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "s-montagne",
+   "word": "Montagne",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "s-ruisseau",
+   "word": "Ruisseau",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "s-falaise",
+   "word": "Falaise",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "s-brouillard",
+   "word": "Brouillard",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "s-prairie",
+   "word": "Prairie",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "s-source",
+   "word": "Source",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "s-mousse",
+   "word": "Mousse",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "s-racine",
+   "word": "Racine",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "s-cuisine",
+   "word": "Cuisine",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "s-jardin",
+   "word": "Jardin",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "s-escalier",
+   "word": "Escalier",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "s-fenetre",
+   "word": "Fenêtre",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "s-grenier",
+   "word": "Grenier",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "s-placard",
+   "word": "Placard",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "s-tapis",
+   "word": "Tapis",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "s-couloir",
+   "word": "Couloir",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "s-lessive",
+   "word": "Lessive",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "s-canape",
+   "word": "Canapé",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "s-prise",
+   "word": "Prise",
+   "difficulty": 3,
+   "theme": "maison"
+  },
+  {
+   "id": "s-bureau",
+   "word": "Bureau",
+   "difficulty": 3,
+   "theme": "maison"
+  },
+  {
+   "id": "s-pain",
+   "word": "Pain",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-gateau",
+   "word": "Gâteau",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-soupe",
+   "word": "Soupe",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-confiture",
+   "word": "Confiture",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-barbecue",
+   "word": "Barbecue",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-sandwich",
+   "word": "Sandwich",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-epice",
+   "word": "Épice",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-marche",
+   "word": "Marché",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-gouter",
+   "word": "Goûter",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-moule",
+   "word": "Moule",
+   "difficulty": 3,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-pate",
+   "word": "Pâte",
+   "difficulty": 3,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-peche",
+   "word": "Pêche",
+   "difficulty": 3,
+   "theme": "nourriture"
+  },
+  {
+   "id": "s-valise",
+   "word": "Valise",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-avion",
+   "word": "Avion",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-hotel",
+   "word": "Hôtel",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-vacances",
+   "word": "Vacances",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-passeport",
+   "word": "Passeport",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-douane",
+   "word": "Douane",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-carte",
+   "word": "Carte",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-guide",
+   "word": "Guide",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-cahier",
+   "word": "Cahier",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-trousse",
+   "word": "Trousse",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-cantine",
+   "word": "Cantine",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-gomme",
+   "word": "Gomme",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-dictee",
+   "word": "Dictée",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-calculatrice",
+   "word": "Calculatrice",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-reunion",
+   "word": "Réunion",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-colle",
+   "word": "Colle",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-regle",
+   "word": "Règle",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-note",
+   "word": "Note",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "s-cadeau",
+   "word": "Cadeau",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-ballon",
+   "word": "Ballon",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-sapin",
+   "word": "Sapin",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-guirlande",
+   "word": "Guirlande",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-confettis",
+   "word": "Confettis",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-deguisement",
+   "word": "Déguisement",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-kermesse",
+   "word": "Kermesse",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-pique-nique",
+   "word": "Pique-nique",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-manege",
+   "word": "Manège",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-masque",
+   "word": "Masque",
+   "difficulty": 3,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-lunettes",
+   "word": "Lunettes",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "s-echarpe",
+   "word": "Écharpe",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "s-casquette",
+   "word": "Casquette",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "s-ficelle",
+   "word": "Ficelle",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "s-miroir",
+   "word": "Miroir",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "s-pile",
+   "word": "Pile",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "s-silence",
+   "word": "Silence",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-chaleur",
+   "word": "Chaleur",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-nuit",
+   "word": "Nuit",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-frisson",
+   "word": "Frisson",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-parfum",
+   "word": "Parfum",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-hiver",
+   "word": "Hiver",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-retard",
+   "word": "Retard",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-temps",
+   "word": "Temps",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-courant",
+   "word": "Courant",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-ferme",
+   "word": "Ferme",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-oiseau",
+   "word": "Oiseau",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-jungle",
+   "word": "Jungle",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-plume",
+   "word": "Plume",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-terrier",
+   "word": "Terrier",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-cage",
+   "word": "Cage",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-griffe",
+   "word": "Griffe",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-souris",
+   "word": "Souris",
+   "difficulty": 3,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-neige",
+   "word": "Neige",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "s-grotte",
+   "word": "Grotte",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "s-train",
+   "word": "Train",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-musee",
+   "word": "Musée",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-autoroute",
+   "word": "Autoroute",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-souvenir",
+   "word": "Souvenir",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "s-fanfare",
+   "word": "Fanfare",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-serpentin",
+   "word": "Serpentin",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "s-pull",
+   "word": "Pull",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "s-chapeau",
+   "word": "Chapeau",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "s-collier",
+   "word": "Collier",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "s-tube",
+   "word": "Tube",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "s-ombre",
+   "word": "Ombre",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "s-pigeon",
+   "word": "Pigeon",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "s-grenouille",
+   "word": "Grenouille",
+   "difficulty": 2,
+   "theme": "animaux"
+  }
+ ],
+ "rules": [
+  {
+   "id": "sr-libre",
+   "label": "Aucune contrainte",
+   "short": "Aucune contrainte"
+  },
+  {
+   "id": "sr-un-mot",
+   "label": "Un seul mot, pas d’expression toute faite",
+   "short": "Un seul mot, rien de composé"
+  },
+  {
+   "id": "sr-consonne",
+   "label": "Un mot qui commence par une consonne",
+   "short": "Commence par une consonne"
+  },
+  {
+   "id": "sr-nom",
+   "label": "Un nom, pas un verbe ni un adjectif",
+   "short": "Un nom, rien d’autre"
+  },
+  {
+   "id": "sr-verbe-adj",
+   "label": "Un verbe ou un adjectif, pas un nom",
+   "short": "Verbe ou adjectif"
+  },
+  {
+   "id": "sr-objet-lieu",
+   "label": "Un objet ou un lieu, pas un être vivant",
+   "short": "Un objet ou un lieu"
+  },
+  {
+   "id": "sr-vivant",
+   "label": "Une personne ou un animal",
+   "short": "Une personne ou un animal"
+  },
+  {
+   "id": "sr-deux-max",
+   "label": "Deux syllabes au maximum",
+   "short": "Deux syllabes au maximum"
+  },
+  {
+   "id": "sr-rien-manger",
+   "label": "Rien qui se mange ni qui se boit",
+   "short": "Rien de mangeable ni de buvable"
+  },
+  {
+   "id": "sr-famille",
+   "label": "Aucun mot de la même famille que le mot de départ",
+   "short": "Pas de mot de la même famille"
+  }
+ ]
+}

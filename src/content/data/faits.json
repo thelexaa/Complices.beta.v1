@@ -1,0 +1,744 @@
+[
+ {
+  "id": "f-flamant",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Les flamants roses doivent leur couleur à ___",
+  "truth": "leur alimentation",
+  "truthAlt": [
+   "ce qu’ils mangent",
+   "leur nourriture",
+   "la nourriture",
+   "les crevettes"
+  ],
+  "decoys": [
+   "un gène rare",
+   "la boue des lacs salés",
+   "leurs plumes qui rouillent"
+  ],
+  "source": {
+   "label": "Wikipédia : Flamant rose",
+   "url": "https://fr.wikipedia.org/wiki/Flamant_rose"
+  }
+ },
+ {
+  "id": "f-eiffel",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "En été, avec la chaleur, la tour Eiffel peut grandir de ___",
+  "truth": "une quinzaine de centimètres",
+  "truthAlt": [
+   "15 centimètres",
+   "15 cm",
+   "quinze centimètres"
+  ],
+  "decoys": [
+   "deux mètres",
+   "un étage entier",
+   "quarante centimètres"
+  ],
+  "source": {
+   "label": "Wikipédia : Tour Eiffel",
+   "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+  }
+ },
+ {
+  "id": "f-loutre",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Pour ne pas dériver en dormant, les loutres de mer ___",
+  "truth": "se tiennent par la patte",
+  "truthAlt": [],
+  "decoys": [
+   "dorment debout sur des rochers",
+   "s'accrochent au dos des phoques",
+   "font des tours de garde"
+  ],
+  "source": {
+   "label": "Wikipédia : Loutre de mer",
+   "url": "https://fr.wikipedia.org/wiki/Loutre_de_mer"
+  }
+ },
+ {
+  "id": "f-miel",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Dans des tombes égyptiennes, on a retrouvé ___ encore comestible",
+  "truth": "du miel",
+  "truthAlt": [],
+  "decoys": [
+   "du fromage",
+   "du pain",
+   "de la bière"
+  ],
+  "source": {
+   "label": "Wikipédia : Miel",
+   "url": "https://fr.wikipedia.org/wiki/Miel"
+  }
+ },
+ {
+  "id": "f-crevette",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le cœur de la crevette se trouve dans ___",
+  "truth": "sa tête",
+  "truthAlt": [],
+  "decoys": [
+   "sa queue",
+   "ses antennes",
+   "ses pattes"
+  ],
+  "source": {
+   "label": "Wikipédia : Crevette",
+   "url": "https://fr.wikipedia.org/wiki/Crevette"
+  }
+ },
+ {
+  "id": "f-wombat",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le wombat est célèbre pour ses crottes en forme de ___",
+  "truth": "cube",
+  "truthAlt": [],
+  "decoys": [
+   "étoile",
+   "spirale",
+   "cœur"
+  ],
+  "source": {
+   "label": "Wikipédia : Wombat",
+   "url": "https://fr.wikipedia.org/wiki/Wombat"
+  }
+ },
+ {
+  "id": "f-licorne",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "L'animal national de l'Écosse est ___",
+  "truth": "la licorne",
+  "truthAlt": [],
+  "decoys": [
+   "le monstre du Loch Ness",
+   "le cerf",
+   "la vache Highland"
+  ],
+  "source": {
+   "label": "Wikipédia : Licorne",
+   "url": "https://fr.wikipedia.org/wiki/Licorne"
+  }
+ },
+ {
+  "id": "f-suisse",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "En Suisse, la loi interdit d'avoir un seul ___",
+  "truth": "cochon d'Inde",
+  "truthAlt": [],
+  "decoys": [
+   "hamster",
+   "chat",
+   "tortue"
+  ],
+  "source": {
+   "label": "Wikipédia : Cochon d%27Inde",
+   "url": "https://fr.wikipedia.org/wiki/Cochon_d%27Inde"
+  }
+ },
+ {
+  "id": "f-bluetooth",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "La technologie Bluetooth tient son nom ___",
+  "truth": "d'un roi viking",
+  "truthAlt": [
+   "d’un roi danois",
+   "de Harald à la dent bleue",
+   "d’un roi"
+  ],
+  "decoys": [
+   "d'une marque de dentifrice",
+   "d'un fromage danois",
+   "d'un cocktail finlandais"
+  ],
+  "source": {
+   "label": "Wikipédia : Harald à la Dent bleue",
+   "url": "https://fr.wikipedia.org/wiki/Harald_à_la_Dent_bleue"
+  }
+ },
+ {
+  "id": "f-ebay",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le tout premier objet vendu sur eBay était ___",
+  "truth": "un pointeur laser cassé",
+  "truthAlt": [],
+  "decoys": [
+   "une carte Pokémon",
+   "un ticket de métro",
+   "une chaussette dépareillée"
+  ],
+  "source": {
+   "label": "Wikipédia : EBay",
+   "url": "https://fr.wikipedia.org/wiki/EBay"
+  }
+ },
+ {
+  "id": "f-pieuvre",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Une pieuvre possède ___ cœurs",
+  "truth": "trois",
+  "truthAlt": [
+   "3"
+  ],
+  "decoys": [
+   "deux",
+   "cinq",
+   "huit"
+  ],
+  "source": {
+   "label": "Wikipédia : Octopus vulgaris",
+   "url": "https://fr.wikipedia.org/wiki/Octopus_vulgaris"
+  }
+ },
+ {
+  "id": "f-banane",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Pour un botaniste, la banane est ___",
+  "truth": "une baie",
+  "truthAlt": [],
+  "decoys": [
+   "une graine géante",
+   "une noix",
+   "une légumineuse"
+  ],
+  "source": {
+   "label": "Wikipédia : Banane",
+   "url": "https://fr.wikipedia.org/wiki/Banane"
+  }
+ },
+ {
+  "id": "f-joconde",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "La Joconde a été volée au Louvre en ___",
+  "truth": "1911",
+  "truthAlt": [],
+  "decoys": [
+   "1968",
+   "1945",
+   "1889"
+  ],
+  "source": {
+   "label": "Wikipédia : Vol de La Joconde",
+   "url": "https://fr.wikipedia.org/wiki/Vol_de_La_Joconde"
+  }
+ },
+ {
+  "id": "f-japon",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Au Japon, on peut louer pour une journée ___",
+  "truth": "un faux membre de sa famille",
+  "truthAlt": [],
+  "decoys": [
+   "un samouraï garde du corps",
+   "un robot qui fait la queue à votre place",
+   "un sumo pour porter les courses"
+  ],
+  "source": {
+   "label": "Wikipédia : Location de famille",
+   "url": "https://fr.wikipedia.org/wiki/Location_de_famille"
+  }
+ },
+ {
+  "id": "f-koala",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Les empreintes digitales des ___ ressemblent tant aux nôtres qu’elles pourraient tromper un enquêteur",
+  "truth": "koalas",
+  "truthAlt": [],
+  "decoys": [
+   "loutres",
+   "ratons laveurs",
+   "paresseux"
+  ],
+  "source": {
+   "label": "Wikipédia : Koala",
+   "url": "https://fr.wikipedia.org/wiki/Koala"
+  }
+ },
+ {
+  "id": "f-robot",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le mot « robot » vient d’un mot tchèque qui veut dire ___",
+  "truth": "travail forcé",
+  "truthAlt": [
+   "corvée",
+   "travail",
+   "servitude"
+  ],
+  "decoys": [
+   "homme de fer",
+   "machine à penser",
+   "serviteur fidèle"
+  ],
+  "source": {
+   "label": "Wikipédia : Robot",
+   "url": "https://fr.wikipedia.org/wiki/Robot"
+  }
+ },
+ {
+  "id": "f-nz",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "En Nouvelle-Zélande, il y a plus de ___ que d'habitants",
+  "truth": "moutons",
+  "truthAlt": [],
+  "decoys": [
+   "kiwis (les oiseaux)",
+   "lamas",
+   "terrains de rugby"
+  ],
+  "source": {
+   "label": "Wikipédia : Nouvelle-Zélande",
+   "url": "https://fr.wikipedia.org/wiki/Nouvelle-Zélande"
+  }
+ },
+ {
+  "id": "f-clown",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le poisson-clown naît ___",
+  "truth": "mâle",
+  "truthAlt": [],
+  "decoys": [
+   "aveugle",
+   "sans rayures",
+   "dans une coquille"
+  ],
+  "source": {
+   "label": "Wikipédia : Poisson-clown",
+   "url": "https://fr.wikipedia.org/wiki/Poisson-clown"
+  }
+ },
+ {
+  "id": "f-guerre",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "La guerre la plus courte de l'histoire a duré environ ___",
+  "truth": "38 minutes",
+  "truthAlt": [
+   "40 minutes",
+   "45 minutes",
+   "trois quarts d’heure",
+   "moins d’une heure",
+   "une demi-heure"
+  ],
+  "decoys": [
+   "deux jours",
+   "quatre heures",
+   "un quart d’heure"
+  ],
+  "source": {
+   "label": "Wikipédia : Guerre anglo-zanzibarite",
+   "url": "https://fr.wikipedia.org/wiki/Guerre_anglo-zanzibarite"
+  }
+ },
+ {
+  "id": "f-dauphin",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Les dauphins dorment ___",
+  "truth": "avec la moitié du cerveau éveillée",
+  "truthAlt": [],
+  "decoys": [
+   "sur le dos à la surface",
+   "jamais",
+   "accrochés aux algues"
+  ],
+  "source": {
+   "label": "Wikipédia : Sommeil unihémisphérique",
+   "url": "https://fr.wikipedia.org/wiki/Sommeil_unihémisphérique"
+  }
+ },
+ {
+  "id": "f-ketchup",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Dans les années 1830, le ketchup était vendu comme ___",
+  "truth": "médicament",
+  "truthAlt": [],
+  "decoys": [
+   "colle",
+   "teinture pour tissus",
+   "parfum"
+  ],
+  "source": {
+   "label": "Wikipédia : Ketchup",
+   "url": "https://fr.wikipedia.org/wiki/Ketchup"
+  }
+ },
+ {
+  "id": "f-orange",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "En français, la couleur orange a été nommée d’après ___",
+  "truth": "le fruit",
+  "truthAlt": [],
+  "decoys": [
+   "un prince néerlandais",
+   "un pigment indien",
+   "un coucher de soleil"
+  ],
+  "source": {
+   "label": "Wikipédia : Orange (couleur)",
+   "url": "https://fr.wikipedia.org/wiki/Orange_(couleur)"
+  }
+ },
+ {
+  "id": "f-chat",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Les chats ne peuvent pas sentir le goût ___",
+  "truth": "sucré",
+  "truthAlt": [],
+  "decoys": [
+   "salé",
+   "amer",
+   "acide"
+  ],
+  "source": {
+   "label": "Wikipédia : Chat",
+   "url": "https://fr.wikipedia.org/wiki/Chat"
+  }
+ },
+ {
+  "id": "f-girafe",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Une girafe a autant de vertèbres dans le cou qu'___",
+  "truth": "un humain",
+  "truthAlt": [
+   "un être humain",
+   "l'homme",
+   "nous"
+  ],
+  "decoys": [
+   "un serpent",
+   "une autruche",
+   "un cygne"
+  ],
+  "source": {
+   "label": "Wikipédia : Girafe",
+   "url": "https://fr.wikipedia.org/wiki/Girafe"
+  }
+ },
+ {
+  "id": "f-pringles",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Une partie des cendres de l'inventeur de la boîte Pringles repose ___",
+  "truth": "dans une boîte Pringles",
+  "truthAlt": [],
+  "decoys": [
+   "avec un paquet de chips",
+   "sous son usine",
+   "dans un sachet de sel"
+  ],
+  "source": {
+   "label": "Wikipédia : Pringles",
+   "url": "https://fr.wikipedia.org/wiki/Pringles"
+  }
+ },
+ {
+  "id": "f-webcam",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "La toute première webcam servait à surveiller ___",
+  "truth": "une cafetière",
+  "truthAlt": [],
+  "decoys": [
+   "un aquarium",
+   "la porte d'un labo",
+   "un hamster"
+  ],
+  "source": {
+   "label": "Wikipédia : Trojan Room coffee pot",
+   "url": "https://fr.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+  }
+ },
+ {
+  "id": "f-monopoly",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le jeu ancêtre du Monopoly a été inventé pour ___",
+  "truth": "dénoncer les propriétaires",
+  "truthAlt": [],
+  "decoys": [
+   "occuper les soldats",
+   "apprendre à compter aux enfants",
+   "promouvoir une banque"
+  ],
+  "source": {
+   "label": "Wikipédia : Monopoly",
+   "url": "https://fr.wikipedia.org/wiki/Monopoly"
+  }
+ },
+ {
+  "id": "f-liberte",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "À son arrivée à New York, la statue de la Liberté était ___",
+  "truth": "cuivrée",
+  "truthAlt": [
+   "couleur cuivre",
+   "brune",
+   "marron"
+  ],
+  "decoys": [
+   "blanche",
+   "dorée",
+   "noire"
+  ],
+  "source": {
+   "label": "Wikipédia : Statue de la Liberté",
+   "url": "https://fr.wikipedia.org/wiki/Statue_de_la_Liberté"
+  }
+ },
+ {
+  "id": "f-hippo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Les hippopotames sécrètent un liquide rougeâtre qui protège leur peau ___",
+  "truth": "du soleil",
+  "truthAlt": [
+   "des coups de soleil",
+   "des UV"
+  ],
+  "decoys": [
+   "du froid",
+   "des piqûres de serpent",
+   "de la boue"
+  ],
+  "source": {
+   "label": "Wikipédia : Hippopotame amphibie",
+   "url": "https://fr.wikipedia.org/wiki/Hippopotame_amphibie"
+  }
+ },
+ {
+  "id": "f-croissant",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Le croissant a été popularisé en France par ___",
+  "truth": "un boulanger viennois",
+  "truthAlt": [
+   "un boulanger autrichien",
+   "August Zang"
+  ],
+  "decoys": [
+   "Marie-Antoinette",
+   "un pâtissier lyonnais",
+   "Napoléon"
+  ],
+  "source": {
+   "label": "Wikipédia : Croissant (viennoiserie)",
+   "url": "https://fr.wikipedia.org/wiki/Croissant_(viennoiserie)"
+  }
+ },
+ {
+  "id": "x-caganer",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "En Catalogne, la crèche de Noël cache un petit personnage en train de ___",
+  "truth": "faire caca",
+  "truthAlt": [],
+  "decoys": [
+   "danser la sardane",
+   "dormir",
+   "manger une galette"
+  ],
+  "source": {
+   "label": "Wikipédia : Caganer",
+   "url": "https://fr.wikipedia.org/wiki/Caganer"
+  }
+ },
+ {
+  "id": "x-kfc",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "Au Japon, le repas de Noël le plus populaire est ___",
+  "truth": "du poulet frit de fast-food",
+  "truthAlt": [],
+  "decoys": [
+   "des sushis en forme de sapin",
+   "du canard laqué",
+   "des ramens au chocolat"
+  ],
+  "source": {
+   "label": "Wikipédia : Noël au Japon",
+   "url": "https://fr.wikipedia.org/wiki/Noël_au_Japon"
+  }
+ },
+ {
+  "id": "x-balais",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "En Norvège, la veille de Noël, on cache ___ pour que les sorcières ne les volent pas",
+  "truth": "les balais",
+  "truthAlt": [],
+  "decoys": [
+   "les bottes",
+   "les clés",
+   "les casseroles"
+  ],
+  "source": {
+   "label": "Wikipédia : Noël en Norvège",
+   "url": "https://fr.wikipedia.org/wiki/Noël_en_Norvège"
+  }
+ },
+ {
+  "id": "x-feve",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "Dans la galette des rois, la fève était à l’origine ___",
+  "truth": "une vraie fève",
+  "truthAlt": [],
+  "decoys": [
+   "une pièce d’or",
+   "un dé à coudre",
+   "une dent de lait"
+  ],
+  "source": {
+   "label": "Wikipédia : Fève (galette des rois)",
+   "url": "https://fr.wikipedia.org/wiki/Fève_(galette_des_rois)"
+  }
+ },
+ {
+  "id": "x-islande",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "En Islande, le soir de Noël, on s’offre traditionnellement ___",
+  "truth": "des livres",
+  "truthAlt": [],
+  "decoys": [
+   "des chaussettes en laine",
+   "du poisson séché",
+   "des bougies"
+  ],
+  "source": {
+   "label": "Wikipédia : Jólabókaflóð",
+   "url": "https://fr.wikipedia.org/wiki/Jólabókaflóð"
+  }
+ },
+ {
+  "id": "x-cotillon",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "Le mot « cotillon » désignait d’abord ___",
+  "truth": "un jupon",
+  "truthAlt": [],
+  "decoys": [
+   "un marquis farceur",
+   "un village normand",
+   "une crécelle"
+  ],
+  "source": {
+   "label": "Wikipédia : Cotillon",
+   "url": "https://fr.wikipedia.org/wiki/Cotillon"
+  }
+ },
+ {
+  "id": "x-buche",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "La bûche de Noël rappelle une vieille tradition : ___",
+  "truth": "brûler une grosse bûche dans la cheminée",
+  "truthAlt": [],
+  "decoys": [
+   "offrir du bois aux voisins",
+   "sculpter un renne",
+   "cacher un cadeau dans un tronc"
+  ],
+  "source": {
+   "label": "Wikipédia : Bûche de Noël",
+   "url": "https://fr.wikipedia.org/wiki/Bûche_de_Noël"
+  }
+ }
+]

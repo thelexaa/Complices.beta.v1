@@ -1,136 +1,16 @@
 import type { Mission } from '../core/others';
+import synchro from './data/synchro.json';
+import trait from './data/trait.json';
+import invites from './data/invites.json';
+import coup from './data/coup.json';
 
-export const SYNCHRO_STARTS = [
-  'Plage', 'Pizza', 'Lune', 'Vacances', 'Chat', 'Musique', 'Hiver', 'Paris', 'Cinéma', 'Bureau', 'Mariage', 'Forêt',
-  'Fromage', 'Avion', 'École', 'Dimanche', 'Football', 'Château', 'Robot', 'Pluie', 'Chocolat', 'Montagne', 'Pirate',
-  'Téléphone', 'Anniversaire', 'Cuisine', 'Dragon', 'Hôpital', 'Jardin', 'Camping', 'Noël', 'Fusée', 'Banane', 'Fête',
-  'Licorne', 'Métro', 'Soleil', 'Bibliothèque', 'Volcan', 'Pyjama',
-];
+export interface SynchroWord { id: string; word: string; difficulty: number; theme: string }
+export interface SynchroRule { id: string; label: string; short: string }
+export interface TraitWord { id: string; word: string; category: string; alt?: string[]; difficulty?: number; features?: string[] }
+export interface InviteQuestion { id: string; text: string; sample?: string; theme?: string; duel?: boolean }
 
-export const SYNCHRO_RULES = [
-  'Aucune contrainte',
-  'Uniquement des noms communs',
-  'Pas de nom propre',
-  'Des mots de deux syllabes maximum',
-  'Uniquement des choses qu’on peut toucher',
-  'Interdit de répéter un mot déjà dit',
-];
-
-export interface TraitWord { word: string; category: string }
-
-const W = (category: string, words: string) => words.split(',').map((w) => ({ word: w.trim(), category }));
-
-export const TRAIT_WORDS: TraitWord[] = [
-  ...W('Animal', 'Girafe, Escargot, Pieuvre, Kangourou, Pingouin, Crocodile, Papillon, Hérisson, Flamant rose, Baleine, Abeille, Serpent'),
-  ...W('Objet du quotidien', 'Parapluie, Brosse à dents, Lunettes, Ciseaux, Ampoule, Cintre, Tire-bouchon, Réveil, Clé, Chaussette, Bougie, Fourchette'),
-  ...W('Nourriture', 'Croissant, Pizza, Banane, Cornet de glace, Hamburger, Ananas, Œuf au plat, Baguette, Fraise, Sushi, Raisin, Carotte'),
-  ...W('Lieu', 'Plage, Tour Eiffel, Volcan, Igloo, Phare, Château, Pyramide, Île déserte, Moulin, Cabane, Piscine, Église'),
-  ...W('Transport', 'Vélo, Montgolfière, Fusée, Sous-marin, Trottinette, Hélicoptère, Voilier, Tracteur, Téléphérique, Skate'),
-  ...W('Métier', 'Pompier, Dentiste, Astronaute, Cuisinier, Pirate, Magicien, Jardinier, Chirurgien, Facteur, Clown'),
-  ...W('Nature', 'Arc-en-ciel, Cactus, Champignon, Palmier, Éclair, Tornade, Flocon, Lune, Cascade, Tournesol, Nuage'),
-];
-
-export const INVITES_QUESTIONS = [
-  { id: 'i1', text: 'Ton talent le plus inutile ?' },
-  { id: 'i2', text: 'Le pire job que tu aies fait ?' },
-  { id: 'i3', text: 'Ta peur la plus irrationnelle ?' },
-  { id: 'i4', text: 'Le surnom que tu avais petit·e ?' },
-  { id: 'i5', text: 'Le plat que tu pourrais manger tous les jours ?' },
-  { id: 'i6', text: 'Ton premier concert ?' },
-  { id: 'i7', text: 'Le métier dont tu rêvais à 10 ans ?' },
-  { id: 'i8', text: 'Ta plus grosse honte en public ?' },
-  { id: 'i9', text: 'Le truc que tu collectionnes (ou collectionnais) ?' },
-  { id: 'i10', text: 'Ton film doudou ?' },
-  { id: 'i11', text: 'La pire coupe de cheveux de ta vie ?' },
-  { id: 'i12', text: 'La célébrité que tu as croisée ?' },
-  { id: 'i13', text: 'Ce que tu ferais avec un million d’euros ?' },
-  { id: 'i14', text: 'Ton péché mignon ?' },
-  { id: 'i15', text: 'La chanson qui te met toujours de bonne humeur ?' },
-  { id: 'i16', text: 'Un mensonge que tu as raconté à tes parents ?' },
-  { id: 'i17', text: 'Le cadeau le plus nul que tu aies reçu ?' },
-  { id: 'i18', text: 'Ton premier téléphone portable ?' },
-  { id: 'i19', text: 'Ta destination de rêve ?' },
-  { id: 'i20', text: 'La règle que tu enfreins tout le temps ?' },
-  { id: 'i21', text: 'L’animal que tu serais ?' },
-  { id: 'i22', text: 'Le dernier truc qui t’a fait pleurer de rire ?' },
-  { id: 'i23', text: 'Ton record le plus absurde ?' },
-  { id: 'i24', text: 'La manie que tes proches ne supportent plus ?' },
-  { id: 'i25', text: 'Le pire plat que tu aies cuisiné ?' },
-  { id: 'i26', text: 'L’objet dont tu ne te sépares jamais ?' },
-  { id: 'i27', text: 'Ta première passion d’ado ?' },
-  { id: 'i28', text: 'Ce que tu achètes toujours en double ?' },
-  { id: 'i29', text: 'La phrase que tu dis trop souvent ?' },
-  { id: 'i30', text: 'Le pire endroit où tu t’es endormi·e ?' },
-];
-
-const M = (level: 1 | 2 | 3, list: string[]): Mission[] => list.map((text, i) => ({ id: `m${level}-${i}`, text, level }));
-
-/** Missions: never physical contact, alcohol, nudity or anything that could hurt or humiliate. */
-export const MISSIONS: Mission[] = [
-  ...M(1, [
-    'Faire dire « ananas » à ta cible',
-    'Faire en sorte que ta cible te tende un objet, n’importe lequel',
-    'Faire que ta cible te donne l’heure',
-    'Faire que ta cible prononce ton prénom',
-    'Faire que ta cible dise « c’est clair »',
-    'Faire que ta cible change de place',
-    'Faire que ta cible ferme les yeux',
-    'Faire que ta cible lève le bras',
-    'Faire que ta cible te donne un chiffre entre 1 et 10',
-    'Faire que ta cible prenne une photo, de toi ou d’autre chose',
-    'Faire que ta cible répète une phrase que tu viens de dire',
-    'Faire que ta cible te raconte un souvenir d’enfance',
-    'Faire que ta cible dise « non mais attends »',
-    'Faire que ta cible tienne un objet pour toi quelques secondes',
-    'Faire que ta cible te demande comment tu vas',
-    'Faire que ta cible cite une ville commençant par B',
-    'Faire que ta cible te montre une photo sur son téléphone',
-    'Faire que ta cible dise le mot « vacances »',
-    'Faire que ta cible te recommande une série',
-    'Faire que ta cible regarde par la fenêtre',
-  ]),
-  ...M(2, [
-    'Faire que ta cible imite un animal',
-    'Faire que ta cible danse au moins trois secondes',
-    'Faire que ta cible dise une phrase entière en anglais',
-    'Faire que ta cible te complimente sur ta tenue',
-    'Faire que ta cible chuchote',
-    'Faire que ta cible aille te chercher quelque chose',
-    'Faire que ta cible prononce le mot « complice »',
-    'Faire que ta cible cite trois plats italiens',
-    'Faire que ta cible fredonne un générique de dessin animé',
-    'Faire que ta cible te donne un conseil de cuisine',
-    'Faire que ta cible parle avec un accent',
-    'Faire que ta cible applaudisse',
-    'Faire que ta cible te prête un objet personnel (stylo, clé…)',
-    'Faire que ta cible dise « je te jure »',
-    'Faire que ta cible te raconte ses dernières vacances',
-    'Faire que ta cible fasse un vœu à voix haute',
-    'Faire que ta cible te donne une note sur 10 pour quelque chose',
-    'Faire que ta cible mime un métier',
-    'Faire que ta cible dise « oh là là » deux fois',
-    'Faire que ta cible te demande ton signe astrologique',
-  ]),
-  ...M(3, [
-    'Faire que ta cible chante un refrain en entier',
-    'Faire que ta cible raconte une blague',
-    'Faire que ta cible te fasse une révérence',
-    'Faire que ta cible porte un objet en équilibre sur la tête',
-    'Faire que ta cible imite quelqu’un de la soirée',
-    'Faire que ta cible récite au moins cinq lettres de l’alphabet à l’envers',
-    'Faire que ta cible prenne un selfie avec toi',
-    'Faire que ta cible parle d’elle à la troisième personne',
-    'Faire que ta cible accepte un pari absurde',
-    'Faire que ta cible dise trois mots qui riment',
-    'Faire que ta cible fasse une déclaration solennelle debout',
-    'Faire que ta cible invente un nom de groupe de rock',
-    'Faire que ta cible félicite quelqu’un à voix haute',
-    'Faire que ta cible te laisse choisir la prochaine musique',
-    'Faire que ta cible dessine quelque chose sur un papier',
-    'Faire que ta cible dise « je suis démasqué »',
-    'Faire que ta cible fasse le bruit d’une sirène de pompiers',
-    'Faire que ta cible te donne son ancien surnom',
-    'Faire que ta cible dise « je n’ai rien vu »',
-    'Faire que ta cible fasse un discours de dix secondes sur un objet de la pièce',
-  ]),
-];
+export const SYNCHRO_WORDS: SynchroWord[] = synchro.words;
+export const SYNCHRO_RULES: SynchroRule[] = synchro.rules;
+export const TRAIT_WORDS: TraitWord[] = trait;
+export const INVITES_QUESTIONS: InviteQuestion[] = invites;
+export const MISSIONS: Mission[] = coup as Mission[];

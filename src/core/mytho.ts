@@ -15,6 +15,12 @@ export interface Question {
   decoys: string[];
   source?: { label: string; url: string };
   pack: string;
+  theme?: string;
+  difficulty?: number;
+  /** Facts only: one-line context shown after the truth. */
+  note?: string;
+  /** Facts only: caveat appended to the source. */
+  caveat?: string;
 }
 
 export interface Option { id: string; text: string; authors: string[]; truth: boolean }

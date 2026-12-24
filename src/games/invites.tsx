@@ -2,12 +2,12 @@ import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import { buildShow, type InviteAnswer, type ShowItem } from '../core/others';
 import { shuffle } from '../core/util';
-import { INVITES_QUESTIONS } from '../content/others';
+import { INVITES_QUESTIONS, type InviteQuestion } from '../content/others';
 import type { Player } from '../core/mytho';
 import type { Props } from '../store';
 import { byId, Chip, Pass, Podium, QuitTop, Scores, Top } from '../ui/kit';
 
-type Q = { id: string; text: string };
+type Q = Pick<InviteQuestion, 'id' | 'text' | 'sample'>;
 
 export interface InvitesUI {
   step: 'intro' | 'pass' | 'answer' | 'ready' | 'show' | 'end';
@@ -44,10 +44,14 @@ export function Invites({ S, set }: Props) {
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
         </div>
         <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => {
-          const qs = shuffle(INVITES_QUESTIONS);
-          const common = qs.slice(0, 2);
-          const personal = Object.fromEntries(s.players.map((p, i) => [p.id, qs[2 + (i % (qs.length - 2))]]));
-          return { ...s, invites: { ...ui, step: 'pass', players: s.players, common, personal, answers: [], turn: 0, show: [], idx: 0, scores: Object.fromEntries(s.players.map((p) => [p.id, 0])) } };
+          const seen = s.seen.invites ?? [];
+          // Unseen first (shuffle, then stable partition); common questions are duel candidates.
+          const draw = (list: InviteQuestion[]) => { const sh = shuffle(list); return [...sh.filter((q) => !seen.includes(q.id)), ...sh.filter((q) => seen.includes(q.id))]; };
+          const common = draw(INVITES_QUESTIONS.filter((q) => q.duel)).slice(0, 2);
+          const rest = draw(INVITES_QUESTIONS.filter((q) => !q.duel));
+          const personal = Object.fromEntries(s.players.map((p, i) => [p.id, rest[i % rest.length]]));
+          const used = [...common, ...Object.values(personal)].map((q) => q.id);
+          return { ...s, seen: { ...s.seen, invites: [...seen.filter((id) => !used.includes(id)), ...used].slice(-400) }, invites: { ...ui, step: 'pass', players: s.players, common, personal, answers: [], turn: 0, show: [], idx: 0, scores: Object.fromEntries(s.players.map((p) => [p.id, 0])) } };
         })}>Répondre aux questions</button>
         <div class="paper stack">
           <strong>Bientôt : les réponses avant la soirée</strong>
@@ -132,7 +136,7 @@ function AnswerForm({ p, qs, onDone, quit }: { p: Player; qs: Q[]; onDone: (t: s
         {qs.map((q, i) => (
           <div key={q.id}>
             <label class="lbl" for={'q' + i}>{q.text}</label>
-            <input id={'q' + i} class="field" maxLength={80} value={texts[i]} onInput={(e) => {
+            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample ? 'Par exemple : ' + q.sample : undefined} value={texts[i]} onInput={(e) => {
               const v = (e.target as HTMLInputElement).value;
               setTexts((ts) => ts.map((t, j) => (j === i ? v : t)));
             }} />

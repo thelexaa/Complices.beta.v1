@@ -46,7 +46,7 @@ export interface Pack { id: string; game: string; name: string; price: string; d
 export const PACKS: Pack[] = [
   {
     id: 'dossiers', game: 'Mytho', name: 'Potins & Dossiers', price: '2,99 €',
-    desc: '10 questions piquantes sur vos amis, et l’éditeur pour écrire vos propres questions. Pour les groupes qui se connaissent bien : chacun peut demander une autre question.',
+    desc: '20 questions piquantes sur vos amis, et l’éditeur pour écrire vos propres questions. Pour les groupes qui se connaissent bien : chacun peut demander une autre question.',
     samples: ['Le message que … regrette d’avoir envoyé : ___', 'Le pire premier rendez-vous de … : ___'],
   },
   {

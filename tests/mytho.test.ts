@@ -22,6 +22,15 @@ describe('util', () => {
   it('inserts names literally', () => {
     expect(fill('Le pire job de {nom}', '$&')).toBe('Le pire job de $&');
   });
+  it('elides de/que before a vowel or h', () => {
+    expect(fill('Le pire job de {nom}', 'Inès')).toBe('Le pire job d’Inès');
+    expect(fill('De {nom} ou que {nom}', 'Hugo')).toBe('D’Hugo ou qu’Hugo');
+    expect(fill('lorsque {nom}, puisque {nom}', 'Émile')).toBe('lorsqu’Émile, puisqu’Émile');
+    expect(fill('Le job de {nom}', 'Tom')).toBe('Le job de Tom');
+    expect(fill('Le job de {nom}', 'Yann')).toBe('Le job de Yann');
+    expect(fill('Le job de {nom} et {nom}', '$&')).toBe('Le job de $& et $&');
+    expect(fill('Une idée de {nom}', 'Inès')).toBe('Une idée d’Inès');
+  });
   it('normalizes accents, case and articles', () => {
     expect(normalize("L'Élan")).toBe('elan');
     expect(normalize('les  Crevettes !')).toBe('crevettes');

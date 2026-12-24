@@ -91,7 +91,7 @@ export function Coup({ S, set }: Props) {
   }
   if (ui.step === 'secret' || ui.step === 'mission') {
     const p = ui.step === 'secret' ? k.players[ui.turn] : P(ui.sel)!;
-    return <SecretMission key={p.id + ui.step} name={p.name} target={P(p.target)?.name ?? '—'} text={mission(p.mission)} quit={quit}
+    return <SecretMission key={p.id + ui.step} name={p.name} target={P(p.target)?.name ?? '—'} text={mission(p.mission)} rule={MISSIONS.find((m) => m.id === p.mission)?.rule} quit={quit}
       onNext={() => up((u) => {
         if (u.step === 'mission') return dash(u);
         return u.turn + 1 >= k.players.length ? dash(u) : { ...u, step: 'pass', turn: u.turn + 1 };
@@ -276,7 +276,7 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
   );
 }
 
-function SecretMission({ name, target, text, onNext, quit }: { name: string; target: string; text: string; onNext: () => void; quit: JSX.Element }) {
+function SecretMission({ name, target, text, rule, onNext, quit }: { name: string; target: string; text: string; rule?: string; onNext: () => void; quit: JSX.Element }) {
   const [seen, setSeen] = useState(false);
   return (
     <div class="stack-lg">
@@ -286,6 +286,7 @@ function SecretMission({ name, target, text, onNext, quit }: { name: string; tar
         <p>Ta cible</p>
         <div class="secret-word">{target}</div>
         <p style={{ marginTop: '12px' }}><strong>Ta mission :</strong> {text}</p>
+        {rule && <p class="mission-rule">Ce qui compte : {rule}</p>}
       </Hold>
       <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>J’ai retenu, je rends le téléphone</button>
     </div>

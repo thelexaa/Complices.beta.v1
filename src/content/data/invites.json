@@ -1,0 +1,352 @@
+[
+ {
+  "id": "i-01",
+  "theme": "objets",
+  "text": "Quel est le dernier truc que tu as acheté sans en avoir besoin ?",
+  "sample": "un presse-agrumes en forme de coq",
+  "duel": true
+ },
+ {
+  "id": "i-02",
+  "theme": "objets",
+  "text": "Qu’est-ce que tu gardes dans ton sac depuis des années ?",
+  "sample": "un ticket de cinéma de 2014",
+  "duel": true
+ },
+ {
+  "id": "i-03",
+  "theme": "objets",
+  "text": "Quel appareil de cuisine a fini au fond d’un placard ?",
+  "sample": "la machine à pain",
+  "duel": false
+ },
+ {
+  "id": "i-04",
+  "theme": "objets",
+  "text": "Qu’as-tu chez toi en trois exemplaires, sans raison ?",
+  "sample": "des tournevis plats",
+  "duel": true
+ },
+ {
+  "id": "i-05",
+  "theme": "objets",
+  "text": "Quel objet appartenant à un ami traîne chez toi depuis des années ?",
+  "sample": "un parapluie bleu",
+  "duel": false
+ },
+ {
+  "id": "i-07",
+  "theme": "objets",
+  "text": "Qu’as-tu réparé tant de fois avec du scotch ?",
+  "sample": "une lampe de chevet",
+  "duel": false
+ },
+ {
+  "id": "i-08",
+  "theme": "objets",
+  "text": "Quel vêtement refuses-tu de jeter, même troué ?",
+  "sample": "un vieux sweat gris",
+  "duel": false
+ },
+ {
+  "id": "i-09",
+  "theme": "objets",
+  "text": "Qu’est-ce qui traîne en permanence sur ton bureau ?",
+  "sample": "une tasse ébréchée",
+  "duel": true
+ },
+ {
+  "id": "i-10",
+  "theme": "objets",
+  "text": "Qu’as-tu déjà racheté trois fois parce que tu le perdais ?",
+  "sample": "des écouteurs",
+  "duel": false
+ },
+ {
+  "id": "i-11",
+  "theme": "objets",
+  "text": "Quel gadget de cuisine défendrais-tu devant tout le monde ?",
+  "sample": "l’éplucheur à tomates",
+  "duel": true
+ },
+ {
+  "id": "i-13",
+  "theme": "objets",
+  "text": "Que glisses-tu dans ta valise au cas où, sans t’en servir ?",
+  "sample": "une multiprise",
+  "duel": true
+ },
+ {
+  "id": "i-67",
+  "theme": "objets",
+  "text": "Quel câble gardes-tu sans savoir à quoi il sert ?",
+  "sample": "un câble blanc très court",
+  "duel": true
+ },
+ {
+  "id": "i-14",
+  "theme": "souvenirs",
+  "text": "La chanson dont tu connais toutes les paroles sans savoir pourquoi ?",
+  "sample": "le tube d’un été de 1999",
+  "duel": true
+ },
+ {
+  "id": "i-16",
+  "theme": "souvenirs",
+  "text": "Quel goûter réclamais-tu en rentrant de l’école ?",
+  "sample": "du pain et du chocolat",
+  "duel": true
+ },
+ {
+  "id": "i-17",
+  "theme": "souvenirs",
+  "text": "Quel cadeau reçu enfant te fait encore sourire ?",
+  "sample": "un vélo vert",
+  "duel": false
+ },
+ {
+  "id": "i-20",
+  "theme": "souvenirs",
+  "text": "Que dessines-tu dans les marges quand tu t’ennuies ?",
+  "sample": "des spirales",
+  "duel": false
+ },
+ {
+  "id": "i-21",
+  "theme": "souvenirs",
+  "text": "Quel métier voulais-tu faire à 8 ans ?",
+  "sample": "pilote de ligne",
+  "duel": false
+ },
+ {
+  "id": "i-22",
+  "theme": "souvenirs",
+  "text": "Dans quelle matière étais-tu imbattable à l’école ?",
+  "sample": "la liste des fleuves de France",
+  "duel": false
+ },
+ {
+  "id": "i-23",
+  "theme": "souvenirs",
+  "text": "Quel est le premier appareil électronique de ta vie ?",
+  "sample": "un baladeur à cassettes",
+  "duel": false
+ },
+ {
+  "id": "i-63",
+  "theme": "souvenirs",
+  "text": "Quelle bêtise d’enfance te fait encore rire ?",
+  "sample": "avoir colorié le mur au feutre",
+  "duel": true
+ },
+ {
+  "id": "i-64",
+  "theme": "souvenirs",
+  "text": "Quel est le premier film que tu as vu au cinéma ?",
+  "sample": "un film de dinosaures",
+  "duel": false
+ },
+ {
+  "id": "i-25",
+  "theme": "gouts",
+  "text": "Quelle chanson mets-tu pour te remonter le moral ?",
+  "sample": "un vieux disco, volume à fond",
+  "duel": true
+ },
+ {
+  "id": "i-26",
+  "theme": "gouts",
+  "text": "Quel plat te réclame-t-on quand tu invites ?",
+  "sample": "mon gratin de pâtes",
+  "duel": true
+ },
+ {
+  "id": "i-27",
+  "theme": "gouts",
+  "text": "Quel film peux-tu regarder dix fois ?",
+  "sample": "un film de pirates",
+  "duel": false
+ },
+ {
+  "id": "i-35",
+  "theme": "gouts",
+  "text": "Quel mot trouves-tu le plus joli en français ?",
+  "sample": "pamplemousse",
+  "duel": true
+ },
+ {
+  "id": "i-57",
+  "theme": "gouts",
+  "text": "Que manges-tu debout dans la cuisine ?",
+  "sample": "un morceau de fromage",
+  "duel": false
+ },
+ {
+  "id": "i-58",
+  "theme": "gouts",
+  "text": "Quel sandwich commandes-tu les yeux fermés ?",
+  "sample": "jambon beurre sans cornichon",
+  "duel": true
+ },
+ {
+  "id": "i-59",
+  "theme": "gouts",
+  "text": "Quel mot ne supportes-tu plus d’entendre ?",
+  "sample": "cocooning",
+  "duel": true
+ },
+ {
+  "id": "i-60",
+  "theme": "gouts",
+  "text": "Quel sport regardes-tu sans rien y comprendre ?",
+  "sample": "le curling",
+  "duel": true
+ },
+ {
+  "id": "i-62",
+  "theme": "gouts",
+  "text": "Que rapportes-tu de presque chaque voyage ?",
+  "sample": "un magnet de frigo",
+  "duel": true
+ },
+ {
+  "id": "i-68",
+  "theme": "gouts",
+  "text": "Quel rituel as-tu le dimanche soir ?",
+  "sample": "repasser en regardant un film",
+  "duel": false
+ },
+ {
+  "id": "i-36",
+  "theme": "anecdotes",
+  "text": "Quel est l’endroit le plus inconfortable où tu as réussi à dormir ?",
+  "sample": "un canapé trop court, jambes dehors",
+  "duel": true
+ },
+ {
+  "id": "i-37",
+  "theme": "anecdotes",
+  "text": "Quand as-tu ri sans pouvoir t’arrêter ?",
+  "sample": "en plein cours de maths",
+  "duel": false
+ },
+ {
+  "id": "i-38",
+  "theme": "anecdotes",
+  "text": "Quelle panne t’a le plus longtemps compliqué la vie ?",
+  "sample": "le chauffe-eau en plein hiver",
+  "duel": false
+ },
+ {
+  "id": "i-39",
+  "theme": "anecdotes",
+  "text": "Quel trajet absurdement long as-tu fait pour presque rien ?",
+  "sample": "200 kilomètres pour une brocante",
+  "duel": true
+ },
+ {
+  "id": "i-40",
+  "theme": "anecdotes",
+  "text": "Quelle est la chose la plus bizarre que tu aies mangée en voyage ?",
+  "sample": "des criquets grillés",
+  "duel": true
+ },
+ {
+  "id": "i-42",
+  "theme": "anecdotes",
+  "text": "Quel est l’endroit le plus inattendu où tu as croisé un ami ?",
+  "sample": "dans un train en Italie",
+  "duel": false
+ },
+ {
+  "id": "i-43",
+  "theme": "anecdotes",
+  "text": "Qu’as-tu fait de plus absurde pour gagner à un jeu ?",
+  "sample": "cacher une carte dans ma chaussette",
+  "duel": true
+ },
+ {
+  "id": "i-44",
+  "theme": "anecdotes",
+  "text": "Quelle a été ta pire nuit de camping ?",
+  "sample": "une tente inondée à 3 h du matin",
+  "duel": false
+ },
+ {
+  "id": "i-45",
+  "theme": "convictions",
+  "text": "Quelle règle de politesse trouves-tu absurde ?",
+  "sample": "dire « bonne dégustation »",
+  "duel": true
+ },
+ {
+  "id": "i-46",
+  "theme": "convictions",
+  "text": "Qu’est-ce que tout le monde fait mal, selon toi ?",
+  "sample": "charger le lave-vaisselle",
+  "duel": true
+ },
+ {
+  "id": "i-49",
+  "theme": "convictions",
+  "text": "Qu’est-ce que tu trouves surcoté ?",
+  "sample": "les brunchs du dimanche",
+  "duel": false
+ },
+ {
+  "id": "i-51",
+  "theme": "convictions",
+  "text": "Quel geste du quotidien devrait-on apprendre à l’école ?",
+  "sample": "plier un drap housse",
+  "duel": false
+ },
+ {
+  "id": "i-65",
+  "theme": "convictions",
+  "text": "Quelle est la règle d’or d’un bon pique-nique ?",
+  "sample": "ne pas oublier le sel",
+  "duel": true
+ },
+ {
+  "id": "i-66",
+  "theme": "convictions",
+  "text": "À quelle heure faut-il arriver à un dîner ?",
+  "sample": "dix minutes après l’heure",
+  "duel": false
+ },
+ {
+  "id": "i-52",
+  "theme": "projections",
+  "text": "Que ferais-tu d’une journée entière sans écran ?",
+  "sample": "une longue marche",
+  "duel": false
+ },
+ {
+  "id": "i-54",
+  "theme": "projections",
+  "text": "Que changerais-tu en premier dans ta rue ?",
+  "sample": "le lampadaire qui clignote",
+  "duel": false
+ },
+ {
+  "id": "i-55",
+  "theme": "projections",
+  "text": "Quel serait le sujet du livre que tu écrirais ?",
+  "sample": "un guide des bonnes boulangeries",
+  "duel": true
+ },
+ {
+  "id": "i-56",
+  "theme": "projections",
+  "text": "Où irais-tu passer un week-end à l’improviste ?",
+  "sample": "un village avec une seule boulangerie",
+  "duel": false
+ },
+ {
+  "id": "i-61",
+  "theme": "projections",
+  "text": "Quel objet ancien aimerais-tu voir revenir ?",
+  "sample": "le téléphone à cadran",
+  "duel": false
+ }
+]
