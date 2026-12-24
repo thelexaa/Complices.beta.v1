@@ -159,7 +159,9 @@ describe('contenu : Coup Monté', () => {
 
 describe('contenu : typographie', () => {
   it('ni tiret cadratin, ni point médian, ni emoji', () => {
-    const all = JSON.stringify([F, P, invites, meche, ecart, synchro, trait, coup]);
+    // Proof quotes are copied verbatim from Wikipedia and never shown: they keep the source's punctuation.
+    const shown = F.map(({ quote: _quote, ...rest }) => rest);
+    const all = JSON.stringify([shown, P, invites, meche, ecart, synchro, trait, coup]);
     expect(all).not.toMatch(/—|·/);
     expect(all).not.toMatch(/\p{Extended_Pictographic}/u);
   });

@@ -1,744 +1,1483 @@
 [
  {
-  "id": "f-flamant",
+  "id": "f-montgolfiere",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
-  "difficulty": 2,
-  "text": "Les flamants roses doivent leur couleur à ___",
-  "truth": "leur alimentation",
+  "difficulty": 1,
+  "text": "À Versailles, devant Louis XVI, une montgolfière emporte un mouton, un canard et un ___",
+  "truth": "coq",
   "truthAlt": [
-   "ce qu’ils mangent",
-   "leur nourriture",
-   "la nourriture",
-   "les crevettes"
+   "un coq"
   ],
   "decoys": [
-   "un gène rare",
-   "la boue des lacs salés",
-   "leurs plumes qui rouillent"
-  ],
-  "source": {
-   "label": "Wikipédia : Flamant rose",
-   "url": "https://fr.wikipedia.org/wiki/Flamant_rose"
-  }
- },
- {
-  "id": "f-eiffel",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "En été, avec la chaleur, la tour Eiffel peut grandir de ___",
-  "truth": "une quinzaine de centimètres",
-  "truthAlt": [
-   "15 centimètres",
-   "15 cm",
-   "quinze centimètres"
-  ],
-  "decoys": [
-   "deux mètres",
-   "un étage entier",
-   "quarante centimètres"
-  ],
-  "source": {
-   "label": "Wikipédia : Tour Eiffel",
-   "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
-  }
- },
- {
-  "id": "f-loutre",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Pour ne pas dériver en dormant, les loutres de mer ___",
-  "truth": "se tiennent par la patte",
-  "truthAlt": [],
-  "decoys": [
-   "dorment debout sur des rochers",
-   "s'accrochent au dos des phoques",
-   "font des tours de garde"
-  ],
-  "source": {
-   "label": "Wikipédia : Loutre de mer",
-   "url": "https://fr.wikipedia.org/wiki/Loutre_de_mer"
-  }
- },
- {
-  "id": "f-miel",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Dans des tombes égyptiennes, on a retrouvé ___ encore comestible",
-  "truth": "du miel",
-  "truthAlt": [],
-  "decoys": [
-   "du fromage",
-   "du pain",
-   "de la bière"
-  ],
-  "source": {
-   "label": "Wikipédia : Miel",
-   "url": "https://fr.wikipedia.org/wiki/Miel"
-  }
- },
- {
-  "id": "f-crevette",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Le cœur de la crevette se trouve dans ___",
-  "truth": "sa tête",
-  "truthAlt": [],
-  "decoys": [
-   "sa queue",
-   "ses antennes",
-   "ses pattes"
-  ],
-  "source": {
-   "label": "Wikipédia : Crevette",
-   "url": "https://fr.wikipedia.org/wiki/Crevette"
-  }
- },
- {
-  "id": "f-wombat",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Le wombat est célèbre pour ses crottes en forme de ___",
-  "truth": "cube",
-  "truthAlt": [],
-  "decoys": [
-   "étoile",
-   "spirale",
-   "cœur"
-  ],
-  "source": {
-   "label": "Wikipédia : Wombat",
-   "url": "https://fr.wikipedia.org/wiki/Wombat"
-  }
- },
- {
-  "id": "f-licorne",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "L'animal national de l'Écosse est ___",
-  "truth": "la licorne",
-  "truthAlt": [],
-  "decoys": [
-   "le monstre du Loch Ness",
-   "le cerf",
-   "la vache Highland"
-  ],
-  "source": {
-   "label": "Wikipédia : Licorne",
-   "url": "https://fr.wikipedia.org/wiki/Licorne"
-  }
- },
- {
-  "id": "f-suisse",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "En Suisse, la loi interdit d'avoir un seul ___",
-  "truth": "cochon d'Inde",
-  "truthAlt": [],
-  "decoys": [
-   "hamster",
+   "lapin",
    "chat",
-   "tortue"
+   "cochon"
   ],
   "source": {
-   "label": "Wikipédia : Cochon d%27Inde",
-   "url": "https://fr.wikipedia.org/wiki/Cochon_d%27Inde"
-  }
+   "label": "Wikipédia : Montgolfière",
+   "url": "https://fr.wikipedia.org/wiki/Montgolfi%C3%A8re"
+  },
+  "quote": "Le 19 septembre de la même année, un coq, un mouton et un canard firent l’expérience du premier vol habité à Versailles, devant le roi Louis XVI",
+  "checkedAt": "2026-12-24",
+  "note": "Leur ballon s’est élevé à environ 550 mètres."
  },
  {
-  "id": "f-bluetooth",
+  "id": "f-appert-prix",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
   "difficulty": 2,
-  "text": "La technologie Bluetooth tient son nom ___",
-  "truth": "d'un roi viking",
+  "text": "En 1810, l’État offre à Appert, inventeur de la conserve, un prix de ___ francs",
+  "truth": "12 000",
   "truthAlt": [
-   "d’un roi danois",
-   "de Harald à la dent bleue",
-   "d’un roi"
+   "12000",
+   "douze mille"
   ],
   "decoys": [
-   "d'une marque de dentifrice",
-   "d'un fromage danois",
-   "d'un cocktail finlandais"
+   "2 000",
+   "50 000",
+   "100 000"
   ],
   "source": {
-   "label": "Wikipédia : Harald à la Dent bleue",
-   "url": "https://fr.wikipedia.org/wiki/Harald_à_la_Dent_bleue"
-  }
+   "label": "Wikipédia : Nicolas Appert",
+   "url": "https://fr.wikipedia.org/wiki/Nicolas_Appert"
+  },
+  "quote": "Le 30 janvier 1810, le ministre notifie à Nicolas Appert l’avis favorable de la commission, et lui accorde un prix de 12 000 francs.",
+  "checkedAt": "2026-12-24",
+  "note": "En échange, Appert devait publier sa méthode de conservation."
  },
  {
-  "id": "f-ebay",
+  "id": "f-jour-decimal",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
-  "difficulty": 2,
-  "text": "Le tout premier objet vendu sur eBay était ___",
-  "truth": "un pointeur laser cassé",
-  "truthAlt": [],
-  "decoys": [
-   "une carte Pokémon",
-   "un ticket de métro",
-   "une chaussette dépareillée"
-  ],
-  "source": {
-   "label": "Wikipédia : EBay",
-   "url": "https://fr.wikipedia.org/wiki/EBay"
-  }
- },
- {
-  "id": "f-pieuvre",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Une pieuvre possède ___ cœurs",
-  "truth": "trois",
+  "difficulty": 1,
+  "text": "Sous la Révolution, les journées comptaient dix heures de ___ minutes chacune",
+  "truth": "cent",
   "truthAlt": [
-   "3"
+   "100"
   ],
   "decoys": [
-   "deux",
-   "cinq",
-   "huit"
+   "soixante",
+   "quarante",
+   "trente"
   ],
   "source": {
-   "label": "Wikipédia : Octopus vulgaris",
-   "url": "https://fr.wikipedia.org/wiki/Octopus_vulgaris"
-  }
+   "label": "Wikipédia : Temps décimal",
+   "url": "https://fr.wikipedia.org/wiki/Temps_décimal"
+  },
+  "quote": "La journée est alors divisée en 10 heures de 100 minutes de 100 secondes.",
+  "checkedAt": "2026-12-24",
+  "note": "Chaque minute comptait aussi 100 secondes."
  },
  {
-  "id": "f-banane",
+  "id": "f-eiffel-vingt-ans",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
-  "difficulty": 2,
-  "text": "Pour un botaniste, la banane est ___",
-  "truth": "une baie",
-  "truthAlt": [],
-  "decoys": [
-   "une graine géante",
-   "une noix",
-   "une légumineuse"
-  ],
-  "source": {
-   "label": "Wikipédia : Banane",
-   "url": "https://fr.wikipedia.org/wiki/Banane"
-  }
- },
- {
-  "id": "f-joconde",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "La Joconde a été volée au Louvre en ___",
-  "truth": "1911",
-  "truthAlt": [],
-  "decoys": [
-   "1968",
-   "1945",
-   "1889"
-  ],
-  "source": {
-   "label": "Wikipédia : Vol de La Joconde",
-   "url": "https://fr.wikipedia.org/wiki/Vol_de_La_Joconde"
-  }
- },
- {
-  "id": "f-japon",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Au Japon, on peut louer pour une journée ___",
-  "truth": "un faux membre de sa famille",
-  "truthAlt": [],
-  "decoys": [
-   "un samouraï garde du corps",
-   "un robot qui fait la queue à votre place",
-   "un sumo pour porter les courses"
-  ],
-  "source": {
-   "label": "Wikipédia : Location de famille",
-   "url": "https://fr.wikipedia.org/wiki/Location_de_famille"
-  }
- },
- {
-  "id": "f-koala",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Les empreintes digitales des ___ ressemblent tant aux nôtres qu’elles pourraient tromper un enquêteur",
-  "truth": "koalas",
-  "truthAlt": [],
-  "decoys": [
-   "loutres",
-   "ratons laveurs",
-   "paresseux"
-  ],
-  "source": {
-   "label": "Wikipédia : Koala",
-   "url": "https://fr.wikipedia.org/wiki/Koala"
-  }
- },
- {
-  "id": "f-robot",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Le mot « robot » vient d’un mot tchèque qui veut dire ___",
-  "truth": "travail forcé",
+  "difficulty": 1,
+  "text": "À l’origine, la tour Eiffel pouvait être détruite après ___ ans d’exploitation",
+  "truth": "vingt",
   "truthAlt": [
-   "corvée",
-   "travail",
-   "servitude"
+   "20"
   ],
   "decoys": [
-   "homme de fer",
-   "machine à penser",
-   "serviteur fidèle"
+   "dix",
+   "trente",
+   "cinquante"
   ],
   "source": {
-   "label": "Wikipédia : Robot",
-   "url": "https://fr.wikipedia.org/wiki/Robot"
-  }
+   "label": "Wikipédia : Tour Eiffel",
+   "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+  },
+  "quote": "Il possède la jouissance commerciale de la tour pour une durée de vingt ans, du 1er janvier 1890 au 31 décembre 1909, après quoi, l’édifice est susceptible d’être détruit.",
+  "checkedAt": "2026-12-24",
+  "note": "La concession courait du 1er janvier 1890 au 31 décembre 1909."
  },
  {
-  "id": "f-nz",
+  "id": "f-calendrier-1582",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
-  "difficulty": 2,
-  "text": "En Nouvelle-Zélande, il y a plus de ___ que d'habitants",
-  "truth": "moutons",
-  "truthAlt": [],
-  "decoys": [
-   "kiwis (les oiseaux)",
-   "lamas",
-   "terrains de rugby"
-  ],
-  "source": {
-   "label": "Wikipédia : Nouvelle-Zélande",
-   "url": "https://fr.wikipedia.org/wiki/Nouvelle-Zélande"
-  }
- },
- {
-  "id": "f-clown",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Le poisson-clown naît ___",
-  "truth": "mâle",
-  "truthAlt": [],
-  "decoys": [
-   "aveugle",
-   "sans rayures",
-   "dans une coquille"
-  ],
-  "source": {
-   "label": "Wikipédia : Poisson-clown",
-   "url": "https://fr.wikipedia.org/wiki/Poisson-clown"
-  }
- },
- {
-  "id": "f-guerre",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "La guerre la plus courte de l'histoire a duré environ ___",
-  "truth": "38 minutes",
+  "difficulty": 1,
+  "text": "Quand le calendrier grégorien est adopté en 1582, ___ jours disparaissent d’un coup",
+  "truth": "dix",
   "truthAlt": [
-   "40 minutes",
-   "45 minutes",
-   "trois quarts d’heure",
-   "moins d’une heure",
-   "une demi-heure"
+   "10"
   ],
   "decoys": [
-   "deux jours",
-   "quatre heures",
-   "un quart d’heure"
+   "sept",
+   "douze",
+   "quinze"
   ],
   "source": {
-   "label": "Wikipédia : Guerre anglo-zanzibarite",
-   "url": "https://fr.wikipedia.org/wiki/Guerre_anglo-zanzibarite"
-  }
+   "label": "Wikipédia : Calendrier grégorien",
+   "url": "https://fr.wikipedia.org/wiki/Calendrier_grégorien"
+  },
+  "quote": "le décalage grégorien qui supprima dix jours du calendrier passant directement du 4 octobre 1582 au 15 octobre 1582",
+  "checkedAt": "2026-12-24",
+  "note": "On passe directement du 4 octobre au 15 octobre 1582."
  },
  {
-  "id": "f-dauphin",
+  "id": "f-autoportrait-1839",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
-  "difficulty": 2,
-  "text": "Les dauphins dorment ___",
-  "truth": "avec la moitié du cerveau éveillée",
-  "truthAlt": [],
-  "decoys": [
-   "sur le dos à la surface",
-   "jamais",
-   "accrochés aux algues"
-  ],
-  "source": {
-   "label": "Wikipédia : Sommeil unihémisphérique",
-   "url": "https://fr.wikipedia.org/wiki/Sommeil_unihémisphérique"
-  }
- },
- {
-  "id": "f-ketchup",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Dans les années 1830, le ketchup était vendu comme ___",
-  "truth": "médicament",
-  "truthAlt": [],
-  "decoys": [
-   "colle",
-   "teinture pour tissus",
-   "parfum"
-  ],
-  "source": {
-   "label": "Wikipédia : Ketchup",
-   "url": "https://fr.wikipedia.org/wiki/Ketchup"
-  }
- },
- {
-  "id": "f-orange",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "En français, la couleur orange a été nommée d’après ___",
-  "truth": "le fruit",
-  "truthAlt": [],
-  "decoys": [
-   "un prince néerlandais",
-   "un pigment indien",
-   "un coucher de soleil"
-  ],
-  "source": {
-   "label": "Wikipédia : Orange (couleur)",
-   "url": "https://fr.wikipedia.org/wiki/Orange_(couleur)"
-  }
- },
- {
-  "id": "f-chat",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Les chats ne peuvent pas sentir le goût ___",
-  "truth": "sucré",
-  "truthAlt": [],
-  "decoys": [
-   "salé",
-   "amer",
-   "acide"
-  ],
-  "source": {
-   "label": "Wikipédia : Chat",
-   "url": "https://fr.wikipedia.org/wiki/Chat"
-  }
- },
- {
-  "id": "f-girafe",
-  "kind": "fait",
-  "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Une girafe a autant de vertèbres dans le cou qu'___",
-  "truth": "un humain",
+  "difficulty": 3,
+  "text": "Pour le premier autoportrait photographique, en 1839, Robert Cornelius a dû poser immobile pendant ___",
+  "truth": "dix à quinze minutes",
   "truthAlt": [
-   "un être humain",
-   "l'homme",
-   "nous"
+   "10 à 15 minutes",
+   "10-15 minutes",
+   "entre dix et quinze minutes"
   ],
   "decoys": [
-   "un serpent",
-   "une autruche",
-   "un cygne"
+   "quelques secondes",
+   "une demi-heure",
+   "plus d’une heure"
   ],
   "source": {
-   "label": "Wikipédia : Girafe",
-   "url": "https://fr.wikipedia.org/wiki/Girafe"
-  }
+   "label": "Wikipédia : Robert Cornelius",
+   "url": "https://fr.wikipedia.org/wiki/Robert_Cornelius"
+  },
+  "quote": "Cet autoportrait, qui obligea Robert Cornelius à se tenir immobile pendant 10-15 minutes, est la première photographie intentionnelle connue d’un être humain.",
+  "checkedAt": "2026-12-24",
+  "note": "Il a pris la pose devant la boutique familiale, à 30 ans."
  },
  {
-  "id": "f-pringles",
+  "id": "f-jo-1900",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
-  "difficulty": 2,
-  "text": "Une partie des cendres de l'inventeur de la boîte Pringles repose ___",
-  "truth": "dans une boîte Pringles",
+  "difficulty": 3,
+  "text": "En 1900, les Jeux olympiques ont compté la pelote basque, le croquet et le ___",
+  "truth": "cricket",
   "truthAlt": [],
   "decoys": [
-   "avec un paquet de chips",
-   "sous son usine",
-   "dans un sachet de sel"
+   "squash",
+   "badminton",
+   "curling"
   ],
   "source": {
-   "label": "Wikipédia : Pringles",
-   "url": "https://fr.wikipedia.org/wiki/Pringles"
-  }
+   "label": "Wikipédia : Jeux olympiques de 1900",
+   "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_de_1900"
+  },
+  "quote": "trois sports (la pelote basque, le cricket et le croquet)",
+  "checkedAt": "2026-12-24",
+  "note": "Il y avait aussi un saut en longueur à cheval et une natation avec obstacles."
  },
  {
-  "id": "f-webcam",
+  "id": "f-wright-douze-secondes",
   "kind": "fait",
   "pack": "free",
   "theme": "histoire",
+  "difficulty": 1,
+  "text": "Le premier vol des frères Wright, en 1903, a duré ___",
+  "truth": "douze secondes",
+  "truthAlt": [
+   "12 secondes"
+  ],
+  "decoys": [
+   "quarante secondes",
+   "trois minutes",
+   "une minute"
+  ],
+  "source": {
+   "label": "Wikipédia : Wright Flyer",
+   "url": "https://fr.wikipedia.org/wiki/Wright_Flyer"
+  },
+  "quote": "Le premier de ces quatre vols, devant cinq habitants de la région comme seuls témoins, dure douze secondes et atteint 37 mètres.",
+  "checkedAt": "2026-12-24",
+  "note": "Il couvre 37 mètres, devant cinq témoins seulement."
+ },
+ {
+  "id": "f-narval-dent",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "La « corne » du narval est en réalité une ___",
+  "truth": "dent",
+  "truthAlt": [
+   "canine"
+  ],
+  "decoys": [
+   "côte",
+   "vertèbre",
+   "griffe"
+  ],
+  "source": {
+   "label": "Wikipédia : Narval",
+   "url": "https://fr.wikipedia.org/wiki/Narval"
+  },
+  "quote": "La « corne » du narval est en réalité une dent très allongée, souvent prise pour une incisive, mais elle est en fait la canine gauche du maxillaire.",
+  "checkedAt": "2026-12-24",
+  "note": "Cette dent torsadée peut mesurer jusqu’à 3 mètres."
+ },
+ {
+  "id": "f-kiwi-oeuf",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "L’œuf d’un kiwi peut atteindre ___ du poids de la femelle",
+  "truth": "un cinquième",
+  "truthAlt": [
+   "20 %",
+   "20%"
+  ],
+  "decoys": [
+   "un dixième",
+   "un tiers",
+   "un huitième"
+  ],
+  "source": {
+   "label": "Wikipédia : Apterygiformes",
+   "url": "https://fr.wikipedia.org/wiki/Apterygiformes"
+  },
+  "quote": "peut atteindre le quart de leur taille et un cinquième de leur poids",
+  "checkedAt": "2026-12-24",
+  "note": "C’est généralement le mâle qui couve l’œuf, pendant 2 à 3 mois."
+ },
+ {
+  "id": "f-menure-tronconneuse",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
   "difficulty": 2,
-  "text": "La toute première webcam servait à surveiller ___",
-  "truth": "une cafetière",
+  "text": "Le ménure, un oiseau, imite un appareil photo, une alarme incendie et même une ___",
+  "truth": "tronçonneuse",
   "truthAlt": [],
   "decoys": [
-   "un aquarium",
-   "la porte d'un labo",
-   "un hamster"
+   "perceuse",
+   "tondeuse",
+   "machine à coudre"
   ],
   "source": {
-   "label": "Wikipédia : Trojan Room coffee pot",
-   "url": "https://fr.wikipedia.org/wiki/Trojan_Room_coffee_pot"
-  }
+   "label": "Wikipédia : Menura",
+   "url": "https://fr.wikipedia.org/wiki/Menura"
+  },
+  "quote": "le déclenchement d’un appareil photographique, la tronçonneuse, l’alarme incendie, le vérin hydraulique, le train, etc.",
+  "checkedAt": "2026-12-24",
+  "note": "Il imite aussi le vérin hydraulique et le train."
  },
  {
-  "id": "f-monopoly",
+  "id": "f-nils-olav",
   "kind": "fait",
   "pack": "free",
-  "theme": "histoire",
+  "theme": "animaux",
   "difficulty": 2,
-  "text": "Le jeu ancêtre du Monopoly a été inventé pour ___",
-  "truth": "dénoncer les propriétaires",
+  "text": "Au zoo d’Édimbourg, un manchot a été anobli et promu général dans l’armée de ___",
+  "truth": "Norvège",
+  "truthAlt": [
+   "la Norvège"
+  ],
+  "decoys": [
+   "Suède",
+   "Danemark",
+   "Finlande"
+  ],
+  "source": {
+   "label": "Wikipédia : Nils Olav",
+   "url": "https://fr.wikipedia.org/wiki/Nils_Olav"
+  },
+  "quote": "Elle est anoblie avec le titre de Sir et promue général de brigade en août 2016 et major général en août 2023.",
+  "checkedAt": "2026-12-24",
+  "note": "Son nom rend hommage à un lieutenant norvégien et au roi Olav V."
+ },
+ {
+  "id": "f-lait-de-jabot",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 2,
+  "text": "Le pigeon nourrit ses petits avec un « lait » fabriqué dans son ___",
+  "truth": "jabot",
   "truthAlt": [],
   "decoys": [
-   "occuper les soldats",
-   "apprendre à compter aux enfants",
-   "promouvoir une banque"
+   "gésier",
+   "foie",
+   "estomac"
   ],
   "source": {
-   "label": "Wikipédia : Monopoly",
-   "url": "https://fr.wikipedia.org/wiki/Monopoly"
-  }
+   "label": "Wikipédia : Lait de jabot",
+   "url": "https://fr.wikipedia.org/wiki/Lait_de_jabot"
+  },
+  "quote": "tapissant le jabot de certaines espèces d’oiseaux dont les flamants, les manchots empereurs ou les pigeons",
+  "checkedAt": "2026-12-24",
+  "note": "Les flamants et les manchots empereurs en produisent aussi."
  },
  {
-  "id": "f-liberte",
+  "id": "f-pic-vert-langue",
   "kind": "fait",
   "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "À son arrivée à New York, la statue de la Liberté était ___",
-  "truth": "cuivrée",
-  "truthAlt": [
-   "couleur cuivre",
-   "brune",
-   "marron"
-  ],
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "Chez le pic vert, l’os qui soutient la langue passe au-dessus du ___",
+  "truth": "crâne",
+  "truthAlt": [],
   "decoys": [
-   "blanche",
-   "dorée",
-   "noire"
+   "bec",
+   "cou",
+   "jabot"
   ],
   "source": {
-   "label": "Wikipédia : Statue de la Liberté",
-   "url": "https://fr.wikipedia.org/wiki/Statue_de_la_Liberté"
-  }
+   "label": "Wikipédia : Pic vert",
+   "url": "https://fr.wikipedia.org/wiki/Pic_vert"
+  },
+  "quote": "s’étendant au-dessus du crâne pour revenir s’unir sous le front",
+  "checkedAt": "2026-12-24",
+  "note": "Sa langue longue et collante sert à attraper des fourmis."
  },
  {
-  "id": "f-hippo",
+  "id": "f-fourmi-champignon",
   "kind": "fait",
   "pack": "free",
-  "theme": "histoire",
-  "difficulty": 2,
-  "text": "Les hippopotames sécrètent un liquide rougeâtre qui protège leur peau ___",
-  "truth": "du soleil",
-  "truthAlt": [
-   "des coups de soleil",
-   "des UV"
-  ],
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "Les fourmis coupe-feuille mâchent des feuilles pour cultiver un ___",
+  "truth": "champignon",
+  "truthAlt": [],
   "decoys": [
-   "du froid",
-   "des piqûres de serpent",
-   "de la boue"
+   "lichen",
+   "terreau",
+   "pollen"
   ],
   "source": {
-   "label": "Wikipédia : Hippopotame amphibie",
-   "url": "https://fr.wikipedia.org/wiki/Hippopotame_amphibie"
-  }
+   "label": "Wikipédia : Fourmi coupe-feuille",
+   "url": "https://fr.wikipedia.org/wiki/Fourmi_coupe-feuille"
+  },
+  "quote": "les ouvrières collectent des morceaux de feuilles et de fleurs, qui, après avoir été mâchés, vont servir de substrat pour la culture du champignon",
+  "checkedAt": "2026-12-24",
+  "note": "Le champignon ne supporte pas plus d’une trentaine de degrés."
  },
  {
-  "id": "f-croissant",
+  "id": "f-tardigrades-espace",
   "kind": "fait",
   "pack": "free",
-  "theme": "histoire",
+  "theme": "animaux",
   "difficulty": 2,
-  "text": "Le croissant a été popularisé en France par ___",
-  "truth": "un boulanger viennois",
-  "truthAlt": [
-   "un boulanger autrichien",
-   "August Zang"
-  ],
+  "text": "En 2007, des ___ ont été exposés au vide spatial en orbite, et plusieurs ont survécu",
+  "truth": "tardigrades",
+  "truthAlt": [],
   "decoys": [
-   "Marie-Antoinette",
-   "un pâtissier lyonnais",
-   "Napoléon"
+   "scarabées",
+   "lombrics",
+   "crevettes"
   ],
   "source": {
-   "label": "Wikipédia : Croissant (viennoiserie)",
-   "url": "https://fr.wikipedia.org/wiki/Croissant_(viennoiserie)"
-  }
+   "label": "Wikipédia : Tardigrada",
+   "url": "https://fr.wikipedia.org/wiki/Tardigrada"
+  },
+  "quote": "En 2007, des tardigrades ont été exposés au vide spatial en même temps qu’au rayonnement solaire directs par la mission FOTON-M3, en orbite autour de la Terre, et plusieurs ont survécu.",
+  "checkedAt": "2026-12-24"
  },
  {
-  "id": "x-caganer",
+  "id": "f-barbe-a-papa",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Un des deux inventeurs de la barbe à papa, en 1897, était ___",
+  "truth": "un dentiste",
+  "truthAlt": [
+   "dentiste"
+  ],
+  "decoys": [
+   "un pharmacien",
+   "un horloger",
+   "un forain"
+  ],
+  "source": {
+   "label": "Wikipédia : Barbe à papa",
+   "url": "https://fr.wikipedia.org/wiki/Barbe_à_papa"
+  },
+  "quote": "L’histoire de la barbe à papa débute en 1897, lorsque William Morrison, dentiste",
+  "checkedAt": "2026-12-24"
+ },
+ {
+  "id": "f-mimolette-roucou",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "La mimolette doit sa couleur orange à ___",
+  "truth": "du roucou",
+  "truthAlt": [
+   "roucou",
+   "du rocou"
+  ],
+  "decoys": [
+   "du safran",
+   "du paprika",
+   "du curcuma"
+  ],
+  "source": {
+   "label": "Wikipédia : Mimolette",
+   "url": "https://fr.wikipedia.org/wiki/Mimolette"
+  },
+  "quote": "La couleur orangée de sa chair provient à l’origine d’un colorant alimentaire naturel : E160b, le roucou",
+  "checkedAt": "2026-12-24",
+  "note": "Cette couleur la distinguait des fromages néerlandais."
+ },
+ {
+  "id": "f-vanille-orchidee",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 1,
+  "text": "La vanille est le fruit d’une ___",
+  "truth": "orchidée",
+  "truthAlt": [],
+  "decoys": [
+   "fougère",
+   "légumineuse",
+   "bruyère"
+  ],
+  "source": {
+   "label": "Wikipédia : Vanille",
+   "url": "https://fr.wikipedia.org/wiki/Vanille"
+  },
+  "quote": "La vanille est une épice constituée par le fruit de certaines orchidées lianescentes tropicales d’origine mésoaméricaine du genre Vanilla",
+  "checkedAt": "2026-12-24",
+  "note": "Avec l’orchis du salep, c’est la seule orchidée cultivée pour manger."
+ },
+ {
+  "id": "f-petit-beurre-dents",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 3,
+  "text": "Un Petit Beurre est découpé en ___ dents et oreilles au total",
+  "truth": "cinquante-deux",
+  "truthAlt": [
+   "52",
+   "cinquante deux"
+  ],
+  "decoys": [
+   "quarante-quatre",
+   "soixante-huit",
+   "trente-six"
+  ],
+  "source": {
+   "label": "Wikipédia : Petit Beurre",
+   "url": "https://fr.wikipedia.org/wiki/Petit_Beurre"
+  },
+  "quote": "soit cinquante deux dents et oreilles au total",
+  "checkedAt": "2026-12-24",
+  "note": "Quatre oreilles aux angles, quatorze dents sur la longueur, dix sur la largeur."
+ },
+ {
+  "id": "f-sucre-morceaux",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Le sucre en morceaux a été mis au point en 1843 par ___",
+  "truth": "un Tchèque",
+  "truthAlt": [
+   "Tchèque",
+   "Jacob Rad",
+   "Jakob Rad"
+  ],
+  "decoys": [
+   "un Hollandais",
+   "un Anglais",
+   "un Français"
+  ],
+  "source": {
+   "label": "Wikipédia : Sucre en morceaux",
+   "url": "https://fr.wikipedia.org/wiki/Sucre_en_morceaux"
+  },
+  "quote": "Dès 1843, le Tchèque Jacob Kristof Rad fabrique de façon artisanale des morceaux de sucre",
+  "checkedAt": "2026-12-24",
+  "note": "Vers 1880, le Belge Théophile Adant a industrialisé le procédé."
+ },
+ {
+  "id": "f-cacao-monnaie",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 1,
+  "text": "Dans les hiéroglyphes mexicains, un panier de fèves de cacao symbolise le nombre ___",
+  "truth": "8 000",
+  "truthAlt": [
+   "8000",
+   "huit mille"
+  ],
+  "decoys": [
+   "800",
+   "2 000",
+   "20 000"
+  ],
+  "source": {
+   "label": "Wikipédia : Cacao",
+   "url": "https://fr.wikipedia.org/wiki/Cacao"
+  },
+  "quote": "un panier contenant 8 000 fèves symbolise le nombre 8 000.",
+  "checkedAt": "2026-12-24",
+  "note": "Les fèves servaient aussi à payer l’impôt."
+ },
+ {
+  "id": "f-ordinateur-perret",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "Le mot « ordinateur » a été proposé à IBM France, en 1955, par un ___",
+  "truth": "professeur de lettres",
+  "truthAlt": [
+   "prof de lettres",
+   "Jacques Perret"
+  ],
+  "decoys": [
+   "mathématicien suisse",
+   "journaliste de radio",
+   "ingénieur en chef"
+  ],
+  "source": {
+   "label": "Wikipédia : Ordinateur",
+   "url": "https://fr.wikipedia.org/wiki/Ordinateur"
+  },
+  "quote": "consulter son ancien professeur de lettres à Paris, Jacques Perret",
+  "checkedAt": "2026-12-24",
+  "note": "IBM a voulu déposer le mot comme marque, puis l’a laissé dans le domaine public."
+ },
+ {
+  "id": "f-cedille-petit-z",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "Le mot cédille vient de l’espagnol cedilla, « petit ___ »",
+  "truth": "z",
+  "truthAlt": [],
+  "decoys": [
+   "c",
+   "s",
+   "t"
+  ],
+  "source": {
+   "label": "Wikipédia : Cédille",
+   "url": "https://fr.wikipedia.org/wiki/Cédille"
+  },
+  "quote": "Le nom provient de l’espagnol et apparaît au XVIIe siècle, il signifie petit z (le c remplaçant en espagnol le z devant un e).",
+  "checkedAt": "2026-12-24",
+  "note": "En espagnol, le c remplaçait le z devant un e."
+ },
+ {
+  "id": "f-silbo-gomera",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "À La Gomera, aux Canaries, on peut tenir une conversation entière en ___",
+  "truth": "sifflant",
+  "truthAlt": [
+   "en sifflant",
+   "sifflements"
+  ],
+  "decoys": [
+   "chantant",
+   "tambourinant",
+   "chuchotant"
+  ],
+  "source": {
+   "label": "Wikipédia : Silbo",
+   "url": "https://fr.wikipedia.org/wiki/Silbo"
+  },
+  "quote": "Malgré un vocabulaire restreint, des conversations entières peuvent être sifflées.",
+  "checkedAt": "2026-12-24",
+  "note": "Ces sifflements portent jusqu’à huit à dix kilomètres."
+ },
+ {
+  "id": "f-alphabet-hawaien",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "L’alphabet de la langue hawaïenne ne compte que ___ lettres",
+  "truth": "treize",
+  "truthAlt": [
+   "13"
+  ],
+  "decoys": [
+   "neuf",
+   "dix-sept",
+   "vingt"
+  ],
+  "source": {
+   "label": "Wikipédia : Hawaïen",
+   "url": "https://fr.wikipedia.org/wiki/Hawaïen"
+  },
+  "quote": "L’hawaïen utilise une variante de l’alphabet latin, qui ne contient que treize lettres.",
+  "checkedAt": "2026-12-24",
+  "note": "Dans l’ordre alphabétique hawaïen, les voyelles passent avant les consonnes."
+ },
+ {
+  "id": "f-emoticone-1982",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "Le premier « :-) » daté de 1982 vient d’un informaticien de l’université ___",
+  "truth": "Carnegie-Mellon",
+  "truthAlt": [
+   "Carnegie Mellon",
+   "Carnegie",
+   "CMU"
+  ],
+  "decoys": [
+   "Stanford",
+   "Princeton",
+   "Cornell"
+  ],
+  "source": {
+   "label": "Wikipédia : Émoticône",
+   "url": "https://fr.wikipedia.org/wiki/Émoticône"
+  },
+  "quote": "Scott Fahlman de l’Université Carnegie-Mellon est la première personne dont on ait conservé une trace datée des deux premiers émoticônes typographiques, le 19 septembre 1982",
+  "checkedAt": "2026-12-24",
+  "note": "Son message contenait aussi « :-( »."
+ },
+ {
+  "id": "f-baerle-maison",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "À Loveren, une maison a deux numéros, car la frontière traverse sa ___",
+  "truth": "porte d’entrée",
+  "truthAlt": [
+   "porte"
+  ],
+  "decoys": [
+   "salle à manger",
+   "cour intérieure",
+   "chambre d’amis"
+  ],
+  "source": {
+   "label": "Wikipédia : Baerle-Duc",
+   "url": "https://fr.wikipedia.org/wiki/Baerle-Duc"
+  },
+  "quote": "Il existe même à Loveren une maison qui porte deux numéros car sa porte d’entrée est traversée de part en part par la frontière.",
+  "checkedAt": "2026-12-24",
+  "note": "Des restaurateurs déplacent leurs tables d’un côté à l’autre de la frontière."
+ },
+ {
+  "id": "f-venise-pieux",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "Les Vénitiens ont bâti leur ville sur des pieux de chêne et d’___",
+  "truth": "aulne",
+  "truthAlt": [],
+  "decoys": [
+   "érable",
+   "olivier",
+   "acacia"
+  ],
+  "source": {
+   "label": "Wikipédia : Venise",
+   "url": "https://fr.wikipedia.org/wiki/Venise"
+  },
+  "quote": "Les Vénitiens établirent leur ville en enfonçant des pieux en chêne et en aulne dans le sol sablonneux.",
+  "checkedAt": "2026-12-24"
+ },
+ {
+  "id": "f-gibraltar-piste",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "À Gibraltar, la route vers l’Espagne traverse ___",
+  "truth": "la piste de l’aéroport",
+  "truthAlt": [
+   "la piste",
+   "la piste d’atterrissage"
+  ],
+  "decoys": [
+   "la voie ferrée du port",
+   "un tunnel du Rocher",
+   "le parc des singes"
+  ],
+  "source": {
+   "label": "Wikipédia : Gibraltar",
+   "url": "https://fr.wikipedia.org/wiki/Gibraltar"
+  },
+  "quote": "a la particularité d’avoir son unique piste traversée par la route reliant Gibraltar à l’Espagne",
+  "checkedAt": "2026-12-24",
+  "note": "Des barrières se ferment quand un avion atterrit ou décolle."
+ },
+ {
+  "id": "f-brasilia-avion",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 1,
+  "text": "Vu du ciel, le plan de Brasília a la forme d’un ___",
+  "truth": "avion",
+  "truthAlt": [],
+  "decoys": [
+   "papillon",
+   "croissant",
+   "poisson"
+  ],
+  "source": {
+   "label": "Wikipédia : Brasilia",
+   "url": "https://fr.wikipedia.org/wiki/Brasilia"
+  },
+  "quote": "L’urbaniste Lúcio Costa est l’auteur du plan pilote qui donne à la ville une forme d’avion",
+  "checkedAt": "2026-12-24",
+  "note": "Le plan s’inscrit dans un lac artificiel, le lac Paranoá."
+ },
+ {
+  "id": "f-diomede-avance",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "En hiver, entre les îles Diomède, la Grande a ___ d’avance sur la Petite",
+  "truth": "21 heures",
+  "truthAlt": [
+   "vingt et une heures",
+   "21 h"
+  ],
+  "decoys": [
+   "18 heures",
+   "22 heures",
+   "23 heures"
+  ],
+  "source": {
+   "label": "Wikipédia : Îles Diomède",
+   "url": "https://fr.wikipedia.org/wiki/%C3%8Eles_Diom%C3%A8de"
+  },
+  "quote": "En raison du choix local de fuseau horaire, la Grande Diomède n’a que 21 heures d’avance sur la Petite Diomède (20 heures en été).",
+  "checkedAt": "2026-12-24",
+  "note": "En été, l’écart tombe à 20 heures."
+ },
+ {
+  "id": "f-japon-adresses",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "Au Japon, plus le numéro d’un bloc monte, plus il s’éloigne de la ___",
+  "truth": "mairie",
+  "truthAlt": [],
+  "decoys": [
+   "gare",
+   "mer",
+   "capitale"
+  ],
+  "source": {
+   "label": "Wikipédia : Système d’adressage japonais",
+   "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_d%27adressage_japonais"
+  },
+  "quote": "plus le chiffre est grand, plus le bloc est éloigné de la mairie.",
+  "checkedAt": "2026-12-24",
+  "note": "Les noms de rues y sont rarement utilisés, sauf à Kyōto."
+ },
+ {
+  "id": "f-ytterby",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "Quatre éléments chimiques doivent leur nom à un même village suédois, ___",
+  "truth": "Ytterby",
+  "truthAlt": [],
+  "decoys": [
+   "Falun",
+   "Vaxholm",
+   "Kiruna"
+  ],
+  "source": {
+   "label": "Wikipédia : Ytterby",
+   "url": "https://fr.wikipedia.org/wiki/Ytterby"
+  },
+  "quote": "la source de quatre nouveaux éléments chimiques, qui eux-mêmes furent nommés d’après le village et le minerai : l’yttrium (Y), l’ytterbium (Yb), le terbium (Tb) et l’erbium (Er)",
+  "checkedAt": "2026-12-24",
+  "note": "Ce sont l’yttrium, l’ytterbium, le terbium et l’erbium."
+ },
+ {
+  "id": "f-pluton-nom",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "Le nom de Pluton a été proposé par une jeune fille de ___ ans, à Oxford",
+  "truth": "onze",
+  "truthAlt": [
+   "11"
+  ],
+  "decoys": [
+   "neuf",
+   "treize",
+   "seize"
+  ],
+  "source": {
+   "label": "Wikipédia : Pluton (planète naine)",
+   "url": "https://fr.wikipedia.org/wiki/Pluton_%28plan%C3%A8te_naine%29"
+  },
+  "quote": "Le nom fut suggéré par Venetia Burney, une jeune fille de onze ans d’Oxford, en Angleterre.",
+  "checkedAt": "2026-12-24",
+  "note": "Elle trouvait ce nom approprié pour un monde obscur et glacé."
+ },
+ {
+  "id": "f-fulgurite",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "Quand la foudre frappe un sol sableux, elle peut fabriquer du ___ naturel",
+  "truth": "verre",
+  "truthAlt": [],
+  "decoys": [
+   "grès",
+   "ciment",
+   "métal"
+  ],
+  "source": {
+   "label": "Wikipédia : Fulgurite",
+   "url": "https://fr.wikipedia.org/wiki/Fulgurite"
+  },
+  "quote": "Le verre naturel ainsi formé n’est pas suffisamment pur pour être transparent.",
+  "checkedAt": "2026-12-24"
+ },
+ {
+  "id": "f-infini-wallis",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "Le symbole ∞ de l’infini est attribué à un mathématicien britannique du XVIIe siècle, ___",
+  "truth": "John Wallis",
+  "truthAlt": [
+   "Wallis"
+  ],
+  "decoys": [
+   "Isaac Newton",
+   "Robert Hooke",
+   "Edmond Halley"
+  ],
+  "source": {
+   "label": "Wikipédia : Infini",
+   "url": "https://fr.wikipedia.org/wiki/Infini"
+  },
+  "quote": "inventé par le mathématicien John Wallis au XVIIe siècle",
+  "checkedAt": "2026-12-24",
+  "caveat": "Origine du symbole controversée selon l’article."
+ },
+ {
+  "id": "f-neptune-calcul",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "Neptune a d’abord été trouvée sur le papier, par les calculs de l’astronome français ___",
+  "truth": "Le Verrier",
+  "truthAlt": [
+   "Urbain Le Verrier"
+  ],
+  "decoys": [
+   "Delaunay",
+   "Flammarion",
+   "Faye"
+  ],
+  "source": {
+   "label": "Wikipédia : Neptune (planète)",
+   "url": "https://fr.wikipedia.org/wiki/Neptune_%28plan%C3%A8te%29"
+  },
+  "quote": "elle se trouve alors à seulement un degré de l’emplacement calculé par Le Verrier.",
+  "checkedAt": "2026-12-24",
+  "caveat": "Un Britannique, Adams, avait calculé la position indépendamment.",
+  "note": "Galle l’a repérée à un degré de la position prédite."
+ },
+ {
+  "id": "f-tetris-tennis",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 1,
+  "text": "Le nom Tetris mêle tetra, « quatre » en grec, et le sport favori de son créateur, le ___",
+  "truth": "tennis",
+  "truthAlt": [],
+  "decoys": [
+   "squash",
+   "hockey",
+   "judo"
+  ],
+  "source": {
+   "label": "Wikipédia : Tetris",
+   "url": "https://fr.wikipedia.org/wiki/Tetris"
+  },
+  "quote": "mot inventé qui provient de la contraction de « tetramino » et « tennis », son sport favori",
+  "checkedAt": "2026-12-24",
+  "note": "Il existe sept formes de pièces, toutes faites de quatre carrés."
+ },
+ {
+  "id": "f-puzzle-cartes",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Le puzzle serait né vers 1766, quand un graveur londonien a découpé ___",
+  "truth": "des cartes",
+  "truthAlt": [
+   "des cartes géographiques"
+  ],
+  "decoys": [
+   "des tableaux",
+   "des affiches",
+   "des partitions"
+  ],
+  "source": {
+   "label": "Wikipédia : Puzzle",
+   "url": "https://fr.wikipedia.org/wiki/Puzzle"
+  },
+  "quote": "L’invention des puzzles est attribuée à John Spilsbury, un cartographe et graveur londonien qui, en 1766, eut l’idée de découper des cartes représentant différents pays du monde",
+  "checkedAt": "2026-12-24",
+  "caveat": "Attribution classique ; une femme l’aurait fait avant.",
+  "note": "Il les vendait pour apprendre la géographie."
+ },
+ {
+  "id": "f-mario-charpentier",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Dans Donkey Kong, avant d’être plombier, Mario est un ___",
+  "truth": "charpentier",
+  "truthAlt": [],
+  "decoys": [
+   "pompier",
+   "jardinier",
+   "facteur"
+  ],
+  "source": {
+   "label": "Wikipédia : Mario (personnage)",
+   "url": "https://fr.wikipedia.org/wiki/Mario_%28personnage%29"
+  },
+  "quote": "Le jeu se déroule sur un chantier, et le personnage contrôlé par le joueur a un métier : il est charpentier.",
+  "checkedAt": "2026-12-24",
+  "note": "Il ne devient plombier qu’avec un jeu sorti en 1983."
+ },
+ {
+  "id": "f-stylo-bille-encre",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 2,
+  "text": "László Bíró a conçu l’encre de son stylo à bille d’après celle des ___",
+  "truth": "journaux",
+  "truthAlt": [],
+  "decoys": [
+   "tampons",
+   "affiches",
+   "enseignes"
+  ],
+  "source": {
+   "label": "Wikipédia : Stylo à bille",
+   "url": "https://fr.wikipedia.org/wiki/Stylo_%C3%A0_bille"
+  },
+  "quote": "László Bíró remarque que l’encre à séchage rapide utilisée pour l’impression des journaux permet d’éviter les taches par frottement.",
+  "checkedAt": "2026-12-24",
+  "note": "Il a déposé le brevet avec son frère György, chimiste, en 1938."
+ },
+ {
+  "id": "f-lunettes-soleil-juges",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 3,
+  "text": "Dès le XIIe siècle, des lunettes de quartz fumé cachaient le regard des ___",
+  "truth": "juges",
+  "truthAlt": [],
+  "decoys": [
+   "nobles",
+   "poètes",
+   "acteurs"
+  ],
+  "source": {
+   "label": "Wikipédia : Lunettes de soleil",
+   "url": "https://fr.wikipedia.org/wiki/Lunettes_de_soleil"
+  },
+  "quote": "pour masquer les expressions des yeux des juges lors d’interrogatoires",
+  "checkedAt": "2026-12-24",
+  "note": "Elles protégeaient aussi les yeux de l’éblouissement."
+ },
+ {
+  "id": "x-happy-birthday",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "En Catalogne, la crèche de Noël cache un petit personnage en train de ___",
-  "truth": "faire caca",
-  "truthAlt": [],
+  "text": "À l’origine, des élèves chantaient la mélodie de « Happy Birthday » pour ___",
+  "truth": "débuter la journée",
+  "truthAlt": [
+   "commencer la journée"
+  ],
   "decoys": [
-   "danser la sardane",
-   "dormir",
-   "manger une galette"
+   "terminer la classe",
+   "accueillir l’inspecteur",
+   "fêter la rentrée"
   ],
   "source": {
-   "label": "Wikipédia : Caganer",
-   "url": "https://fr.wikipedia.org/wiki/Caganer"
-  }
+   "label": "Wikipédia : Joyeux Anniversaire",
+   "url": "https://fr.wikipedia.org/wiki/Joyeux_Anniversaire"
+  },
+  "quote": "être chantée par leurs élèves pour débuter la journée.",
+  "checkedAt": "2026-12-24",
+  "note": "Elle a été écrite en 1893 par deux sœurs institutrices."
  },
  {
-  "id": "x-kfc",
+  "id": "x-gateau-goethe",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "La première fête d’anniversaire connue avec gâteau et bougies est celle de l’écrivain ___, en 1802",
+  "truth": "Goethe",
+  "truthAlt": [],
+  "decoys": [
+   "Schiller",
+   "Balzac",
+   "Byron"
+  ],
+  "source": {
+   "label": "Wikipédia : Gâteau d’anniversaire",
+   "url": "https://fr.wikipedia.org/wiki/G%C3%A2teau_d%27anniversaire"
+  },
+  "quote": "la première célébration avec gâteau et bougies apparaît chez Goethe en 1802",
+  "checkedAt": "2026-12-24",
+  "note": "Goethe fêtait alors ses 53 ans."
+ },
+ {
+  "id": "x-boule-lauscha",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "La production de boules de Noël en verre soufflé démarre dès 1847 à ___",
+  "truth": "Lauscha",
+  "truthAlt": [],
+  "decoys": [
+   "Murano",
+   "Nuremberg",
+   "Baccarat"
+  ],
+  "source": {
+   "label": "Wikipédia : Boule de Noël",
+   "url": "https://fr.wikipedia.org/wiki/Boule_de_Noël"
+  },
+  "quote": "Dès 1847, une soufflerie de verre à Lauscha amorce la production de boules de Noël en verre soufflé",
+  "checkedAt": "2026-12-24",
+  "note": "À partir de 1867, elles se font à la chaîne grâce à une soufflerie à gaz.",
+  "caveat": "Section peu sourcée dans l’article."
+ },
+ {
+  "id": "x-carte-noel-cole",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "En 1843, Henry Cole fait imprimer ___ exemplaires d’une des premières cartes de Noël",
+  "truth": "mille",
+  "truthAlt": [
+   "1 000",
+   "1000",
+   "un millier"
+  ],
+  "decoys": [
+   "cent",
+   "deux mille",
+   "dix mille"
+  ],
+  "source": {
+   "label": "Wikipédia : Carte de Noël",
+   "url": "https://fr.wikipedia.org/wiki/Carte_de_Noël"
+  },
+  "quote": "Cole en fait faire mille copies illustrées le 1er mai 1843",
+  "checkedAt": "2026-12-24",
+  "note": "Écrire à la main à tous ses amis lui prenait trop de temps.",
+  "caveat": "Paternité contestée : le British Museum revendique une carte de 1842."
+ },
+ {
+  "id": "x-libourne",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "En France, le secrétariat du père Noël de La Poste est installé à ___",
+  "truth": "Libourne",
+  "truthAlt": [],
+  "decoys": [
+   "Limoges",
+   "Angoulême",
+   "Périgueux"
+  ],
+  "source": {
+   "label": "Wikipédia : Père Noël",
+   "url": "https://fr.wikipedia.org/wiki/Père_Noël"
+  },
+  "quote": "Le Service Client Courrier de Libourne est toujours au service du père Noël.",
+  "checkedAt": "2026-12-24"
+ },
+ {
+  "id": "x-lanternes-navets",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 1,
+  "text": "Avant les citrouilles, les lanternes d’Halloween se creusaient dans des ___",
+  "truth": "navets",
+  "truthAlt": [
+   "navet",
+   "rutabagas"
+  ],
+  "decoys": [
+   "choux",
+   "melons",
+   "courgettes"
+  ],
+  "source": {
+   "label": "Wikipédia : Citrouille d’Halloween",
+   "url": "https://fr.wikipedia.org/wiki/Citrouille_d%27Halloween"
+  },
+  "quote": "Au XIXe siècle, des navets et des rutabagas étaient évidés et ornés de visages grotesques pour servir de lanternes à l’occasion d’Halloween.",
+  "checkedAt": "2026-12-24",
+  "note": "Dans le Worcestershire, ces lanternes avaient plusieurs noms, dont « Hoberdy’s Lantern »."
+ },
+ {
+  "id": "x-raisins-espagne",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 1,
+  "text": "En Espagne, le 31 décembre, on mange un grain de ___ à chaque coup de minuit",
+  "truth": "raisin",
+  "truthAlt": [],
+  "decoys": [
+   "grenade",
+   "poivre",
+   "maïs"
+  ],
+  "source": {
+   "label": "Wikipédia : Jour de l’an",
+   "url": "https://fr.wikipedia.org/wiki/Jour_de_l%27an"
+  },
+  "quote": "La tradition veut que l’on mange un grain de raisin à chacun des 12 coups de minuit, ce qui augure une année prospère.",
+  "checkedAt": "2026-12-24",
+  "note": "On en mange douze, un par coup de cloche."
+ },
+ {
+  "id": "x-ballon-faraday",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "Au Japon, le repas de Noël le plus populaire est ___",
-  "truth": "du poulet frit de fast-food",
+  "text": "En 1824, Michael Faraday relance le ballon de baudruche pour y emprisonner de l’___",
+  "truth": "hydrogène",
   "truthAlt": [],
   "decoys": [
-   "des sushis en forme de sapin",
-   "du canard laqué",
-   "des ramens au chocolat"
+   "hélium",
+   "oxygène",
+   "azote"
   ],
   "source": {
-   "label": "Wikipédia : Noël au Japon",
-   "url": "https://fr.wikipedia.org/wiki/Noël_au_Japon"
-  }
+   "label": "Wikipédia : Ballon (jouet)",
+   "url": "https://fr.wikipedia.org/wiki/Ballon_%28jouet%29"
+  },
+  "quote": "relancé par le scientifique Michael Faraday en 1824, historiquement pour lui permettre d’emprisonner de l’hydrogène obtenu par électrolyse",
+  "checkedAt": "2026-12-24",
+  "note": "Faraday obtenait cet hydrogène par électrolyse."
  },
  {
-  "id": "x-balais",
+  "id": "x-sapin-selestat",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "En 1521, un édit de ___ autorise à couper de petits sapins pour Noël",
+  "truth": "Sélestat",
+  "truthAlt": [],
+  "decoys": [
+   "Obernai",
+   "Colmar",
+   "Haguenau"
+  ],
+  "source": {
+   "label": "Wikipédia : Sapin de Noël",
+   "url": "https://fr.wikipedia.org/wiki/Sapin_de_Noël"
+  },
+  "quote": "en 1521, un édit municipal autorise les gardes forestiers de Sélestat à laisser les habitants couper de petits sapins pour Noël",
+  "checkedAt": "2026-12-24",
+  "note": "Un chroniqueur y décrit, au début du XVIIe siècle, des arbres garnis de pommes."
+ },
+ {
+  "id": "x-islande-livres",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "En Norvège, la veille de Noël, on cache ___ pour que les sorcières ne les volent pas",
-  "truth": "les balais",
-  "truthAlt": [],
+  "text": "En Islande, la tradition veut qu’on s’offre surtout des ___ à Noël",
+  "truth": "livres",
+  "truthAlt": [
+   "livre"
+  ],
   "decoys": [
-   "les bottes",
-   "les clés",
-   "les casseroles"
+   "pulls",
+   "jouets",
+   "disques"
   ],
   "source": {
-   "label": "Wikipédia : Noël en Norvège",
-   "url": "https://fr.wikipedia.org/wiki/Noël_en_Norvège"
-  }
+   "label": "Wikipédia : Jólabókaflóð",
+   "url": "https://fr.wikipedia.org/wiki/J%C3%B3lab%C3%B3kafl%C3%B3%C3%B0"
+  },
+  "quote": "les livres sont devenus et sont restés le cadeau de Noël de choix",
+  "checkedAt": "2026-12-24",
+  "note": "La tradition débute officiellement en 1944 avec la liste « Nouvelles des livres »."
  },
  {
-  "id": "x-feve",
+  "id": "x-confettis-dragees",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "Dans la galette des rois, la fève était à l’origine ___",
-  "truth": "une vraie fève",
+  "text": "À l’origine, les confettis lancés au carnaval étaient des ___",
+  "truth": "dragées",
   "truthAlt": [],
   "decoys": [
-   "une pièce d’or",
-   "un dé à coudre",
-   "une dent de lait"
+   "pétales",
+   "graines",
+   "copeaux"
   ],
   "source": {
-   "label": "Wikipédia : Fève (galette des rois)",
-   "url": "https://fr.wikipedia.org/wiki/Fève_(galette_des_rois)"
-  }
+   "label": "Wikipédia : Confetti",
+   "url": "https://fr.wikipedia.org/wiki/Confetti"
+  },
+  "quote": "À l’origine, les confettis jetés au Carnaval étaient des sortes de dragées.",
+  "checkedAt": "2026-12-24",
+  "note": "Ils sont devenus ensuite des boulettes de plâtre, puis des rondelles de papier."
  },
  {
-  "id": "x-islande",
+  "id": "f-cri-wilhelm",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Le cri Wilhelm, de 1951, est celui d’un homme dévoré par un ___",
+  "truth": "alligator",
+  "truthAlt": [
+   "un alligator"
+  ],
+  "decoys": [
+   "requin",
+   "ours",
+   "lion"
+  ],
+  "source": {
+   "label": "Wikipédia : Cri Wilhelm",
+   "url": "https://fr.wikipedia.org/wiki/Cri_Wilhelm"
+  },
+  "quote": "il survient lorsqu’un homme se fait dévorer par un alligator.",
+  "checkedAt": "2026-12-24",
+  "note": "Il a ensuite resservi dans Star Wars et Indiana Jones."
+ },
+ {
+  "id": "f-sabre-laser-son",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 3,
+  "text": "Le bruit du sabre laser mêle un projecteur de cinéma et les interférences d’un ___",
+  "truth": "téléviseur",
+  "truthAlt": [
+   "une télévision",
+   "télévision",
+   "télé"
+  ],
+  "decoys": [
+   "néon",
+   "micro-ondes",
+   "walkie-talkie"
+  ],
+  "source": {
+   "label": "Wikipédia : Sabre laser",
+   "url": "https://fr.wikipedia.org/wiki/Sabre_laser"
+  },
+  "quote": "L’effet sonore du sabre laser est développé par le concepteur du son Ben Burtt en combinant le bourdonnement de moteurs de projecteur de cinéma au ralenti avec les interférences causées par un téléviseur sur un microphone.",
+  "checkedAt": "2026-12-24"
+ },
+ {
+  "id": "f-velcro-bardane",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 2,
+  "text": "En 1941, des fruits de ___ accrochés à son chien inspirent l’inventeur du Velcro",
+  "truth": "bardane",
+  "truthAlt": [
+   "de la bardane"
+  ],
+  "decoys": [
+   "lavande",
+   "ortie",
+   "trèfle"
+  ],
+  "source": {
+   "label": "Wikipédia : Velcro",
+   "url": "https://fr.wikipedia.org/wiki/Velcro"
+  },
+  "quote": "En 1941, au retour d’une partie de chasse dans le Jura, il doit enlever quantité de fruits de bardane accrochés à ses vêtements et dans les poils de son chien.",
+  "checkedAt": "2026-12-24",
+  "note": "L’inventeur était un ingénieur suisse."
+ },
+ {
+  "id": "f-indigo-gamme",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "Newton a ajouté l’indigo à l’arc-en-ciel à la position du ___ dans la gamme musicale",
+  "truth": "si",
+  "truthAlt": [
+   "le si"
+  ],
+  "decoys": [
+   "la",
+   "mi",
+   "fa"
+  ],
+  "source": {
+   "label": "Wikipédia : Arc-en-ciel",
+   "url": "https://fr.wikipedia.org/wiki/Arc-en-ciel"
+  },
+  "quote": "Pour arriver à une liste de sept — rouge, orange, jaune, vert, bleu, indigo, violet —, il ajouta l’« indigo » dans la position du si de la gamme musicale, juste avant le do qui la termine.",
+  "checkedAt": "2026-12-24"
+ },
+ {
+  "id": "f-petit-prince-newyork",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Le Petit Prince paraît d’abord en anglais, en 1943, à ___",
+  "truth": "New York",
+  "truthAlt": [
+   "New-York"
+  ],
+  "decoys": [
+   "Londres",
+   "Montréal",
+   "Genève"
+  ],
+  "source": {
+   "label": "Wikipédia : Le Petit Prince",
+   "url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+  },
+  "quote": "Il est publié en anglais le 6 avril 1943 à New York par l’éditeur Reynal & Hitchcock (traduction de Katherine Woods), alors que la version originale en français paraît une quinzaine de jours après.",
+  "checkedAt": "2026-12-24",
+  "note": "La version française sort environ quinze jours plus tard."
+ },
+ {
+  "id": "f-ukulele-puce",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "Ukulélé viendrait de deux mots hawaïens qui signifient « ___ sauteuse »",
+  "truth": "puce",
+  "truthAlt": [
+   "une puce"
+  ],
+  "decoys": [
+   "mouche",
+   "chèvre",
+   "grenouille"
+  ],
+  "source": {
+   "label": "Wikipédia : Ukulélé",
+   "url": "https://fr.wikipedia.org/wiki/Ukulélé"
+  },
+  "quote": "Une hypothèse actuellement dominante est que le mot ukulélé proviendrait de l’agrégation des mots hawaïens ʻuku (« puce ») et lele (« sauteuse »), termes qui désignent en hawaïen la puce du chat, espèce introduite à Hawaï un peu plus tôt que le ukulélé au XIXe siècle.",
+  "checkedAt": "2026-12-24",
+  "caveat": "Hypothèse dominante selon l’article, pas certitude."
+ },
+ {
+  "id": "f-salade-cesar-mexique",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "La salade César a été créée par un Italo-Américain dans un restaurant du ___",
+  "truth": "Mexique",
+  "truthAlt": [
+   "au Mexique"
+  ],
+  "decoys": [
+   "Canada",
+   "Brésil",
+   "Portugal"
+  ],
+  "source": {
+   "label": "Wikipédia : Salade César",
+   "url": "https://fr.wikipedia.org/wiki/Salade_César"
+  },
+  "quote": "créée en 1924 par le chef cuisinier italo-américain Caesar Cardini dans son restaurant Caesar’s de Tijuana au Mexique",
+  "checkedAt": "2026-12-24",
+  "caveat": "Paternité revendiquée par d’autres cuisiniers selon l’article."
+ },
+ {
+  "id": "x-robe-rouge",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
-  "difficulty": 2,
-  "text": "En Islande, le soir de Noël, on s’offre traditionnellement ___",
-  "truth": "des livres",
-  "truthAlt": [],
+  "difficulty": 3,
+  "text": "Avant 1840, la couleur la plus populaire pour une robe de mariée était le ___",
+  "truth": "rouge",
+  "truthAlt": [
+   "le rouge"
+  ],
   "decoys": [
-   "des chaussettes en laine",
-   "du poisson séché",
-   "des bougies"
+   "bleu",
+   "vert",
+   "jaune"
   ],
   "source": {
-   "label": "Wikipédia : Jólabókaflóð",
-   "url": "https://fr.wikipedia.org/wiki/Jólabókaflóð"
-  }
+   "label": "Wikipédia : Robe de mariée",
+   "url": "https://fr.wikipedia.org/wiki/Robe_de_mariée"
+  },
+  "quote": "Avant la reine Victoria, les robes de mariées étaient de couleurs diverses, même si le rouge était le plus populaire.",
+  "checkedAt": "2026-12-24",
+  "note": "Le mariage de Victoria, en 1840, a lancé la robe blanche."
  },
  {
-  "id": "x-cotillon",
+  "id": "x-cornichon-noel",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
-  "difficulty": 2,
-  "text": "Le mot « cotillon » désignait d’abord ___",
-  "truth": "un jupon",
-  "truthAlt": [],
+  "difficulty": 3,
+  "text": "Dans le Midwest américain, qui trouve le ___ caché dans le sapin reçoit un cadeau en plus",
+  "truth": "cornichon",
+  "truthAlt": [
+   "un cornichon"
+  ],
   "decoys": [
-   "un marquis farceur",
-   "un village normand",
-   "une crécelle"
+   "piment",
+   "radis",
+   "champignon"
   ],
   "source": {
-   "label": "Wikipédia : Cotillon",
-   "url": "https://fr.wikipedia.org/wiki/Cotillon"
-  }
- },
- {
-  "id": "x-buche",
-  "kind": "fait",
-  "pack": "fetes",
-  "theme": "fetes",
-  "difficulty": 2,
-  "text": "La bûche de Noël rappelle une vieille tradition : ___",
-  "truth": "brûler une grosse bûche dans la cheminée",
-  "truthAlt": [],
-  "decoys": [
-   "offrir du bois aux voisins",
-   "sculpter un renne",
-   "cacher un cadeau dans un tronc"
-  ],
-  "source": {
-   "label": "Wikipédia : Bûche de Noël",
-   "url": "https://fr.wikipedia.org/wiki/Bûche_de_Noël"
-  }
+   "label": "Wikipédia : Cornichon de Noël",
+   "url": "https://fr.wikipedia.org/wiki/Cornichon_de_Noël"
+  },
+  "quote": "Le premier enfant qui la découvre reçoit un cadeau supplémentaire, peut déballer ses cadeaux en premier, et/ou reçoit de la chance pour l’année à venir.",
+  "checkedAt": "2026-12-24",
+  "caveat": "Origine de la tradition incertaine."
  }
 ]
