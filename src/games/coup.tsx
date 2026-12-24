@@ -8,6 +8,7 @@ import { MISSIONS } from '../content/others';
 import { owns, type Props } from '../store';
 import { Offer } from '../ui/screens';
 import { Hold, Pass, QuitTop, Top } from '../ui/kit';
+import { Dot } from '../ui/Dot';
 
 export interface CoupUI {
   step: 'setup' | 'pass' | 'secret' | 'dash' | 'who' | 'mpass' | 'mission' | 'out' | 'acc-target' | 'acc-mission' | 'flash' | 'end';
@@ -205,7 +206,7 @@ export function Coup({ S, set }: Props) {
           <h2 class="center">Fin de la partie</h2>
           <div class="scores">
             {ranked.map((p) => (
-              <div class="score-row" key={p.id}><span class="chip"><span class="dot" style={{ background: p.color }} />{p.name}</span>{!p.alive && <small>fantôme</small>}<span class="pts">{p.points}</span></div>
+              <div class="score-row" key={p.id}><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>fantôme</small>}<span class="pts">{p.points}</span></div>
             ))}
           </div>
         </div>
@@ -240,19 +241,19 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
       {quit}
       <div class="row between on-table">
         <span>Partie lancée depuis {since(k.startedAt, now)}</span>
-        {double && <span class="pill" style={{ background: 'var(--ticket)', color: 'var(--ink)' }}>Points doubles</span>}
+        {double && <span class="pill">Points doubles</span>}
       </div>
       <div class="dash-grid">
         <button class="btn" onClick={() => act('mission')}>Voir ma mission</button>
         <button class="btn red" onClick={() => act('out')}>Je me suis fait piéger</button>
-        <button class="btn pink" onClick={() => act('accuse')}>J’accuse !</button>
+        <button class="btn gel" onClick={() => act('accuse')}>J’accuse !</button>
         <button class="btn paper-btn" onClick={flash}>Événement flash</button>
       </div>
       <div class="paper stack">
         <strong>En jeu ({alive.length})</strong>
         {alive.map((p) => (
           <div class="player-line" key={p.id}>
-            <span class="chip"><span class="dot" style={{ background: p.color }} />{p.name}</span>
+            <span class="chip"><Dot p={p} />{p.name}</span>
             <span class="shields grow" aria-label={`${p.shields} boucliers`}>{'◆'.repeat(p.shields)}{'◇'.repeat(2 - p.shields)}</span>
             <strong>{p.points} pts</strong>
           </div>

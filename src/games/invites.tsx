@@ -43,7 +43,7 @@ export function Invites({ S, set }: Props) {
           {!enough && <p role="alert">Il faut au moins 3 joueurs (idéalement 4 ou plus).</p>}
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
         </div>
-        <button class="btn block sticky-cta" disabled={!enough} style={{ background: 'var(--orange)' }} onClick={() => set((s) => {
+        <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => {
           const qs = shuffle(INVITES_QUESTIONS);
           const common = qs.slice(0, 2);
           const personal = Object.fromEntries(s.players.map((p, i) => [p.id, qs[2 + (i % (qs.length - 2))]]));
@@ -81,7 +81,7 @@ export function Invites({ S, set }: Props) {
           <h2>Le show peut commencer</h2>
           <p>Donnez le téléphone à la personne qui anime. Elle lit chaque réponse à voix haute, la salle devine, puis elle révèle.</p>
         </div>
-        <button class="btn block" style={{ background: 'var(--orange)' }} onClick={() => up((u) => ({ ...u, show: buildShow(u.answers), idx: 0, step: 'show' }))}>Lancer le show</button>
+        <button class="btn block" onClick={() => up((u) => ({ ...u, show: buildShow(u.answers), idx: 0, step: 'show' }))}>Lancer le show</button>
       </div>
     );
   }
@@ -114,7 +114,7 @@ export function Invites({ S, set }: Props) {
         <Scores players={pl} scores={ui.scores} />
       </div>
       <div class="row">
-        <button class="btn grow" style={{ background: 'var(--orange)' }} onClick={() => up((u) => ({ ...u, step: 'intro' }))}>Nouvelle partie</button>
+        <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'intro' }))}>Nouvelle partie</button>
         <button class="ghost grow" onClick={() => set((s) => ({ ...s, screen: 'home', invites: { ...ui, step: 'intro' } }))}>Accueil</button>
       </div>
     </div>
@@ -152,7 +152,7 @@ function Qui({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'qui' 
   return (
     <>
       <div class="paper stack reveal-in">
-        <span class="kind" style={{ background: 'var(--orange)' }}>Qui a répondu ça ?</span>
+        <span class="kind">Qui a répondu ça ?</span>
         <p>{item.answer.question}</p>
         <div class="q">« {item.answer.text} »</div>
         {shown && (
@@ -186,7 +186,7 @@ function Duel({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'duel
   return (
     <>
       <div class="paper stack reveal-in">
-        <span class="kind" style={{ background: 'var(--pink)' }}>Le duel</span>
+        <span class="kind">Le duel</span>
         <p>{item.question}</p>
         <div class="choice-grid">
           {[{ a: item.left, p: L }, { a: item.right, p: R }].map(({ a, p }) => (

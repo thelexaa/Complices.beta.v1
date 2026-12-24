@@ -1,24 +1,25 @@
 .mc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.mc-prompt { font-family: var(--display); font-size: clamp(44px, 14vw, 84px); line-height: 1.05; word-break: break-word; }
-.mc-holder { font-family: var(--display); font-size: clamp(26px, 8vw, 40px); }
+.mc-prompt { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 14vw, 84px); line-height: 1.05; overflow-wrap: anywhere; }
+.mc-holder { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 8vw, 40px); }
 .mc-big { min-height: 120px; font-size: clamp(22px, 6vw, 30px); }
 .mc-dots { display: inline-flex; gap: 5px; vertical-align: middle; }
-.mc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
-.mc-dot.on { background: var(--red); }
+.mc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; background: transparent; }
+.mc-dot.on { background: var(--bad); border-color: var(--bad); }
 .mc-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mc-team { border: 3px solid var(--ink); border-radius: 14px; padding: 8px; }
+.mc-team { border: 2px solid var(--line-strong); border-radius: 20px; padding: 8px; }
 .mc-team > * + * { margin-top: 6px; }
 .mc-steps { padding-left: 22px; margin: 0; }
 .mc-steps li + li { margin-top: 6px; }
-.mc-boom { position: fixed; inset: 0; z-index: 50; background: var(--red); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; }
+.mc-boom { position: fixed; inset: 0; z-index: 50; background: var(--boom-bg); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; }
 .mc-boom .bigword { font-size: clamp(64px, 24vw, 140px); }
 .mc-boom .btn { max-width: 420px; }
+.mc-boom .mc-dot.on { background: #fff; border-color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .mc-boom { animation: mcFlash 0.5s steps(2, jump-none) 3; }
 }
-@keyframes mcFlash { 0% { background: #fff; } 100% { background: var(--red); } }
-.mc-name { font-family: var(--display); font-size: clamp(40px, 13vw, 64px); line-height: 1.05; word-break: break-word; }
-.mc-team-tag { display: inline-block; align-self: center; padding: 4px 14px; border: 3px solid var(--ink); border-radius: 12px; color: var(--ink); }
+@keyframes mcFlash { 0% { background: #ff8a7a; } 100% { background: var(--boom-bg); } }
+.mc-name { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 13vw, 64px); line-height: 1.05; overflow-wrap: anywhere; }
+.mc-team-tag { display: inline-block; align-self: center; padding: 4px 14px; border: 2px solid var(--gel); border-radius: 12px; background: var(--surface-2); color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   .mc-big.tick { animation: mcPulse 0.18s ease-out; }
 }

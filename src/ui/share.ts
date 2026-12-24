@@ -32,8 +32,8 @@ export function shareCard(input: ShareInput): string {
   c.width = W; c.height = H;
   const ctx = c.getContext('2d');
   if (!ctx) return '';
-  const display = '"Bagel Fat One", "Arial Black", sans-serif';
-  const body = '"Figtree", system-ui, sans-serif';
+  const display = '"Bricolage Grotesque", "Arial Black", sans-serif';
+  const body = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
   // Table
   ctx.fillStyle = '#2340ff';
   ctx.fillRect(0, 0, W, H);
@@ -42,9 +42,9 @@ export function shareCard(input: ShareInput): string {
   // Card: measure the content first so the card fits it.
   const x = 90, w = W - 180;
   let y = 330;
-  ctx.font = `86px ${display}`;
+  ctx.font = `800 86px ${display}`;
   const head = wrap(ctx, input.headline, w - 120);
-  ctx.font = `58px ${display}`;
+  ctx.font = `800 58px ${display}`;
   const quote = input.quote ? wrap(ctx, `« ${input.quote.text} »`, w - 120).slice(0, 4) : [];
   const rows = input.lines.slice(0, 5);
   const h = Math.min(H - 590, 140 + head.length * 96 + 20 + rows.length * 76 + (quote.length ? 100 + quote.length * 70 : 0) + 40);
@@ -54,7 +54,7 @@ export function shareCard(input: ShareInput): string {
   ctx.save();
   ctx.translate(W / 2, y - 130);
   ctx.rotate(-0.05);
-  ctx.font = `140px ${display}`;
+  ctx.font = `800 140px ${display}`;
   ctx.textAlign = 'center';
   ctx.fillStyle = '#14123a';
   ctx.fillText('Complices', 8, 8);
@@ -70,7 +70,7 @@ export function shareCard(input: ShareInput): string {
   ctx.textAlign = 'left';
   ctx.font = `800 44px ${body}`;
   ctx.fillText(input.game, x + 60, y + 100);
-  ctx.font = `86px ${display}`;
+  ctx.font = `800 86px ${display}`;
   let yy = y + 210;
   for (const l of head) { ctx.fillText(l, x + 60, yy); yy += 96; }
   yy += 20;
@@ -88,7 +88,7 @@ export function shareCard(input: ShareInput): string {
     ctx.font = `800 40px ${body}`;
     ctx.fillText(input.quote.label, x + 60, yy);
     yy += 70;
-    ctx.font = `58px ${display}`;
+    ctx.font = `800 58px ${display}`;
     for (const l of quote) { ctx.fillText(l, x + 60, yy); yy += 70; }
   }
   // Footer just under the card.
@@ -99,7 +99,7 @@ export function shareCard(input: ShareInput): string {
   ctx.fillText('Jeux de soirée, un téléphone suffit', W / 2, footY);
   ctx.font = `800 38px ${body}`;
   ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
-  ctx.font = `34px ${display}`;
+  ctx.font = `800 34px ${display}`;
   ctx.fillText('beta by TheLeXaa', W / 2, footY + 115);
   return c.toDataURL('image/png');
 }

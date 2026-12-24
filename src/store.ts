@@ -20,7 +20,24 @@ export const GAME_NAMES: Record<GameId, string> = {
 
 export const MIN_PLAYERS: Record<GameId, number> = { mytho: 3, synchro: 2, trait: 3, invites: 3, coup: 3, meche: 3, ecart: 3 };
 
-export const COLORS = ['#ff6fae', '#ffd23a', '#3ad1ff', '#7cf29a', '#ff8a2a', '#c6a6ff', '#ff5a5a', '#2ee6c5', '#f7f1e3', '#d4ff3a', '#ffa8d0', '#8ab4ff'];
+/** Twelve player colours; each has its own shape (see ui/Dot.tsx), so colour is never the only cue. */
+export const COLORS = ['#ff8a5b', '#5ec8ff', '#c6f168', '#ff7bc0', '#b79cff', '#ffd166', '#4fe3c1', '#f2f2f2', '#e6b8a2', '#8fb4ff', '#a8e6a1', '#ff9aa2'];
+/** The palette before the redesign: saved players are moved to the same index of COLORS. */
+const OLD_COLORS = ['#ff6fae', '#ffd23a', '#3ad1ff', '#7cf29a', '#ff8a2a', '#c6a6ff', '#ff5a5a', '#2ee6c5', '#f7f1e3', '#d4ff3a', '#ffa8d0', '#8ab4ff'];
+
+/** Index of a colour (0 to 11) in the current palette, then the old one, then a hash: never throws. */
+export function shapeOf(color: string): number {
+  const c = String(color).toLowerCase();
+  const i = COLORS.indexOf(c);
+  if (i >= 0) return i;
+  const o = OLD_COLORS.indexOf(c);
+  if (o >= 0) return o;
+  let h = 0;
+  for (const ch of c) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % COLORS.length;
+}
+
+export type Ambiance = 'auto' | 'salon' | 'jour';
 
 export interface Ent { packs: string[]; passUntil: number; lifetime: boolean }
 
@@ -78,6 +95,8 @@ export interface Store {
   v: 1;
   /** Save counter, used to keep two tabs in step. */
   rev: number;
+  /** Look chosen by the user: follow the phone, always dark, always light. */
+  amb: Ambiance;
   screen: Screen;
   /** Game chosen before the players were entered. */
   pending: GameId | null;
@@ -112,6 +131,7 @@ export function initial(): Store {
   return {
     v: 1,
     rev: 0,
+    amb: 'auto',
     screen: 'home',
     pending: null,
     players: [],
@@ -148,8 +168,10 @@ export function restore(saved: unknown): Store {
   if (Array.isArray(saved.players)) {
     s.players = saved.players
       .filter((p): p is Player => isObj(p) && isStr(p.id) && isStr(p.name) && isStr(p.color))
-      .slice(0, 12);
+      .slice(0, 12)
+      .map((p) => { const i = OLD_COLORS.indexOf(p.color.toLowerCase()); return i >= 0 ? { ...p, color: COLORS[i] } : p; });
   }
+  if (saved.amb === 'auto' || saved.amb === 'salon' || saved.amb === 'jour') s.amb = saved.amb;
   if (isObj(saved.ent)) {
     const e = saved.ent;
     s.ent = {
@@ -209,6 +231,9 @@ export function load(hot: unknown): Store {
 /** Returns false when the browser refused to save (private mode, storage full). */
 export function save(s: Store): boolean {
   try {
+    // A tab that opened before another tab's last save must not overwrite the newer state with its own.
+    const stored = Number(/^\{"v":1,"rev":(\d+)/.exec(localStorage.getItem(KEY) ?? '')?.[1] ?? 0);
+    if (stored > s.rev) return true;
     localStorage.setItem(KEY, JSON.stringify({ ...s, sheet: null, toast: null, offered: false }));
     return true;
   } catch {

@@ -291,7 +291,7 @@ export function Meche({ S, set }: Props) {
           ? <div class="row" style={{ justifyContent: 'center' }}><Lives n={s.lives[holder.id] ?? 0} max={mecheLives(s.players.length)} /><span>{left} joueurs en jeu</span></div>
           : (
             <div class="stack">
-              <strong class="mc-team-tag" style={{ background: s.teams[holder.id] === 0 ? 'var(--pink)' : 'var(--mint)' }}>{TEAM[s.teams[holder.id] ?? 0]}</strong>
+              <strong class="mc-team-tag">{TEAM[s.teams[holder.id] ?? 0]}</strong>
               <span>{TEAM[0]} {s.teamScores[0]}, {TEAM[1]} {s.teamScores[1]}</span>
             </div>
           )}

@@ -1,11 +1,12 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
+import { Dot } from './Dot';
 
 export function Top({ title, onBack, backLabel = 'Accueil', right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
   return (
     <header class="topbar">
-      <div class="slot">{onBack && <button class="back" onClick={onBack}>‹ {backLabel}</button>}</div>
+      <div class="slot">{onBack && <button class="back" onClick={onBack}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>{backLabel}</button>}</div>
       <h1 class="title" tabIndex={-1}>{title}</h1>
       <div class="slot right">{right}</div>
     </header>
@@ -16,7 +17,7 @@ export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentC
   if (!p) return null;
   return (
     <span class="chip">
-      <span class="dot" style={{ background: p.color }} />
+      <Dot p={p} />
       {p.name}
       {suffix}
     </span>
@@ -28,7 +29,7 @@ export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentC
 export function ArmedButton({ delay = 1200, cls = 'btn block', onClick, children }: { delay?: number; cls?: string; onClick: () => void; children: ComponentChildren }) {
   const [armed, setArmed] = useState(false);
   useEffect(() => { const t = setTimeout(() => setArmed(true), delay); return () => clearTimeout(t); }, []);
-  return <button class={cls} disabled={!armed} onClick={() => armed && onClick()}>{children}</button>;
+  return <button class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => armed && onClick()}>{children}</button>;
 }
 
 let lastTap = 0;
@@ -59,13 +60,13 @@ export function Pass({ p, why, onReady, cta, onPause }: { p: Player; why?: strin
     <div class="passwrap">
       <div class="ticket" role="region" aria-label={`Passe le téléphone à ${p.name}`}>
         <div class="to">Passe le téléphone à</div>
-        <div class="name" role="heading" aria-level={1}>{p.name}</div>
-        <div class="hint"><span class="swatch" style={{ background: p.color }} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
+        <div class="name" role="heading" aria-level={1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
+        <div class="hint"><Dot p={p} size={40} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
         <div class="perf" />
-        <button ref={btn} class="btn paper-btn block" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
+        <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
       {/* Armed like the main button: a double tap on the previous screen must not land here. */}
-      {onPause && <button class="link center on-table" style={{ alignSelf: 'center', color: 'var(--on-table)', marginTop: '28px' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}
+      {onPause && <button class="link center" style={{ alignSelf: 'center' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}
     </div>
   );
 }
@@ -104,6 +105,16 @@ export function Hold({ children, label = 'Maintiens le doigt ici pour voir ton s
 }
 
 export function Sheet({ onClose, children, label }: { onClose: () => void; children: ComponentChildren; label: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  // Focus moves into the dialog when it opens (title first) and goes back to where it was on close.
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    const el = box.current;
+    const h = el?.querySelector<HTMLElement>('h1, h2, h3');
+    if (h) h.tabIndex = -1;
+    (h ?? el?.querySelector<HTMLElement>('button') ?? el)?.focus({ preventScroll: true });
+    return () => { if (before?.isConnected) before.focus({ preventScroll: true }); };
+  }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', k);
@@ -111,7 +122,7 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
   }, [onClose]);
   return (
     <div class="scrim" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div class="sheet" role="dialog" aria-modal="true" aria-label={label}>{children}</div>
+      <div ref={box} class="sheet" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>{children}</div>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import {
   type HostGame, type Pub,
 } from '../net/mythoNet';
 import { openTransport, type Peer, type Transport } from '../net/transport';
-import { owns, PACKS, type Props, type SetS, type Store } from '../store';
+import { COLORS, owns, PACKS, type Props, type SetS, type Store } from '../store';
 import { byId, Chip, Podium, Scores, Top, QuitTop } from '../ui/kit';
 import { buildPool, MODES, QuestionCard, RevealCard, ShareBlock, VoteList, WriteBox } from './mytho';
 
@@ -165,7 +165,7 @@ export function Host({ S, set }: Props) {
   useEffect(() => {
     if (!S.host) {
       const name = me.name || S.players[0]?.name || 'Hôte';
-      set((s) => ({ ...s, me: { ...s.me, name }, host: { h: hostNew(newCode(), { id: s.me.cid, name, color: '#ffd23a' }) } }));
+      set((s) => ({ ...s, me: { ...s.me, name }, host: { h: hostNew(newCode(), { id: s.me.cid, name, color: COLORS[0] }) } }));
     }
   }, []);
   const h = S.host?.h;

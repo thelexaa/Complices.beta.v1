@@ -1,9 +1,11 @@
 import { useState } from 'preact/hooks';
 import {
-  bump, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES,
+  bump, type Ambiance, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES,
   type GameId, type Props, type SetS,
 } from '../store';
 import { Chip, Sheet, Top } from './kit';
+import { Dot } from './Dot';
+import { Gobo, Logo } from './icons';
 
 const CARDS: Record<GameId, { cls: string; pitch: string; meta: string }> = {
   mytho: { cls: 'g-mytho', pitch: 'Inventez de fausses réponses, trouvez la vraie, piégez vos amis.', meta: '3 à 12 joueurs, 20 min' },
@@ -20,18 +22,22 @@ export function openGame(set: SetS, g: GameId) {
   set((s) => (s.players.length >= MIN_PLAYERS[g] ? { ...s, screen: g, pending: null } : { ...s, screen: 'players', pending: g }));
 }
 
+const AMBS: [Ambiance, string][] = [['auto', 'Auto'], ['salon', 'Salon'], ['jour', 'Jour']];
+
 export function Home({ S, set }: Props) {
+  const first = S.stats.opens <= 2 && S.players.length === 0;
   const go = (screen: 'players' | 'join' | 'shop') => set((s) => ({ ...s, screen }));
   return (
     <div>
       <div class="brand">
+        <Logo />
         <h1>Complices</h1>
         <p>{GAME_IDS.length} jeux de soirée. Un seul téléphone, que l’on se passe.</p>
       </div>
       <div class="roster on-table">
         {S.players.length > 0 ? (
           <>
-            <div class="dots" aria-hidden="true">{S.players.map((p) => <span key={p.id} style={{ background: p.color }} />)}</div>
+            <div class="dots" aria-hidden="true">{S.players.map((p) => <Dot key={p.id} p={p} size={28} />)}</div>
             <span class="grow">{S.players.length} joueur{S.players.length > 1 ? 's' : ''} : {S.players.map((p) => p.name).join(', ')}</span>
             <button class="ghost" onClick={() => go('players')}>Modifier</button>
           </>
@@ -41,11 +47,15 @@ export function Home({ S, set }: Props) {
       </div>
       <nav class="hand" aria-label="Jeux">
         {GAME_IDS.map((g) => (
-          <button key={g} class={'gamecard ' + CARDS[g].cls} onClick={() => openGame(set, g)}>
-            <span class="meta">{CARDS[g].meta}</span>
-            <h2>{GAME_NAMES[g]}</h2>
-            <p>{CARDS[g].pitch}</p>
-            {inProgress(S, g) && <span class="resume">Partie en cours : reprendre</span>}
+          <button key={g} class={'gamecard ' + CARDS[g].cls + (inProgress(S, g) ? ' live' : '') + (g === 'mytho' && first ? ' first' : '')} onClick={() => openGame(set, g)}>
+            <span class="gobo" aria-hidden="true"><Gobo game={g} /></span>
+            <span class="gc-body">
+              {g === 'mytho' && first && <span class="first-tag">Pour commencer</span>}
+              <span class="meta">{CARDS[g].meta}</span>
+              <h2>{GAME_NAMES[g]}</h2>
+              <p>{CARDS[g].pitch}</p>
+              {inProgress(S, g) && <span class="resume">Reprendre</span>}
+            </span>
           </button>
         ))}
       </nav>
@@ -54,6 +64,23 @@ export function Home({ S, set }: Props) {
         <button class="btn paper-btn" onClick={() => go('shop')}>Boutique</button>
       </div>
       <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>
+      <div class="amb">
+        <span id="amb-label">Ambiance</span>
+        <div role="radiogroup" aria-labelledby="amb-label">
+          {AMBS.map(([v, label], i) => (
+            <button key={v} role="radio" aria-checked={S.amb === v} tabIndex={S.amb === v ? 0 : -1}
+              onClick={() => set((s) => ({ ...s, amb: v }))}
+              onKeyDown={(e) => {
+                const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+                if (!d) return;
+                e.preventDefault();
+                const next = AMBS[(i + d + AMBS.length) % AMBS.length][0];
+                set((s) => ({ ...s, amb: next }));
+                ((e.currentTarget as HTMLElement).parentElement?.children[(i + d + AMBS.length) % AMBS.length] as HTMLElement | undefined)?.focus();
+              }}>{label}</button>
+          ))}
+        </div>
+      </div>
       <p class="signature">beta by TheLeXaa</p>
     </div>
   );

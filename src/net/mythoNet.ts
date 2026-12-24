@@ -8,6 +8,7 @@ import {
   submitAnswer, votable, type MythoState, type Player, type Question,
 } from '../core/mytho';
 import { uid } from '../core/util';
+import { COLORS } from '../store';
 import type { Peer } from './transport';
 
 export type NetMode = 'faits' | 'potins' | 'melange';
@@ -55,7 +56,7 @@ export interface Pub {
   best: { t: string; au: string[]; f: number } | null;
 }
 
-export const GUEST_COLORS = ['#ffd23a', '#ff6fae', '#3ad1ff', '#7cf29a', '#ff8a2a', '#c6a6ff', '#ff5a5a', '#2ee6c5', '#d4ff3a', '#8ab4ff'];
+export const GUEST_COLORS = COLORS;
 export const MAX_ONLINE = 10;
 
 export function hostNew(code: string, me: Player): HostGame {

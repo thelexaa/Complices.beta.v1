@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { useEffect, useErrorBoundary, useRef, useState } from 'preact/hooks';
+import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './styles.css';
 import { bump, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
 import { Home, Paywall, Players, Shop } from './ui/screens';
@@ -40,6 +40,15 @@ function App({ initial }: { initial: Store }) {
   const [S, setS] = useState<Store>(initial);
   current = S;
   const [error, resetError] = useErrorBoundary();
+  // Look chosen by the user (Auto, Salon, Jour) and the game's gel, both read by the CSS.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (S.amb === 'auto') delete root.dataset.amb; else root.dataset.amb = S.amb;
+    const bars = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+    bars.forEach((m, i) => { m.content = S.amb === 'salon' ? '#1B1613' : S.amb === 'jour' ? '#ECE9F5' : i === 0 ? '#ECE9F5' : '#1B1613'; });
+  }, [S.amb]);
+  const game = isGame(S.screen) ? S.screen : S.screen === 'host' || S.screen === 'join' ? 'mytho' : S.screen === 'players' ? S.pending : null;
+  useLayoutEffect(() => { if (game) document.body.dataset.game = game; else delete document.body.dataset.game; }, [game]);
   const set = (fn: (s: Store) => Store) => setS((prev) => {
     let next = fn(prev);
     // Leaving a game never leaves a secret on screen for whoever resumes it later.
@@ -79,7 +88,7 @@ function App({ initial }: { initial: Store }) {
       otherTabs.current = true;
       try {
         const other = restore(JSON.parse(e.newValue));
-        setS((s) => (other.rev > s.rev && saveTimer.current === null ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast } : s));
+        setS((s) => (other.rev > s.rev ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast } : s));
       } catch { /* ignore a torn write */ }
     };
     window.addEventListener('storage', onStorage);
@@ -183,6 +192,10 @@ function start(hot: unknown) {
   window.claude?.hot?.snapshot?.(() => current);
   render(<App initial={s} />, document.getElementById('app')!);
 }
+
+// Canvas drawings (share image, drawing board) need the fonts loaded before they are drawn.
+void document.fonts?.load('800 86px "Bricolage Grotesque"');
+void document.fonts?.load('700 34px "Atkinson Hyperlegible Next"');
 
 const hot = window.claude?.hot;
 if (hot?.ready) hot.ready(start);

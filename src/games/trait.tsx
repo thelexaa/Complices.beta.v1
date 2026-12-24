@@ -5,6 +5,7 @@ import { pick } from '../core/util';
 import { TRAIT_WORDS } from '../content/others';
 import type { Props } from '../store';
 import { byId, Chip, Hold, Pass, QuitTop, Scores, Top } from '../ui/kit';
+import { Dot } from '../ui/Dot';
 import { ShareButton } from './mytho';
 
 export interface TraitUI {
@@ -240,7 +241,7 @@ function DrawStep({ t, quit, onCommit }: { t: TraitState; quit: JSX.Element; onC
     <div class="stack">
       {quit}
       <div class="drawer-banner" aria-live="polite">
-        <span class="swatch" style={{ background: color }} />
+        <Dot p={p} color={color} size={34} />
         <div class="grow"><div class="who">À toi, {p.name}</div><small>Un seul trait, sans lever le doigt. Catégorie : {t.category}.</small></div>
         <span class="hint">Tour {lap} sur {t.laps}</span>
       </div>
@@ -285,9 +286,9 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
     ctx.fillStyle = '#2340ff';
     ctx.fillRect(0, SIZE, SIZE, 140);
     ctx.fillStyle = '#fffaf0';
-    ctx.font = '64px "Bagel Fat One", "Arial Black", sans-serif';
+    ctx.font = '800 64px "Bricolage Grotesque", "Arial Black", sans-serif';
     ctx.fillText(t.word, 40, SIZE + 92);
-    ctx.font = '700 34px Figtree, sans-serif';
+    ctx.font = '700 34px "Atkinson Hyperlegible Next", system-ui, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText('Complices', SIZE - 40, SIZE + 88);
     return c.toDataURL('image/png');
