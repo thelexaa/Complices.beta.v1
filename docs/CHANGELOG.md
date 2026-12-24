@@ -46,7 +46,7 @@
 
 ### Build web
 - Build web uniquement (`webMeta` dans `vite.config.ts`) : aperçu de lien Open Graph (`public/og.jpg`), manifeste d'application installable, icônes. Les deux builds ont un favicon SVG et une meta description.
-- Lighthouse, mesuré en local avant le déploiement : accessibilité 100, bonnes pratiques 100, SEO 100. La performance (72 en local, serveur sans compression) sera remesurée en ligne.
+- Lighthouse sur le site en ligne (mobile) : performance 98, accessibilité 100, bonnes pratiques 100, SEO 100.
 
 ### Process
 - Pipeline multi-agents séquentiel : chaque agent critique le précédent, aucun ne valide son propre travail. Rapports dans le dépôt privé `complices-etudes/08-pipeline-v1.2/`.

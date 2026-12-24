@@ -30,7 +30,7 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 - Volumes : Mytho 50 faits et 40 potins gratuits, 20 potins « Dossiers », 21 questions « Famille & fêtes ». Invités 50 questions (25 en duel). Mèche 130 thèmes. Écart 105 dilemmes. Synchro 100 mots et 10 contraintes. Trait 160 mots. Coup Monté 90 missions.
 - Charte « Projecteur » : ambiance Auto / Salon / Jour, gélatine et gobo par jeu, polices embarquées, joueurs reconnus par une forme, un seul bouton ambre par écran.
 - Accessibilité : 288 paires de couleurs vérifiées, 36 écrans audités dans les deux thèmes, 0 violation.
-- Lighthouse en local : accessibilité 100, bonnes pratiques 100, SEO 100, performance 72 (serveur sans compression).
+- Lighthouse sur le site en ligne (mobile, 24 décembre 2026) : performance 98, accessibilité 100, bonnes pratiques 100, SEO 100.
 - Pack « Limite limite » renommé « Après minuit ».
 - Détail : `docs/CHANGELOG.md`.
 
@@ -52,7 +52,6 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 
 - **Pas encore testé entre vrais téléphones sur des réseaux différents** (4G et Wi-Fi) : c'est le premier test à faire. Le serveur PeerJS gratuit et ses relais publics ne sont pas garantis.
 - Contenus jamais joués en vrai : les votes de l'Écart et les tailles de la Mèche sont des estimations.
-- Performance Lighthouse (72) mesurée en local seulement, sans compression. À remesurer en ligne.
 - Pas de test sur de vrais téléphones pour iOS, la vibration et `inert`.
 - Le zéro barré d'Atkinson Hyperlegible Next dans les scores : aucune option de la police ne l'enlève.
 - Spécial Invités : le lien d'invitation avant la soirée est simulé.
