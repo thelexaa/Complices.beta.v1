@@ -63,6 +63,8 @@ export default defineConfig({
   define: {
     __SHARE_URL__: JSON.stringify(process.env.SHARE_URL ?? ''),
     __NET__: JSON.stringify(process.env.NET ?? 'room'),
+    // Beta branch (beta/i18n): purchases stay simulated in every build, beta wording everywhere.
+    __BETA__: JSON.stringify(process.env.BETA !== '0'),
   },
   plugins: [stripContentQa(), webMeta(), preact(), viteSingleFile()],
   build: { target: 'es2020', assetsInlineLimit: 100000000, cssCodeSplit: false, outDir: process.env.NET === 'peer' ? 'dist-web' : process.env.NET === 'native' ? 'dist-native' : 'dist' },

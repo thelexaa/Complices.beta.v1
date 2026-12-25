@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Complices</string>
-    <string name="title_activity_main">Complices</string>
-    <string name="package_name">io.github.thelexaa.complices</string>
-    <string name="custom_url_scheme">io.github.thelexaa.complices</string>
+    <string name="app_name">Complices Beta</string>
+    <string name="title_activity_main">Complices Beta</string>
+    <string name="package_name">io.github.thelexaa.complices.beta</string>
+    <string name="custom_url_scheme">io.github.thelexaa.complices.beta</string>
 </resources>

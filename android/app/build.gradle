@@ -14,7 +14,7 @@ android {
     namespace = "io.github.thelexaa.complices"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.thelexaa.complices"
+        applicationId "io.github.thelexaa.complices.beta"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode((System.getenv('VERSION_CODE') ?: '1').toInteger())
         versionName(System.getenv('VERSION_NAME') ?: '1.0')

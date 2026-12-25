@@ -82,8 +82,9 @@ function App({ initial }: { initial: Store }) {
   });
 
   // Native app: purchases feed the entitlements, re-read from the store at start-up and on return.
+  // The beta keeps purchases simulated: it never asks the store, which would revoke them.
   useEffect(() => {
-    if (__NET__ !== 'native') return;
+    if (__NET__ !== 'native' || __BETA__) return;
     // Saved before the transaction is closed, without waiting for the render or the delayed save.
     bindEntitlements((change) => {
       const ent = change(current.ent);

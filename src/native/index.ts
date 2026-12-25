@@ -7,6 +7,9 @@
 /** Online play (rooms) exists on the web builds only. */
 export const ONLINE = __NET__ !== 'native';
 
+/** Real store purchases: the native production app only. The beta keeps them simulated everywhere. */
+export const STORE = __NET__ === 'native' && !__BETA__;
+
 /**
  * Same test as Capacitor's own (the bridge injected by the native shell), without importing it: in the
  * single-file build its code may not have run yet when the app starts.

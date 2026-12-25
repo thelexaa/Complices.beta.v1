@@ -1,8 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.github.thelexaa.complices',
-  appName: 'Complices',
+  // Beta branch: its own id and name, so it installs next to the store app.
+  appId: 'io.github.thelexaa.complices.beta',
+  appName: 'Complices Beta',
   webDir: 'dist-native',
   backgroundColor: '#1B1613',
   plugins: {

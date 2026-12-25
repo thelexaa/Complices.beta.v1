@@ -1,0 +1,54 @@
+name: Bêta Android
+
+# Beta branch only. The production workflows (android.yml, ios.yml, pages.yml) are removed from beta/**,
+# so nothing on this branch can sign, publish or deploy the store app or the website.
+on:
+  push:
+    branches: ['beta/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beta-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK bêta (io.github.thelexaa.complices.beta)
+    if: startsWith(github.ref, 'refs/heads/beta/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      VERSION_NAME: 1.3-beta.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - name: Vérifier l'identité bêta
+        run: bash scripts/beta-guard.sh
+      - name: Types et tests unitaires
+        run: npx tsc && npx vitest run
+      - run: npm run build:native
+      - run: npx cap sync android
+      - name: Compiler l'APK bêta
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - name: Nommer l'APK
+        run: mv android/app/build/outputs/apk/debug/app-debug.apk "complices-beta-${VERSION_NAME}.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: complices-beta-apk
+          path: complices-beta-*.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -63,7 +63,7 @@ export const PACKS: Pack[] = [
     samples: ['Convaincs ta cible d’annoncer la suite de la soirée comme un présentateur', 'Pousse ta cible à commenter une scène banale comme un match'],
   },
   // Announced packs: web builds only (a store build must not show unfinished content).
-  ...(__NET__ === 'native' ? [] : [
+  ...(__NET__ === 'native' && !__BETA__ ? [] : [
     { id: 'popfr', game: 'Mytho', name: 'Pop culture FR', price: '', desc: 'Télé, chansons et mèmes français.', soon: true },
     { id: 'trash', game: 'Mytho', name: 'Après minuit (18 +)', price: '', desc: 'Des questions plus osées, pour adultes. En préparation.', soon: true },
   ]),

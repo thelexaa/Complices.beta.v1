@@ -3,7 +3,7 @@ import {
   bump, type Ambiance, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES, PLUS,
   type GameId, type Props, type SetS,
 } from '../store';
-import { ONLINE } from '../native';
+import { ONLINE, STORE } from '../native';
 import * as iap from '../native/purchases';
 import { Chip, Sheet, Top } from './kit';
 import { LegalLink, LegalLinks } from './legal';
@@ -64,7 +64,7 @@ export function Home({ S, set }: Props) {
         {ONLINE && <button class="btn paper-btn" onClick={() => go('join')}>Rejoindre une salle</button>}
         <button class="btn paper-btn" onClick={() => go('shop')}>Boutique</button>
       </div>
-      {__NET__ !== 'native' && <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>}
+      {!STORE && <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>}
       <div class="amb">
         <span id="amb-label">Ambiance</span>
         <div role="radiogroup" aria-labelledby="amb-label">
@@ -84,7 +84,7 @@ export function Home({ S, set }: Props) {
       </div>
       {__NET__ === 'native' && <Reminder S={S} set={set} />}
       <LegalLinks />
-      <p class="signature">{__NET__ === 'native' ? 'by TheLeXaa' : 'beta by TheLeXaa'}</p>
+      <p class="signature">{STORE ? 'by TheLeXaa' : 'beta by TheLeXaa'}</p>
     </div>
   );
 }
@@ -258,7 +258,7 @@ function Checkout({ item, onConfirm, onClose }: { item: { name: string; price: s
 }
 
 export function Shop(props: Props) {
-  return __NET__ === 'native' ? <NativeShop {...props} /> : <ShopView {...props} />;
+  return STORE ? <NativeShop {...props} /> : <ShopView {...props} />;
 }
 
 function NativeShop(props: Props) {
@@ -326,9 +326,9 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
         <h2>Les packs</h2>
         {PACKS.map((p) => (
           <div class="pack" key={p.id}>
-            <h3>{p.name}</h3><span class="price">{__NET__ !== 'native' && p.soon ? 'Bientôt' : price(p)}</span>
+            <h3>{p.name}</h3><span class="price">{!STORE && p.soon ? 'Bientôt' : price(p)}</span>
             <small>{p.game} : {p.desc}</small>
-            {__NET__ !== 'native' && p.soon ? (
+            {!STORE && p.soon ? (
               <button class="ghost" aria-pressed={(S.stats.interests[p.id] ?? 0) > 0}
                 onClick={() => set((s) => ({ ...s, stats: bump(s.stats, 'interests', p.id), toast: 'Noté : merci, ça nous aide à choisir le prochain pack.' }))}>
                 {(S.stats.interests[p.id] ?? 0) > 0 ? 'Intérêt noté' : 'Ça m’intéresse'}
@@ -339,7 +339,7 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
       </div>}
       <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone{ONLINE ? ' (sauf pendant une partie en ligne)' : ''}.</p>
       <LegalLinks />
-      {__NET__ !== 'native' && <details class="paper stack">
+      {!STORE && <details class="paper stack">
         <summary><strong>Mesures de la bêta</strong></summary>
         <p class="muted">Ces compteurs restent sur ce téléphone. Copie-les pour les envoyer après une soirée de test.</p>
         <textarea class="field statbox" readOnly value={statsJson} aria-label="Mesures de la bêta" />
@@ -354,7 +354,7 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
           </div>
         ) : <button class="link" onClick={() => setResetAsk(true)}>Réinitialiser les achats de démo</button>}
       </details>}
-      {__NET__ !== 'native' && item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
+      {!STORE && item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
     </div>
   );
 }
@@ -362,7 +362,7 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
 /** Paywall sheet shown when a locked pack is tapped inside a game. */
 export function Paywall(props: Props) {
   if (!PACKS.some((p) => p.id === props.S.sheet)) return null;
-  return __NET__ === 'native' ? <NativePaywall {...props} /> : <PaywallView {...props} />;
+  return STORE ? <NativePaywall {...props} /> : <PaywallView {...props} />;
 }
 
 function NativePaywall(props: Props) {
@@ -393,7 +393,7 @@ function PaywallView({ S, set, store }: Props & { store?: StoreFront }) {
         <h3>{pack.name}</h3>
         {/* Opened in the middle of a game: the one-evening pass for the whole table comes first. */}
         <p><strong>{pass.name}, pour tout le groupe</strong></p>
-        {__NET__ === 'native' && store ? (
+        {STORE && store ? (
           <>
             <Retry store={store} />
             <button class="btn block" disabled={store.busy || !store.price(pass)} onClick={() => void store.buy(pass.id)}>{['Tout débloquer ce soir', store.price(pass)].filter(Boolean).join(' : ')}</button>
@@ -404,7 +404,7 @@ function PaywallView({ S, set, store }: Props & { store?: StoreFront }) {
             <button class="link" disabled={store.busy} onClick={() => void store.restore()}>Restaurer mes achats</button>
             <StoreStatus store={store} />
           </>
-        ) : __NET__ !== 'native' && (
+        ) : !STORE && (
           <>
             <button class="btn block" onClick={() => buy(pass.id, set)}>Tout débloquer ce soir : {pass.price} (démo)</button>
             {about}

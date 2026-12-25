@@ -1,5 +1,7 @@
 # Complices (prototype)
 
+**This is the beta branch `beta/i18n`** (multilingual beta: fr, en-US, pt-PT). Read `BETA.md` first. Never commit to or push `main` or `claude/**` from here; push with `git -c push.negotiate=true push origin beta/i18n`. Beta overrides of the rules below: app id `io.github.thelexaa.complices.beta`, name "Complices Beta", purchases simulated in every build (`__BETA__`, `STORE`), beta wording allowed in the native build, only `beta-android.yml` runs. `npm run beta:guard` must pass.
+
 Start every session by reading `docs/MEMOIRE.md` (project memory, in French: history, decisions, current state, next steps) and update it at the end of the session. The project owner writes in French: answer in French.
 
 Seven party games in one mobile web app (Preact + Vite + TypeScript), built to a single self-contained HTML file. Three builds: `dist/` for the claude.ai artifact (online play through the `room` capability), `dist-web/` (`npm run build:web`, NET=peer) for GitHub Pages (online play through PeerJS, `src/net/peer.ts`) and `dist-native/` (`npm run build:native`, NET=native) for the Capacitor 9.2 apps in `android/` and `ios/` (iPhone only, online play hidden).
