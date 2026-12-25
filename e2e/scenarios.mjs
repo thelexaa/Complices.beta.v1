@@ -136,7 +136,7 @@ await scenario('Pause puis reprise depuis l’accueil, sans perdre la partie', a
 
 await scenario('Sauvegarde corrompue : écran de secours puis retour à l’accueil', async () => {
   const { ctx, page: first } = await fresh();
-  await first.evaluate(() => localStorage.setItem('complices.v1', JSON.stringify({
+  await first.evaluate(() => localStorage.setItem('complices.intl.v1', JSON.stringify({
     v: 1, screen: 'mytho', players: [{ id: 'p1', name: 'A', color: '#000' }],
     mytho: { step: 'intro', mode: 'melange', packs: ['free'], total: 5, order: [], turn: 0, note: null, rev: 0, game: { players: null, round: { question: null } } },
   })));
@@ -147,7 +147,7 @@ await scenario('Sauvegarde corrompue : écran de secours puis retour à l’accu
   await page.getByText('Cet écran a planté').waitFor({ timeout: 5000 });
   await click(page, 'Revenir à l’accueil');
   await page.getByRole('heading', { name: 'Complices' }).waitFor();
-  await page.evaluate(() => localStorage.setItem('complices.v1', '{pas du json'));
+  await page.evaluate(() => localStorage.setItem('complices.intl.v1', '{pas du json'));
   const third = await ctx.newPage();
   await third.goto(BASE);
   await third.getByRole('heading', { name: 'Complices' }).waitFor();

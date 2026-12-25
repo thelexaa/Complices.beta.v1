@@ -184,7 +184,9 @@ export function initial(): Store {
   };
 }
 
-export const KEY = 'complices.v1';
+// The beta has its own save: on the website it shares the origin (thelexaa.github.io) with the production page,
+// whose code would not understand beta saves.
+export const KEY = __BETA__ ? 'complices.intl.v1' : 'complices.v1';
 
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 const isStr = (x: unknown): x is string => typeof x === 'string';
