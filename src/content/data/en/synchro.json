@@ -649,8 +649,8 @@
   },
   {
    "id": "en-sr-family",
-   "label": "No word from the same family as the starting word",
-   "short": "No related words"
+   "label": "No forms of the starting word",
+   "short": "No word forms"
   }
  ]
 }

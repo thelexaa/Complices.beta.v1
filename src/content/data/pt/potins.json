@@ -196,7 +196,7 @@
   "kind": "potin",
   "pack": "free",
   "theme": "gouts",
-  "text": "A sandes perfeita, para {nom}, leva ___",
+  "text": "{nom}: a sandes perfeita leva ___",
   "decoys": [
    "queijo fresco e orégãos",
    "fiambre com muita manteiga",
@@ -232,11 +232,11 @@
   "kind": "potin",
   "pack": "free",
   "theme": "gouts",
-  "text": "Para {nom}, o melhor cheiro do mundo é o ___",
+  "text": "{nom}: o melhor cheiro do mundo é ___",
   "decoys": [
-   "do pão quente",
-   "da terra molhada",
-   "do protetor solar"
+   "pão quente",
+   "terra molhada",
+   "protetor solar"
   ]
  },
  {
@@ -436,7 +436,7 @@
   "kind": "potin",
   "pack": "free",
   "theme": "imaginaire",
-  "text": "Num restaurante aberto por {nom}, o prato da casa seria ___",
+  "text": "{nom} abre um restaurante. O prato da casa é ___",
   "decoys": [
    "arroz de pato",
    "pataniscas com arroz de feijão",
@@ -460,7 +460,7 @@
   "kind": "potin",
   "pack": "free",
   "theme": "imaginaire",
-  "text": "O feriado inventado por {nom} seria o Dia ___",
+  "text": "{nom} pode inventar um feriado: o Dia ___",
   "decoys": [
    "da Sesta",
    "do Primeiro Mergulho",
@@ -498,8 +498,8 @@
   "theme": "dossiers",
   "text": "Sem ter lido o email, {nom} já respondeu ___",
   "decoys": [
-   "recebido, obrigado pelo envio",
-   "vou analisar com calma",
+   "recebido, vou ver com atenção",
+   "ótimo, fica registado",
    "parece-me muito bem"
   ]
  },
@@ -604,7 +604,7 @@
   "kind": "potin",
   "pack": "dossiers",
   "theme": "dossiers",
-  "text": "Para sair mais cedo de uma festa, {nom} menciona logo ___",
+  "text": "Para sair mais cedo de uma festa, {nom} invoca logo ___",
   "decoys": [
    "o último metro",
    "um gato por alimentar",
@@ -700,7 +700,7 @@
   "kind": "potin",
   "pack": "dossiers",
   "theme": "dossiers",
-  "text": "Quando o caminho corre mal, {nom} garante que ___",
+  "text": "Quando se engana no caminho, {nom} garante que ___",
   "decoys": [
    "por aqui é mais rápido",
    "o mapa está desatualizado",
@@ -788,7 +788,7 @@
   "decoys": [
    "pirata",
    "joaninha",
-   "cavaleiro"
+   "astronauta"
   ]
  },
  {

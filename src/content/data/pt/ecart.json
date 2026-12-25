@@ -499,7 +499,7 @@
   "level": "tranquille",
   "theme": "travail",
   "a": "Semana de quatro dias muito compridos",
-  "b": "Semana de cinco dias sempre curtos",
+  "b": "Semana de cinco dias mais curtinhos",
   "votes": [
    4,
    2
@@ -851,7 +851,7 @@
   "level": "epice",
   "theme": "gene",
   "a": "Ter o telemóvel a tocar no cinema",
-  "b": "Ter a barriga a roncar numa sala calada",
+  "b": "Ter a barriga a roncar numa sala em silêncio",
   "votes": [
    2,
    4
@@ -938,7 +938,7 @@
   "id": "pt-e-ami-04",
   "level": "epice",
   "theme": "amitie",
-  "a": "Perder sempre à sueca com bom ar",
+  "a": "Perder sempre à sueca com um sorriso",
   "b": "Ganhar sempre e ouvir que fizeste batota",
   "votes": [
    2,

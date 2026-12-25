@@ -1585,13 +1585,13 @@
   "id": "pt-m-soc-07",
   "level": "epice",
   "theme": "sociabilite",
-  "text": "Um filme que se finge ter visto",
+  "text": "Um filme que toda a gente diz ter visto",
   "sample": [
-   "um clássico antigo",
-   "o premiado do ano",
-   "um filme francês",
-   "a saga toda",
-   "o do tubarão"
+   "Casablanca",
+   "O Padrinho",
+   "Titanic",
+   "Aniki-Bóbó",
+   "Pulp Fiction"
   ],
   "size": 30
  },

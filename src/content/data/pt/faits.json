@@ -168,9 +168,9 @@
   "truth": "galo",
   "truthAlt": [],
   "decoys": [
-   "sino",
-   "barco",
-   "coração"
+   "arado",
+   "moinho",
+   "pastor"
   ],
   "source": {
    "label": "Wikipédia: Monsanto (Idanha-a-Nova)",
@@ -208,7 +208,7 @@
   "pack": "free",
   "theme": "animaux",
   "difficulty": 1,
-  "text": "Um pinguim-gentoo pode conquistar favores de uma fêmea com uma boa ___",
+  "text": "Um pinguim-gentoo pode conquistar uma fêmea oferecendo-lhe uma boa ___",
   "truth": "pedra",
   "truthAlt": [],
   "decoys": [
@@ -230,10 +230,10 @@
   "theme": "animaux",
   "difficulty": 2,
   "text": "A única ave com as narinas na ponta do bico é o ___",
-  "truth": "quiuí",
+  "truth": "kiwi",
   "truthAlt": [
-   "kiwi",
-   "quivi"
+   "quivi",
+   "quiuí"
   ],
   "decoys": [
    "colibri",
@@ -241,7 +241,7 @@
    "flamingo"
   ],
   "source": {
-   "label": "Wikipédia: Quiuí (ave)",
+   "label": "Wikipédia: Kiwi (ave)",
    "url": "https://pt.wikipedia.org/wiki/Quiu%C3%AD_(ave)"
   },
   "quote": "Os quiuís ou quivis (do maori … são as únicas aves com narinas no final de seus longos bicos",
@@ -355,7 +355,7 @@
    "setenta"
   ],
   "source": {
-   "label": "Wikipédia: Tubarão-da-groenlândia",
+   "label": "Wikipédia: Tubarão-da-gronelândia",
    "url": "https://pt.wikipedia.org/wiki/Tubar%C3%A3o-da-groenl%C3%A2ndia"
   },
   "quote": "conhecido pelo nome comum de tubarão-da-groenlândia … É a espécie de vertebrado com a maior expectativa de vida conhecida … uma média estimada de 400 anos (entre 250 e 500 anos)",
@@ -399,10 +399,10 @@
    "drupa"
   ],
   "source": {
-   "label": "Wikipédia: Banana",
-   "url": "https://pt.wikipedia.org/wiki/Banana"
+   "label": "Wikipédia: Baga",
+   "url": "https://pt.wikipedia.org/wiki/Baga"
   },
-  "quote": "é uma pseudobaga da bananeira",
+  "quote": "ao contrário do sentido botânico, um morango ou uma amora serão bagas, e uma banana ou uma laranja, não.",
   "checkedAt": "2026-12-25"
  },
  {
@@ -422,7 +422,7 @@
    "dados"
   ],
   "source": {
-   "label": "Wikipédia: Sanduíche",
+   "label": "Wikipédia: Sandes",
    "url": "https://pt.wikipedia.org/wiki/Sandu%C3%ADche"
   },
   "quote": "para não interromper jogos de cartas, pedia rosbife entre duas fatias de pão torrado",
@@ -928,7 +928,7 @@
    "salto ao eixo"
   ],
   "source": {
-   "label": "Wikipédia: Cabo de guerra",
+   "label": "Wikipédia: Jogo da corda",
    "url": "https://pt.wikipedia.org/wiki/Cabo_de_guerra"
   },
   "quote": "ou jogos da corda ou tração à corda … O esporte fez parte dos Jogos Olímpicos de 1900 a 1920.",
@@ -1031,24 +1031,20 @@
   "pack": "free",
   "theme": "culture",
   "difficulty": 2,
-  "text": "Segundo o Guinness, a livraria mais antiga do mundo em atividade é a ___",
-  "truth": "Bertrand",
-  "truthAlt": [
-   "Livraria Bertrand",
-   "Bertrand do Chiado"
-  ],
+  "text": "A Bertrand, a livraria mais antiga do mundo em atividade segundo o Guinness, abriu em ___",
+  "truth": "1732",
+  "truthAlt": [],
   "decoys": [
-   "Lello",
-   "Barata",
-   "Latina"
+   "1755",
+   "1807",
+   "1888"
   ],
   "source": {
    "label": "Wikipédia: Livraria Bertrand",
    "url": "https://pt.wikipedia.org/wiki/Livraria_Bertrand"
   },
-  "quote": "tendo ganho a Livraria Bertrand do Chiado, o Guinness World Record para «a mais antiga livraria em atividade» … Pedro Faure abre a primeira livraria na esquina da Rua Direita do Loreto com a Rua do Norte em Lisboa",
-  "checkedAt": "2026-12-25",
-  "note": "A primeira loja abriu em Lisboa em 1732."
+  "quote": "tendo ganho a Livraria Bertrand do Chiado, o Guinness World Record para «a mais antiga livraria em atividade» … Fundada em 1732 por Pedro Faure, a primeira livraria abriu portas na Rua Direita do Loreto.",
+  "checkedAt": "2026-12-25"
  },
  {
   "id": "pt-f-lego",
@@ -1144,19 +1140,21 @@
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "No Carnaval de Roma, os primeiros confetes eram doces de ___",
-  "truth": "açúcar",
-  "truthAlt": [],
+  "text": "No Carnaval de Roma, antes do papel, as pessoas atiravam ___ umas às outras",
+  "truth": "doces",
+  "truthAlt": [
+   "confeitos"
+  ],
   "decoys": [
-   "chocolate",
-   "marmelada",
-   "gila"
+   "bolotas",
+   "feijões",
+   "botões"
   ],
   "source": {
    "label": "Wikipédia: Confete",
    "url": "https://pt.wikipedia.org/wiki/Confete"
   },
-  "quote": "sob a forma de \"confetti\", ou \"confeitos\" de açúcar",
+  "quote": "sob a forma de \"confetti\", ou \"confeitos\" de açúcar que as pessoas jogavam umas sobre as outras",
   "checkedAt": "2026-12-25"
  },
  {
@@ -1202,24 +1200,26 @@
   "checkedAt": "2026-12-25"
  },
  {
-  "id": "pt-x-jingle-gracas",
+  "id": "pt-x-ramo-laranjas",
   "kind": "fait",
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 3,
-  "text": "«Jingle Bells» foi escrita para o Dia de ___, não para o Natal",
-  "truth": "Ação de Graças",
-  "truthAlt": [],
+  "text": "No século XV, em Alcobaça, os monges enfeitavam o ramo de Natal com ___",
+  "truth": "laranjas",
+  "truthAlt": [
+   "laranja"
+  ],
   "decoys": [
-   "Ano Novo",
-   "São Valentim",
-   "Todos os Santos"
+   "maçãs",
+   "castanhas",
+   "figos secos"
   ],
   "source": {
-   "label": "Wikipédia: Jingle Bells",
-   "url": "https://pt.wikipedia.org/wiki/Jingle_Bells"
+   "label": "Wikipédia: Árvore de Natal",
+   "url": "https://pt.wikipedia.org/wiki/%C3%81rvore_de_Natal"
   },
-  "quote": "originalmente, se tratava de uma canção para o dia de ação de graças e não para o Natal",
+  "quote": "Regimento do século XV do Mosteiro Cisterciense de Alcobaça, em Portugal … Na véspera de Natal, procurarás um grande ramo de louro verde e colherás muitas laranjas vermelhas, e as colocarás nos ramos que nascem do louro",
   "checkedAt": "2026-12-25"
  },
  {
@@ -1274,7 +1274,7 @@
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 3,
-  "text": "Há magustos no S. Martinho, nos Todos-os-Santos e também no dia de São ___",
+  "text": "Há magustos no São Martinho, no dia de Todos os Santos e também no de São ___",
   "truth": "Simão",
   "truthAlt": [],
   "decoys": [

@@ -16,10 +16,13 @@ Référence complète : `docs/i18n.md` (architecture, règles par langue, glossa
 
 ## Ajouter une langue (exemple : `es`)
 
+**Aujourd'hui, les tests et les outils ne connaissent que fr, en et pt** : l'étape 0 les étend à la nouvelle langue avant d'écrire du contenu.
+
+0. Outils (dépôt privé, `11-beta-i18n/tools/`) : `check.py` (`LENGTH_PERCENT`, `BLACKLISTS`, `CATEGORIES`, `TARGET`, `NOT_IMPERATIVE`, `THING`, typographie dans `typo` et `text_checks`, nom de Wikipédia dans `check_faits`), `langcheck.py` (`LANGS`), `verify_quotes.py` (`URL_RE`), `wiki.py` (aide). Tests : `tests/words.ts` (liste noire de la variante à éviter), `tests/limits.ts` (miroir de `check.py` : `LENGTH_PERCENT`, `CATEGORIES`, `FORBIDDEN`), `tests/content-i18n.test.ts` (`LANGS`, `TYPO`, `name` des exemples de packs, motif `(en|pt)`). Un dossier `data/<lang>` absent de `LANGS` fait échouer ce test.
 Tous les endroits à toucher ; le compilateur n'en signale qu'une partie (les `Record<Lang, …>`).
 
 1. `src/i18n/core.ts` : `Lang`, `LANGS`, `LANG_SETTINGS`, `LOCALE` (`es-ES`), `ENDONYM` (`Español`), `Ns` et `defineNs`, `detect()` (sinon l'espagnol retombe sur l'anglais), `quote()` (et `euros()` si la typographie diffère).
-2. Chaque `src/i18n/ns/*.ts` : un bloc `es`.
+2. Chaque `src/i18n/ns/*.ts` : un bloc `es`. Les `samples` des packs (`ns/common.ts`) citent de vrais textes du contenu `es` (vérifié par `tests/content-i18n.test.ts`).
 3. `src/i18n/index.ts` : `es` dans `EMPTY_DEMO` (sinon le build store plante).
 4. `src/main.tsx` : `HTML_LANG` (attribut `lang` du document).
 5. `src/ui/screens.tsx` : le `langOf` du réglage Langue (attribut `lang` de chaque choix).
@@ -27,21 +30,23 @@ Tous les endroits à toucher ; le compilateur n'en signale qu'une partie (les `R
 7. `src/content/localized.ts` : le glob `./data/{en,pt}/*.json` et la liste de `localizedLangs`.
 8. `vite.config.ts` : l'expression régulière `(?:en|pt)` de `stripContentQa` (sinon les champs de relecture partent dans l'app).
 9. Contenu : `src/content/data/es/*.json`, produit par le pipeline éditorial ci-dessous.
-10. Tests : `tests/i18n.test.ts` (détection, formats, liste noire de la variante à éviter), `tests/i18n-structure.test.ts` (liste `['en', 'pt']`).
+10. Tests : ceux de l'étape 0, plus `tests/i18n.test.ts` (détection, formats) et `tests/i18n-structure.test.ts` (liste `['en', 'pt']`).
 11. e2e : `e2e/i18n.mjs` (noms des jeux, libellés, locale `es-ES`).
 12. iOS : `CFBundleLocalizations` dans `ios/App/App/Info.plist`, et la liste correspondante dans `scripts/beta-identity.sh` et `scripts/beta-guard.sh`.
 
 Android ne déclare pas encore de langues par application (`localeConfig`) : c'est facultatif, le réglage Langue de l'app suffit.
 
-## Contenu : pipeline éditorial par langue
+## Contenu : pipeline éditorial par langue (celui de la P2)
 
-Modèle : `08-pipeline-v1.2/` du dépôt privé `complices-etudes` (bible A1, auteurs A2, critiques A3, éditeurs A4, intégration A5, relecture A6). Pour chaque langue :
+Tout est dans le dépôt privé `complices-etudes`, dossier `11-beta-i18n/`. Les consignes `contenu/BRIEF-A*.md` nomment en-US et pt-PT et des chemins de la machine d'origine : adapte langue et chemins.
 
-- une **bible** adaptée (références culturelles locales, humour, tabous, typographie) ;
-- des auteurs qui **écrivent** dans la langue (adapter, jamais traduire mot à mot) ;
-- des critiques natifs exigeants, puis un éditeur final ;
-- faits sourcés sur `<lang>.wikipedia.org`, phrase-preuve exacte dans `quote`, vérifiée par `verify_quotes.py` ;
-- outils : `check.py <jeu> <fichier> --lang <lang>`, `langcheck.py --lang <lang>` (LanguageTool), `wiki.py --lang <lang>`.
+1. **A1, bible** : `11-beta-i18n/contenu/<lang>/A1-bible.md` (volumes, formats, ton, références locales, tabous, typographie ; prendre celle de `en` ou `pt` comme canevas).
+2. **A2, auteurs** (`contenu/BRIEF-A2.md`) : ils **écrivent** dans la langue (adapter, jamais traduire), ~10 % de surplus, `contenu/<lang>/A2-<jeu>.json`.
+3. **A3, critiques natifs** (`contenu/BRIEF-A3.md`) : un verdict par élément (garder, retoucher, écarter), `A3-critique-<groupe>.md`.
+4. **A4, éditeurs finaux** (`contenu/BRIEF-A4.md`) : volumes exacts, format du fichier français, `A4-<jeu>.json` et rapport.
+5. **Intégration** : copier chaque `A4-<jeu>.json` en `src/content/data/<lang>/<jeu>.json` (les 8 jeux), mettre à jour les `samples` des packs, puis `npx tsc && npx vitest run && npx vite build && node e2e/i18n.mjs`. `tests/content-i18n.test.ts` contrôle volumes, longueurs, tabous, valeurs, doublons, sources et exemples de packs. Une retouche ultérieure se fait dans les deux dépôts.
+
+Outils, lancés depuis `11-beta-i18n/tools/` (voir son `README.md`) : `check.py <jeu> <fichier> --lang <lang> --fix` à 0 ERREUR, `langcheck.py <fichier> --lang <en-US|pt-PT>`, `wiki.py --lang <lang>`, `verify_quotes.py <fichier>` à 0 FAIL (faits sourcés sur `<lang>.wikipedia.org`, phrase-preuve exacte dans `quote`).
 
 Garder les mêmes `id` d'un élément à l'autre n'est **pas** requis (contenu adapté). Règle pour la P2 : les identifiants du contenu `en` et `pt` sont préfixés par la langue (`en-f-…`, `pt-p-…`), pour ne jamais entrer en collision avec le français ni entre eux. Les recherches par identifiant d'une partie en cours passent par les helpers de `src/content/` (`findQuestion`, `findMission`, `missionPool`, `findSynchroRule`, `findTraitWord`), qui cherchent dans la langue courante puis dans toutes les autres : ne jamais faire `LISTE.find(…)` sur un identifiant sorti de l'état.
 

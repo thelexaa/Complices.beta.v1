@@ -94,7 +94,7 @@ export const coup = defineNs({
       cheeky: { name: 'Cheeky', hint: 'Get them to sing two lines, mime a movie…' },
     },
     since: (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${pad(m % 60)}`),
-    intro: 'Everyone secretly gets a target and a mission: get your target to do something without realizing it. Pulled it off? They’re out, and you take over their target and mission.',
+    intro: 'Everyone secretly gets a target and a mission: get your target to do something without them realizing it. Pulled it off? They’re out, and you take over their target and mission.',
     counter: 'Think you know who’s hunting you? Accuse them and guess their mission: if you’re right, they go down. But a wrong accusation costs you a shield.',
     allNight: 'The game lasts all night. This phone is the game master: leave it somewhere handy.',
     players: 'Players',

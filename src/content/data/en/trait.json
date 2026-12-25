@@ -591,7 +591,8 @@
   "word": "Cupcake",
   "category": "Kitchen",
   "alt": [
-   "muffin"
+   "muffin",
+   "fairy cake"
   ],
   "difficulty": 1,
   "features": [
@@ -1298,7 +1299,8 @@
   "category": "Place or landmark",
   "alt": [
    "Leaning Tower",
-   "Pisa"
+   "Pisa",
+   "Leaning Tower of Pisa"
   ],
   "difficulty": 3,
   "features": [

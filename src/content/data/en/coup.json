@@ -123,7 +123,7 @@
   "level": 1,
   "kind": "objet",
   "text": "Get your target to set a spoon down in front of you",
-  "rule": "They put a spoon within your reach and you never touch their hand"
+  "rule": "They put a spoon down within your reach"
  },
  {
   "id": "en-c-n1-21",
@@ -144,7 +144,7 @@
   "level": 1,
   "kind": "question",
   "text": "Make your target curious enough to ask where you got something",
-  "rule": "They ask where something of yours, or a story, came from"
+  "rule": "They ask where you got an item or heard a story"
  },
  {
   "id": "en-c-n1-25",
@@ -424,7 +424,7 @@
   "level": 3,
   "kind": "performance",
   "text": "Dare your target to sing two lines of any song",
-  "rule": "Two lines in a row, off-key counts, humming doesn’t"
+  "rule": "Two lines in a row. Off-key counts, humming doesn’t"
  },
  {
   "id": "en-c-n3-03",

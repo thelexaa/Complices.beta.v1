@@ -100,17 +100,17 @@ export const common = defineNs({
       dossiers: {
         name: 'Gossip & Secrets',
         desc: '20 spicy questions about your friends, plus an editor to write your own. For groups who know each other well: anyone can ask for a different question.',
-        samples: ['The classic Sam claims to have seen but never has: ___', 'Faced with a friend’s kitchen disaster, Sam says ___'],
+        samples: ['When Sam doesn’t catch a name, they ___', 'Before guests arrive, Sam hides ___ in a closet'],
       },
       fetes: {
         name: 'Family & Holidays',
         desc: 'Fact-checked holiday traditions from near and far, and questions for family meals.',
-        samples: ['In Spain, on December 31, people eat one ___ at every stroke of midnight', 'During the party, Sam vanishes right when it’s time to ___'],
+        samples: ['Every Christmas, the Swedish town of Gävle builds a giant straw ___', 'Asked to bring a dish to a holiday dinner, Sam brings ___'],
       },
       culottees: {
         name: 'Cheeky Missions',
         desc: 'Level 3: 30 cheekier missions, still no touching and no alcohol.',
-        samples: ['Get your target to announce the rest of the night like a TV host', 'Nudge your target into commentating something dull like a big game'],
+        samples: ['Get your target to announce what happens next like a show host', 'Nudge your target into commenting on a dull moment like a sports match'],
       },
     },
     passes: {
@@ -184,17 +184,17 @@ export const common = defineNs({
       dossiers: {
         name: 'Coscuvilhices e Segredos',
         desc: '20 perguntas picantes sobre os teus amigos e um editor para escreveres as tuas. Para grupos que se conhecem bem: qualquer um pode pedir outra pergunta.',
-        samples: ['O clássico que a Rita diz que viu, mas nunca viu: ___', 'Perante o prato falhado de um amigo, a Rita diz ___'],
+        samples: ['Para fugir à loiça, a Rita arranja logo ___', 'Quando não se lembra do nome de alguém, a Rita diz ___'],
       },
       fetes: {
         name: 'Família e Festas',
         desc: 'Tradições festivas de cá e de fora, verificadas, e perguntas para os almoços de família.',
-        samples: ['Em Espanha, a 31 de dezembro, come-se um bago de ___ a cada badalada da meia-noite', 'A meio da festa, a Rita desaparece na hora de ___'],
+        samples: ['Na Madeira, a tradição manda fazer o bolo de mel do Natal a ___', 'Na consoada, a Rita atira-se primeiro ___'],
       },
       culottees: {
         name: 'Missões Atrevidas',
         desc: 'O nível 3: 30 missões mais atrevidas, sempre sem toques nem álcool.',
-        samples: ['Convence o teu alvo a anunciar o resto da noite como um apresentador de televisão', 'Leva o teu alvo a comentar uma cena banal como se fosse um relato de futebol'],
+        samples: ['Leva o teu alvo a anunciar o tempo de amanhã como na televisão', 'Faz o teu alvo vender um objeto da sala como um feirante'],
       },
     },
     passes: {

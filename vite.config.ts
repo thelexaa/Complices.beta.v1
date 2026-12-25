@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
@@ -58,6 +58,12 @@ function webMeta(): Plugin {
       const file = resolve(outDir, 'manifest.webmanifest');
       const manifest = JSON.parse(readFileSync(file, 'utf8'));
       writeFileSync(file, JSON.stringify({ ...manifest, name, short_name: 'Complices Beta', description: desc }, null, 2) + '\n');
+      // The legal pages are static files copied from public/: keep search engines off these copies too.
+      const legal = resolve(outDir, 'legal');
+      for (const page of readdirSync(legal).filter((f) => f.endsWith('.html'))) {
+        const path = resolve(legal, page);
+        writeFileSync(path, readFileSync(path, 'utf8').replace('<head>', '<head>\n<meta name="robots" content="noindex">'));
+      }
     },
     transformIndexHtml: (html): { html: string; tags: HtmlTagDescriptor[] } => ({ html: html.replace(/<title>.*<\/title>/, `<title>${title}</title>`), tags: [
       ...(beta ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' } as HtmlTagDescriptor] : []),

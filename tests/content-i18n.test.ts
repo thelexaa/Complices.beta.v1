@@ -4,7 +4,9 @@
  */
 import { describe, expect, it } from 'vitest';
 import { similar } from '../src/core/util';
-import { BRAZILIAN, words } from './words';
+import { textsOf } from '../src/i18n';
+import { CATEGORIES, FORBIDDEN, LENGTH_PERCENT, MAX, THEMES } from './limits';
+import { BRAZILIAN } from './words';
 
 type Item = Record<string, unknown> & { id: string };
 const FILES = import.meta.glob('../src/content/data/**/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
@@ -20,18 +22,6 @@ const count = (list: Item[], key: string) => {
   return c;
 };
 
-// Same labels as tools/check.py in the studies repo.
-const CATEGORIES = {
-  en: ['Wild animal', 'Pet or farm animal', 'Household object', 'Kitchen', 'Sports and games', 'Job',
-    'Place or landmark', 'Vehicle or machine', 'Nature and weather', 'Parties, vacations and hobbies'],
-  pt: ['Animal selvagem', 'Animal de estimação ou de quinta', 'Objeto da casa', 'Cozinha', 'Desporto e jogos',
-    'Profissão', 'Lugar ou monumento', 'Transporte e máquina', 'Natureza e meteorologia', 'Festas, férias e lazer'],
-};
-// Alcohol and explicit words of tools/check.py, plus physical contact. Matched without accents.
-const FORBIDDEN = {
-  en: words('beers?|wines?|vodkas?|whiske?ys?|drunk\\w*|booz\\w*|cocktails?|tequilas?|sex|sexy|sexual\\w*|nudes?|naked|porn\\w*|orgasm\\w*|kiss\\w*|hugs?|hugging|high[- ]five'),
-  pt: words('cervejas?|vinhos?|vodkas?|bebad[oa]s?|shots?|ginjinhas?|licor(es)?|aguardentes?|sangrias?|sexo|sexy|sexua(l|is)|nu(a|s|as)?|porno\\w*|orgasmos?|beij\\w*|abrac\\w*'),
-};
 const plain = (s: string) => s.normalize('NFD').replace(/\p{Mn}/gu, '');
 
 /** Ids, enums and proof quotes are not the language's own text. */
@@ -48,6 +38,58 @@ const TYPO = {
 
 /** Correct pt-PT that the interface list rejects: « toda a gente » (everybody), the birthday song, « fato » (suit, costume). */
 const PT_OK = /toda a gente|Parabéns a você|fato largo|fato dos caretos/gi;
+
+/** « Beijinhos » is how a phone call ends in Portugal, no contact: allowed only as the whole text. */
+const SIGN_OFF = /^beijinhos(, beijinhos)?$/;
+
+/** A new language directory must be added here (and to tests/limits.ts), or nothing below would check it. */
+const LANGS = ['en', 'pt'] as const;
+const NAMES = Object.keys(FILES).flatMap((p) => /\/data\/(\w+)\.json$/.exec(p)?.[1] ?? []).sort();
+
+it('every language directory is known and holds the same files as French', () => {
+  const byDir: Record<string, string[]> = {};
+  for (const path of Object.keys(FILES)) {
+    const m = /\/data\/(.+)\/(\w+)\.json$/.exec(path);
+    if (m) (byDir[m[1]] ??= []).push(m[2]);
+  }
+  expect(Object.keys(byDir).sort()).toEqual([...LANGS]);
+  for (const l of LANGS) expect(byDir[l].sort(), l).toEqual(NAMES);
+});
+
+/** The text that makes an item what it is: two items must not share it, in one game or across games. */
+const main = (x: Item) => (x.text ?? x.word ?? x.label ?? `${x.a} / ${x.b}`) as string;
+
+it.each(LANGS)('%s: no duplicate text within or across games', (lang) => {
+  const seen = new Map<string, string>();
+  const dup: string[] = [];
+  for (const [path, data] of Object.entries(FILES)) {
+    if (!path.includes(`/data/${lang}/`)) continue;
+    // A drawing word may also be a Synchro word: the two games never show a list of them.
+    const game = path.endsWith('/trait.json') ? 'trait ' : '';
+    for (const x of Object.values(lists(data)).flat()) {
+      const key = game + plain(main(x)).toLowerCase().trim();
+      if (seen.has(key)) dup.push(`${seen.get(key)} = ${x.id}`);
+      else seen.set(key, x.id);
+    }
+  }
+  expect(dup).toEqual([]);
+});
+
+it.each(LANGS)('%s: the pack samples are real items of the pack', (lang) => {
+  const items = (name: string) => Object.values(lists(FILES[`../src/content/data/${lang}/${name}.json`])).flat();
+  const packs = {
+    dossiers: items('potins').filter((x) => x.pack === 'dossiers'),
+    fetes: [...items('faits'), ...items('potins')].filter((x) => x.pack === 'fetes'),
+    culottees: items('coup').filter((x) => x.level === 3),
+  };
+  const name = { en: 'Sam', pt: 'a Rita' }[lang];
+  for (const [id, list] of Object.entries(packs)) {
+    const texts = list.map((x) => (x.text as string).replace('{nom}', name).toLowerCase());
+    const samples = textsOf(lang).common.packs[id as keyof typeof packs].samples;
+    expect(samples.length, id).toBeGreaterThan(0);
+    for (const s of samples) expect(texts, `${id}: ${s}`).toContain(s.toLowerCase());
+  }
+});
 
 const localized = Object.entries(FILES).flatMap(([path, data]) => {
   const m = /\/data\/(en|pt)\/(\w+)\.json$/.exec(path);
@@ -85,6 +127,37 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
       }
     }
   });
+  it('lengths of tools/check.py', () => {
+    const long = all.flatMap((x) => Object.entries(MAX[name]).flatMap(([field, max]) => {
+      const limit = Math.floor((max * LENGTH_PERCENT[lang]) / 100);
+      return [x[field] ?? []].flat().filter((v) => (v as string).length > limit).map((v) => `${x.id}.${field} > ${limit}: ${v}`);
+    }));
+    expect(long).toEqual([]);
+  });
+  it('themes, sizes, votes and other values are the allowed ones', () => {
+    for (const x of all) {
+      // Synchro rules have no theme; Trait and Coup Monté have none at all.
+      if (THEMES[name] && !x.id.includes('-sr-')) expect(THEMES[name].split(' '), x.id).toContain(x.theme);
+      if (name === 'faits' || name === 'trait' || 'difficulty' in x) expect([1, 2, 3], x.id).toContain(x.difficulty);
+      if (name === 'faits') expect((x.truthAlt as string[] | undefined)?.length ?? 0, x.id).toBeLessThanOrEqual(4);
+      if (name === 'meche') {
+        expect([30, 60, 100], x.id).toContain(x.size);
+        expect(x.sample, x.id).toHaveLength(5);
+      }
+      if (name === 'trait') expect([2, 3], x.id).toContain((x.features as string[]).length);
+      if (name === 'ecart') {
+        const votes = x.votes as number[];
+        expect(votes, x.id).toHaveLength(2);
+        expect(votes.every((v) => Number.isInteger(v) && v >= 0 && v <= 4) && votes[0] + votes[1] === 6, `${x.id} ${votes}`).toBe(true);
+      }
+      if (name === 'invites') expect(x.text, x.id).toMatch(/\?$/);
+    }
+  });
+  it('has no alcohol, explicit or contact word', () => {
+    // Source labels are Wikipedia article titles.
+    const shown = all.flatMap(({ source: _source, ...x }) => strings(x));
+    expect(shown.filter((s) => !SIGN_OFF.test(s) && FORBIDDEN[lang].test(plain(s)))).toEqual([]);
+  });
   it('typography of the language', () => {
     expect(all.flatMap(strings).filter((s) => TYPO[lang].test(s))).toEqual([]);
   });
@@ -104,7 +177,7 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
       expect(q.kind, q.id).toBe(name === 'faits' ? 'fait' : 'potin');
       expect(q.decoys, q.id).toHaveLength(3);
       expect(new Set(q.decoys.map((d) => d.toLowerCase())).size, q.id).toBe(3);
-      for (const d of q.decoys) expect(d.length > 0 && d.length <= 46, `${q.id} « ${d} »`).toBe(true);
+      for (const d of q.decoys) expect(d, q.id).not.toBe('');
       expect(q.text.split('___'), q.id).toHaveLength(2);
       expect(q.text.includes('{nom}'), q.id).toBe(name === 'potins');
       if (q.truth) expect(q.decoys.some((d) => similar(d, q.truth!)), q.id).toBe(false);
@@ -115,8 +188,5 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
   });
   if (name === 'trait') it('uses the 10 categories of the language', () => {
     expect([...new Set(all.map((x) => x.category))].sort()).toEqual([...CATEGORIES[lang]].sort());
-  });
-  if (name === 'coup') it('has no alcohol, explicit or contact word', () => {
-    expect(all.flatMap(strings).filter((s) => FORBIDDEN[lang].test(plain(s)))).toEqual([]);
   });
 });

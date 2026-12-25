@@ -24,6 +24,12 @@ La bêta est publiée dans `/beta/` par le `pages.yml` de **`main`** : un job `b
 
 La bêta web a sa propre sauvegarde (`complices.intl.v1`), sa propre adresse de partage, le nom « Complices Beta FR·EN·PT » et `noindex`. Un sous-dossier n'est pas une frontière de sécurité : tout code publié dans `/beta/` peut lire et écrire le stockage de la production (même origine).
 
+## Contrôles du contenu et du poids
+
+`tests/content-i18n.test.ts` (longueurs, tabous, valeurs, doublons, exemples de packs de en et pt) tourne avec `vitest` ; `e2e/budget.mjs` limite le gzip de chaque build (`dist/` et `dist-native/` 265 000 o, `dist-web/` 290 000 o). Détails : `docs/i18n.md`.
+
+La bêta a ses propres salons en ligne (préfixe PeerJS `complices-intl-v1-`) et ses pages légales portent `noindex`.
+
 ## Garde-fous
 
 - `npm run beta:guard` (`scripts/beta-guard.sh`) vérifie l'identité bêta (valeurs actives, hors commentaires, sans surcharge dans `values-*`, `InfoPlist.strings` ou un autre fichier Gradle), les langues iOS, les achats simulés (`__BETA__`, `STORE` dans `src/build.ts`, `src/main.tsx`), que `.github/workflows/` ne contient que des `beta-*.yml` (déclencheurs `push` et `workflow_dispatch` seulement, sans `tags:`, sans le mot `secrets`, en lecture seule ; relus aussi en YAML si le paquet `yaml` ou PyYAML est présent), que `BETA` ne vaut pas `0` (ni écrit dans `package.json` hors de `check`, un workflow ou `vite.config.ts`), que les `android:label` renvoient aux chaînes, que la CI garde son contrôle du bundle (sans `if:` ni `continue-on-error`) et que la branche est `beta/*`. Il tourne en tête de `npm run check` et dans la CI bêta. `npm run beta:test` essaie les contournements connus et la synchronisation sur des dépôts jetables.
@@ -56,6 +62,10 @@ Ne jamais fusionner `beta/i18n` telle quelle dans `main`. À annuler ou adapter 
 3. Restaurer `android.yml`, `ios.yml` et `pages.yml` supprimés ici ; retirer `beta-android.yml`.
 4. Retirer de `npm run check` les scripts bêta (`beta-guard.sh`, `beta:test`, le second build natif et `e2e/beta.mjs`, sans `BETA=0` devant le premier), ainsi que `scripts/beta-*` et `scripts/test-*`.
 5. Retirer le paragraphe bêta de `CLAUDE.md`.
+6. `vite.config.ts`, `webMeta` : il lit `BETA` à part du `define` (`const beta = process.env.BETA !== '0'`). Sans le changer, le site de production s'appellerait « Complices Beta », avec `noindex` et l'adresse `/beta/`.
+7. `index.html` : le script de démarrage lit `complices.intl.v1` avant `complices.v1` ; ne garder que la clé de la production (et vérifier la clé dans `src/store.ts`).
+8. `src/net/peer.ts` : le préfixe de salon dépend de `__BETA__` (`complices-v1-` en production) : vérifier qu'il vaut bien celui de `main`.
+9. Budget de poids (`e2e/budget.mjs`) : le contenu en et pt ajoute environ 50 Ko gzip à la production ; le garder dans `check` ou ajuster les limites. Retirer aussi le job `beta` du `pages.yml` de `main`, et ne pas fusionner `docs/i18n-brief-P1.md` (consigne locale).
 
 ## Réglages GitHub recommandés (au propriétaire, non faits)
 

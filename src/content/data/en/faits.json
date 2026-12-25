@@ -131,8 +131,7 @@
   "truthAlt": [
    "beard token",
    "coin",
-   "beard kopek",
-   "medal"
+   "beard kopek"
   ],
   "decoys": [
    "wax seal",
@@ -154,17 +153,17 @@
   "theme": "histoire",
   "difficulty": 2,
   "text": "Sweden’s huge warship Vasa sank after sailing only about ___",
-  "truth": "1,300 meters",
+  "truth": "1,400 yards",
   "truthAlt": [
+   "1400 yards",
+   "1,300 meters",
    "1300 meters",
-   "1,300 m",
-   "1.3 kilometers",
-   "1.3 km"
+   "0.8 miles"
   ],
   "decoys": [
-   "300 meters",
-   "8 kilometers",
-   "20 kilometers"
+   "300 yards",
+   "5 miles",
+   "12 miles"
   ],
   "source": {
    "label": "Wikipedia: Vasa (ship)",
@@ -172,7 +171,7 @@
   },
   "quote": "Vasa (previously Wasa) (Swedish pronunciation: [²vɑːsa] ) is a Swedish warship built between 1626 and 1628. … The ship sank after sailing roughly 1,300 m (1,400 yd) into her maiden voyage on 10 August 1628.",
   "checkedAt": "2026-12-25",
-  "note": "That is about 1,400 yards, on its very first voyage."
+  "note": "That is about 1,300 meters, on its very first voyage."
  },
  {
   "id": "en-f-knocker-up-peas",
@@ -422,7 +421,7 @@
   "pack": "free",
   "theme": "nourriture",
   "difficulty": 3,
-  "text": "Chocolate chip cookie pioneer Ruth Wakefield said that for a big recipe deal, she was promised ___",
+  "text": "Ruth Wakefield, credited with inventing chocolate chip cookies, said Nestlé promised her ___",
   "truth": "one dollar",
   "truthAlt": [
    "a dollar",
@@ -449,7 +448,7 @@
   "pack": "free",
   "theme": "nourriture",
   "difficulty": 2,
-  "text": "Some Italian banks accept ___ as collateral for a loan",
+  "text": "Some banks accept ___ as collateral for a loan",
   "truth": "Parmesan cheese",
   "truthAlt": [
    "Parmesan",
@@ -483,7 +482,7 @@
   ],
   "decoys": [
    "tulip",
-   "orchid",
+   "lily",
    "poppy"
   ],
   "source": {
@@ -645,7 +644,7 @@
   "pack": "free",
   "theme": "langue",
   "difficulty": 2,
-  "text": "The small sheath at the end of a shoelace is called an ___",
+  "text": "The small sheath at the end of a shoelace is called the ___",
   "truth": "aglet",
   "truthAlt": [
    "aiglet"
@@ -727,7 +726,7 @@
   "decoys": [
    "two years",
    "ten years",
-   "full moon"
+   "three months"
   ],
   "source": {
    "label": "Wikipedia: Pheasant Island",
@@ -837,24 +836,26 @@
   "pack": "free",
   "theme": "geographie",
   "difficulty": 3,
-  "text": "Lesotho is the only country that lies entirely above ___ meters",
-  "truth": "1,000",
+  "text": "Lesotho has the highest low point of any country, about ___ above sea level",
+  "truth": "4,600 feet",
   "truthAlt": [
-   "1000",
-   "one thousand"
+   "4600 feet",
+   "4,593 feet",
+   "1,400 meters",
+   "1400 meters"
   ],
   "decoys": [
-   "500",
-   "2,500",
-   "3,000"
+   "900 feet",
+   "2,200 feet",
+   "8,500 feet"
   ],
   "source": {
    "label": "Wikipedia: Lesotho",
    "url": "https://en.wikipedia.org/wiki/Lesotho"
   },
-  "quote": "Lesotho ( lih-SOO-too; Sotho pronunciation: [lɪˈsʊːtʰʊ]), officially the Kingdom of Lesotho, is a landlocked country in Southern Africa. … It is the only independent state in the world that lies entirely above 1,000 metres (3,281 ft) in elevation.",
+  "quote": "Lesotho ( lih-SOO-too; Sotho pronunciation: [lɪˈsʊːtʰʊ]), officially the Kingdom of Lesotho, is a landlocked country in Southern Africa. … Its lowest point of 1,400 metres (4,593 ft) is thus the highest lowest point of any country in the world.",
   "checkedAt": "2026-12-25",
-  "note": "That is about 3,300 feet."
+  "note": "That is about 1,400 meters. The whole country sits higher than that."
  },
  {
   "id": "en-f-gallium-hand",
@@ -1290,14 +1291,14 @@
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "In Sweden, a cartoon special named after ___ has aired every Christmas Eve for decades",
+  "text": "Every Christmas Eve since 1960, Swedish TV has aired “___ and His Friends Wish You a Merry Christmas”",
   "truth": "Donald Duck",
   "truthAlt": [
    "Donald"
   ],
   "decoys": [
    "Mickey Mouse",
-   "the Muppets",
+   "Snoopy",
    "Winnie-the-Pooh"
   ],
   "source": {
@@ -1358,14 +1359,14 @@
   "theme": "fetes",
   "difficulty": 2,
   "text": "In Australia, some people swap the Easter Bunny for the Easter ___",
-  "truth": "Bilby",
+  "truth": "bilby",
   "truthAlt": [
    "bilbies"
   ],
   "decoys": [
-   "Koala",
-   "Wombat",
-   "Quokka"
+   "koala",
+   "wombat",
+   "quokka"
   ],
   "source": {
    "label": "Wikipedia: Easter Bilby",
@@ -1503,7 +1504,7 @@
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 2,
-  "text": "At Scotland’s New Year, a first visitor may bring ___ for luck",
+  "text": "In Scotland, the first guest after New Year’s midnight may bring ___ for luck",
   "truth": "a lump of coal",
   "truthAlt": [
    "coal"

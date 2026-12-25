@@ -885,7 +885,7 @@
   "id": "en-m-init-05",
   "level": "corse",
   "theme": "initiale",
-  "text": "A thing in a kitchen starting with S",
+  "text": "A thing in a kitchen that starts with S",
   "sample": [
    "spoon",
    "sink",
@@ -983,15 +983,15 @@
   "id": "en-m-init-12",
   "level": "corse",
   "theme": "initiale",
-  "text": "A word that starts with F",
+  "text": "A feeling that starts with F",
   "sample": [
-   "fork",
-   "friend",
-   "funny",
-   "forest",
-   "frog"
+   "fear",
+   "frustration",
+   "fondness",
+   "fury",
+   "fulfillment"
   ],
-  "size": 100
+  "size": 30
  },
  {
   "id": "en-m-init-13",
@@ -1067,15 +1067,15 @@
   "id": "en-m-init-18",
   "level": "corse",
   "theme": "initiale",
-  "text": "A word that starts with T",
+  "text": "A thing in a garage that starts with T",
   "sample": [
-   "table",
-   "tiger",
-   "tall",
-   "today",
-   "ticket"
+   "tire",
+   "toolbox",
+   "tarp",
+   "trowel",
+   "trash can"
   ],
-  "size": 100
+  "size": 30
  },
  {
   "id": "en-m-init-19",

@@ -1,13 +1,14 @@
 /**
  * Transport for the public website: phones talk directly to each other (WebRTC)
- * through PeerJS. The host owns the id "complices-v1-<code>", guests connect to it.
+ * through PeerJS. The host owns the id "<PREFIX><code>", guests connect to it.
  * Star topology: guests send their presence to the host; the host sends only its
  * own presence back, so guests never see each other's answers.
  */
 import type { DataConnection, Peer as PeerT, PeerOptions } from 'peerjs';
 import type { Peer, Transport } from './transport';
 
-const PREFIX = 'complices-v1-';
+// Test builds keep their own rooms: a code typed across the two sites must not connect their different contents.
+const PREFIX = __BETA__ ? 'complices-intl-v1-' : 'complices-v1-';
 const MAX_BYTES = 8192;
 const MAX_CONNS = 12;
 const BEAT_MS = 5000;

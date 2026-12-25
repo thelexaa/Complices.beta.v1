@@ -224,7 +224,7 @@
   "level": "tranquille",
   "theme": "maison",
   "a": "Make your bed every morning",
-  "b": "Leave it open to air out all day",
+  "b": "Throw back the covers and let it air",
   "votes": [
    3,
    3
@@ -774,7 +774,7 @@
   "level": "epice",
   "theme": "gene",
   "a": "Wave back at someone waving past you",
-  "b": "Hold the door for someone way too far",
+  "b": "Hold the door for someone who’s way too far off",
   "votes": [
    3,
    3
@@ -840,7 +840,7 @@
   "id": "en-e-awk-08",
   "level": "epice",
   "theme": "gene",
-  "a": "Tell them they have food in their teeth",
+  "a": "Tell someone they have food in their teeth",
   "b": "Look anywhere else and say nothing",
   "votes": [
    4,
@@ -885,7 +885,7 @@
   "id": "en-e-awk-12",
   "level": "epice",
   "theme": "gene",
-  "setup": "You bump into them for the third time today",
+  "setup": "You bump into the same neighbor for the third time today",
   "a": "Say hello all over again",
   "b": "Become very busy reading a label",
   "votes": [
@@ -964,7 +964,7 @@
   "level": "epice",
   "theme": "amitie",
   "a": "Help a friend move on a Saturday",
-  "b": "Listen to their same story for an hour",
+  "b": "Hear them retell one story for an hour",
   "votes": [
    3,
    3
@@ -1107,7 +1107,7 @@
   "level": "epice",
   "theme": "fetes",
   "a": "Host the party and clean up after",
-  "b": "Attend and bring a dish from scratch",
+  "b": "Show up with a dish made from scratch",
   "votes": [
    2,
    4

@@ -128,7 +128,7 @@ export function Synchro({ S, set }: Props) {
           <div class="bigword">{c.success ? T.synchro.win : T.synchro.lose}</div>
           <p>{c.success ? T.synchro.met(A.name, B.name, c.rounds) : T.synchro.missed(A.name, B.name, SYNCHRO_MAX)}</p>
           <div class="meter" aria-label={T.synchro.meter(score)}><div style={{ width: score + '%' }} /></div>
-          <strong>{score} / 100 : {compatLabel(score)}</strong>
+          <strong>{T.synchro.scoreLine(score, compatLabel(score))}</strong>
           {c.words.some(([x, y]) => x || y) && (
             <p class="muted">{withLang(T.synchro.chain([ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))]), [ui.start], startLang)}</p>
           )}
