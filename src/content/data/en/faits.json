@@ -55,7 +55,7 @@
   "pack": "free",
   "theme": "histoire",
   "difficulty": 2,
-  "text": "China’s Terracotta Army was found in 1974 by farmers digging a ___",
+  "text": "Farmers found China’s Terracotta Army in 1974 while digging. What they were digging: ___",
   "truth": "well",
   "truthAlt": [
    "water well"
@@ -126,7 +126,7 @@
   "pack": "free",
   "theme": "histoire",
   "difficulty": 2,
-  "text": "In old Russia, men who paid the beard tax had to carry a ___",
+  "text": "In old Russia, men who paid the beard tax had to carry this as proof: ___",
   "truth": "token",
   "truthAlt": [
    "beard token",
@@ -155,10 +155,10 @@
   "text": "Sweden’s huge warship Vasa sank after sailing only about ___",
   "truth": "1,400 yards",
   "truthAlt": [
-   "1400 yards",
-   "1,300 meters",
+   "1400",
    "1300 meters",
-   "0.8 miles"
+   "1300",
+   "1.3 km"
   ],
   "decoys": [
    "300 yards",
@@ -179,7 +179,7 @@
   "pack": "free",
   "theme": "histoire",
   "difficulty": 3,
-  "text": "To wake clients, one London “knocker-up” named Mary Smith used a ___",
+  "text": "To wake clients, one London “knocker-up” named Mary Smith relied on the humble ___",
   "truth": "pea shooter",
   "truthAlt": [
    "peashooter",
@@ -252,7 +252,7 @@
   "pack": "free",
   "theme": "animaux",
   "difficulty": 1,
-  "text": "A male gentoo penguin can win over a female by offering her a ___",
+  "text": "A male gentoo penguin can win over a female with the gift of the perfect ___",
   "truth": "stone",
   "truthAlt": [
    "pebble",
@@ -279,8 +279,10 @@
   "text": "Sloths can hold their breath underwater for up to ___",
   "truth": "40 minutes",
   "truthAlt": [
-   "forty minutes",
-   "40 min"
+   "40",
+   "40 min",
+   "40 mins",
+   "forty minutes"
   ],
   "decoys": [
    "4 minutes",
@@ -399,7 +401,10 @@
   "text": "Frank Epperson said he first made an ice pop by accident at age ___",
   "truth": "11",
   "truthAlt": [
-   "eleven"
+   "eleven",
+   "11 years old",
+   "11 years",
+   "age 11"
   ],
   "decoys": [
    "7",
@@ -421,13 +426,13 @@
   "pack": "free",
   "theme": "nourriture",
   "difficulty": 3,
-  "text": "Ruth Wakefield, credited with inventing chocolate chip cookies, said Nestlé promised her ___",
+  "text": "Ruth Wakefield, credited with inventing chocolate chip cookies, said her Nestlé deal promised her ___",
   "truth": "one dollar",
   "truthAlt": [
-   "a dollar",
    "$1",
    "1 dollar",
-   "dollar"
+   "dollar",
+   "one"
   ],
   "decoys": [
    "a new oven",
@@ -474,7 +479,7 @@
   "pack": "free",
   "theme": "nourriture",
   "difficulty": 1,
-  "text": "The spice saffron comes from the flower of a ___",
+  "text": "The spice saffron comes from the flower of the ___",
   "truth": "crocus",
   "truthAlt": [
    "saffron crocus",
@@ -691,23 +696,21 @@
   "pack": "free",
   "theme": "langue",
   "difficulty": 2,
-  "text": "The & sign began as a joining of the letters ___",
-  "truth": "E and T",
+  "text": "The & sign began as a joined-up way of writing this short Latin word: ___",
+  "truth": "et",
   "truthAlt": [
-   "ET",
-   "e t",
-   "et"
+   "e t"
   ],
   "decoys": [
-   "A and D",
-   "N and D",
-   "A and N"
+   "ad",
+   "ex",
+   "re"
   ],
   "source": {
    "label": "Wikipedia: Ampersand",
    "url": "https://en.wikipedia.org/wiki/Ampersand"
   },
-  "quote": "The ampersand can be traced back to the 1st century CE and the old Roman cursive, in which the letters E and T occasionally were written together to form a ligature (Evolution of the ampersand – figure 1).",
+  "quote": "It originated as a ligature of the word et (Latin for 'and'). … The ampersand can be traced back to the 1st century CE and the old Roman cursive, in which the letters E and T occasionally were written together to form a ligature (Evolution of the ampersand – figure 1).",
   "checkedAt": "2026-12-25",
   "note": "“Et” means “and” in Latin."
  },
@@ -721,6 +724,8 @@
   "truth": "six months",
   "truthAlt": [
    "6 months",
+   "6",
+   "six",
    "half year"
   ],
   "decoys": [
@@ -814,7 +819,7 @@
   "pack": "free",
   "theme": "geographie",
   "difficulty": 3,
-  "text": "On a tiny Baltic island, the border bends into an S to go around a ___",
+  "text": "On a tiny Baltic island, the border bends into an S to go around the ___",
   "truth": "lighthouse",
   "truthAlt": [],
   "decoys": [
@@ -839,10 +844,10 @@
   "text": "Lesotho has the highest low point of any country, about ___ above sea level",
   "truth": "4,600 feet",
   "truthAlt": [
-   "4600 feet",
-   "4,593 feet",
-   "1,400 meters",
-   "1400 meters"
+   "4600",
+   "1400 meters",
+   "1400",
+   "4600 ft"
   ],
   "decoys": [
    "900 feet",
@@ -908,7 +913,7 @@
   "pack": "free",
   "theme": "sciences",
   "difficulty": 2,
-  "text": "Physicist Andre Geim once made a ___ float in the air using magnets",
+  "text": "Physicist Andre Geim once used magnets to levitate this animal: ___",
   "truth": "frog",
   "truthAlt": [
    "a frog"
@@ -937,7 +942,8 @@
   "truthAlt": [
    "George III",
    "George",
-   "George’s Star"
+   "George’s Star",
+   "King George"
   ],
   "decoys": [
    "Isaac Newton",
@@ -961,7 +967,8 @@
   "truth": "2.5",
   "truthAlt": [
    "two and a half",
-   "2,5"
+   "2.5 times",
+   "two and a half times"
   ],
   "decoys": [
    "1.5",
@@ -1008,7 +1015,9 @@
   "text": "Dr. Seuss wrote Green Eggs and Ham on a bet, using only ___ different words",
   "truth": "50",
   "truthAlt": [
-   "fifty"
+   "fifty",
+   "50 words",
+   "50 different words"
   ],
   "decoys": [
    "100",
@@ -1102,7 +1111,10 @@
   "text": "A John Cage organ piece being played in a church is set to last ___ years",
   "truth": "639",
   "truthAlt": [
-   "six hundred thirty-nine"
+   "639 years",
+   "six hundred thirty-nine",
+   "six hundred and thirty-nine",
+   "six hundred thirty-nine years"
   ],
   "decoys": [
    "99",
@@ -1196,7 +1208,7 @@
   "pack": "free",
   "theme": "objets",
   "difficulty": 1,
-  "text": "The world’s first webcam let people in a Cambridge lab watch a ___",
+  "text": "The world’s first webcam let people in a Cambridge lab keep an eye on the ___",
   "truth": "coffee pot",
   "truthAlt": [
    "coffee machine",
@@ -1429,7 +1441,7 @@
   "pack": "fetes",
   "theme": "fetes",
   "difficulty": 3,
-  "text": "At midnight on New Year’s Eve, some Danes leap into the year by jumping off a ___",
+  "text": "At midnight on New Year’s Eve, some Danes leap into the year by jumping off the ___",
   "truth": "chair",
   "truthAlt": [
    "chairs"

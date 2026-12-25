@@ -102,7 +102,7 @@
   "id": "pt-e-temp-12",
   "level": "tranquille",
   "theme": "temperament",
-  "a": "Pedir sempre a bica e o bolo do costume",
+  "a": "Pedir sempre o café e o bolo do costume",
   "b": "Provar cada dia um bolo diferente da montra",
   "votes": [
    3,
@@ -1027,7 +1027,7 @@
   "level": "epice",
   "theme": "aveux",
   "a": "Confessar que as rabanadas eram de compra",
-  "b": "Confessar que partiste a travessa e a colaste",
+  "b": "Confessar que partiste a travessa e que a colaste",
   "votes": [
    4,
    2

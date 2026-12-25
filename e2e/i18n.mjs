@@ -161,6 +161,10 @@ async function assertWholeWords(page, where) {
     return out;
   }));
   assert(!cut.length, `word cut on ${where}: ${cut.join(', ')}`);
+  // A stamp is a short phrase: one line, shrunk if need be.
+  const wrapped = await page.evaluate(() => [...document.querySelectorAll('.stamp .fitname')]
+    .filter((el) => el.scrollWidth > el.clientWidth || el.offsetHeight > 1.8 * parseFloat(getComputedStyle(el).fontSize)).map((el) => el.textContent));
+  assert(!wrapped.length, `stamp on two lines or overflowing on ${where}: ${wrapped.join(', ')}`);
 }
 
 /**

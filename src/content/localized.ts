@@ -1,10 +1,10 @@
-import { LANGS, type Lang } from '../i18n/core';
+import { HTML_LANG, LANGS, type Lang } from '../i18n/core';
 
 /**
- * Localised content files: src/content/data/<lang>/<name>.json (en, pt). French, in src/content/data/<name>.json,
+ * Localised content files: src/content/data/<lang>/<name>.json. French, in src/content/data/<name>.json,
  * is the reference and the fallback while a language has no file of its own.
  */
-const FILES = import.meta.glob('./data/{en,pt}/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+const FILES = import.meta.glob('./data/*/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 
 export function localized<T>(name: string, fr: T, l: Lang): T {
   if (l === 'fr') return fr;
@@ -13,16 +13,16 @@ export function localized<T>(name: string, fr: T, l: Lang): T {
 
 /** Languages that have their own file for this content (tests, editorial QA). */
 export const localizedLangs = (name: string): Lang[] =>
-  (['en', 'pt'] as const).filter((l) => `./data/${l}/${name}.json` in FILES);
+  LANGS.filter((l) => `./data/${l}/${name}.json` in FILES);
 
 /** Language a content text is in, read from its id (a saved game or a guest may hold another language than the interface). Unknown for a custom question not written under a French interface. */
 export const idLang = (id: string): Lang | undefined =>
-  id.startsWith('en-') ? 'en' : id.startsWith('pt-') ? 'pt' : id.startsWith('custom-') && !id.startsWith('custom-fr-') ? undefined : 'fr';
+  LANGS.find((l) => l !== 'fr' && id.startsWith(l + '-')) ?? (id.startsWith('custom-') && !id.startsWith('custom-fr-') ? undefined : 'fr');
 
 /** `lang` attribute of the text holding this id: only when it is not in the interface language `ui`. */
 export function langAttr(id: string | undefined, ui: Lang): string | undefined {
   const l = id ? idLang(id) : undefined;
-  return l && l !== ui ? (l === 'pt' ? 'pt-PT' : l) : undefined;
+  return l && l !== ui ? (HTML_LANG[l] ?? l) : undefined;
 }
 
 /**

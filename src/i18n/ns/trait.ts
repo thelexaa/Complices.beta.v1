@@ -123,7 +123,7 @@ export const trait = defineNs({
     caught: 'Na mouche!',
     lastChance: (name: string) => `Última oportunidade: ${name} tem de adivinhar a palavra secreta, em voz alta.`,
     missed: 'Falhou',
-    wrong: (name: string) => `${name}: acusação errada. O falsário safa-se.`,
+    wrong: (name: string) => `${name} não era o falsário. O falsário safa-se.`,
     guessed: 'Acertou na palavra',
     notGuessed: 'Falhou',
     seeResult: 'Ver o resultado',

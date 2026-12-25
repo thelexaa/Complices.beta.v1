@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { detect, euros, LANGS, list, quote, resolve, textsOf } from '../src/i18n';
-import { BRAZILIAN, words } from './words';
+import { BRAZILIAN, BRITISH } from './words';
 
 describe('language', () => {
   it('follows the first supported language of the device, else English', () => {
@@ -47,7 +47,6 @@ function strings(node: unknown, path: string): [string, string][] {
   return [];
 }
 
-const BRITISH = words('colours?|favourites?|centres?|organised?|realised?|behaviours?|whilst|mum');
 
 describe.each(LANGS)('texts in %s', (l) => {
   const all = strings(textsOf(l), '');

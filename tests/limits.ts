@@ -38,6 +38,6 @@ export const CATEGORIES = {
 
 /** Alcohol and explicit words of check.py, plus physical contact. Matched without accents, in every game. */
 export const FORBIDDEN = {
-  en: words('beers?|wines?|vodkas?|whiske?ys?|drunk\\w*|booz\\w*|cocktails?|tequilas?|sex|sexy|sexual\\w*|nudes?|naked|porn\\w*|orgasm\\w*|kiss\\w*|hugs?|hugging|high[- ]five'),
-  pt: words('cervejas?|vinhos?|vodkas?|bebad[oa]s?|shots?|ginjinhas?|licor(es)?|aguardentes?|sangrias?|sexo|sexy|sexua(l|is)|nu(a|s|as)?|porno\\w*|orgasmos?|beij\\w*|abrac\\w*'),
+  en: words('alcohol\\w*|champagnes?|gins?|rums?|beers?|wines?|vodkas?|whiske?ys?|drunk\\w*|booz\\w*|cocktails?|tequilas?|sex|sexy|sexual\\w*|nudes?|naked|porn\\w*|orgasm\\w*|kiss\\w*|hugs?|hugging|high[- ]five'),
+  pt: words('alcool\\w*|champanhes?|champagnes?|espumantes?|gins?|rum|whisk(y|ies)|uisques?|tequilas?|cocktails?|copos|cervejas?|vinhos?|vodkas?|bebad[oa]s?|shots?|ginjinhas?|licor(es)?|aguardentes?|sangrias?|sexo|sexy|sexua(l|is)|nu(a|s|as)?|porno\\w*|orgasmos?|beij\\w*|abrac\\w*'),
 };

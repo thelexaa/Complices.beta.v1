@@ -51,7 +51,10 @@
   "text": "Em 1985, o Multibanco arrancou em Portugal com apenas ___ caixas automáticos",
   "truth": "doze",
   "truthAlt": [
-   "12"
+   "12",
+   "12 caixas",
+   "doze caixas",
+   "12 caixas automáticos"
   ],
   "decoys": [
    "cinquenta",
@@ -97,12 +100,15 @@
   "text": "A guerra mais curta da história durou cerca de ___",
   "truth": "quarenta minutos",
   "truthAlt": [
-   "40 minutos"
+   "40 minutos",
+   "40",
+   "40 min",
+   "quarenta"
   ],
   "decoys": [
    "seis horas",
    "três dias",
-   "nove dias"
+   "noventa minutos"
   ],
   "source": {
    "label": "Wikipédia: Guerra Anglo–Zanzibari",
@@ -121,7 +127,9 @@
   "text": "A licença inicial da Torre Eiffel só lhe dava ___ anos de vida",
   "truth": "vinte",
   "truthAlt": [
-   "20"
+   "20",
+   "20 anos",
+   "vinte anos"
   ],
   "decoys": [
    "dez",
@@ -256,7 +264,9 @@
   "text": "As girafas dormem cerca de ___ horas por dia",
   "truth": "duas",
   "truthAlt": [
-   "2"
+   "2",
+   "duas horas",
+   "2 horas"
   ],
   "decoys": [
    "sete",
@@ -347,7 +357,9 @@
   "text": "O tubarão-da-gronelândia pode viver cerca de ___ anos",
   "truth": "quatrocentos",
   "truthAlt": [
-   "400"
+   "400",
+   "400 anos",
+   "quatrocentos anos"
   ],
   "decoys": [
    "cento e vinte",
@@ -402,7 +414,7 @@
    "label": "Wikipédia: Baga",
    "url": "https://pt.wikipedia.org/wiki/Baga"
   },
-  "quote": "ao contrário do sentido botânico, um morango ou uma amora serão bagas, e uma banana ou uma laranja, não.",
+  "quote": "Assim, neste sentido, ao contrário do sentido botânico, um morango ou uma amora serão bagas, e uma banana ou uma laranja, não.",
   "checkedAt": "2026-12-25"
  },
  {
@@ -696,7 +708,9 @@
   "difficulty": 3,
   "text": "A primeira área protegida de Portugal, nas Berlengas, nasceu em ___",
   "truth": "1465",
-  "truthAlt": [],
+  "truthAlt": [
+   "em 1465"
+  ],
   "decoys": [
    "1755",
    "1910",
@@ -722,7 +736,7 @@
   "decoys": [
    "Santa Maria",
    "São Jorge",
-   "Terceira"
+   "São Miguel"
   ],
   "source": {
    "label": "Wikipédia: Porto Santo",
@@ -1033,7 +1047,9 @@
   "difficulty": 2,
   "text": "A Bertrand, a livraria mais antiga do mundo em atividade segundo o Guinness, abriu em ___",
   "truth": "1732",
-  "truthAlt": [],
+  "truthAlt": [
+   "em 1732"
+  ],
   "decoys": [
    "1755",
    "1807",
@@ -1165,7 +1181,9 @@
   "difficulty": 3,
   "text": "As primeiras marchas populares de Lisboa em competição saíram em ___",
   "truth": "1932",
-  "truthAlt": [],
+  "truthAlt": [
+   "em 1932"
+  ],
   "decoys": [
    "1910",
    "1954",
@@ -1231,7 +1249,10 @@
   "text": "Na Madeira, a tradição manda fazer o bolo de mel do Natal a ___",
   "truth": "8 de dezembro",
   "truthAlt": [
-   "oito de dezembro"
+   "oito de dezembro",
+   "dia 8 de dezembro",
+   "8 dezembro",
+   "8"
   ],
   "decoys": [
    "1 de novembro",

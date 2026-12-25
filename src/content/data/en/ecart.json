@@ -808,7 +808,7 @@
   "level": "epice",
   "theme": "gene",
   "a": "Laugh at a joke you didn’t hear",
-  "b": "Ask them to repeat it a third time",
+  "b": "Make them say it a third time",
   "votes": [
    4,
    2
@@ -964,7 +964,7 @@
   "level": "epice",
   "theme": "amitie",
   "a": "Help a friend move on a Saturday",
-  "b": "Hear them retell one story for an hour",
+  "b": "Hear a friend retell one story for an hour",
   "votes": [
    3,
    3
@@ -997,7 +997,7 @@
   "level": "epice",
   "theme": "amitie",
   "a": "Text first after months of silence",
-  "b": "Wait for them to make the move",
+  "b": "Wait for the other person to make a move",
   "votes": [
    4,
    2
@@ -1151,7 +1151,7 @@
   "level": "epice",
   "theme": "gene",
   "a": "Come back for your bag after a big goodbye",
-  "b": "Sit in a stranger’s seat until they arrive",
+  "b": "Sit in the wrong seat until its owner turns up",
   "votes": [
    4,
    2

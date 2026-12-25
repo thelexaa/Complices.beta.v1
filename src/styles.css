@@ -335,6 +335,8 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 }
 /* The word shrinks (FitName) instead of breaking: it must be allowed to be narrower than itself. */
 .stamp .fitname, .vs .fitname { min-width: 0; }
+/* A stamp is one short phrase: it shrinks to stay on one line (« A verdade », « It was Liam »). */
+.stamp .fitname { white-space: nowrap; }
 .stamp.lie { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
 .stamp.truth { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
 /* The word carries the verdict; the pictogram backs it up, so colour is never alone. */

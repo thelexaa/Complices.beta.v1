@@ -95,7 +95,7 @@ export const home = defineNs({
     players: 'Jogadores',
     whoPlays: 'Quem joga esta noite?',
     typeNames: 'Escreve um nome, carrega em Enter e repete para cada jogador.',
-    removeName: (name: string) => `Remover ${name}`,
+    removeName: (name: string) => `Remover: ${name}`,
     remove: 'Remover',
     namePlaceholder: 'Nome',
     nameLabel: 'Nome do jogador',

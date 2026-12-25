@@ -1,8 +1,9 @@
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './styles.css';
-import { resolve, setLang, T, type Lang, type LangSetting } from './i18n';
+import { resolve, setLang, T, type LangSetting } from './i18n';
 import { setContentLang } from './content';
+import { HTML_LANG } from './i18n/core';
 import { canAskReview } from './core/review';
 import { bump, finishedGames, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
 import { Home, Paywall, Players, Shop } from './ui/screens';
@@ -20,7 +21,6 @@ import { Meche } from './games/meche';
 import { Ecart } from './games/ecart';
 
 const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, ...(ONLINE ? { host: Host, join: Join } : {}), synchro: Synchro, trait: Trait, invites: Invites, coup: Coup, meche: Meche, ecart: Ecart };
-const HTML_LANG: Record<Lang, string> = { fr: 'fr', en: 'en', pt: 'pt-PT' };
 const isGame = (x: string): x is GameId => (GAME_IDS as string[]).includes(x);
 const localDemo = () => /[?&]local\b/.test(location.search);
 const uiLangOf = (setting: LangSetting) => resolve(setting, navigator.languages?.length ? navigator.languages : [navigator.language]);

@@ -33,7 +33,7 @@ function stripContentQa(): Plugin {
     apply: 'build',
     enforce: 'pre',
     transform(code, id) {
-      const m = /\/src\/content\/data\/(?:(?:en|pt)\/)?([a-z]+\.json)$/.exec(id.split('?')[0]);
+      const m = /\/src\/content\/data\/(?:[a-z]{2}\/)?([a-z]+\.json)$/.exec(id.split('?')[0]);
       if (!m || !QA_FIELDS[m[1]]) return null;
       return { code: JSON.stringify(strip(JSON.parse(code), QA_FIELDS[m[1]])), map: null };
     },

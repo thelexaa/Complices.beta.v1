@@ -1,9 +1,11 @@
 /** A game saved in one language keeps working after a switch: ids are searched in every language. */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { langAttr } from '../src/content/localized';
+import { idLang, langAttr, localizedLangs } from '../src/content/localized';
+import { fill } from '../src/core/util';
+import { LANGS, type Lang } from '../src/i18n/core';
 import { setContentLang } from '../src/content';
 import { setTestContent } from '../src/content/localized';
-import { findQuestion, QUESTIONS } from '../src/content/mytho';
+import { findQuestion, questionLang, QUESTIONS } from '../src/content/mytho';
 import { findMission, findSynchroRule, findTraitWord, missionPool, MISSIONS, SYNCHRO_RULES, TRAIT_WORDS } from '../src/content/others';
 
 describe('lookup after a language switch', () => {
@@ -44,5 +46,25 @@ describe('lang attribute of a dealt text', () => {
     expect(langAttr('m-food-01', 'en')).toBe('fr');
     expect(langAttr('en-s-beach', 'en')).toBeUndefined();
     expect(langAttr(undefined, 'en')).toBeUndefined();
+  });
+});
+
+describe('a language added later (fake es, in memory)', () => {
+  const es = 'es' as Lang;
+  let undo = () => {};
+  beforeAll(() => {
+    (LANGS as Lang[]).push(es);
+    undo = setTestContent(es as 'en', 'faits', []);
+  });
+  afterAll(() => { undo(); (LANGS as Lang[]).pop(); });
+
+  it('reads the language from the id prefix, so no French elision and the right lang attribute', () => {
+    const q = { ...QUESTIONS[0], id: 'es-p-01', text: 'Lo primero de {name} es ___.' };
+    expect(idLang(q.id)).toBe('es');
+    expect(questionLang(q, es)).toBe('es');
+    expect(fill(q.text, 'Ana', questionLang(q, es))).toBe('Lo primero de Ana es ___.');
+    expect(langAttr(q.id, 'fr')).toBe('es');
+    expect(langAttr(q.id, es)).toBeUndefined();
+    expect(localizedLangs('faits')).toContain('es');
   });
 });

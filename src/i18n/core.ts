@@ -16,6 +16,9 @@ export const LANG_SETTINGS: readonly LangSetting[] = ['auto', 'fr', 'en', 'pt'];
 /** BCP 47 tag of each language: `lang` attribute, Intl formatting, speech, store listing. */
 export const LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-US', pt: 'pt-PT' };
 
+/** `lang` attribute of the document and of texts in another language than the interface. */
+export const HTML_LANG: Record<Lang, string> = { fr: 'fr', en: 'en', pt: 'pt-PT' };
+
 /** Each language names itself in the picker, whatever the current language. */
 export const ENDONYM: Record<Lang, string> = { fr: 'Français', en: 'English', pt: 'Português' };
 

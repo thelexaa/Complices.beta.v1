@@ -45,7 +45,9 @@ export function normalize(s: string, lang: Lang = 'fr'): string {
     .replace(/['’`]/g, ' ')
     .replace(/[^a-z0-9 ]+/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+    // « 1,300 », « 1.300 » and « 1 300 » are the same number.
+    .replace(/(\d) (?=\d{3}\b)/g, '$1');
   for (let i = 0; i < 2; i++) n = n.replace(ARTICLES[lang], '');
   return n;
 }

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { similar } from '../src/core/util';
 import { textsOf } from '../src/i18n';
 import { CATEGORIES, FORBIDDEN, LENGTH_PERCENT, MAX, THEMES } from './limits';
-import { BRAZILIAN } from './words';
+import { BRAZILIAN, BRITISH } from './words';
 
 type Item = Record<string, unknown> & { id: string };
 const FILES = import.meta.glob('../src/content/data/**/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
@@ -41,6 +41,13 @@ const PT_OK = /toda a gente|Parabéns a você|fato largo|fato dos caretos/gi;
 
 /** « Beijinhos » is how a phone call ends in Portugal, no contact: allowed only as the whole text. */
 const SIGN_OFF = /^beijinhos(, beijinhos)?$/;
+
+/** Coup Monté: the kinds of tools/check.py, and how a mission and its rule name the target (A1 bibles). */
+const KINDS = ['mot', 'geste', 'objet', 'question', 'lieu', 'phrase', 'service', 'récit', 'performance', 'mime', 'groupe'];
+const TARGET = {
+  en: { text: 'your target', rule: () => true },
+  pt: { text: 'o teu alvo', rule: (r: string) => /^(O alvo|Uma pessoa) /.test(r) },
+};
 
 /** A new language directory must be added here (and to tests/limits.ts), or nothing below would check it. */
 const LANGS = ['en', 'pt'] as const;
@@ -90,6 +97,38 @@ it.each(LANGS)('%s: the pack samples are real items of the pack', (lang) => {
     for (const s of samples) expect(texts, `${id}: ${s}`).toContain(s.toLowerCase());
   }
 });
+
+/** A truth holding a number, in digits or in words: it needs its typed forms below. */
+const NUMBER = {
+  en: /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand)\b/i,
+  pt: /\d|\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|vinte|trinta|quarenta|cinquenta|cem|quatrocentos|mil)\b/i,
+};
+/** What players type for those truths: the bare number first. */
+const NUMERIC: Record<'en' | 'pt', Record<string, string[]>> = {
+  en: {
+    'en-f-vasa-distance': ['1400', '1,400', '1400 yards', '1300', '1,300', '1,300 meters'],
+    'en-f-sloth-breath': ['40', '40 mins', 'forty minutes'],
+    'en-f-popsicle-age': ['11', 'eleven', '11 years old'],
+    'en-f-cookie-dollar': ['1', 'one', '$1', 'a dollar'],
+    'en-f-pheasant-island': ['6', 'six', '6 months'],
+    'en-f-lesotho-altitude': ['4600', '4,600', '1400', '1,400 meters'],
+    'en-f-olympus-mons': ['2.5', '2,5', '2.5 times', 'two and a half times'],
+    'en-f-green-eggs-bet': ['50', 'fifty', '50 words'],
+    'en-f-organ-639': ['639', '639 years'],
+    'en-x-yule-lads': ['13', 'thirteen'],
+  },
+  pt: {
+    'pt-f-multibanco-doze': ['12', 'doze', '12 caixas'],
+    'pt-f-guerra-zanzibar': ['40', '40 min', '40 minutos'],
+    'pt-f-eiffel-licenca': ['20', 'vinte', '20 anos', 'vinte anos'],
+    'pt-f-girafa-sono': ['2', 'duas', '2 horas', 'duas horas'],
+    'pt-f-tubarao-quatrocentos': ['400', '400 anos'],
+    'pt-f-berlenga-1465': ['1465', 'em 1465'],
+    'pt-f-bertrand-livraria': ['1732', 'em 1732'],
+    'pt-x-marchas-1932': ['1932', 'em 1932'],
+    'pt-x-bolo-mel-dia': ['8', '8 dezembro', 'dia 8 de dezembro'],
+  },
+};
 
 const localized = Object.entries(FILES).flatMap(([path, data]) => {
   const m = /\/data\/(en|pt)\/(\w+)\.json$/.exec(path);
@@ -161,6 +200,25 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
   it('typography of the language', () => {
     expect(all.flatMap(strings).filter((s) => TYPO[lang].test(s))).toEqual([]);
   });
+  // Names Wikipedia titles aside, as for the taboo words.
+  if (lang === 'en') it('has no British spelling', () => {
+    expect(all.flatMap(({ source: _source, ...x }) => strings(x)).filter((s) => BRITISH.test(s))).toEqual([]);
+  });
+  it('has no placeholder but {nom}, and only in gossip questions', () => {
+    const bad = all.filter((x) => strings(x).some((s) => /[{}]/.test(name === 'potins' ? s.replaceAll('{nom}', '') : s))).map((x) => x.id);
+    expect(bad).toEqual([]);
+  });
+  if (name === 'synchro') it('Synchro words are one word, hyphens allowed', () => {
+    expect(own.words.filter((x) => !/^\p{L}+(-\p{L}+)*$/u.test(x.word as string)).map((x) => `${x.id}: ${x.word}`)).toEqual([]);
+  });
+  if (name === 'coup') it('missions have a known kind and name the target as the bible says', () => {
+    const missions = all as (Item & { kind: string; text: string; rule: string })[];
+    expect(missions.filter((x) => !KINDS.includes(x.kind)).map((x) => `${x.id}: ${x.kind}`)).toEqual([]);
+    const { text, rule } = TARGET[lang];
+    // Once in the mission; then « they » in English, « O alvo » (or another named subject) opens the pt rule.
+    expect(missions.filter((x) => x.text.split(text).length !== 2 || !rule(x.rule)).map((x) => `${x.id}: ${x.text} | ${x.rule}`)).toEqual([]);
+    if (lang === 'en') expect(missions.filter((x) => /\b(he|she|him|her|hers|his)\b/i.test(`${x.text} ${x.rule}`)).map((x) => x.id)).toEqual([]);
+  });
   if (lang === 'pt') it('has no Brazilian word', () => {
     expect(all.flatMap(strings).filter((s) => BRAZILIAN.test(s.replace(PT_OK, '')))).toEqual([]);
   });
@@ -182,6 +240,25 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
       expect(q.text.includes('{nom}'), q.id).toBe(name === 'potins');
       if (q.truth) expect(q.decoys.some((d) => similar(d, q.truth!)), q.id).toBe(false);
     }
+  });
+  if (name === 'faits') it('no two options of a fact are merged, no decoy counts as the truth', () => {
+    const merged = (all as (Item & { truth: string; truthAlt?: string[]; decoys: string[] })[]).flatMap((q) => {
+      const options = [q.truth, ...q.decoys];
+      const pairs = options.flatMap((a, i) => options.slice(i + 1).map((b) => [a, b]));
+      for (const d of q.decoys) for (const t of q.truthAlt ?? []) pairs.push([d, t]);
+      return pairs.filter(([a, b]) => similar(a, b)).map(([a, b]) => `${q.id}: ${a} = ${b}`);
+    });
+    expect(merged).toEqual([]);
+  });
+  if (name === 'faits') it('numeric answers are recognised with or without unit', () => {
+    const facts = all as (Item & { truth: string; truthAlt?: string[] })[];
+    const typed = NUMERIC[lang];
+    expect(facts.filter((f) => NUMBER[lang].test(f.truth) && !(f.id in typed)).map((f) => f.id)).toEqual([]);
+    const refused = Object.entries(typed).flatMap(([id, inputs]) => {
+      const f = facts.find((x) => x.id === id)!;
+      return inputs.filter((s) => ![f.truth, ...(f.truthAlt ?? [])].some((t) => similar(s, t))).map((s) => `${id}: ${s}`);
+    });
+    expect(refused).toEqual([]);
   });
   if (name === 'faits' || name === 'potins') it('has the expected volumes', () => {
     expect(count(all, 'pack')).toEqual(name === 'faits' ? { free: 50, fetes: 13 } : { free: 40, dossiers: 20, fetes: 8 });

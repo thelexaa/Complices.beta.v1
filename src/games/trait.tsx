@@ -317,7 +317,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
   const [replay, setReplay] = useState<number | undefined>(undefined);
   const caught = t.accused === t.fakerId;
   const faker = byId(t.players, t.fakerId)!;
-  const alt = findTraitWord(t.word)?.alt;
+  const alt = findTraitWord(t.word, t.category)?.alt;
   const [fonts, setFonts] = useState(0);
   useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
   const png = useMemo(() => {

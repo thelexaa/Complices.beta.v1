@@ -304,7 +304,7 @@
   "kind": "potin",
   "pack": "free",
   "theme": "souvenirs",
-  "text": "O prato que fazia {nom} torcer o nariz em criança: ___",
+  "text": "Em criança, {nom} torcia o nariz a um prato: ___",
   "decoys": [
    "a sopa de espinafres",
    "as iscas de cebolada",

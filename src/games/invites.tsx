@@ -139,7 +139,9 @@ function AnswerForm({ p, qs, onDone, quit }: { p: Player; qs: Q[]; onDone: (t: s
         {qs.map((q, i) => (
           <div key={q.id}>
             <label class="lbl" for={'q' + i} lang={textLang(q.id)}>{q.text}</label>
-            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample && !textLang(q.id) ? T.invites.forExample(q.sample) : undefined} value={texts[i]} onInput={(e) => {
+            {/* A hint line, not a placeholder: an example is never cut on a narrow phone. */}
+            {q.sample && !textLang(q.id) && <p class="hint" id={'ex' + i}>{T.invites.forExample(q.sample)}</p>}
+            <input id={'q' + i} class="field" maxLength={80} aria-describedby={q.sample && !textLang(q.id) ? 'ex' + i : undefined} value={texts[i]} onInput={(e) => {
               const v = (e.target as HTMLInputElement).value;
               setTexts((ts) => ts.map((t, j) => (j === i ? v : t)));
             }} />
