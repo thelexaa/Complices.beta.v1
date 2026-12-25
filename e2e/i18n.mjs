@@ -104,7 +104,7 @@ async function tour(page, lang, check) {
   await check('players');
 }
 
-/** Only Mytho is still French in en and pt: its setup says so, the six other setups do not. */
+/** Every game is translated: no setup screen says its content is French. */
 async function contentNotes(page, lang) {
   const note = { en: 'still in French', pt: 'ainda está em francês' }[lang];
   await page.locator('.gamecard.g-mytho').click();
@@ -114,7 +114,7 @@ async function contentNotes(page, lang) {
     else await page.locator('.btn.block').last().click();
     await page.locator('.topbar button.back').waitFor();
     await page.locator('.sticky-cta, .btn.block').first().waitFor();
-    assert((await page.getByText(note).count() > 0) === (game === 'mytho'), `${lang} ${game}: wrong French content note`);
+    assert((await page.getByText(note).count()) === 0, `${lang} ${game}: French content note shown`);
     await assertNoFrench(page, `${lang} ${game} setup`);
     await page.locator('.topbar button.back').click();
     if (game === 'mytho') await page.locator('.gamecard.g-mytho').waitFor();
@@ -328,7 +328,7 @@ async function main() {
     await assertNoFrench(page, `${lang} pause sheet`, '[role=dialog]');
     await ctx.close();
 
-    log(`French content note on Mytho only: ${lang}`);
+    log(`no French content note on the 7 games: ${lang}`);
     const notes = await open(locale);
     await contentNotes(notes.page, lang);
     await notes.ctx.close();

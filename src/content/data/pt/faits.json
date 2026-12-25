@@ -1,0 +1,1405 @@
+[
+ {
+  "id": "pt-f-feijoada-ponte",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 1,
+  "text": "Na inauguração da ponte Vasco da Gama serviu-se uma ___ gigante",
+  "truth": "feijoada",
+  "truthAlt": [],
+  "decoys": [
+   "caldeirada",
+   "sardinhada",
+   "açorda"
+  ],
+  "source": {
+   "label": "Wikipédia: Ponte Vasco da Gama",
+   "url": "https://pt.wikipedia.org/wiki/Ponte_Vasco_da_Gama"
+  },
+  "quote": "Na inauguração da ponte foi servida uma feijoada que teve direito a inscrição no Guinness World Records.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-santa-justa-vapor",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "O elevador de Santa Justa, em Lisboa, já funcionou com um motor a ___",
+  "truth": "vapor",
+  "truthAlt": [],
+  "decoys": [
+   "gasolina",
+   "gás",
+   "gasóleo"
+  ],
+  "source": {
+   "label": "Wikipédia: Elevador de Santa Justa",
+   "url": "https://pt.wikipedia.org/wiki/Elevador_de_Santa_Justa"
+  },
+  "quote": "Nos primeiros anos, o elevador funcionava por meio de um motor a vapor … que foi substituído por um motor eléctrico em 6 de Novembro de 1907",
+  "checkedAt": "2026-12-25",
+  "note": "Passou a ser movido a eletricidade em 1907."
+ },
+ {
+  "id": "pt-f-multibanco-doze",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Em 1985, o Multibanco arrancou em Portugal com apenas ___ caixas automáticos",
+  "truth": "doze",
+  "truthAlt": [
+   "12"
+  ],
+  "decoys": [
+   "cinquenta",
+   "três",
+   "trinta"
+  ],
+  "source": {
+   "label": "Wikipédia: Multibanco",
+   "url": "https://pt.wikipedia.org/wiki/Multibanco"
+  },
+  "quote": "O funcionamento do Multibanco teve início em setembro de 1985, com a instalação de 12 caixas automáticos … nas duas principais cidades do país (Lisboa e Porto)",
+  "checkedAt": "2026-12-25",
+  "note": "Estavam todas em Lisboa e no Porto."
+ },
+ {
+  "id": "pt-f-zebras-carruagem",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 3,
+  "text": "Há relatos de que uma carruagem real portuguesa foi puxada por quatro ___",
+  "truth": "zebras",
+  "truthAlt": [],
+  "decoys": [
+   "avestruzes",
+   "veados",
+   "camelos"
+  ],
+  "source": {
+   "label": "Wikipédia: Zebra",
+   "url": "https://pt.wikipedia.org/wiki/Zebra"
+  },
+  "quote": "teriam sido utilizadas quatro zebras domesticadas em África para puxar uma carruagem real portuguesa",
+  "checkedAt": "2026-12-25",
+  "caveat": "São relatos, citados por um autor galego."
+ },
+ {
+  "id": "pt-f-guerra-zanzibar",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 1,
+  "text": "A guerra mais curta da história durou cerca de ___",
+  "truth": "quarenta minutos",
+  "truthAlt": [
+   "40 minutos"
+  ],
+  "decoys": [
+   "seis horas",
+   "três dias",
+   "nove dias"
+  ],
+  "source": {
+   "label": "Wikipédia: Guerra Anglo–Zanzibari",
+   "url": "https://pt.wikipedia.org/wiki/Guerra_Anglo%E2%80%93Zanzibari"
+  },
+  "quote": "um conflito militar travado entre Reino Unido e o Sultanato de Zanzibar em 27 de agosto de 1896 … que durou aproximadamente quarenta minutos, e é a guerra mais curta na história",
+  "checkedAt": "2026-12-25",
+  "note": "Opôs o Reino Unido ao Sultanato de Zanzibar, em 1896."
+ },
+ {
+  "id": "pt-f-eiffel-licenca",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "A licença inicial da Torre Eiffel só lhe dava ___ anos de vida",
+  "truth": "vinte",
+  "truthAlt": [
+   "20"
+  ],
+  "decoys": [
+   "dez",
+   "cinquenta",
+   "cinco"
+  ],
+  "source": {
+   "label": "Wikipédia: Torre Eiffel",
+   "url": "https://pt.wikipedia.org/wiki/Torre_Eiffel"
+  },
+  "quote": "Eiffel tinha uma licença para a torre permanecer por 20 anos. … como a torre provou ser valiosa para a radiotelegrafia, ela foi autorizada a permanecer",
+  "checkedAt": "2026-12-25",
+  "note": "A utilidade para a radiotelegrafia ajudou a salvá-la."
+ },
+ {
+  "id": "pt-f-semaforo-explodiu",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "O primeiro semáforo de Londres durou um mês: acabou por ___",
+  "truth": "explodir",
+  "truthAlt": [],
+  "decoys": [
+   "arder",
+   "encravar",
+   "tombar"
+  ],
+  "source": {
+   "label": "Wikipédia: Semáforo",
+   "url": "https://pt.wikipedia.org/wiki/Sem%C3%A1foro"
+  },
+  "quote": "Em dezembro de 1868, os primeiros semáforos que exibiam luz vermelha ou verde à noite foram instalados em frente ao Parlamento, em Londres … Esse sistema explodiu em 2 de janeiro de 1869",
+  "checkedAt": "2026-12-25",
+  "note": "Tinha sido instalado em dezembro de 1868."
+ },
+ {
+  "id": "pt-f-monsanto-galo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Em 1938, Monsanto ganhou um ___ de prata como aldeia mais portuguesa",
+  "truth": "galo",
+  "truthAlt": [],
+  "decoys": [
+   "sino",
+   "barco",
+   "coração"
+  ],
+  "source": {
+   "label": "Wikipédia: Monsanto (Idanha-a-Nova)",
+   "url": "https://pt.wikipedia.org/wiki/Monsanto_(Idanha-a-Nova)"
+  },
+  "quote": "Em 1938, ganhou o título de \"Aldeia mais portuguesa de Portugal\", exibindo o Galo de Prata",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-vombate-cubos",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "As fezes do vombate, um animal australiano, têm a forma de um ___",
+  "truth": "cubo",
+  "truthAlt": [
+   "dado"
+  ],
+  "decoys": [
+   "cone",
+   "anel",
+   "ovo"
+  ],
+  "source": {
+   "label": "Wikipédia: Vombate",
+   "url": "https://pt.wikipedia.org/wiki/Vombate"
+  },
+  "quote": "Os vombates são conhecidos por serem os únicos animais no mundo que produzem fezes em forma de cubo.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-pinguim-pedra",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "Um pinguim-gentoo pode conquistar favores de uma fêmea com uma boa ___",
+  "truth": "pedra",
+  "truthAlt": [],
+  "decoys": [
+   "alga",
+   "concha",
+   "sardinha"
+  ],
+  "source": {
+   "label": "Wikipédia: Pinguim-gentoo",
+   "url": "https://pt.wikipedia.org/wiki/Pinguim-gentoo"
+  },
+  "quote": "um macho pode conseguir certos favores de uma fêmea só pelo facto de lhe dar uma boa pedra",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-kiwi-narinas",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 2,
+  "text": "A única ave com as narinas na ponta do bico é o ___",
+  "truth": "quiuí",
+  "truthAlt": [
+   "kiwi",
+   "quivi"
+  ],
+  "decoys": [
+   "colibri",
+   "tucano",
+   "flamingo"
+  ],
+  "source": {
+   "label": "Wikipédia: Quiuí (ave)",
+   "url": "https://pt.wikipedia.org/wiki/Quiu%C3%AD_(ave)"
+  },
+  "quote": "Os quiuís ou quivis (do maori … são as únicas aves com narinas no final de seus longos bicos",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-girafa-sono",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "As girafas dormem cerca de ___ horas por dia",
+  "truth": "duas",
+  "truthAlt": [
+   "2"
+  ],
+  "decoys": [
+   "sete",
+   "onze",
+   "quinze"
+  ],
+  "source": {
+   "label": "Wikipédia: Girafa",
+   "url": "https://pt.wikipedia.org/wiki/Girafa"
+  },
+  "quote": "As girafas dormem aproximadamente duas horas por dia e um pouco de cada vez.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-lontra-pelo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "O animal com o pelo mais denso é a ___",
+  "truth": "lontra-marinha",
+  "truthAlt": [
+   "lontra",
+   "lontra marinha"
+  ],
+  "decoys": [
+   "raposa-do-ártico",
+   "chinchila",
+   "ovelha"
+  ],
+  "source": {
+   "label": "Wikipédia: Lontra-marinha",
+   "url": "https://pt.wikipedia.org/wiki/Lontra-marinha"
+  },
+  "quote": "a forma primária de isolamento da lontra-marinha é um casaco de pele grossa, a mais densa no reino animal",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-cao-agua-mensagens",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 2,
+  "text": "Entre barcos e terra, os cães de água dos pescadores portugueses levavam ___",
+  "truth": "mensagens",
+  "truthAlt": [
+   "recados"
+  ],
+  "decoys": [
+   "dinheiro",
+   "remédios",
+   "comida"
+  ],
+  "source": {
+   "label": "Wikipédia: Cão de água português",
+   "url": "https://pt.wikipedia.org/wiki/C%C3%A3o_de_%C3%A1gua_portugu%C3%AAs"
+  },
+  "quote": "levando mensagens entre barcos e entre a terra e o mar",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-cavalo-vomitar",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 2,
+  "text": "Por mais mal que lhes caia a comida, os cavalos não conseguem ___",
+  "truth": "vomitar",
+  "truthAlt": [],
+  "decoys": [
+   "espirrar",
+   "bocejar",
+   "soluçar"
+  ],
+  "source": {
+   "label": "Wikipédia: Cavalo",
+   "url": "https://pt.wikipedia.org/wiki/Cavalo"
+  },
+  "quote": "Os cavalos não podem vomitar",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-tubarao-quatrocentos",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "O tubarão-da-gronelândia pode viver cerca de ___ anos",
+  "truth": "quatrocentos",
+  "truthAlt": [
+   "400"
+  ],
+  "decoys": [
+   "cento e vinte",
+   "duzentos",
+   "setenta"
+  ],
+  "source": {
+   "label": "Wikipédia: Tubarão-da-groenlândia",
+   "url": "https://pt.wikipedia.org/wiki/Tubar%C3%A3o-da-groenl%C3%A2ndia"
+  },
+  "quote": "conhecido pelo nome comum de tubarão-da-groenlândia … É a espécie de vertebrado com a maior expectativa de vida conhecida … uma média estimada de 400 anos (entre 250 e 500 anos)",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-caju-castanha",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Na botânica, o verdadeiro fruto do cajueiro é a ___",
+  "truth": "castanha",
+  "truthAlt": [],
+  "decoys": [
+   "polpa",
+   "folha",
+   "casca"
+  ],
+  "source": {
+   "label": "Wikipédia: Caju",
+   "url": "https://pt.wikipedia.org/wiki/Caju"
+  },
+  "quote": "o fruto propriamente dito, que é a castanha",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-banana-baga",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Para a botânica, a banana é uma espécie de ___",
+  "truth": "baga",
+  "truthAlt": [
+   "pseudobaga"
+  ],
+  "decoys": [
+   "noz",
+   "vagem",
+   "drupa"
+  ],
+  "source": {
+   "label": "Wikipédia: Banana",
+   "url": "https://pt.wikipedia.org/wiki/Banana"
+  },
+  "quote": "é uma pseudobaga da bananeira",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-sanduiche-cartas",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 1,
+  "text": "Para não interromper o jogo de ___, o conde de Sandwich pedia carne entre pão",
+  "truth": "cartas",
+  "truthAlt": [
+   "baralho"
+  ],
+  "decoys": [
+   "xadrez",
+   "bilhar",
+   "dados"
+  ],
+  "source": {
+   "label": "Wikipédia: Sanduíche",
+   "url": "https://pt.wikipedia.org/wiki/Sandu%C3%ADche"
+  },
+  "quote": "para não interromper jogos de cartas, pedia rosbife entre duas fatias de pão torrado",
+  "checkedAt": "2026-12-25",
+  "caveat": "É a explicação tradicional para o nome."
+ },
+ {
+  "id": "pt-f-amendoim-terra",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Depois de fecundada, a flor do ___ enterra-se no solo para dar fruto",
+  "truth": "amendoim",
+  "truthAlt": [],
+  "decoys": [
+   "açafrão",
+   "rabanete",
+   "feijoeiro"
+  ],
+  "source": {
+   "label": "Wikipédia: Amendoim",
+   "url": "https://pt.wikipedia.org/wiki/Amendoim"
+  },
+  "quote": "A planta do amendoim é uma planta herbácea … As flores são pequenas e amareladas … depois de fecundadas, penetram no solo, com a ajuda de uma estrutura denominada ginóforo",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-fios-ovos-tailandia",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 1,
+  "text": "Na Tailândia, é muito popular um doce que também é nosso: os ___",
+  "truth": "fios de ovos",
+  "truthAlt": [],
+  "decoys": [
+   "ovos moles",
+   "papos de anjo",
+   "pastéis de nata"
+  ],
+  "source": {
+   "label": "Wikipédia: Fios de ovos",
+   "url": "https://pt.wikipedia.org/wiki/Fios_de_ovos"
+  },
+  "quote": "Fios de ovos é um prato típico português feito com ovos e açúcar … A receita tornou-se também muito popular na Tailândia com o nome \"foi thong\".",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-baunilha-orquidea",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "A baunilha é obtida de uma espécie de ___",
+  "truth": "orquídea",
+  "truthAlt": [],
+  "decoys": [
+   "palmeira",
+   "acácia",
+   "figueira"
+  ],
+  "source": {
+   "label": "Wikipédia: Baunilha",
+   "url": "https://pt.wikipedia.org/wiki/Baunilha"
+  },
+  "quote": "obtida de orquídeas do género Vanilla",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-molho-ingles-anchovas",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 3,
+  "text": "O molho inglês é feito com vários ingredientes, até com um peixe: a ___",
+  "truth": "anchova",
+  "truthAlt": [
+   "anchovas"
+  ],
+  "decoys": [
+   "cavala",
+   "truta",
+   "pescada"
+  ],
+  "source": {
+   "label": "Wikipédia: Molho inglês",
+   "url": "https://pt.wikipedia.org/wiki/Molho_ingl%C3%AAs"
+  },
+  "quote": "também conhecido como molho Worcester ou molho inglês … É preparado com vinagre … molho de soja, pimentão, tamarindo, anchovas, cebolas",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-albatroz-alcatraz",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "O nome inglês do albatroz passou pela palavra portuguesa ___",
+  "truth": "alcatraz",
+  "truthAlt": [],
+  "decoys": [
+   "alvéola",
+   "alcaravão",
+   "abetarda"
+  ],
+  "source": {
+   "label": "Wikipédia: Albatroz",
+   "url": "https://pt.wikipedia.org/wiki/Albatroz"
+  },
+  "quote": "O nome albatroz deriva do árabe … que foi adoptado para o inglês pelo termo português alcatraz",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-mandarim-malaio",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "Mandarim lembra o verbo mandar, mas a palavra vem do ___",
+  "truth": "malaio",
+  "truthAlt": [],
+  "decoys": [
+   "chinês",
+   "japonês",
+   "latim"
+  ],
+  "source": {
+   "label": "Wikipédia: Mandarim (burocrata)",
+   "url": "https://pt.wikipedia.org/wiki/Mandarim_(burocrata)"
+  },
+  "quote": "Em português, mandarim vem do malaio mantari",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-petricor",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "O cheiro da chuva em terra seca tem nome: ___",
+  "truth": "petricor",
+  "truthAlt": [],
+  "decoys": [
+   "orvalhada",
+   "maresia",
+   "terriço"
+  ],
+  "source": {
+   "label": "Wikipédia: Petricor",
+   "url": "https://pt.wikipedia.org/wiki/Petricor"
+  },
+  "quote": "Petricor (em grego: πέτρᾱ; romaniz.: pétrā, trad.: \"pedra\" + em grego: ἰχώρ; romaniz.: ichṓr; trad.: \"fluido etéreo\", \"sangue dos deuses\") é o aroma que a chuva provoca ao cair em solo seco.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-robo-checo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "A palavra «robô» nasceu de um termo ___ que quer dizer trabalho forçado",
+  "truth": "checo",
+  "truthAlt": [],
+  "decoys": [
+   "russo",
+   "alemão",
+   "polaco"
+  ],
+  "source": {
+   "label": "Wikipédia: Robô",
+   "url": "https://pt.wikipedia.org/wiki/Rob%C3%B4"
+  },
+  "quote": "O termo \"Robô\" vem da palavra checa \"robota\", que significa \"trabalho forçado\"",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-tchau-escravo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "«Tchau» vem do dialeto de Veneza e queria dizer, à letra, ___",
+  "truth": "escravo",
+  "truthAlt": [],
+  "decoys": [
+   "amigo",
+   "saúde",
+   "até logo"
+  ],
+  "source": {
+   "label": "Wikipédia: Tchau",
+   "url": "https://pt.wikipedia.org/wiki/Tchau"
+  },
+  "quote": "Originalmente do dialeto veneziano (com o significado de Escravo, pela corruptela da palavra latina sclavus como s'ciào), saudar com ciao significava dizer \"sou seu escravo\"",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-ostracismo-ceramica",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "«Ostracismo» vem do nome do pedaço de ___ onde os gregos votavam o exílio",
+  "truth": "cerâmica",
+  "truthAlt": [
+   "barro",
+   "loiça"
+  ],
+  "decoys": [
+   "madeira",
+   "mármore",
+   "couro"
+  ],
+  "source": {
+   "label": "Wikipédia: Ostracismo",
+   "url": "https://pt.wikipedia.org/wiki/Ostracismo"
+  },
+  "quote": "um pedaço de cerâmica, denominado de Óstraco",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-piramides-sudao",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "Só na antiga cidade de Meroé, no ___, há mais de cem pirâmides",
+  "truth": "Sudão",
+  "truthAlt": [],
+  "decoys": [
+   "México",
+   "Peru",
+   "Iraque"
+  ],
+  "source": {
+   "label": "Wikipédia: Meroé",
+   "url": "https://pt.wikipedia.org/wiki/Mero%C3%A9"
+  },
+  "quote": "Méroe, ou Meroé, é uma antiga cidade na margem leste do rio Nilo … partilhada pelo Egito pelo Sudão, a cerca de 300 km a nordeste de Cartum … No local onde se encontrava a cidade existem mais de 100 pirâmides",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-liechtenstein-uzbequistao",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "Só o Liechtenstein e o ___ precisam de atravessar dois países até ao mar",
+  "truth": "Uzbequistão",
+  "truthAlt": [
+   "Usbequistão"
+  ],
+  "decoys": [
+   "Afeganistão",
+   "Paraguai",
+   "Nepal"
+  ],
+  "source": {
+   "label": "Wikipédia: Liechtenstein",
+   "url": "https://pt.wikipedia.org/wiki/Liechtenstein"
+  },
+  "quote": "Juntamente com o Uzbequistão, o principado é um dos dois únicos países duplamente encravados",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-berlenga-1465",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "A primeira área protegida de Portugal, nas Berlengas, nasceu em ___",
+  "truth": "1465",
+  "truthAlt": [],
+  "decoys": [
+   "1755",
+   "1910",
+   "1971"
+  ],
+  "source": {
+   "label": "Wikipédia: Arquipélago das Berlengas",
+   "url": "https://pt.wikipedia.org/wiki/Arquip%C3%A9lago_das_Berlengas"
+  },
+  "quote": "Foi a primeira área protegida do país quando, em 1465, o rei Afonso V de Portugal proibiu a prática de caça na ilha principal (Berlenga Grande).",
+  "checkedAt": "2026-12-25",
+  "note": "D. Afonso V proibiu a caça na ilha principal."
+ },
+ {
+  "id": "pt-f-colombo-porto-santo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "Diz-se que, antes de chegar à América, Colombo morou na ilha de ___",
+  "truth": "Porto Santo",
+  "truthAlt": [],
+  "decoys": [
+   "Santa Maria",
+   "São Jorge",
+   "Terceira"
+  ],
+  "source": {
+   "label": "Wikipédia: Porto Santo",
+   "url": "https://pt.wikipedia.org/wiki/Porto_Santo"
+  },
+  "quote": "Segundo reza a história da mesma, Cristóvão Colombo habitou essa ilha",
+  "checkedAt": "2026-12-25",
+  "caveat": "É o que conta a tradição da ilha."
+ },
+ {
+  "id": "pt-f-baical-degelo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "Se todos os rios da Terra desaguassem no lago ___ vazio, levaria um ano a enchê-lo",
+  "truth": "Baical",
+  "truthAlt": [
+   "Baikal"
+  ],
+  "decoys": [
+   "Vitória",
+   "Superior",
+   "Tanganica"
+  ],
+  "source": {
+   "label": "Wikipédia: Lago Baical",
+   "url": "https://pt.wikipedia.org/wiki/Lago_Baical"
+  },
+  "quote": "O lago Baical era conhecido como o Mar do Norte na China Antiga … É tão volumoso que se todos os rios na terra depositassem as suas águas no seu interior, levaria pelo menos um ano para encher.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-monchique-oeste",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "O ponto mais a oeste de Portugal é o ___",
+  "truth": "ilhéu de Monchique",
+  "truthAlt": [
+   "Monchique"
+  ],
+  "decoys": [
+   "cabo da Roca",
+   "cabo de São Vicente",
+   "ilhéu de Vila Franca"
+  ],
+  "source": {
+   "label": "Wikipédia: Ilhéu de Monchique",
+   "url": "https://pt.wikipedia.org/wiki/Ilh%C3%A9u_de_Monchique"
+  },
+  "quote": "O ilhéu de Monchique é um grande rochedo oceânico … É o ponto mais a Oeste de Portugal",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-venus-dia",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 1,
+  "text": "Em Vénus, um dia sideral é mais longo do que um ___",
+  "truth": "ano",
+  "truthAlt": [],
+  "decoys": [
+   "mês",
+   "século",
+   "semestre"
+  ],
+  "source": {
+   "label": "Wikipédia: Vénus (planeta)",
+   "url": "https://pt.wikipedia.org/wiki/V%C3%A9nus_(planeta)"
+  },
+  "quote": "Um dia sideral venusiano é, portanto, mais longo do que um ano venusiano",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-galio-mao",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "O ___ é um metal que se derrete na palma da mão",
+  "truth": "gálio",
+  "truthAlt": [],
+  "decoys": [
+   "zinco",
+   "estanho",
+   "chumbo"
+  ],
+  "source": {
+   "label": "Wikipédia: Gálio",
+   "url": "https://pt.wikipedia.org/wiki/G%C3%A1lio"
+  },
+  "quote": "Gálio é um elemento químico de símbolo Ga … É um metal pertencente ao grupo 13 … pois funde ao redor da temperatura ambiente (como o césio, mercúrio e rubídio), inclusive quando colocado nas mãos",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-tubaroes-plantas",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "Antes de muitas plantas ocuparem os continentes, já o mar tinha ___",
+  "truth": "tubarões",
+  "truthAlt": [
+   "tubarão"
+  ],
+  "decoys": [
+   "baleias",
+   "golfinhos",
+   "tartarugas"
+  ],
+  "source": {
+   "label": "Wikipédia: Tubarão",
+   "url": "https://pt.wikipedia.org/wiki/Tubar%C3%A3o"
+  },
+  "quote": "Evidências para a existência de tubarões durante o período Ordoviciano, há cerca de 450 a 420 milhões de anos, antes mesmo dos vertebrados terrestres e de muitas plantas ocuparem os continentes",
+  "checkedAt": "2026-12-25",
+  "caveat": "Os vestígios mais antigos ainda são discutidos."
+ },
+ {
+  "id": "pt-f-medusa-imortal",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 1,
+  "text": "Há uma ___ que consegue voltar à fase de juventude",
+  "truth": "medusa",
+  "truthAlt": [
+   "alforreca"
+  ],
+  "decoys": [
+   "lagosta",
+   "tartaruga",
+   "minhoca"
+  ],
+  "source": {
+   "label": "Wikipédia: Turritopsis dohrnii",
+   "url": "https://pt.wikipedia.org/wiki/Turritopsis_dohrnii"
+  },
+  "quote": "também conhecida como medusa imortal … pode em determinadas fases do seu ciclo de vida voltar ao seu primeiro estado de vida",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-eclipse-principe",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "O eclipse de 1919 que pôs Einstein à prova foi observado no Brasil e na ilha do ___",
+  "truth": "Príncipe",
+  "truthAlt": [],
+  "decoys": [
+   "Sal",
+   "Fogo",
+   "Pico"
+  ],
+  "source": {
+   "label": "Wikipédia: Eclipse solar de 29 de maio de 1919",
+   "url": "https://pt.wikipedia.org/wiki/Eclipse_solar_de_29_de_maio_de_1919"
+  },
+  "quote": "outra, chefiada por Arthur Eddington, dirigiu-se para a Ilha do Príncipe",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-helio-sol",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "O hélio foi descoberto no ___ antes de alguém o encontrar na Terra",
+  "truth": "Sol",
+  "truthAlt": [],
+  "decoys": [
+   "mar",
+   "gelo",
+   "carvão"
+  ],
+  "source": {
+   "label": "Wikipédia: Hélio",
+   "url": "https://pt.wikipedia.org/wiki/H%C3%A9lio"
+  },
+  "quote": "O hélio foi descoberto de forma independente pelo francês Pierre Janssen e pelo inglês Norman Lockyer, em 18 de agosto de 1868, ao analisarem o cromosfera solar durante um eclipse solar … Em 1895 Sir William Ramsay isolou o hélio a partir do aquecimento da cleveíta",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-cabo-guerra",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 1,
+  "text": "O ___ já foi uma modalidade dos Jogos Olímpicos",
+  "truth": "jogo da corda",
+  "truthAlt": [
+   "cabo de guerra",
+   "tração à corda",
+   "corda"
+  ],
+  "decoys": [
+   "jogo do pau",
+   "jogo da malha",
+   "salto ao eixo"
+  ],
+  "source": {
+   "label": "Wikipédia: Cabo de guerra",
+   "url": "https://pt.wikipedia.org/wiki/Cabo_de_guerra"
+  },
+  "quote": "ou jogos da corda ou tração à corda … O esporte fez parte dos Jogos Olímpicos de 1900 a 1920.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-monopolio-inventora",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 3,
+  "text": "O jogo que deu origem ao Monopólio queria ensinar uma teoria sobre ___",
+  "truth": "impostos",
+  "truthAlt": [
+   "taxas",
+   "um imposto"
+  ],
+  "decoys": [
+   "poupança",
+   "heranças",
+   "juros"
+  ],
+  "source": {
+   "label": "Wikipédia: Monopoly",
+   "url": "https://pt.wikipedia.org/wiki/Monopoly"
+  },
+  "quote": "com a proposta de ser uma “ferramenta” para ensinar a teoria do economista Henry George sobre taxa simples",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-rinoceronte-naufragio",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "O rinoceronte que D. Manuel I mandou ao papa morreu num ___",
+  "truth": "naufrágio",
+  "truthAlt": [],
+  "decoys": [
+   "incêndio",
+   "assalto",
+   "duelo"
+  ],
+  "source": {
+   "label": "Wikipédia: Rinoceronte de Dürer",
+   "url": "https://pt.wikipedia.org/wiki/Rinoceronte_de_D%C3%BCrer"
+  },
+  "quote": "enviou o animal como presente ao Papa Leão X, porém ele morreu quando o barco em que era transportado naufragou",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-ukulele-madeirenses",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "O ukulele descende de instrumentos levados para o Havai por ___",
+  "truth": "madeirenses",
+  "truthAlt": [
+   "gente da Madeira"
+  ],
+  "decoys": [
+   "açorianos",
+   "minhotos",
+   "algarvios"
+  ],
+  "source": {
+   "label": "Wikipédia: Ukulele",
+   "url": "https://pt.wikipedia.org/wiki/Ukulele"
+  },
+  "quote": "O ukulele tem sua origem … instrumentos levados pelos madeirenses, nomeadamente João Fernandes",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-paz-reis-flores",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 3,
+  "text": "Aurélio Paz dos Reis, pioneiro do cinema português, ganhava a vida como ___",
+  "truth": "floricultor",
+  "truthAlt": [
+   "florista"
+  ],
+  "decoys": [
+   "relojoeiro",
+   "alfaiate",
+   "farmacêutico"
+  ],
+  "source": {
+   "label": "Wikipédia: Aurélio da Paz dos Reis",
+   "url": "https://pt.wikipedia.org/wiki/Aur%C3%A9lio_da_Paz_dos_Reis"
+  },
+  "quote": "foi um comerciante floricultor português … considerado o pioneiro do cinema em Portugal",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-bertrand-livraria",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Segundo o Guinness, a livraria mais antiga do mundo em atividade é a ___",
+  "truth": "Bertrand",
+  "truthAlt": [
+   "Livraria Bertrand",
+   "Bertrand do Chiado"
+  ],
+  "decoys": [
+   "Lello",
+   "Barata",
+   "Latina"
+  ],
+  "source": {
+   "label": "Wikipédia: Livraria Bertrand",
+   "url": "https://pt.wikipedia.org/wiki/Livraria_Bertrand"
+  },
+  "quote": "tendo ganho a Livraria Bertrand do Chiado, o Guinness World Record para «a mais antiga livraria em atividade» … Pedro Faure abre a primeira livraria na esquina da Rua Direita do Loreto com a Rua do Norte em Lisboa",
+  "checkedAt": "2026-12-25",
+  "note": "A primeira loja abriu em Lisboa em 1732."
+ },
+ {
+  "id": "pt-f-lego",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 1,
+  "text": "O nome Lego vem de duas palavras dinamarquesas que querem dizer ___",
+  "truth": "brincar bem",
+  "truthAlt": [],
+  "decoys": [
+   "montar tudo",
+   "tijolo pequeno",
+   "o meu sonho"
+  ],
+  "source": {
+   "label": "Wikipédia: Lego",
+   "url": "https://pt.wikipedia.org/wiki/Lego"
+  },
+  "quote": "leg godt que significa \"brincar bem\"",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-f-microondas-chocolate",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 1,
+  "text": "A ideia do micro-ondas nasceu quando um ___ derreteu no bolso",
+  "truth": "chocolate",
+  "truthAlt": [],
+  "decoys": [
+   "rebuçado",
+   "queijo",
+   "batom"
+  ],
+  "source": {
+   "label": "Wikipédia: Forno de micro-ondas",
+   "url": "https://pt.wikipedia.org/wiki/Forno_de_micro-ondas"
+  },
+  "quote": "foi descoberta por Percy Spencer … viu que uma barra de chocolate que carregava no bolso tinha derretido",
+  "checkedAt": "2026-12-25",
+  "caveat": "É a história que se conta sobre o inventor, Percy Spencer."
+ },
+ {
+  "id": "pt-f-isqueiro-licenca",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 2,
+  "text": "Em Portugal, já foi preciso tirar uma licença para usar um ___",
+  "truth": "isqueiro",
+  "truthAlt": [],
+  "decoys": [
+   "guarda-chuva",
+   "relógio",
+   "apito"
+  ],
+  "source": {
+   "label": "Wikipédia: Isqueiro",
+   "url": "https://pt.wikipedia.org/wiki/Isqueiro"
+  },
+  "quote": "as pessoas precisavam de uma licença para o porte e uso de isqueiros … Em caso de falta da licença, o portador do isqueiro era multado em 250 escudos",
+  "checkedAt": "2026-12-25",
+  "note": "Quem fosse apanhado sem ela pagava multa."
+ },
+ {
+  "id": "pt-x-careto-colchas",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "O fato dos caretos é, em regra, feito de ___ caseiras",
+  "truth": "colchas",
+  "truthAlt": [
+   "mantas"
+  ],
+  "decoys": [
+   "cortinas",
+   "toalhas",
+   "redes"
+  ],
+  "source": {
+   "label": "Wikipédia: Careto",
+   "url": "https://pt.wikipedia.org/wiki/Careto"
+  },
+  "quote": "O fato dos mascarados, em regra, é feito de colchas de fabrico caseiro",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-confetes-acucar",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "No Carnaval de Roma, os primeiros confetes eram doces de ___",
+  "truth": "açúcar",
+  "truthAlt": [],
+  "decoys": [
+   "chocolate",
+   "marmelada",
+   "gila"
+  ],
+  "source": {
+   "label": "Wikipédia: Confete",
+   "url": "https://pt.wikipedia.org/wiki/Confete"
+  },
+  "quote": "sob a forma de \"confetti\", ou \"confeitos\" de açúcar",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-marchas-1932",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "As primeiras marchas populares de Lisboa em competição saíram em ___",
+  "truth": "1932",
+  "truthAlt": [],
+  "decoys": [
+   "1910",
+   "1954",
+   "1968"
+  ],
+  "source": {
+   "label": "Wikipédia: Marchas populares de Lisboa",
+   "url": "https://pt.wikipedia.org/wiki/Marchas_populares_de_Lisboa"
+  },
+  "quote": "Remontam a 1932, quando foram organizadas as primeiras marchas competitivas",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-parabens-bom-dia",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "A melodia dos parabéns vem de uma canção feita para dizer ___",
+  "truth": "bom dia",
+  "truthAlt": [],
+  "decoys": [
+   "boa noite",
+   "boa sorte",
+   "até amanhã"
+  ],
+  "source": {
+   "label": "Wikipédia: Parabéns a Você",
+   "url": "https://pt.wikipedia.org/wiki/Parab%C3%A9ns_a_Voc%C3%AA"
+  },
+  "quote": "tem origem na canção \"Good Morning to All\"",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-jingle-gracas",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "«Jingle Bells» foi escrita para o Dia de ___, não para o Natal",
+  "truth": "Ação de Graças",
+  "truthAlt": [],
+  "decoys": [
+   "Ano Novo",
+   "São Valentim",
+   "Todos os Santos"
+  ],
+  "source": {
+   "label": "Wikipédia: Jingle Bells",
+   "url": "https://pt.wikipedia.org/wiki/Jingle_Bells"
+  },
+  "quote": "originalmente, se tratava de uma canção para o dia de ação de graças e não para o Natal",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-bolo-mel-dia",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "Na Madeira, a tradição manda fazer o bolo de mel do Natal a ___",
+  "truth": "8 de dezembro",
+  "truthAlt": [
+   "oito de dezembro"
+  ],
+  "decoys": [
+   "1 de novembro",
+   "11 de novembro",
+   "13 de dezembro"
+  ],
+  "source": {
+   "label": "Wikipédia: Bolo de mel",
+   "url": "https://pt.wikipedia.org/wiki/Bolo_de_mel"
+  },
+  "quote": "A tradição dita que este bolo deve ser preparado no dia 8 de dezembro",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-reveillon-acordar",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "«Réveillon» vem de uma palavra francesa que tem a ver com ___",
+  "truth": "acordar",
+  "truthAlt": [
+   "despertar"
+  ],
+  "decoys": [
+   "festejar",
+   "cear",
+   "recomeçar"
+  ],
+  "source": {
+   "label": "Wikipédia: Réveillon",
+   "url": "https://pt.wikipedia.org/wiki/R%C3%A9veillon"
+  },
+  "quote": "Seu nome deriva da palavra réveil (que significa \"acordar\")",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-magusto-simao",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "Há magustos no S. Martinho, nos Todos-os-Santos e também no dia de São ___",
+  "truth": "Simão",
+  "truthAlt": [],
+  "decoys": [
+   "Brás",
+   "Bento",
+   "Roque"
+  ],
+  "source": {
+   "label": "Wikipédia: Magusto",
+   "url": "https://pt.wikipedia.org/wiki/Magusto"
+  },
+  "quote": "no dia de São Simão, no dia de Todos-os-Santos, ou no dia de São Martinho",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-rabanada-parida",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "A rabanada também é conhecida como fatia ___",
+  "truth": "parida",
+  "truthAlt": [
+   "de parida"
+  ],
+  "decoys": [
+   "rainha",
+   "fofa",
+   "real"
+  ],
+  "source": {
+   "label": "Wikipédia: Rabanada",
+   "url": "https://pt.wikipedia.org/wiki/Rabanada"
+  },
+  "quote": "Rabanada, também conhecida como fatia dourada, fatia parida",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-bolo-nacional",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "Em 1910, para fugir à palavra «rei», a Confeitaria Nacional chamou ao bolo-rei bolo ___",
+  "truth": "nacional",
+  "truthAlt": [],
+  "decoys": [
+   "popular",
+   "do povo",
+   "de inverno"
+  ],
+  "source": {
+   "label": "Wikipédia: Bolo-rei",
+   "url": "https://pt.wikipedia.org/wiki/Bolo-rei"
+  },
+  "quote": "Com a implantação da república, em 5 de Outubro de 1910 … a Confeitaria Nacional chamou-o de \"bolo nacional\"",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-malassadas-havai",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "No Havai, a terça-feira de Carnaval é o dia das ___, levadas por portugueses",
+  "truth": "malassadas",
+  "truthAlt": [
+   "malasadas"
+  ],
+  "decoys": [
+   "filhoses",
+   "rabanadas",
+   "farófias"
+  ],
+  "source": {
+   "label": "Wikipédia: Malassada",
+   "url": "https://pt.wikipedia.org/wiki/Malassada"
+  },
+  "quote": "a Terça-Feira de Carnaval é conhecida como Malasada Day (Dia da Malassada)",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-tabuleiros-altura",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "Na Festa dos Tabuleiros, em Tomar, cada tabuleiro deve ter a altura de ___",
+  "truth": "quem o leva",
+  "truthAlt": [
+   "quem o transporta",
+   "a rapariga",
+   "uma rapariga"
+  ],
+  "decoys": [
+   "uma porta",
+   "um guarda-sol",
+   "duas crianças"
+  ],
+  "source": {
+   "label": "Wikipédia: Festa dos Tabuleiros",
+   "url": "https://pt.wikipedia.org/wiki/Festa_dos_Tabuleiros"
+  },
+  "quote": "o tabuleiro é transportado por uma rapariga vestida de branco e terá de ter a altura da mesma",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "pt-x-tochas-cera",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "Em São Brás de Alportel, na Páscoa, levam-se paus floridos porque outrora faltou ___",
+  "truth": "cera",
+  "truthAlt": [],
+  "decoys": [
+   "lenha",
+   "azeite",
+   "pano"
+  ],
+  "source": {
+   "label": "Wikipédia: Procissão das Tochas Floridas",
+   "url": "https://pt.wikipedia.org/wiki/Prociss%C3%A3o_das_Tochas_Floridas"
+  },
+  "quote": "que se realiza anualmente em São Brás de Alportel … é celebrada no domingo de Páscoa … a falta de cera levou à substituição dessas tochas por paus pintados e ornamentados com flores",
+  "checkedAt": "2026-12-25"
+ }
+]

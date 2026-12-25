@@ -3,6 +3,7 @@
  * (faits, potins) is covered as soon as it lands. Volumes of the French files are in content.test.ts.
  */
 import { describe, expect, it } from 'vitest';
+import { similar } from '../src/core/util';
 import { BRAZILIAN, words } from './words';
 
 type Item = Record<string, unknown> & { id: string };
@@ -45,8 +46,8 @@ const TYPO = {
   pt: /'|"|\.\.\.|[“”—·]|«\s|\s»|[ \u00a0\u202f]([;?!]|:(?=\s|$))|\p{Extended_Pictographic}/u,
 };
 
-/** Correct pt-PT that the interface list rejects: « toda a gente » (everybody), the birthday song, « fato » (suit). */
-const PT_OK = /toda a gente|Parabéns a você|fato largo/gi;
+/** Correct pt-PT that the interface list rejects: « toda a gente » (everybody), the birthday song, « fato » (suit, costume). */
+const PT_OK = /toda a gente|Parabéns a você|fato largo|fato dos caretos/gi;
 
 const localized = Object.entries(FILES).flatMap(([path, data]) => {
   const m = /\/data\/(en|pt)\/(\w+)\.json$/.exec(path);
@@ -89,6 +90,28 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
   });
   if (lang === 'pt') it('has no Brazilian word', () => {
     expect(all.flatMap(strings).filter((s) => BRAZILIAN.test(s.replace(PT_OK, '')))).toEqual([]);
+  });
+  if (name === 'faits') it('every fact is sourced on the Wikipedia of its language, with a proof quote', () => {
+    for (const f of all as (Item & { source: { label: string; url: string }; quote?: string; checkedAt?: string })[]) {
+      expect(f.source.url, f.id).toMatch(new RegExp(`^https://${lang}\\.wikipedia\\.org/wiki/\\S+$`));
+      expect(f.source.label, f.id).toBeTruthy();
+      expect(f.quote, f.id).toBeTruthy();
+      expect(f.checkedAt, f.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+  if (name === 'faits' || name === 'potins') it('decoys are shaped like the French ones', () => {
+    for (const q of all as (Item & { kind: string; text: string; truth?: string; decoys: string[] })[]) {
+      expect(q.kind, q.id).toBe(name === 'faits' ? 'fait' : 'potin');
+      expect(q.decoys, q.id).toHaveLength(3);
+      expect(new Set(q.decoys.map((d) => d.toLowerCase())).size, q.id).toBe(3);
+      for (const d of q.decoys) expect(d.length > 0 && d.length <= 46, `${q.id} « ${d} »`).toBe(true);
+      expect(q.text.split('___'), q.id).toHaveLength(2);
+      expect(q.text.includes('{nom}'), q.id).toBe(name === 'potins');
+      if (q.truth) expect(q.decoys.some((d) => similar(d, q.truth!)), q.id).toBe(false);
+    }
+  });
+  if (name === 'faits' || name === 'potins') it('has the expected volumes', () => {
+    expect(count(all, 'pack')).toEqual(name === 'faits' ? { free: 50, fetes: 13 } : { free: 40, dossiers: 20, fetes: 8 });
   });
   if (name === 'trait') it('uses the 10 categories of the language', () => {
     expect([...new Set(all.map((x) => x.category))].sort()).toEqual([...CATEGORIES[lang]].sort());

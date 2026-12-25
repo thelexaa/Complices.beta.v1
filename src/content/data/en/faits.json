@@ -1,0 +1,1523 @@
+[
+ {
+  "id": "en-f-sticky-rice-wall",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Parts of the Great Wall of China are held together with mortar made with ___",
+  "truth": "sticky rice",
+  "truthAlt": [
+   "rice",
+   "glutinous rice"
+  ],
+  "decoys": [
+   "egg whites",
+   "tree sap",
+   "honey"
+  ],
+  "source": {
+   "label": "Wikipedia: Great Wall of China",
+   "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  },
+  "quote": "Sticky rice mortar, consisting of sticky rice soup mixed with slaked lime, was extensively used to hold bricks together; no human bones or body parts were ever incorporated into the mortar or any part of the wall, contrary to urban legend.",
+  "checkedAt": "2026-12-25",
+  "note": "The sticky rice was mixed with slaked lime."
+ },
+ {
+  "id": "en-f-aluminium-banquet",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Napoleon III reportedly gave his most honored guests utensils made of ___",
+  "truth": "aluminum",
+  "truthAlt": [
+   "aluminium"
+  ],
+  "decoys": [
+   "porcelain",
+   "platinum",
+   "crystal"
+  ],
+  "source": {
+   "label": "Wikipedia: History of aluminium",
+   "url": "https://en.wikipedia.org/wiki/History_of_aluminium"
+  },
+  "quote": "Napoleon III of France promised Deville an unlimited subsidy for aluminium research … While the metal was still not displayed to the public, Napoleon is reputed to have held a banquet where the most honored guests were given aluminium utensils while others made do with gold.",
+  "checkedAt": "2026-12-25",
+  "caveat": "This is how the story is often told.",
+  "note": "Everyone else made do with gold."
+ },
+ {
+  "id": "en-f-terracotta-well",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "China’s Terracotta Army was found in 1974 by farmers digging a ___",
+  "truth": "well",
+  "truthAlt": [
+   "water well"
+  ],
+  "decoys": [
+   "pond",
+   "tunnel",
+   "cellar"
+  ],
+  "source": {
+   "label": "Wikipedia: Terracotta Army",
+   "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+  },
+  "quote": "The Terracotta Army was discovered on 29 March 1974 by a group of farmers—Yang Zhifa, his five brothers, and neighbour Wang Puzhi—who were digging a well approximately 1.5 km (0.93 mi) east of the Qin Emperor's tomb mound at Mount Li (Lishan), a region riddled with underground springs and watercourses.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-antikythera-divers",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "The ancient Antikythera wreck was discovered in 1900 by ___",
+  "truth": "sponge divers",
+  "truthAlt": [
+   "divers"
+  ],
+  "decoys": [
+   "pearl traders",
+   "lost fishermen",
+   "treasure hunters"
+  ],
+  "source": {
+   "label": "Wikipedia: Antikythera wreck",
+   "url": "https://en.wikipedia.org/wiki/Antikythera_wreck"
+  },
+  "quote": "The Antikythera wreck (Greek: ναυάγιο των Αντικυθήρων, romanized: navágio ton Antikythíron) is a Roman-era shipwreck dating from the second quarter of the first century BC. … It was discovered by sponge divers off Point Glyphadia on the Greek island of Antikythera in 1900.",
+  "checkedAt": "2026-12-25",
+  "note": "The wreck lies off a Greek island."
+ },
+ {
+  "id": "en-f-lascaux-dog",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 1,
+  "text": "The Lascaux cave was found in 1940 when a teenager’s ___ investigated a hole",
+  "truth": "dog",
+  "truthAlt": [
+   "pet dog"
+  ],
+  "decoys": [
+   "goat",
+   "cat",
+   "pig"
+  ],
+  "source": {
+   "label": "Wikipedia: Lascaux",
+   "url": "https://en.wikipedia.org/wiki/Lascaux"
+  },
+  "quote": "On 12 September 1940, the entrance to the Lascaux Cave was discovered on the La Rochefoucauld-Montbel lands by 18-year-old Marcel Ravidat when his dog, Robot, investigated a hole left by an uprooted tree (Ravidat would embellish the story in later retellings, saying the dog had fallen into the cave).",
+  "checkedAt": "2026-12-25",
+  "note": "The dog was called Robot."
+ },
+ {
+  "id": "en-f-beard-token",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "In old Russia, men who paid the beard tax had to carry a ___",
+  "truth": "token",
+  "truthAlt": [
+   "beard token",
+   "coin",
+   "beard kopek",
+   "medal"
+  ],
+  "decoys": [
+   "wax seal",
+   "ribbon",
+   "comb"
+  ],
+  "source": {
+   "label": "Wikipedia: Beard tax",
+   "url": "https://en.wikipedia.org/wiki/Beard_tax"
+  },
+  "quote": "In 1698, Tsar Peter I of Russia instituted a beard tax as part of an effort to bring Russian society in line with Western European models. … Those who paid the tax were required to carry a \"beard token\" (Russian: Бородовой знак) or \"beard kopek\" (бородовая копейка).",
+  "checkedAt": "2026-12-25",
+  "note": "The token showed a nose, a mouth, whiskers, and a beard."
+ },
+ {
+  "id": "en-f-vasa-distance",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 2,
+  "text": "Sweden’s huge warship Vasa sank after sailing only about ___",
+  "truth": "1,300 meters",
+  "truthAlt": [
+   "1300 meters",
+   "1,300 m",
+   "1.3 kilometers",
+   "1.3 km"
+  ],
+  "decoys": [
+   "300 meters",
+   "8 kilometers",
+   "20 kilometers"
+  ],
+  "source": {
+   "label": "Wikipedia: Vasa (ship)",
+   "url": "https://en.wikipedia.org/wiki/Vasa_(ship)"
+  },
+  "quote": "Vasa (previously Wasa) (Swedish pronunciation: [²vɑːsa] ) is a Swedish warship built between 1626 and 1628. … The ship sank after sailing roughly 1,300 m (1,400 yd) into her maiden voyage on 10 August 1628.",
+  "checkedAt": "2026-12-25",
+  "note": "That is about 1,400 yards, on its very first voyage."
+ },
+ {
+  "id": "en-f-knocker-up-peas",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "histoire",
+  "difficulty": 3,
+  "text": "To wake clients, one London “knocker-up” named Mary Smith used a ___",
+  "truth": "pea shooter",
+  "truthAlt": [
+   "peashooter",
+   "pea-shooter"
+  ],
+  "decoys": [
+   "toy trumpet",
+   "fishing rod",
+   "cowbell"
+  ],
+  "source": {
+   "label": "Wikipedia: Knocker-up",
+   "url": "https://en.wikipedia.org/wiki/Knocker-up"
+  },
+  "quote": "One famous photograph shot in 1931 by John Topham shows Mary Smith in East London using a pea-shooter. … Both Smith and Moore used a long rubber tube to shoot dried peas at their clients' windows.",
+  "checkedAt": "2026-12-25",
+  "note": "A knocker-up was a human alarm clock."
+ },
+ {
+  "id": "en-f-wombat-cubes",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "Wombats are famous for leaving droppings shaped like ___",
+  "truth": "cubes",
+  "truthAlt": [
+   "a cube",
+   "dice"
+  ],
+  "decoys": [
+   "stars",
+   "rings",
+   "spirals"
+  ],
+  "source": {
+   "label": "Wikipedia: Wombat",
+   "url": "https://en.wikipedia.org/wiki/Wombat"
+  },
+  "quote": "Wombats leave distinctive cube-shaped faeces.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-butterfly-feet",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "Butterflies can taste things with their ___",
+  "truth": "feet",
+  "truthAlt": [
+   "legs",
+   "tarsi"
+  ],
+  "decoys": [
+   "wings",
+   "eyes",
+   "knees"
+  ],
+  "source": {
+   "label": "Wikipedia: Butterfly",
+   "url": "https://en.wikipedia.org/wiki/Butterfly"
+  },
+  "quote": "A butterfly's sense of taste is coordinated by chemoreceptors on the tarsi, or feet, which work only on contact, and are used to determine whether an egg-laying insect's offspring will be able to feed on a leaf before eggs are laid on it.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-penguin-stone",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 1,
+  "text": "A male gentoo penguin can win over a female by offering her a ___",
+  "truth": "stone",
+  "truthAlt": [
+   "pebble",
+   "rock"
+  ],
+  "decoys": [
+   "fish",
+   "feather",
+   "shell"
+  ],
+  "source": {
+   "label": "Wikipedia: Gentoo penguin",
+   "url": "https://en.wikipedia.org/wiki/Gentoo_penguin"
+  },
+  "quote": "They are also prized by the females, even to the point that a male penguin can obtain the favours of a female by offering her a choice stone.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-sloth-breath",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 2,
+  "text": "Sloths can hold their breath underwater for up to ___",
+  "truth": "40 minutes",
+  "truthAlt": [
+   "forty minutes",
+   "40 min"
+  ],
+  "decoys": [
+   "4 minutes",
+   "12 minutes",
+   "2 hours"
+  ],
+  "source": {
+   "label": "Wikipedia: Sloth",
+   "url": "https://en.wikipedia.org/wiki/Sloth"
+  },
+  "quote": "Sloths can reduce their already slow metabolism even further and slow their heart rate to less than a third of normal, allowing them to hold their breath underwater for up to 40 minutes.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-parrotfish-cocoon",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 2,
+  "text": "Before resting, some parrotfish wrap themselves in a cocoon of ___",
+  "truth": "mucus",
+  "truthAlt": [
+   "slime",
+   "their own mucus"
+  ],
+  "decoys": [
+   "sand",
+   "seaweed",
+   "bubbles"
+  ],
+  "source": {
+   "label": "Wikipedia: Parrotfish",
+   "url": "https://en.wikipedia.org/wiki/Parrotfish"
+  },
+  "quote": "Some parrotfish species, such as the queen parrotfish (Scarus vetula), secrete a mucus cocoon, particularly at night; prior to resting, some species extrude mucus from their mouths, forming a protective cocoon that envelops the fish, presumably hiding its scent from potential predators.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-dung-beetle-stars",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "Some African dung beetles find their way using the ___",
+  "truth": "Milky Way",
+  "truthAlt": [
+   "stars",
+   "galaxy"
+  ],
+  "decoys": [
+   "North Star",
+   "tides",
+   "mountains"
+  ],
+  "source": {
+   "label": "Wikipedia: Dung beetle",
+   "url": "https://en.wikipedia.org/wiki/Dung_beetle"
+  },
+  "quote": "The nocturnal African dung beetle Scarabaeus satyrus is one of the few known invertebrate animals that navigate and orient themselves using the Milky Way.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-pufferfish-circles",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "To attract mates, a small Japanese pufferfish builds giant ___ in the sand",
+  "truth": "circles",
+  "truthAlt": [
+   "geometric circles",
+   "rings"
+  ],
+  "decoys": [
+   "pyramids",
+   "arrows",
+   "stars"
+  ],
+  "source": {
+   "label": "Wikipedia: Torquigener albomaculosus",
+   "url": "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+  },
+  "quote": "Torquigener albomaculosus, or the white-spotted pufferfish, is the 20th discovered species of the genus Torquigener. … Males create large geometric circles in the sand to attract females for copulation. … Each circle, two meters in diameter, has a huge cost of construction for the relatively small (10 cm or 3.9 in) fish. … The species was discovered in the ocean waters around the Ryukyu Islands in Japan",
+  "checkedAt": "2026-12-25",
+  "note": "Each one is about two meters (6.5 feet) across."
+ },
+ {
+  "id": "en-f-reindeer-eyes",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "animaux",
+  "difficulty": 3,
+  "text": "In winter, the shiny layer in Arctic reindeer eyes turns from gold to ___",
+  "truth": "blue",
+  "truthAlt": [
+   "deep blue"
+  ],
+  "decoys": [
+   "green",
+   "red",
+   "purple"
+  ],
+  "source": {
+   "label": "Wikipedia: Reindeer",
+   "url": "https://en.wikipedia.org/wiki/Reindeer"
+  },
+  "quote": "The tapetum lucidum of Arctic reindeer eyes changes in color from gold in summer to blue in winter to improve their vision during times of continuous darkness, and perhaps enable them to better spot predators.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-popsicle-age",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Frank Epperson said he first made an ice pop by accident at age ___",
+  "truth": "11",
+  "truthAlt": [
+   "eleven"
+  ],
+  "decoys": [
+   "7",
+   "16",
+   "23"
+  ],
+  "source": {
+   "label": "Wikipedia: Ice pop",
+   "url": "https://en.wikipedia.org/wiki/Ice_pop"
+  },
+  "quote": "Epperson claimed to have first created an ice pop in 1905, at the age of 11, when he accidentally left a glass of powdered lemonade, soda, and water with a mixing stick in it on his porch during a cold night, a story still printed on the back of Popsicle treat boxes.",
+  "checkedAt": "2026-12-25",
+  "caveat": "This is Epperson’s own account.",
+  "note": "He left his drink outside on a cold night."
+ },
+ {
+  "id": "en-f-cookie-dollar",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 3,
+  "text": "Chocolate chip cookie pioneer Ruth Wakefield said that for a big recipe deal, she was promised ___",
+  "truth": "one dollar",
+  "truthAlt": [
+   "a dollar",
+   "$1",
+   "1 dollar",
+   "dollar"
+  ],
+  "decoys": [
+   "a new oven",
+   "a new car",
+   "a golden whisk"
+  ],
+  "source": {
+   "label": "Wikipedia: Chocolate chip cookie",
+   "url": "https://en.wikipedia.org/wiki/Chocolate_chip_cookie"
+  },
+  "quote": "Their invention is generally credited to Massachusetts chef and hotelier Ruth Graves Wakefield in the 1930s, although earlier versions exist. … For her deals with Nestlé, Wakefield said she was promised a dollar, and in some anecdotes, she is described as receiving a lifetime supply of chocolate.",
+  "checkedAt": "2026-12-25",
+  "caveat": "Other accounts say she got a lifetime supply of chocolate."
+ },
+ {
+  "id": "en-f-parmesan-bank",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Some Italian banks accept ___ as collateral for a loan",
+  "truth": "Parmesan cheese",
+  "truthAlt": [
+   "Parmesan",
+   "Parmigiano",
+   "cheese",
+   "Parmigiano Reggiano"
+  ],
+  "decoys": [
+   "olive oil",
+   "cured ham",
+   "white truffles"
+  ],
+  "source": {
+   "label": "Wikipedia: Parmesan",
+   "url": "https://en.wikipedia.org/wiki/Parmesan"
+  },
+  "quote": "Some banks (such as the Credito Emiliano) accept Parmesan cheese as collateral for a loan.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-saffron-crocus",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 1,
+  "text": "The spice saffron comes from the flower of a ___",
+  "truth": "crocus",
+  "truthAlt": [
+   "saffron crocus",
+   "Crocus sativus"
+  ],
+  "decoys": [
+   "tulip",
+   "orchid",
+   "poppy"
+  ],
+  "source": {
+   "label": "Wikipedia: Saffron",
+   "url": "https://en.wikipedia.org/wiki/Saffron"
+  },
+  "quote": "Saffron ( SAF-rən, -⁠ron; Persian: زعفران, romanized: zafarān) is a spice derived from the sterile autumn-blooming flower of Crocus sativus, commonly known as the \"saffron crocus\".",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-nachos-ignacio",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 3,
+  "text": "Nachos are named after their Mexican creator, a man called ___",
+  "truth": "Ignacio",
+  "truthAlt": [
+   "Ignacio Anaya",
+   "Nacho",
+   "Anaya"
+  ],
+  "decoys": [
+   "Ernesto",
+   "Alejandro",
+   "Fernando"
+  ],
+  "source": {
+   "label": "Wikipedia: Nachos",
+   "url": "https://en.wikipedia.org/wiki/Nachos"
+  },
+  "quote": "The dish was created by, and named after, Mexican restaurateur Ignacio \"Nacho\" Anaya, who created it in 1943 for American customers at the Victory Club restaurant in Piedras Negras, Coahuila.",
+  "checkedAt": "2026-12-25",
+  "note": "He created the dish in 1943."
+ },
+ {
+  "id": "en-f-fortune-cookie",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 2,
+  "text": "Fortune cookies most likely come from cookies made by ___ immigrants in the US",
+  "truth": "Japanese",
+  "truthAlt": [
+   "Japan"
+  ],
+  "decoys": [
+   "Italian",
+   "Korean",
+   "Dutch"
+  ],
+  "source": {
+   "label": "Wikipedia: Fortune cookie",
+   "url": "https://en.wikipedia.org/wiki/Fortune_cookie"
+  },
+  "quote": "A fortune cookie is a crisp and sugary cookie wafer made from flour, sugar, vanilla, and sesame seed oil with a piece of paper inside, a \"fortune\", an aphorism, or a vague prophecy. … They most likely originated from cookies made by Japanese immigrants to the United States in the late 19th or early 20th century.",
+  "checkedAt": "2026-12-25",
+  "caveat": "Their exact origin is still debated.",
+  "note": "A similar cookie was made in Kyoto in the 19th century."
+ },
+ {
+  "id": "en-f-cheese-rolling",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "nourriture",
+  "difficulty": 1,
+  "text": "At a yearly race on an English hill, people chase a rolling ___ down the slope",
+  "truth": "cheese",
+  "truthAlt": [
+   "round cheese",
+   "wheel of cheese",
+   "Double Gloucester"
+  ],
+  "decoys": [
+   "pumpkin",
+   "barrel",
+   "watermelon"
+  ],
+  "source": {
+   "label": "Wikipedia: Cooper’s Hill Cheese-Rolling and Wake",
+   "url": "https://en.wikipedia.org/wiki/Cooper's_Hill_Cheese-Rolling_and_Wake"
+  },
+  "quote": "From the top of Cooper's Hill, a 7–9-pound (3–4-kilogram) round of Double Gloucester cheese is sent rolling down the hill, which is 287 metres (942 ft) high, 200 yards (180 m) long, and has a slope of around 50 percent. … The Cooper's Hill Cheese-Rolling and Wake is an annual event held on the Spring Bank Holiday at Cooper's Hill",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-ahoy-phone",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 1,
+  "text": "Alexander Graham Bell answered the telephone by saying “___”",
+  "truth": "ahoy",
+  "truthAlt": [
+   "ahoy ahoy",
+   "ahoy-hoy"
+  ],
+  "decoys": [
+   "howdy",
+   "yo ho",
+   "speak"
+  ],
+  "source": {
+   "label": "Wikipedia: Hello",
+   "url": "https://en.wikipedia.org/wiki/Hello"
+  },
+  "quote": "Shortly after Alexander Graham Bell invented the telephone, he answered calls by saying \"ahoy ahoy\", borrowing the term used on ships.",
+  "checkedAt": "2026-12-25",
+  "note": "The term was borrowed from ships."
+ },
+ {
+  "id": "en-f-interrobang",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "The punctuation mark ‽, a question and exclamation in one, is called the ___",
+  "truth": "interrobang",
+  "truthAlt": [
+   "interabang"
+  ],
+  "decoys": [
+   "pilcrow",
+   "manicule",
+   "obelus"
+  ],
+  "source": {
+   "label": "Wikipedia: Interrobang",
+   "url": "https://en.wikipedia.org/wiki/Interrobang"
+  },
+  "quote": "The interrobang, ‽, also known as the interabang, is a punctuation mark intended to combine the functions of the question mark (also known as the interrogative point) and the exclamation mark (also known in the jargon of printers as a \"bang\").",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-dord-density",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "“Dord,” a fake word printed by mistake in a dictionary, was defined as ___",
+  "truth": "density",
+  "truthAlt": [],
+  "decoys": [
+   "boredom",
+   "doorway",
+   "dryness"
+  ],
+  "source": {
+   "label": "Wikipedia: Dord",
+   "url": "https://en.wikipedia.org/wiki/Dord"
+  },
+  "quote": "The word dord is a dictionary error in lexicography. … That dictionary defined the term as a synonym for density used in physics and chemistry in the following way: dord (dôrd), n.",
+  "checkedAt": "2026-12-25",
+  "note": "It came from a slip reading “D or d,” an abbreviation."
+ },
+ {
+  "id": "en-f-aglet",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "The small sheath at the end of a shoelace is called an ___",
+  "truth": "aglet",
+  "truthAlt": [
+   "aiglet"
+  ],
+  "decoys": [
+   "eyelet",
+   "anklet",
+   "inlet"
+  ],
+  "source": {
+   "label": "Wikipedia: Aglet",
+   "url": "https://en.wikipedia.org/wiki/Aglet"
+  },
+  "quote": "An aglet ( AG-lət) or aiglet is a small sheath, often made of plastic or metal, attached at each end of a shoelace, a cord, or a drawstring.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-night-writing",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 3,
+  "text": "Braille was inspired by a tactile code called ___",
+  "truth": "night writing",
+  "truthAlt": [
+   "night-writing"
+  ],
+  "decoys": [
+   "finger script",
+   "silent dots",
+   "blind signals"
+  ],
+  "source": {
+   "label": "Wikipedia: Braille",
+   "url": "https://en.wikipedia.org/wiki/Braille"
+  },
+  "quote": "Braille was based on a tactile code, now known as night writing, developed by Charles Barbier.",
+  "checkedAt": "2026-12-25",
+  "note": "Charles Barbier developed that earlier code."
+ },
+ {
+  "id": "en-f-ampersand-letters",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "langue",
+  "difficulty": 2,
+  "text": "The & sign began as a joining of the letters ___",
+  "truth": "E and T",
+  "truthAlt": [
+   "ET",
+   "e t",
+   "et"
+  ],
+  "decoys": [
+   "A and D",
+   "N and D",
+   "A and N"
+  ],
+  "source": {
+   "label": "Wikipedia: Ampersand",
+   "url": "https://en.wikipedia.org/wiki/Ampersand"
+  },
+  "quote": "The ampersand can be traced back to the 1st century CE and the old Roman cursive, in which the letters E and T occasionally were written together to form a ligature (Evolution of the ampersand – figure 1).",
+  "checkedAt": "2026-12-25",
+  "note": "“Et” means “and” in Latin."
+ },
+ {
+  "id": "en-f-pheasant-island",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "Pheasant Island passes back and forth between France and Spain every ___",
+  "truth": "six months",
+  "truthAlt": [
+   "6 months",
+   "half year"
+  ],
+  "decoys": [
+   "two years",
+   "ten years",
+   "full moon"
+  ],
+  "source": {
+   "label": "Wikipedia: Pheasant Island",
+   "url": "https://en.wikipedia.org/wiki/Pheasant_Island"
+  },
+  "quote": "Pheasant Island (French: Île des Faisans/Île de la Conférence, Spanish: Isla de los Faisanes, Basque: Konpantzia, Faisaien Uhartea Konferentziako Uhartea, Faisaien Irla) is an uninhabited river island located in the Bidasoa river, located between France and Spain, whose administration alternates between the two nations every six months. … The island is a condominium, the world's smallest, under joint sovereignty of Spain and France; for alternating periods of six months, it is officially under the governance of the naval commander of Hondarribia, Spain (1 February – 31 July) and of a French viceroy (1 August – 31 January).",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-rjukan-mirrors",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "The Norwegian town of Rjukan uses giant ___ to bring winter sun to its square",
+  "truth": "mirrors",
+  "truthAlt": [
+   "mirror"
+  ],
+  "decoys": [
+   "lenses",
+   "lamps",
+   "screens"
+  ],
+  "source": {
+   "label": "Wikipedia: Rjukan",
+   "url": "https://en.wikipedia.org/wiki/Rjukan"
+  },
+  "quote": "In 2013, at a cost of 5 million kr, an art project called the Sunmirror in Rjukan built several large mirrors on the northern mountainside above the town to reflect the Sun down into the town during these dark months. … The mirrors illuminate a small portion of the town square each day.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-point-nemo",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 2,
+  "text": "At the ocean’s most remote point, the closest humans are sometimes ___",
+  "truth": "astronauts",
+  "truthAlt": [
+   "astronauts in space",
+   "astronauts on the ISS"
+  ],
+  "decoys": [
+   "submariners",
+   "fishermen",
+   "airline pilots"
+  ],
+  "source": {
+   "label": "Wikipedia: Pole of inaccessibility",
+   "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility"
+  },
+  "quote": "The oceanic pole of inaccessibility, also known as Point Nemo, is located at roughly 48°52.6′S 123°23.6′W and is the place in the ocean that is farthest from land. … The area is so remote that, since no regular marine or air traffic routes are within 400 kilometres (250 mi), sometimes the closest human beings are astronauts aboard the International Space Station when it passes overhead.",
+  "checkedAt": "2026-12-25",
+  "note": "The spot is known as Point Nemo."
+ },
+ {
+  "id": "en-f-hallstatt-copy",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "A Chinese company built a full-size copy of an entire Austrian ___",
+  "truth": "town",
+  "truthAlt": [
+   "village",
+   "Hallstatt"
+  ],
+  "decoys": [
+   "ski resort",
+   "castle",
+   "opera house"
+  ],
+  "source": {
+   "label": "Wikipedia: Hallstatt",
+   "url": "https://en.wikipedia.org/wiki/Hallstatt"
+  },
+  "quote": "is a small town in the Gmunden District of the Austrian state of Upper Austria. … On 16 June 2011, plans to build a replica in China were first reported. … On 2 June 2012, it was reported that Chinese mining company China Minmetals Corporation built a full-scale replica of the entire town in Huizhou, Guangdong province.",
+  "checkedAt": "2026-12-25",
+  "note": "The original is Hallstatt."
+ },
+ {
+  "id": "en-f-market-border",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "On a tiny Baltic island, the border bends into an S to go around a ___",
+  "truth": "lighthouse",
+  "truthAlt": [],
+  "decoys": [
+   "chapel",
+   "fishing hut",
+   "windmill"
+  ],
+  "source": {
+   "label": "Wikipedia: Märket",
+   "url": "https://en.wikipedia.org/wiki/M%C3%A4rket"
+  },
+  "quote": "Märket ('The Mark', Swedish pronunciation: [ˈmæ̂rːkɛt]) is a 3.3-hectare (8.2-acre) uninhabited skerry in the Baltic Sea shared by Sweden and Finland (in the area of the autonomous region Åland), with a lighthouse as its salient humanmade feature. … The border used to be straight until the Grand Duchy of Finland built the lighthouse on the Swedish side, so that the border had to be changed. … The adjusted border takes the form of an inverted 'S', and the lighthouse is connected to the rest of Finland only by a short stretch of land.",
+  "checkedAt": "2026-12-25",
+  "note": "The island, Märket, is shared by Sweden and Finland."
+ },
+ {
+  "id": "en-f-lesotho-altitude",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "geographie",
+  "difficulty": 3,
+  "text": "Lesotho is the only country that lies entirely above ___ meters",
+  "truth": "1,000",
+  "truthAlt": [
+   "1000",
+   "one thousand"
+  ],
+  "decoys": [
+   "500",
+   "2,500",
+   "3,000"
+  ],
+  "source": {
+   "label": "Wikipedia: Lesotho",
+   "url": "https://en.wikipedia.org/wiki/Lesotho"
+  },
+  "quote": "Lesotho ( lih-SOO-too; Sotho pronunciation: [lɪˈsʊːtʰʊ]), officially the Kingdom of Lesotho, is a landlocked country in Southern Africa. … It is the only independent state in the world that lies entirely above 1,000 metres (3,281 ft) in elevation.",
+  "checkedAt": "2026-12-25",
+  "note": "That is about 3,300 feet."
+ },
+ {
+  "id": "en-f-gallium-hand",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "The metal ___ can melt just from the warmth of your hand",
+  "truth": "gallium",
+  "truthAlt": [],
+  "decoys": [
+   "tin",
+   "zinc",
+   "indium"
+  ],
+  "source": {
+   "label": "Wikipedia: Gallium",
+   "url": "https://en.wikipedia.org/wiki/Gallium"
+  },
+  "quote": "One of only four metal elements that is liquid at, or near, normal room temperature, gallium will melt in a person's hands at normal human body temperature of 37 °C (99 °F). … The melting point of gallium, 29.7646 °C",
+  "checkedAt": "2026-12-25",
+  "note": "It melts at about 30 °C (86 °F)."
+ },
+ {
+  "id": "en-f-moon-fingernails",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "The Moon drifts away from Earth about as fast as your ___ grow",
+  "truth": "fingernails",
+  "truthAlt": [
+   "nails"
+  ],
+  "decoys": [
+   "eyebrows",
+   "eyelashes",
+   "toenails"
+  ],
+  "source": {
+   "label": "Wikipedia: Moon",
+   "url": "https://en.wikipedia.org/wiki/Moon"
+  },
+  "quote": "Measurements from laser reflectors left during the Apollo missions (lunar ranging experiments) have found that the Moon's distance increases by 38 mm (1.5 in) per year (roughly the rate at which human fingernails grow).",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-levitating-frog",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "Physicist Andre Geim once made a ___ float in the air using magnets",
+  "truth": "frog",
+  "truthAlt": [
+   "a frog"
+  ],
+  "decoys": [
+   "hamster",
+   "goldfish",
+   "snail"
+  ],
+  "source": {
+   "label": "Wikipedia: Andre Geim",
+   "url": "https://en.wikipedia.org/wiki/Andre_Geim"
+  },
+  "quote": "He was also previously awarded an Ig Nobel Prize in 2000 for levitating a frog using its intrinsic magnetism. … The experiment involved magnetic properties of water scaling to levitate a small frog with magnets",
+  "checkedAt": "2026-12-25",
+  "note": "He later won a Nobel Prize for other work."
+ },
+ {
+  "id": "en-f-george-star",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 2,
+  "text": "The man who discovered Uranus wanted to name it after ___",
+  "truth": "King George III",
+  "truthAlt": [
+   "George III",
+   "George",
+   "George’s Star"
+  ],
+  "decoys": [
+   "Isaac Newton",
+   "Queen Charlotte",
+   "his sister Caroline"
+  ],
+  "source": {
+   "label": "Wikipedia: Uranus",
+   "url": "https://en.wikipedia.org/wiki/Uranus"
+  },
+  "quote": "William Herschel first observed Uranus on 13 March 1781, leading to its discovery as a planet … Uranus is the seventh planet from the Sun. … In response to Maskelyne's request, Herschel decided to name the object Georgium Sidus (George's Star), or the \"Georgian Planet\", in honour of his new patron, King George III.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-olympus-mons",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "On Mars, Olympus Mons is about ___ times as high as Mount Everest",
+  "truth": "2.5",
+  "truthAlt": [
+   "two and a half",
+   "2,5"
+  ],
+  "decoys": [
+   "1.5",
+   "6",
+   "10"
+  ],
+  "source": {
+   "label": "Wikipedia: Olympus Mons",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons"
+  },
+  "quote": "Olympus Mons (; Latin for 'Mount Olympus') is a large shield volcano on Mars. … As measured by the Mars Orbiter Laser Altimeter (MOLA), it is 21.287 kilometres (69,840 ft) high, about 2.5 times the elevation of Mount Everest above sea level.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-phosphenes",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "sciences",
+  "difficulty": 3,
+  "text": "The shapes you see when you rub your closed eyes are called ___",
+  "truth": "phosphenes",
+  "truthAlt": [
+   "phosphene",
+   "pressure phosphenes"
+  ],
+  "decoys": [
+   "floaters",
+   "scotomas",
+   "rhodopsins"
+  ],
+  "source": {
+   "label": "Wikipedia: Phosphene",
+   "url": "https://en.wikipedia.org/wiki/Phosphene"
+  },
+  "quote": "The most common phosphenes are pressure phosphenes, caused by rubbing or applying pressure on or near the closed eyes.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-green-eggs-bet",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 1,
+  "text": "Dr. Seuss wrote Green Eggs and Ham on a bet, using only ___ different words",
+  "truth": "50",
+  "truthAlt": [
+   "fifty"
+  ],
+  "decoys": [
+   "100",
+   "150",
+   "300"
+  ],
+  "source": {
+   "label": "Wikipedia: Green Eggs and Ham",
+   "url": "https://en.wikipedia.org/wiki/Green_Eggs_and_Ham"
+  },
+  "quote": "Seuss began writing Green Eggs and Ham after Bennett Cerf, his editor, bet him $50 (equivalent to $544 in 2025) that he could not write an engaging children's book using a vocabulary of 50 words. … Green Eggs and Ham only uses 50 words",
+  "checkedAt": "2026-12-25",
+  "note": "His editor bet him 50 dollars he could not do it."
+ },
+ {
+  "id": "en-f-dorothy-silver",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 1,
+  "text": "In the original Oz book, Dorothy’s magic shoes are not ruby but ___",
+  "truth": "silver",
+  "truthAlt": [],
+  "decoys": [
+   "golden",
+   "emerald",
+   "glass"
+  ],
+  "source": {
+   "label": "Wikipedia: Ruby slippers",
+   "url": "https://en.wikipedia.org/wiki/Ruby_slippers"
+  },
+  "quote": "Frank Baum's original 1900 novel, The Wonderful Wizard of Oz, on which the film is based, Dorothy wears Silver Shoes.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-rubik-month",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Ernő Rubik reportedly needed about ___ to solve his own cube the first time",
+  "truth": "a month",
+  "truthAlt": [
+   "one month",
+   "1 month",
+   "month"
+  ],
+  "decoys": [
+   "a day",
+   "a week",
+   "a year"
+  ],
+  "source": {
+   "label": "Wikipedia: Rubik’s Cube",
+   "url": "https://en.wikipedia.org/wiki/Rubik's_Cube"
+  },
+  "quote": "The Rubik's Cube (Hungarian: Rubik-kocka) is a 3D combination puzzle invented in 1974 by Hungarian sculptor and professor of architecture Ernő Rubik. … According to later recollections, it took him about a month of trial and error to solve his own creation, during which time he became aware of the Cube's combinatorial complexity and potential as a recreational object.",
+  "checkedAt": "2026-12-25",
+  "caveat": "This comes from later recollections."
+ },
+ {
+  "id": "en-f-chewbacca-bears",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "Chewbacca’s voice was mixed from animal recordings, including four ___",
+  "truth": "bears",
+  "truthAlt": [
+   "bear"
+  ],
+  "decoys": [
+   "camels",
+   "dogs",
+   "pigs"
+  ],
+  "source": {
+   "label": "Wikipedia: Chewbacca",
+   "url": "https://en.wikipedia.org/wiki/Chewbacca"
+  },
+  "quote": "Chewbacca, nicknamed \"Chewie\", is a fictional character in the Star Wars franchise. … He generated the Wookiee's vocalizations by mixing together recordings of four bears, a badger, a lion, a seal, and a walrus.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-organ-639",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 3,
+  "text": "A John Cage organ piece being played in a church is set to last ___ years",
+  "truth": "639",
+  "truthAlt": [
+   "six hundred thirty-nine"
+  ],
+  "decoys": [
+   "99",
+   "273",
+   "1,000"
+  ],
+  "source": {
+   "label": "Wikipedia: As Slow as Possible",
+   "url": "https://en.wikipedia.org/wiki/As_Slow_as_Possible"
+  },
+  "quote": "Organ²/ASLSP (As Slow as Possible) is a musical piece by John Cage and the subject of the second-longest-lasting (after Longplayer) musical performance yet undertaken. … The John Cage Organ Foundation Halberstadt decided to play the piece for 639 years, to mark the time between the first documented permanent organ installation in Halberstadt Cathedral, circa 1361, and the originally proposed start date of 2000. … Burchardi church in Halberstadt in 2001 began a performance that is due to end in 2640.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-mona-picasso",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "culture",
+  "difficulty": 2,
+  "text": "When the Mona Lisa was stolen in 1911, police questioned the painter ___",
+  "truth": "Picasso",
+  "truthAlt": [
+   "Pablo Picasso"
+  ],
+  "decoys": [
+   "Matisse",
+   "Monet",
+   "Renoir"
+  ],
+  "source": {
+   "label": "Wikipedia: Mona Lisa",
+   "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+  },
+  "quote": "On 21 August 1911, the painting was stolen from the Louvre. … Apollinaire implicated his friend Pablo Picasso, who was brought in for questioning.",
+  "checkedAt": "2026-12-25",
+  "note": "The thief turned out to be someone else."
+ },
+ {
+  "id": "en-f-playdoh-cleaner",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 1,
+  "text": "Before becoming a toy, Play-Doh was sold to clean ___",
+  "truth": "wallpaper",
+  "truthAlt": [
+   "walls",
+   "wall paper"
+  ],
+  "decoys": [
+   "typewriters",
+   "car seats",
+   "windows"
+  ],
+  "source": {
+   "label": "Wikipedia: Play-Doh",
+   "url": "https://en.wikipedia.org/wiki/Play-Doh"
+  },
+  "quote": "Play-Doh, also known as Play-Dough, is an American brand of modeling compound marketed for young children to make arts and crafts projects. … The product was first manufactured in Cincinnati, Ohio, as a wallpaper cleaner in the 1930s.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-f-heels-riders",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 2,
+  "text": "From the 10th century, heeled boots were worn in Persia by the ___",
+  "truth": "cavalry",
+  "truthAlt": [
+   "horsemen",
+   "riders",
+   "horse riders"
+  ],
+  "decoys": [
+   "butchers",
+   "fishermen",
+   "tax collectors"
+  ],
+  "source": {
+   "label": "Wikipedia: High-heeled shoe",
+   "url": "https://en.wikipedia.org/wiki/High-heeled_shoe"
+  },
+  "quote": "Starting in the 10th century, the Persian cavalry wore galesh, a kind of boot with heels, to ensure their feet stayed in the stirrups.",
+  "checkedAt": "2026-12-25",
+  "note": "The heels helped keep their feet in the stirrups."
+ },
+ {
+  "id": "en-f-coffee-webcam",
+  "kind": "fait",
+  "pack": "free",
+  "theme": "objets",
+  "difficulty": 1,
+  "text": "The world’s first webcam let people in a Cambridge lab watch a ___",
+  "truth": "coffee pot",
+  "truthAlt": [
+   "coffee machine",
+   "coffeepot"
+  ],
+  "decoys": [
+   "fish tank",
+   "front door",
+   "vending machine"
+  ],
+  "source": {
+   "label": "Wikipedia: Trojan Room coffee pot",
+   "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+  },
+  "quote": "The Trojan Room coffee pot was a coffee machine located in the Computer Laboratory of the University of Cambridge, England. … To save people working in the building the disappointment of finding the coffee machine empty after making the trip to the room, a camera was set up providing a live picture of the coffee pot to all desktop computers on the office network. … It was the subject of the world's first webcam",
+  "checkedAt": "2026-12-25",
+  "note": "It saved them a wasted trip."
+ },
+ {
+  "id": "en-x-jingle-space",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 1,
+  "text": "One of the first songs ever broadcast from space was “___”",
+  "truth": "Jingle Bells",
+  "truthAlt": [
+   "Jingle Bell"
+  ],
+  "decoys": [
+   "Silent Night",
+   "White Christmas",
+   "Deck the Halls"
+  ],
+  "source": {
+   "label": "Wikipedia: Jingle Bells",
+   "url": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  "quote": "\"Jingle Bells\" was one of the first songs to be broadcast from space, in a Christmas-themed prank by Gemini 6 astronauts Tom Stafford and Wally Schirra.",
+  "checkedAt": "2026-12-25",
+  "note": "Two astronauts played it as a prank in 1965."
+ },
+ {
+  "id": "en-x-gavle-goat",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 1,
+  "text": "Every Christmas, the Swedish town of Gävle builds a giant straw ___",
+  "truth": "goat",
+  "truthAlt": [
+   "Yule goat"
+  ],
+  "decoys": [
+   "pig",
+   "moose",
+   "rooster"
+  ],
+  "source": {
+   "label": "Wikipedia: Gävle goat",
+   "url": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat"
+  },
+  "quote": "The Gävle Goat (Swedish: Gävlebocken, pronounced [ˈjɛ̌ːvlɛbɔkːɛn], lit. … The display is a giant version of a traditional Swedish Yule goat figure made of straw. … The Gävle Goat is erected every year on the first day of Advent, which according to Western Christian tradition is in late November or early December, depending on the calendar year.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-yule-lads",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "In Icelandic folklore, ___ mischievous Yule Lads visit before Christmas",
+  "truth": "13",
+  "truthAlt": [
+   "thirteen"
+  ],
+  "decoys": [
+   "7",
+   "9",
+   "24"
+  ],
+  "source": {
+   "label": "Wikipedia: Icelandic Christmas folklore",
+   "url": "https://en.wikipedia.org/wiki/Icelandic_Christmas_folklore"
+  },
+  "quote": "The Yule Lads are the sons of Grýla and Leppalúði. … They are a group of 13 mischievous pranksters who steal from or harass the population; they all have descriptive names that convey their favorite way of harassing.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-donald-sweden",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "In Sweden, a cartoon special named after ___ has aired every Christmas Eve for decades",
+  "truth": "Donald Duck",
+  "truthAlt": [
+   "Donald"
+  ],
+  "decoys": [
+   "Mickey Mouse",
+   "the Muppets",
+   "Winnie-the-Pooh"
+  ],
+  "source": {
+   "label": "Wikipedia: From All of Us to All of You",
+   "url": "https://en.wikipedia.org/wiki/From_All_of_Us_to_All_of_You"
+  },
+  "quote": "However, in Sweden, the program has been shown every Christmas Eve since 1960. … In Sweden, the show is called Kalle Anka och hans vänner önskar God Jul (Donald Duck and His Friends Wish You a Merry Christmas).",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-oaxaca-radishes",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "Each December 23, people in Oaxaca, Mexico, compete at carving giant ___",
+  "truth": "radishes",
+  "truthAlt": [
+   "radish"
+  ],
+  "decoys": [
+   "carrots",
+   "pumpkins",
+   "potatoes"
+  ],
+  "source": {
+   "label": "Wikipedia: Night of the Radishes",
+   "url": "https://en.wikipedia.org/wiki/Night_of_the_Radishes"
+  },
+  "quote": "The Night of the Radishes (Spanish: Noche de Rábanos) is an annual event held on December 23 in Oaxaca, Mexico, dedicated to the carving of oversized radishes (Raphanus sativus) to create scenes that compete for prizes in various categories.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-tinsel-silver",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "When modern tinsel was invented in 1610, it was made of shredded ___",
+  "truth": "silver",
+  "truthAlt": [],
+  "decoys": [
+   "paper",
+   "gold",
+   "straw"
+  ],
+  "source": {
+   "label": "Wikipedia: Tinsel",
+   "url": "https://en.wikipedia.org/wiki/Tinsel"
+  },
+  "quote": "Modern tinsel was invented in Nuremberg, Germany, in 1610, and was originally made of shredded silver.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-bilby-easter",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "In Australia, some people swap the Easter Bunny for the Easter ___",
+  "truth": "Bilby",
+  "truthAlt": [
+   "bilbies"
+  ],
+  "decoys": [
+   "Koala",
+   "Wombat",
+   "Quokka"
+  ],
+  "source": {
+   "label": "Wikipedia: Easter Bilby",
+   "url": "https://en.wikipedia.org/wiki/Easter_Bilby"
+  },
+  "quote": "The Easter Bilby is an Australian alternative to the Easter Bunny and chocolate bunnies.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-brush-tree",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "An early artificial Christmas tree used the same bristles as ___",
+  "truth": "toilet brushes",
+  "truthAlt": [
+   "toilet brush",
+   "a toilet brush"
+  ],
+  "decoys": [
+   "paint brushes",
+   "hairbrushes",
+   "shoe brushes"
+  ],
+  "source": {
+   "label": "Wikipedia: Artificial Christmas tree",
+   "url": "https://en.wikipedia.org/wiki/Artificial_Christmas_tree"
+  },
+  "quote": "In 1930 a British-based Addis Housewares Company created the first artificial Christmas tree made from brush bristles. … The trees were made from the same animal-hair bristles used in toilet brushes, save they were dyed green.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-bermuda-kites",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "At Easter, people in Bermuda traditionally make and fly ___",
+  "truth": "kites",
+  "truthAlt": [
+   "kite",
+   "Bermuda kites"
+  ],
+  "decoys": [
+   "paper doves",
+   "paper lanterns",
+   "balloons"
+  ],
+  "source": {
+   "label": "Wikipedia: Kite",
+   "url": "https://en.wikipedia.org/wiki/Kite"
+  },
+  "quote": "In the British Overseas Territory of Bermuda, traditional Bermuda kites are made and flown at Easter, to symbolise Christ's ascent.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-danish-chair",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "At midnight on New Year’s Eve, some Danes leap into the year by jumping off a ___",
+  "truth": "chair",
+  "truthAlt": [
+   "chairs"
+  ],
+  "decoys": [
+   "table",
+   "staircase",
+   "bed"
+  ],
+  "source": {
+   "label": "Wikipedia: New Year’s Eve",
+   "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+  },
+  "quote": "Danes in Denmark may go to parties or entertain guests at home. … Another well-known tradition is jumping off a chair at midnight, symbolizing a leap into the new year.",
+  "checkedAt": "2026-12-25"
+ },
+ {
+  "id": "en-x-snow-globe-lamp",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "An Austrian snow globe pioneer was first trying to make a brighter ___",
+  "truth": "surgical lamp",
+  "truthAlt": [
+   "lamp",
+   "operating lamp",
+   "light",
+   "surgical light"
+  ],
+  "decoys": [
+   "streetlight",
+   "bike lantern",
+   "stage light"
+  ],
+  "source": {
+   "label": "Wikipedia: Snow globe",
+   "url": "https://en.wikipedia.org/wiki/Snow_globe"
+  },
+  "quote": "These balls also contain a white powder which, when the paper weight is turned upside down, falls in imitation of a snow storm.\" At the end of the 19th century the Austrian Erwin Perzy, a producer of surgical instruments, popularised the so-called Schneekugel (snow globe) and got the first patent for it. … Originally his goal was to develop an extra bright lightsource for use as a surgical lamp.",
+  "checkedAt": "2026-12-25",
+  "note": "He made instruments for surgeons."
+ },
+ {
+  "id": "en-x-envelope-wrap",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 3,
+  "text": "A Kansas City store ran out of tissue paper and sold French ___ as gift wrap",
+  "truth": "envelope liners",
+  "truthAlt": [
+   "envelope linings",
+   "envelope lining"
+  ],
+  "decoys": [
+   "old newspapers",
+   "wallpaper rolls",
+   "table linens"
+  ],
+  "source": {
+   "label": "Wikipedia: Gift wrapping",
+   "url": "https://en.wikipedia.org/wiki/Gift_wrapping"
+  },
+  "quote": "Modern patterned wrapping paper was introduced to the American market by the Hall Brothers in 1917. … The Kansas City stationery store had run out of traditional white, red, and green monocolor tissue papers, and started selling colorful envelope liners from France. … Proving popular, the company promoted the new designs in the subsequent decades, adding ribbons in the 1930s, and Hallmark remains one of the largest American producers of gift wrap.",
+  "checkedAt": "2026-12-25",
+  "note": "It happened in 1917."
+ },
+ {
+  "id": "en-x-hogmanay-coal",
+  "kind": "fait",
+  "pack": "fetes",
+  "theme": "fetes",
+  "difficulty": 2,
+  "text": "At Scotland’s New Year, a first visitor may bring ___ for luck",
+  "truth": "a lump of coal",
+  "truthAlt": [
+   "coal"
+  ],
+  "decoys": [
+   "a silver spoon",
+   "a bar of soap",
+   "a raw egg"
+  ],
+  "source": {
+   "label": "Wikipedia: Hogmanay",
+   "url": "https://en.wikipedia.org/wiki/Hogmanay"
+  },
+  "quote": "Customs vary throughout Scotland and usually include gift-giving and visiting the homes of friends and neighbours, with particular attention given to the first-foot, the first guest of the new year. … This involves being the first person to cross the threshold of a friend or neighbour and often involves giving symbolic gifts such as salt (less common today), coal, shortbread, whisky, and black bun (a rich fruit cake), intended to bring the householder different kinds of luck.",
+  "checkedAt": "2026-12-25"
+ }
+]

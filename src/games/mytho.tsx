@@ -5,11 +5,11 @@ import {
 } from '../core/mytho';
 import { NAME_TOKEN, pick } from '../core/util';
 import { T, lang, quote } from '../i18n';
-import { QUESTIONS, questionLang } from '../content/mytho';
+import { findByDecoy, idLang, QUESTIONS, questionLang } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
-import { byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top, withLang } from '../ui/kit';
+import { byId, Chip, ContentLangNote, FitName, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top, withLang } from '../ui/kit';
 import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 import { storeUrl } from '../native/links';
 import { STORE } from '../build';
@@ -55,12 +55,17 @@ function nextMytho(S: Store, ui: MythoUI): Store {
 
 /* ------------------------------ shared pieces ------------------------------ */
 
-/** 'fr' when a listed answer is French fallback content (a fact's truth or a ready-made lie), not something a player typed. */
+/** `lang` attribute of a question's own texts: only when they are not in the interface language. */
+export function textLang(qid: string) {
+  const l = idLang(qid);
+  return l && l !== lang ? (l === 'pt' ? 'pt-PT' : l) : undefined;
+}
+/** Same for a listed answer: a fact's truth or a ready-made lie, not something a player typed. */
 export function answerLang(text: string, q: Question | undefined) {
-  return q && (q.truth === text || q.decoys.includes(text)) ? contentLang(q.kind === 'fait' ? 'faits' : 'potins') : undefined;
+  return q && (q.truth === text || q.decoys.includes(text)) ? textLang(q.id) : undefined;
 }
 /** Same, when the round is over and only the text is left (best lie). */
-export const bestLang = (text: string) => answerLang(text, QUESTIONS.find((q) => q.decoys.includes(text)));
+export const bestLang = (text: string) => answerLang(text, findByDecoy(text));
 
 /** The sentence about the targeted player, with their name in bold. */
 function About({ name }: { name: string }) {
@@ -69,21 +74,21 @@ function About({ name }: { name: string }) {
   return <p class="muted">{before}<strong>{who}</strong>{after}</p>;
 }
 
-export function QuestionCard({ text, kind, index, total, target, compact }: { text: string; kind: 'fait' | 'potin'; index: number; total: number; target?: Player; compact?: boolean }) {
+export function QuestionCard({ qid, text, kind, index, total, target, compact }: { qid: string; text: string; kind: 'fait' | 'potin'; index: number; total: number; target?: Player; compact?: boolean }) {
   return (
     <div class={'paper stack' + (compact ? ' compact' : '')}>
       <div class="row between">
         <span class={'kind ' + kind}>{kind === 'fait' ? T.mytho.kindFact : T.mytho.kindGossip}</span>
         <span class="svc">{T.mytho.round(index + 1, total)}</span>
       </div>
-      <div class="q" lang={contentLang(kind === 'fait' ? 'faits' : 'potins')}><QText text={text} /></div>
+      <div class="q" lang={textLang(qid)}><QText text={text} /></div>
       {target && <About name={target.name} />}
     </div>
   );
 }
 
-export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmit }: {
-  me: Player; kind: 'fait' | 'potin'; isTarget: boolean; targetName?: string; decoys: string[]; note: 'truth' | 'again' | null; onSubmit: (t: string) => void;
+export function WriteBox({ qid, me, kind, isTarget, targetName, decoys, note, onSubmit }: {
+  qid: string; me: Player; kind: 'fait' | 'potin'; isTarget: boolean; targetName?: string; decoys: string[]; note: 'truth' | 'again' | null; onSubmit: (t: string) => void;
 }) {
   const [text, setText] = useState('');
   const submit = () => { if (text.trim()) { onSubmit(text); setText(''); } };
@@ -96,7 +101,7 @@ export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmi
         <p role="alert"><strong>{T.mytho.foundTitle}</strong>{' '}{T.mytho.foundText}</p>
       )}
       {note === 'again' && <p role="alert"><strong>{T.mytho.againTitle}</strong>{' '}{T.mytho.againText}</p>}
-      <textarea id="answer" class="field" lang={decoys.includes(text) ? contentLang(kind === 'fait' ? 'faits' : 'potins') : undefined} maxLength={80} value={text} placeholder={isTarget ? T.mytho.phTruth : T.mytho.phLie}
+      <textarea id="answer" class="field" lang={decoys.includes(text) ? textLang(qid) : undefined} maxLength={80} value={text} placeholder={isTarget ? T.mytho.phTruth : T.mytho.phLie}
         onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
       <div class="row between">
         {!isTarget && decoys.length > 0 ? (
@@ -129,7 +134,7 @@ export function VoteList({ title, options, onVote }: { title: string; options: {
 
 export interface RevealItem { text: string; lang?: string; truth: boolean; authors: Player[]; voters: Player[] }
 
-export function RevealCard({ item, kind, source, note, caveat }: { item: RevealItem; kind: 'fait' | 'potin'; source?: { label: string; url: string }; note?: string; caveat?: string }) {
+export function RevealCard({ qid, item, kind, source, note, caveat }: { qid: string; item: RevealItem; kind: 'fait' | 'potin'; source?: { label: string; url: string }; note?: string; caveat?: string }) {
   return (
     <>
     <Lumieres />
@@ -142,8 +147,8 @@ export function RevealCard({ item, kind, source, note, caveat }: { item: RevealI
         <div role="status">
           <span class="stamp truth stamp-in"><FitName>{T.mytho.truth}</FitName></span>
           {kind === 'potin' && item.authors[0] && <p>{T.mytho.signedTruth(item.authors[0].name)}</p>}
-          {note && <p class="mytho-note" lang={contentLang('faits')}>{note}</p>}
-          {source && <p class="source"><small>{T.mytho.source}{' '}<a href={source.url} target="_blank" rel="noopener noreferrer" lang={contentLang('faits')}>{source.label}</a>{caveat ? <span lang={contentLang('faits')}>{` (${caveat})`}</span> : ''}</small></p>}
+          {note && <p class="mytho-note" lang={textLang(qid)}>{note}</p>}
+          {source && <p class="source"><small>{T.mytho.source}{' '}<a href={source.url} target="_blank" rel="noopener noreferrer" lang={textLang(qid)}>{source.label}</a>{caveat ? <span lang={textLang(qid)}>{` (${caveat})`}</span> : ''}</small></p>}
         </div>
       ) : (
         <div role="status">
@@ -230,7 +235,7 @@ export function Mytho({ S, set }: Props) {
       return (
         <div class="stack-lg">
           {quit}
-          <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} target={byId(g.players, r.targetId)} />
+          <QuestionCard qid={r.question.id} text={r.text} kind={r.question.kind} index={r.index} total={g.total} target={byId(g.players, r.targetId)} />
           <p class="center">{T.mytho.introText(r.targetId ? String(byId(g.players, r.targetId)?.name) : undefined)}</p>
           {r.targetId && <p class="center"><small>{T.mytho.introTarget}</small></p>}
           <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'pass' }))}>{T.mytho.letsWrite}</button>
@@ -244,8 +249,8 @@ export function Mytho({ S, set }: Props) {
       return (
         <div class="stack-lg">
           {quit}
-          <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
-          <WriteBox key={cur!.id + ui.note} me={cur!} kind={r.question.kind} isTarget={isTarget} targetName={byId(g.players, r.targetId)?.name} decoys={r.question.decoys.filter((d) => !Object.values(r.answers).includes(d))} note={ui.note}
+          <QuestionCard qid={r.question.id} text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
+          <WriteBox qid={r.question.id} key={cur!.id + ui.note} me={cur!} kind={r.question.kind} isTarget={isTarget} targetName={byId(g.players, r.targetId)?.name} decoys={r.question.decoys.filter((d) => !Object.values(r.answers).includes(d))} note={ui.note}
             onSubmit={(t) => up((u) => {
               const res = submitAnswer(u.game!, cur!.id, t);
               if (res.result === 'truth') return { ...u, game: res.state, note: 'truth' };
@@ -278,7 +283,7 @@ export function Mytho({ S, set }: Props) {
       return (
         <div class="stack-lg">
           {quit}
-          <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
+          <QuestionCard qid={r.question.id} text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
           <VoteList key={cur!.id} title={T.mytho.whichFor(cur!.name)} options={r.options.map((o) => ({ id: o.id, text: o.text, lang: answerLang(o.text, r.question), mine: !o.truth && o.authors.includes(cur!.id) }))}
             onVote={(id) => up((u) => {
               const game = castVote(u.game!, cur!.id, id);
@@ -301,8 +306,8 @@ export function Mytho({ S, set }: Props) {
       return (
         <div class="stack-lg">
           {quit}
-          <QuestionCard compact text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
-          <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} note={r.question.note} caveat={r.question.caveat} />
+          <QuestionCard qid={r.question.id} compact text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
+          <RevealCard qid={r.question.id} key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} note={r.question.note} caveat={r.question.caveat} />
           <button class="btn block sticky-cta" onClick={tapOnce(() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' })))}>
             {last ? T.mytho.seePoints : T.mytho.nextAnswer}
           </button>
@@ -319,7 +324,7 @@ export function Mytho({ S, set }: Props) {
             <h2>{T.mytho.points}</h2>
             {r.found.length > 0 && <p>{T.mytho.foundByWriting(r.found.map((id) => String(byId(g.players, id)?.name)))}</p>}
             <Scores players={g.players} scores={g.scores} gains={r.gains} />
-            {ignored.length > 0 && <p class="muted">{withLang(T.mytho.nobodyBelieved(ignored.map((o) => quote(lang, o.text))), ignored.filter((o) => answerLang(o.text, r.question)).map((o) => o.text), contentLang('faits', 'potins'))}</p>}
+            {ignored.length > 0 && <p class="muted">{withLang(T.mytho.nobodyBelieved(ignored.map((o) => quote(lang, o.text))), ignored.filter((o) => answerLang(o.text, r.question)).map((o) => o.text), textLang(r.question.id))}</p>}
           </div>
           {isLastRound(g) ? (
             <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>{T.mytho.seePodium}</button>

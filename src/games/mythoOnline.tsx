@@ -48,9 +48,9 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     const done = p.dn.includes(me);
     return (
       <div class="stack-lg">
-        <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
+        <QuestionCard qid={p.qid} text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
         {done ? waitBox(T.mytho.answerSent) : sending === 'a' ? waitBox(T.mytho.sending) : (
-          <WriteBox key={p.ri + String(p.fd.includes(me))} me={mine} kind={p.k} isTarget={p.tg === me} targetName={target?.name} decoys={p.dc}
+          <WriteBox qid={p.qid} key={p.ri + String(p.fd.includes(me))} me={mine} kind={p.k} isTarget={p.tg === me} targetName={target?.name} decoys={p.dc}
             note={p.fd.includes(me) ? 'truth' : null} onSubmit={onAnswer} />
         )}
       </div>
@@ -60,7 +60,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     const done = p.dn.includes(me);
     return (
       <div class="stack-lg">
-        <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
+        <QuestionCard qid={p.qid} text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
         {p.tg === me ? waitBox(T.mytho.yourTruth) : done ? waitBox(T.mytho.voteSent) : sending === 'v' ? waitBox(T.mytho.sending) : (
           <VoteList key={p.ri} title={T.mytho.which} options={p.op.map((o) => ({ id: o.id, text: o.t, lang: answerLang(o.t, findQuestion(p.qid)), mine: !!mineText && similar(mineText, o.t) }))} onVote={onVote} />
         )}
@@ -74,8 +74,8 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     const fq = o.tr ? findQuestion(p.qid) : undefined;
     return (
       <div class="stack-lg">
-        <QuestionCard compact text={p.q} kind={p.k} index={p.ri} total={p.tot} />
-        <RevealCard key={p.rvi} kind={p.k} source={fq?.source} note={fq?.note} caveat={fq?.caveat}
+        <QuestionCard qid={p.qid} compact text={p.q} kind={p.k} index={p.ri} total={p.tot} />
+        <RevealCard qid={p.qid} key={p.rvi} kind={p.k} source={fq?.source} note={fq?.note} caveat={fq?.caveat}
           item={{ text: o.t, lang: answerLang(o.t, findQuestion(p.qid)), truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
         {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? T.mytho.seePoints : T.mytho.nextAnswer}</button> : <p class="center muted">{T.mytho.hostReveals}</p>}
       </div>

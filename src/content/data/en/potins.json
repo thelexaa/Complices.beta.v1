@@ -1,0 +1,818 @@
+[
+ {
+  "id": "en-p-quot01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "The thing {nom} always has to go back inside for: ___",
+  "decoys": [
+   "their keys",
+   "a water bottle",
+   "the phone charger"
+  ]
+ },
+ {
+  "id": "en-p-quot02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "On the bus or train, {nom} usually ___",
+  "decoys": [
+   "looks out the window",
+   "listens to a podcast",
+   "falls asleep before their stop"
+  ]
+ },
+ {
+  "id": "en-p-quot03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "When the alarm goes off, {nom} ___",
+  "decoys": [
+   "hits snooze twice",
+   "checks the weather",
+   "lies there planning breakfast"
+  ]
+ },
+ {
+  "id": "en-p-quot04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "{nom} can’t leave the house without checking ___",
+  "decoys": [
+   "that the stove is off",
+   "the front door twice",
+   "how much battery is left"
+  ]
+ },
+ {
+  "id": "en-p-quot05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "At the supermarket, {nom} always comes home with an extra ___",
+  "decoys": [
+   "bag of cookies",
+   "bunch of bananas",
+   "bottle of dish soap"
+  ]
+ },
+ {
+  "id": "en-p-quot06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Before going to sleep, {nom} has to ___",
+  "decoys": [
+   "set three alarms",
+   "read a few pages",
+   "flip the pillow"
+  ]
+ },
+ {
+  "id": "en-p-quot07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "{nom}’s emergency dinner is ___",
+  "decoys": [
+   "buttered toast",
+   "scrambled eggs on rice",
+   "cereal straight from the box"
+  ]
+ },
+ {
+  "id": "en-p-quot08",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "The chore {nom} will put off the longest is ___",
+  "decoys": [
+   "folding the laundry",
+   "cleaning the oven",
+   "washing the windows"
+  ]
+ },
+ {
+  "id": "en-p-quot09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "While brushing their teeth, {nom} ___",
+  "decoys": [
+   "wanders around the house",
+   "reads the shampoo label",
+   "replays an old conversation"
+  ]
+ },
+ {
+  "id": "en-p-quot10",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "In a long line, {nom} passes the time by ___",
+  "decoys": [
+   "cleaning up their inbox",
+   "counting the people ahead",
+   "reading every sign twice"
+  ]
+ },
+ {
+  "id": "en-p-quot11",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Somewhere at home, {nom} keeps a drawer full of ___",
+  "decoys": [
+   "mystery cables",
+   "old birthday cards",
+   "takeout menus"
+  ]
+ },
+ {
+  "id": "en-p-quot12",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "On a free Saturday morning, {nom} is most likely ___",
+  "decoys": [
+   "still in pajamas",
+   "at the farmers market",
+   "halfway through a big cleanup"
+  ]
+ },
+ {
+  "id": "en-p-gout01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "The smell {nom} could enjoy all day is ___",
+  "decoys": [
+   "fresh bread",
+   "rain on warm pavement",
+   "clean sheets"
+  ]
+ },
+ {
+  "id": "en-p-gout02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "In a bakery, {nom} goes straight for ___",
+  "decoys": [
+   "a cinnamon roll",
+   "the chocolate croissant",
+   "whatever is still warm"
+  ]
+ },
+ {
+  "id": "en-p-gout03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "The food {nom} politely pushes to the side of the plate: ___",
+  "decoys": [
+   "olives",
+   "raw onion",
+   "cooked mushrooms"
+  ]
+ },
+ {
+  "id": "en-p-gout04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "{nom} will happily rewatch ___ any night of the week",
+  "decoys": [
+   "a cooking show",
+   "the same old sitcom",
+   "a heist movie"
+  ]
+ },
+ {
+  "id": "en-p-gout05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "The pizza topping {nom} would defend to the end is ___",
+  "decoys": [
+   "extra mushrooms",
+   "spicy salami",
+   "fresh basil"
+  ]
+ },
+ {
+  "id": "en-p-gout06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "A sound {nom} really can’t stand is ___",
+  "decoys": [
+   "a fork scraping a plate",
+   "someone chewing gum loudly",
+   "a dripping faucet"
+  ]
+ },
+ {
+  "id": "en-p-gout08",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "In the car, {nom} always sings along to ___",
+  "decoys": [
+   "old soul classics",
+   "the chorus of any ballad",
+   "songs from animated movies"
+  ]
+ },
+ {
+  "id": "en-p-gout09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "The one thing {nom} will always pay extra for is ___",
+  "decoys": [
+   "a window seat",
+   "really good coffee",
+   "soft socks"
+  ]
+ },
+ {
+  "id": "en-p-souv01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "As a kid, {nom} wanted to grow up to be ___",
+  "decoys": [
+   "a marine biologist",
+   "a bus driver",
+   "an astronaut with a dog"
+  ]
+ },
+ {
+  "id": "en-p-souv02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "The toy {nom} took everywhere as a child was ___",
+  "decoys": [
+   "a stuffed rabbit",
+   "a red toy car",
+   "a plastic dinosaur"
+  ]
+ },
+ {
+  "id": "en-p-souv03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "{nom}’s first favorite song was ___",
+  "decoys": [
+   "a cartoon theme",
+   "a silly summer hit",
+   "something from a kids’ tape"
+  ]
+ },
+ {
+  "id": "en-p-souv04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "The dish that instantly takes {nom} back to childhood is ___",
+  "decoys": [
+   "tomato soup with grilled cheese",
+   "rice pudding",
+   "pancakes on Sunday"
+  ]
+ },
+ {
+  "id": "en-p-souv05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "At school, {nom} was known for ___",
+  "decoys": [
+   "drawing in every margin",
+   "always having snacks",
+   "asking to open the window"
+  ]
+ },
+ {
+  "id": "en-p-souv06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "As a child, {nom} was secretly scared of ___",
+  "decoys": [
+   "the basement stairs",
+   "the vacuum cleaner",
+   "the noise in the pipes"
+  ]
+ },
+ {
+  "id": "en-p-souv07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "{nom}’s proudest childhood achievement was ___",
+  "decoys": [
+   "riding a bike with no hands",
+   "winning a spelling contest",
+   "building a huge pillow fort"
+  ]
+ },
+ {
+  "id": "en-p-souv09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "The first thing {nom} ever collected was ___",
+  "decoys": [
+   "seashells",
+   "stickers that never got used",
+   "shiny rocks"
+  ]
+ },
+ {
+  "id": "en-p-autr01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "When the group can’t decide where to eat, {nom} ___",
+  "decoys": [
+   "suggests the same place again",
+   "says anything is fine",
+   "reads reviews out loud"
+  ]
+ },
+ {
+  "id": "en-p-autr02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Friends come to {nom} when they need ___",
+  "decoys": [
+   "a restaurant suggestion",
+   "a hand with flat-pack furniture",
+   "an honest second opinion"
+  ]
+ },
+ {
+  "id": "en-p-autr03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "The phrase {nom} says way too often is ___",
+  "decoys": [
+   "wait, what was I saying",
+   "no worries at all",
+   "to be fair"
+  ]
+ },
+ {
+  "id": "en-p-autr04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "On a group trip, {nom} is the one who ___",
+  "decoys": [
+   "carries all the snacks",
+   "books everything early",
+   "gets lost taking a shortcut"
+  ]
+ },
+ {
+  "id": "en-p-autr05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "You can tell {nom} is concentrating when they ___",
+  "decoys": [
+   "stick out their tongue",
+   "go completely silent",
+   "tap a pen on the table"
+  ]
+ },
+ {
+  "id": "en-p-autr06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "{nom} would be unbeatable in a contest of ___",
+  "decoys": [
+   "finding lost things",
+   "packing a suitcase",
+   "remembering song lyrics"
+  ]
+ },
+ {
+  "id": "en-p-autr07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "At a party, you’ll probably find {nom} ___",
+  "decoys": [
+   "near the snack table",
+   "playing with the host’s cat",
+   "deep in conversation in the kitchen"
+  ]
+ },
+ {
+  "id": "en-p-autr08",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "When someone tells a long story, {nom} ___",
+  "decoys": [
+   "asks for every detail",
+   "nods and plans dinner",
+   "guesses the ending too soon"
+  ]
+ },
+ {
+  "id": "en-p-imag01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "The title of {nom}’s autobiography would be ___",
+  "decoys": [
+   "Five more minutes",
+   "I have a spreadsheet for that",
+   "Where did I put it"
+  ]
+ },
+ {
+  "id": "en-p-imag02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "If {nom} opened a shop, it would sell only ___",
+  "decoys": [
+   "fancy notebooks",
+   "houseplants with names",
+   "every kind of cheese"
+  ]
+ },
+ {
+  "id": "en-p-imag03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "With a whole museum to themselves, {nom} would head for ___",
+  "decoys": [
+   "the dinosaur hall",
+   "the gift shop",
+   "a bench near a big painting"
+  ]
+ },
+ {
+  "id": "en-p-imag04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "If {nom} could instantly master one skill, it would be ___",
+  "decoys": [
+   "playing the piano",
+   "speaking every language",
+   "baking perfect bread"
+  ]
+ },
+ {
+  "id": "en-d-01",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "{nom} pretends to understand ___ but mostly just nods",
+  "decoys": [
+   "how Wi-Fi works",
+   "modern art",
+   "the rules of chess"
+  ]
+ },
+ {
+  "id": "en-d-02",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "When {nom} doesn’t catch a name, they ___",
+  "decoys": [
+   "call them “my friend” all night",
+   "wait for someone else to say it",
+   "nod and hope for the best"
+  ]
+ },
+ {
+  "id": "en-d-03",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "{nom} has secretly judged someone for ___",
+  "decoys": [
+   "clapping when the plane lands",
+   "how they load the dishwasher",
+   "replying with just a thumbs-up"
+  ]
+ },
+ {
+  "id": "en-d-04",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "The message {nom} opened and never answered was about ___",
+  "decoys": [
+   "a group gift",
+   "picking a date for dinner",
+   "helping someone move"
+  ]
+ },
+ {
+  "id": "en-d-05",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "{nom} has a strong opinion on a movie they never finished: ___",
+  "decoys": [
+   "the three-hour space one",
+   "that famous courtroom drama",
+   "a classic black-and-white one"
+  ]
+ },
+ {
+  "id": "en-d-06",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "When {nom} waves back at someone who wasn’t waving at them, they ___",
+  "decoys": [
+   "fix their hair instead",
+   "walk away very fast",
+   "keep waving at nobody"
+  ]
+ },
+ {
+  "id": "en-d-07",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "{nom} has re-gifted ___ and hoped nobody noticed",
+  "decoys": [
+   "a scented candle",
+   "a fancy notebook",
+   "a box of chocolates"
+  ]
+ },
+ {
+  "id": "en-d-08",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "The thing {nom} says they’ll start on Monday, every Monday: ___",
+  "decoys": [
+   "jogging",
+   "cooking real lunches",
+   "learning Italian"
+  ]
+ },
+ {
+  "id": "en-d-10",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "When the group photo looks great except for one person, {nom} ___",
+  "decoys": [
+   "posts it if they look good",
+   "zooms in on themselves first",
+   "suggests just one more"
+  ]
+ },
+ {
+  "id": "en-d-11",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "The white lie {nom} tells most often is ___",
+  "decoys": [
+   "I’m five minutes away",
+   "I just saw your message",
+   "I’ve heard of that place"
+  ]
+ },
+ {
+  "id": "en-d-13",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "When a friend shows off their own painting, {nom} says ___",
+  "decoys": [
+   "wow, you really went for it",
+   "I love what you did with the blue",
+   "you should frame that"
+  ]
+ },
+ {
+  "id": "en-d-14",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "The app {nom} swears they barely use is ___",
+  "decoys": [
+   "the one with cat videos",
+   "a puzzle game",
+   "the food delivery one"
+  ]
+ },
+ {
+  "id": "en-d-15",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "{nom} once left a group chat because of ___",
+  "decoys": [
+   "a fight over one blurry photo",
+   "endless voice notes",
+   "forty messages about parking"
+  ]
+ },
+ {
+  "id": "en-d-16",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "To get out of plans, {nom} has blamed ___",
+  "decoys": [
+   "an early morning",
+   "a very important delivery",
+   "a pile of laundry"
+  ]
+ },
+ {
+  "id": "en-d-17",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "On a video call, {nom} has been caught ___",
+  "decoys": [
+   "fixing their hair on screen",
+   "talking while muted",
+   "eating just out of frame"
+  ]
+ },
+ {
+  "id": "en-d-18",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Before guests arrive, {nom} hides ___ in a closet",
+  "decoys": [
+   "a mountain of laundry",
+   "unopened mail",
+   "every stray shoe"
+  ]
+ },
+ {
+  "id": "en-d-19",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "At a restaurant, when the order comes out wrong, {nom} ___",
+  "decoys": [
+   "eats it and says nothing",
+   "whispers about it all through dinner",
+   "says it looks even better"
+  ]
+ },
+ {
+  "id": "en-d-20",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "When {nom} loses a board game, the official reason is ___",
+  "decoys": [
+   "the rules were unclear",
+   "terrible dice all night",
+   "they were letting others win"
+  ]
+ },
+ {
+  "id": "en-d-21",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "The small job {nom} did badly so nobody would ask again: ___",
+  "decoys": [
+   "folding fitted sheets",
+   "making the coffee",
+   "wrapping presents"
+  ]
+ },
+ {
+  "id": "en-d-22",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "{nom} saw someone they knew at the store and ___",
+  "decoys": [
+   "studied the soup cans closely",
+   "took the long way around",
+   "pretended to be on a call"
+  ]
+ },
+ {
+  "id": "en-x-p01",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "The gift {nom} would love but never buy for themselves is ___",
+  "decoys": [
+   "a really soft robe",
+   "a fancy coffee maker",
+   "a weekend by the sea"
+  ]
+ },
+ {
+  "id": "en-x-p02",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "At a big holiday meal, {nom} is secretly there for ___",
+  "decoys": [
+   "the roast potatoes",
+   "the leftover stuffing",
+   "dessert and nothing else"
+  ]
+ },
+ {
+  "id": "en-x-p03",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "Asked to bring a dish to a holiday dinner, {nom} brings ___",
+  "decoys": [
+   "a store-bought pie",
+   "the same pasta salad",
+   "a very ambitious cake"
+  ]
+ },
+ {
+  "id": "en-x-p04",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "{nom}’s approach to wrapping a present is ___",
+  "decoys": [
+   "way too much tape",
+   "a gift bag, every time",
+   "ribbon curls and a tiny card"
+  ]
+ },
+ {
+  "id": "en-x-p05",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "On Halloween, {nom} is most likely to dress up as ___",
+  "decoys": [
+   "a last-minute ghost",
+   "a witch with a great hat",
+   "something nobody can guess"
+  ]
+ },
+ {
+  "id": "en-x-p06",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "When everyone sings “Happy Birthday” to them, {nom} ___",
+  "decoys": [
+   "stares hard at the cake",
+   "sings along by mistake",
+   "conducts with a fork"
+  ]
+ },
+ {
+  "id": "en-x-p07",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "In the week before New Year, {nom} usually ___",
+  "decoys": [
+   "loses track of what day it is",
+   "makes a list of big plans",
+   "finishes all the leftover candy"
+  ]
+ },
+ {
+  "id": "en-x-p09",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "The holiday decoration {nom} insists on every year is ___",
+  "decoys": [
+   "a lopsided paper star",
+   "far too many string lights",
+   "a singing snowman"
+  ]
+ }
+]

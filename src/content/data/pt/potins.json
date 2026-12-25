@@ -1,0 +1,818 @@
+[
+ {
+  "id": "pt-p-quot02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Na gaveta da tralha, {nom} guarda há anos ___",
+  "decoys": [
+   "pilhas que já não funcionam",
+   "chaves de casas antigas",
+   "um carregador sem telemóvel"
+  ]
+ },
+ {
+  "id": "pt-p-quot03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Antes de sair de casa, {nom} volta atrás para ___",
+  "decoys": [
+   "confirmar o gás",
+   "ir buscar o casaco",
+   "ver se fechou a janela"
+  ]
+ },
+ {
+  "id": "pt-p-quot04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Para não se esquecer de um recado, {nom} ___",
+  "decoys": [
+   "escreve na mão",
+   "põe um alarme",
+   "deixa um papel junto à porta"
+  ]
+ },
+ {
+  "id": "pt-p-quot06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Quando aparecem visitas sem avisar, {nom} esconde primeiro ___",
+  "decoys": [
+   "o estendal da roupa",
+   "a loiça por lavar",
+   "o saco do ginásio"
+  ]
+ },
+ {
+  "id": "pt-p-quot07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Na fila das finanças, {nom} passa o tempo a ___",
+  "decoys": [
+   "fazer contas às senhas",
+   "apagar fotografias repetidas",
+   "ler os cartazes da parede"
+  ]
+ },
+ {
+  "id": "pt-p-quot08",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Há semanas que {nom} anda para ___",
+  "decoys": [
+   "arrumar a marquise",
+   "coser um botão",
+   "pôr os papéis em ordem"
+  ]
+ },
+ {
+  "id": "pt-p-quot09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Quando as chaves desaparecem, {nom} vai logo ver ___",
+  "decoys": [
+   "o casaco de ontem",
+   "o móvel da entrada",
+   "o fundo da mochila"
+  ]
+ },
+ {
+  "id": "pt-p-quot01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Quando chega a casa, {nom} começa por ___",
+  "decoys": [
+   "tirar os sapatos",
+   "abrir o frigorífico",
+   "ligar a televisão"
+  ]
+ },
+ {
+  "id": "pt-p-quot14",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Nas compras, há uma coisa que {nom} esquece sempre: ___",
+  "decoys": [
+   "o leite",
+   "os sacos do lixo",
+   "a salsa"
+  ]
+ },
+ {
+  "id": "pt-p-quot15",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Antes de se deitar, {nom} não dispensa ___",
+  "decoys": [
+   "um copo de leite",
+   "verificar a porta da rua",
+   "cinco minutos de telemóvel"
+  ]
+ },
+ {
+  "id": "pt-p-quot16",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Quando o comando deixa de funcionar, {nom} ___",
+  "decoys": [
+   "dá-lhe duas pancadas",
+   "roda as pilhas",
+   "estica mais o braço"
+  ]
+ },
+ {
+  "id": "pt-p-quot17",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "quotidien",
+  "text": "Numa tarde de chuva sem planos, {nom} decide logo ___",
+  "decoys": [
+   "fazer um bolo",
+   "arrumar o roupeiro",
+   "dormir uma sesta"
+  ]
+ },
+ {
+  "id": "pt-p-gout02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "No restaurante, para sobremesa, {nom} pede sempre ___",
+  "decoys": [
+   "leite-creme",
+   "mousse de chocolate",
+   "fruta da época"
+  ]
+ },
+ {
+  "id": "pt-p-gout01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "Numa pastelaria, {nom} acaba sempre por pedir ___",
+  "decoys": [
+   "uma torrada",
+   "um pastel de nata",
+   "um croissant misto"
+  ]
+ },
+ {
+  "id": "pt-p-gout04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "Para adormecer no sofá, {nom} escolhe ___",
+  "decoys": [
+   "um documentário sobre polvos",
+   "um concurso de cultura geral",
+   "a repetição de uma telenovela"
+  ]
+ },
+ {
+  "id": "pt-p-gout05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "No supermercado, {nom} não resiste a ___",
+  "decoys": [
+   "um pacote de tremoços",
+   "bolachas em promoção",
+   "um caderno novo"
+  ]
+ },
+ {
+  "id": "pt-p-gout06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "A sandes perfeita, para {nom}, leva ___",
+  "decoys": [
+   "queijo fresco e orégãos",
+   "fiambre com muita manteiga",
+   "marmelada e queijo"
+  ]
+ },
+ {
+  "id": "pt-p-gout07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "Numa área de serviço, {nom} compra sempre ___",
+  "decoys": [
+   "pastilhas de mentol",
+   "um folhado misto",
+   "batatas fritas de pacote"
+  ]
+ },
+ {
+  "id": "pt-p-gout08",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "No dia de folga perfeito, {nom} passa a manhã a ___",
+  "decoys": [
+   "ler na esplanada",
+   "passear pela feira",
+   "ficar de pijama até ao almoço"
+  ]
+ },
+ {
+  "id": "pt-p-gout09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "gouts",
+  "text": "Para {nom}, o melhor cheiro do mundo é o ___",
+  "decoys": [
+   "do pão quente",
+   "da terra molhada",
+   "do protetor solar"
+  ]
+ },
+ {
+  "id": "pt-p-souv02",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "Em criança, {nom} queria ser ___",
+  "decoys": [
+   "astronauta",
+   "dentista",
+   "artista de circo"
+  ]
+ },
+ {
+  "id": "pt-p-souv03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "Nos primeiros anos, {nom} não dormia sem ___",
+  "decoys": [
+   "um urso só com um olho",
+   "um coelho de orelhas caídas",
+   "a luz do corredor acesa"
+  ]
+ },
+ {
+  "id": "pt-p-souv04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "Nas férias grandes, {nom} passava os dias a ___",
+  "decoys": [
+   "andar de bicicleta na rua",
+   "ver desenhos animados",
+   "apanhar conchas na praia"
+  ]
+ },
+ {
+  "id": "pt-p-souv05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "Em casa dos avós, {nom} corria logo para ___",
+  "decoys": [
+   "a lata das bolachas",
+   "o galinheiro",
+   "a caixa dos botões"
+  ]
+ },
+ {
+  "id": "pt-p-souv06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "Aos dez anos, {nom} fazia coleção de ___",
+  "decoys": [
+   "cromos de caderneta",
+   "pedras da praia",
+   "borrachas com cheiro"
+  ]
+ },
+ {
+  "id": "pt-p-souv07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "O prato que fazia {nom} torcer o nariz em criança: ___",
+  "decoys": [
+   "a sopa de espinafres",
+   "as iscas de cebolada",
+   "o peixe cozido com grelos"
+  ]
+ },
+ {
+  "id": "pt-p-souv08",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "No autocarro da visita de estudo, {nom} sentava-se ___",
+  "decoys": [
+   "lá mesmo atrás",
+   "à janela",
+   "ao pé do motorista"
+  ]
+ },
+ {
+  "id": "pt-p-souv09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "souvenirs",
+  "text": "A ameaça que {nom} mais ouvia em casa: «___»",
+  "decoys": [
+   "hoje não há televisão",
+   "vais já para o quarto",
+   "acabaram-se os desenhos animados"
+  ]
+ },
+ {
+  "id": "pt-p-autr01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Numa conversa, {nom} está sempre a dizer ___",
+  "decoys": [
+   "pronto",
+   "é assim",
+   "olha, por acaso"
+  ]
+ },
+ {
+  "id": "pt-p-quot05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Ao telefone, {nom} despede-se sempre com ___",
+  "decoys": [
+   "vá, até já",
+   "pronto, então adeus",
+   "beijinhos, beijinhos"
+  ]
+ },
+ {
+  "id": "pt-p-autr03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "No grupo de amigos, {nom} é quem ___",
+  "decoys": [
+   "reserva a mesa",
+   "tira a fotografia de grupo",
+   "chega sempre em último"
+  ]
+ },
+ {
+  "id": "pt-p-autr04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Para recusar um convite sem ofender, {nom} diz ___",
+  "decoys": [
+   "depois logo se vê",
+   "vou ver e já te digo",
+   "hoje não me dá jeito"
+  ]
+ },
+ {
+  "id": "pt-p-autr05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Se o tema é ___, {nom} nunca mais se cala",
+  "decoys": [
+   "o caminho mais rápido",
+   "a previsão do tempo",
+   "a melhor praia do país"
+  ]
+ },
+ {
+  "id": "pt-p-autr06",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Se ninguém decide onde jantar, {nom} diz logo ___",
+  "decoys": [
+   "por mim, tanto faz",
+   "vamos ao sítio do costume",
+   "tira-se à sorte"
+  ]
+ },
+ {
+  "id": "pt-p-autr07",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "Em todos os jantares, {nom} volta a contar ___",
+  "decoys": [
+   "a história do comboio perdido",
+   "as férias no parque de campismo",
+   "a saga da mudança de casa"
+  ]
+ },
+ {
+  "id": "pt-p-autr09",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "autres",
+  "text": "No fim do almoço de domingo, {nom} diz sempre ___",
+  "decoys": [
+   "agora ia uma sestinha",
+   "quem é que faz o café?",
+   "levem lá um bocadinho"
+  ]
+ },
+ {
+  "id": "pt-p-imag01",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "Num restaurante aberto por {nom}, o prato da casa seria ___",
+  "decoys": [
+   "arroz de pato",
+   "pataniscas com arroz de feijão",
+   "francesinha à moda da casa"
+  ]
+ },
+ {
+  "id": "pt-p-imag03",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "Noutra vida, {nom} trabalharia ___",
+  "decoys": [
+   "num farol",
+   "numa livraria",
+   "num abrigo de montanha"
+  ]
+ },
+ {
+  "id": "pt-p-imag04",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "O feriado inventado por {nom} seria o Dia ___",
+  "decoys": [
+   "da Sesta",
+   "do Primeiro Mergulho",
+   "do Pijama"
+  ]
+ },
+ {
+  "id": "pt-p-imag05",
+  "kind": "potin",
+  "pack": "free",
+  "theme": "imaginaire",
+  "text": "Se tivesse um barco, {nom} chamava-lhe ___",
+  "decoys": [
+   "Logo se Vê",
+   "Sardinha Veloz",
+   "Maré Mansa"
+  ]
+ },
+ {
+  "id": "pt-d-03",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Por não responder a uma mensagem, {nom} já culpou ___",
+  "decoys": [
+   "a falta de bateria",
+   "a rede fraca",
+   "o telemóvel no silêncio"
+  ]
+ },
+ {
+  "id": "pt-d-04",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Sem ter lido o email, {nom} já respondeu ___",
+  "decoys": [
+   "recebido, obrigado pelo envio",
+   "vou analisar com calma",
+   "parece-me muito bem"
+  ]
+ },
+ {
+  "id": "pt-d-05",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Para fugir à loiça, {nom} arranja logo ___",
+  "decoys": [
+   "uma chamada urgente",
+   "lixo para levar à rua",
+   "uma ida ao carro"
+  ]
+ },
+ {
+  "id": "pt-d-06",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Depois de se esquecer de um aniversário, {nom} diz que ___",
+  "decoys": [
+   "ia mesmo ligar agora",
+   "a semana foi uma loucura",
+   "queria fazer surpresa"
+  ]
+ },
+ {
+  "id": "pt-d-07",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "A meio de uma videochamada, {nom} já ___",
+  "decoys": [
+   "falou com o microfone desligado",
+   "fingiu que a imagem parou",
+   "almoçou com a câmara desligada"
+  ]
+ },
+ {
+  "id": "pt-d-08",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Sem ninguém saber, {nom} silenciou o grupo ___",
+  "decoys": [
+   "do condomínio",
+   "dos antigos colegas",
+   "das caminhadas de domingo"
+  ]
+ },
+ {
+  "id": "pt-d-09",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Sem perceber nada do assunto, {nom} dá opiniões sobre ___",
+  "decoys": [
+   "táticas de futebol",
+   "arte moderna",
+   "obras em casa"
+  ]
+ },
+ {
+  "id": "pt-d-10",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Num jogo de tabuleiro, {nom} contesta sempre ___",
+  "decoys": [
+   "a contagem dos pontos",
+   "uma regra do livrinho",
+   "a resposta de um cartão"
+  ]
+ },
+ {
+  "id": "pt-d-11",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando não se lembra do nome de alguém, {nom} diz ___",
+  "decoys": [
+   "então, tudo bem?",
+   "há quanto tempo",
+   "olha quem está aqui"
+  ]
+ },
+ {
+  "id": "pt-d-12",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "À pergunta «em que é que estás a pensar?», {nom} responde ___",
+  "decoys": [
+   "em nada de especial",
+   "no que vai ser o jantar",
+   "nas próximas férias"
+  ]
+ },
+ {
+  "id": "pt-d-13",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Para sair mais cedo de uma festa, {nom} menciona logo ___",
+  "decoys": [
+   "o último metro",
+   "um gato por alimentar",
+   "o carro mal estacionado"
+  ]
+ },
+ {
+  "id": "pt-d-14",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando o jantar em casa de amigos corre mal, {nom} diz ___",
+  "decoys": [
+   "está diferente, gosto",
+   "só pede um bocadinho de sal",
+   "lanchei tarde, desculpem"
+  ]
+ },
+ {
+  "id": "pt-d-15",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Às escondidas, {nom} não perde ___",
+  "decoys": [
+   "a telenovela da tarde",
+   "um concurso de bolos",
+   "vídeos de limpar tapetes"
+  ]
+ },
+ {
+  "id": "pt-d-16",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando o chefe passa, {nom} abre logo ___",
+  "decoys": [
+   "uma folha de cálculo cheia",
+   "um relatório antigo",
+   "cinco janelas ao mesmo tempo"
+  ]
+ },
+ {
+  "id": "pt-d-17",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando não tem razão, {nom} responde ___",
+  "decoys": [
+   "isso depende do ponto de vista",
+   "li isso algures",
+   "antigamente era assim"
+  ]
+ },
+ {
+  "id": "pt-d-18",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "O conselho que {nom} dá sem ninguém pedir: ___",
+  "decoys": [
+   "leva um casaco",
+   "sai mais cedo",
+   "põe isso em arroz"
+  ]
+ },
+ {
+  "id": "pt-d-24",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando o prato demora no restaurante, {nom} ___",
+  "decoys": [
+   "vai espreitando a cozinha",
+   "acaba com o cesto do pão",
+   "pergunta se ainda falta muito"
+  ]
+ },
+ {
+  "id": "pt-d-21",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Na hora de escolher um filme, {nom} acaba por ___",
+  "decoys": [
+   "adormecer antes de começar",
+   "escolher o do costume",
+   "ver trailers até ser tarde"
+  ]
+ },
+ {
+  "id": "pt-d-22",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando o caminho corre mal, {nom} garante que ___",
+  "decoys": [
+   "por aqui é mais rápido",
+   "o mapa está desatualizado",
+   "a saída era a anterior"
+  ]
+ },
+ {
+  "id": "pt-d-23",
+  "kind": "potin",
+  "pack": "dossiers",
+  "theme": "dossiers",
+  "text": "Quando ligam de um número desconhecido, {nom} ___",
+  "decoys": [
+   "deixa tocar até ao fim",
+   "atende com outra voz",
+   "vai logo pesquisar o número"
+  ]
+ },
+ {
+  "id": "pt-x-p02",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "No dia de Natal, {nom} vai direito ___",
+  "decoys": [
+   "à roupa-velha",
+   "ao peru no forno",
+   "aos restos das sobremesas"
+  ]
+ },
+ {
+  "id": "pt-x-p03",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "À meia-noite da passagem de ano, {nom} trata logo de ___",
+  "decoys": [
+   "engolir as doze passas",
+   "bater com os tachos à janela",
+   "subir a uma cadeira"
+  ]
+ },
+ {
+  "id": "pt-x-p04",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "Dos doze desejos, há um que {nom} repete todos os anos: ___",
+  "decoys": [
+   "ter mais tempo livre",
+   "conhecer os Açores",
+   "aprender a tocar guitarra"
+  ]
+ },
+ {
+  "id": "pt-x-p01",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "Na consoada, {nom} atira-se primeiro ___",
+  "decoys": [
+   "às rabanadas",
+   "aos sonhos",
+   "às filhoses"
+  ]
+ },
+ {
+  "id": "pt-x-p06",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "Na Páscoa, {nom} guarda para si ___",
+  "decoys": [
+   "as amêndoas de chocolate",
+   "a côdea do folar",
+   "o maior ovo de chocolate"
+  ]
+ },
+ {
+  "id": "pt-x-p07",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "No Carnaval, em criança, {nom} mascarava-se sempre de ___",
+  "decoys": [
+   "pirata",
+   "joaninha",
+   "cavaleiro"
+  ]
+ },
+ {
+  "id": "pt-x-p08",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "No magusto, {nom} fica com a tarefa de ___",
+  "decoys": [
+   "golpear as castanhas",
+   "soprar as brasas",
+   "provar a primeira fornada"
+  ]
+ },
+ {
+  "id": "pt-x-p09",
+  "kind": "potin",
+  "pack": "fetes",
+  "theme": "fetes",
+  "text": "No dia dos seus anos, {nom} faz questão de ter ___",
+  "decoys": [
+   "um bolo de bolacha",
+   "arroz-doce com canela",
+   "as velas todas no bolo"
+  ]
+ }
+]
