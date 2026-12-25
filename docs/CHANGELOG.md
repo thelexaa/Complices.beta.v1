@@ -1,5 +1,49 @@
 # Journal des modifications
 
+## Version 1.3 (25 décembre 2026) : applications natives pour l'App Store et Google Play
+
+Les applications sont préparées mais pas encore publiées. Aucun essai n'a été fait sur un appareil.
+
+### Troisième build
+- `NET=native` (`npm run build:native`, dossier `dist-native/`), avec Capacitor 9.2.
+- Projets `android/` et `ios/` (iPhone seulement au lancement). Identifiant `io.github.thelexaa.complices`.
+- Le mode en ligne de Mytho est masqué.
+- Couche `src/native/` avec repli web : vibrations, partage, bouton retour Android, barre d'état, navigateur système.
+
+### Achats intégrés
+- Achats réels dans le build natif avec `@capgo/native-purchases` (StoreKit 2 et Google Play Billing), sans serveur ni compte tiers.
+- Grille : pass soirée 24 h à 2,99 €, packs à 2,99 €, Complices+ à 14,99 € par an avec 3 jours d'essai, pass à vie à 19,99 €.
+- Livraison fiable : l'achat est accordé, sauvegardé, puis terminé. Les transactions restées ouvertes sont reprises au démarrage.
+- « Restaurer mes achats » (boutique et écran d'achat en partie) et « Gérer mon abonnement ».
+- Pas d'achat tant que le prix réel du store manque. Pas de second achat inutile pour qui a déjà le pass à vie ou l'abonnement.
+- La validation se fait sur le téléphone seulement. Elle est contournable, et un pack ou un pass à vie remboursé reste débloqué. C'est assumé.
+- Le web et l'artefact gardent les achats simulés.
+
+### Build natif nettoyé
+- Plus de mention « bêta » ni « démo » (règle 2.2 d'Apple), ni de packs « bientôt ».
+- Signature « by TheLeXaa ». Le web et l'artefact gardent « beta by TheLeXaa ».
+- Le partage n'envoie plus vers le site bêta mais vers la page du store. L'adresse App Store reste à renseigner.
+
+### Ajouts
+- Demande d'avis après une belle fin de partie.
+- Rappel de soirée par notification locale, facultatif.
+- Pages légales dans `public/legal/`, avec des champs `[À COMPLÉTER]`, et lien d'assistance dans l'application.
+- Manifeste de confidentialité iOS (`PrivacyInfo.xcprivacy`).
+
+### Correctif
+- La Mèche se suspend pendant la pause.
+
+### CI et outils
+- `.github/workflows/android.yml` : APK de test à chaque envoi sur `main` ou `claude/**`, AAB signé avec les secrets (lancement manuel ou étiquette `v*`).
+- `.github/workflows/ios.yml` : compilation simulateur sur l'image GitHub `xcode-27` (Capacitor 9 exige Xcode 27), envoi sur TestFlight en manuel avec une clé API.
+- La CLI Capacitor exige Node 24.
+- `npm run check` construit aussi le build natif et lance `e2e/native.mjs`.
+- État à la rédaction : 135 tests unitaires, parcours complet OK, 11 scénarios, 288 contrastes, 36 écrans audités avec 0 violation, web et natif OK. L'APK de debug compile.
+
+### Fiche store
+- Prête dans le dépôt privé `complices-etudes/10-stores/` : `fiche/`, `visuels/` et `GUIDE-PUBLICATION.md`.
+- Nom « Complices : jeux de soirée », sous-titre « 7 jeux, un seul téléphone ». Décision de l'utilisateur : pas d'accent sur « sans alcool ».
+
 ## Version 1.2 (24 décembre 2026) : contenu vérifié et charte « Projecteur »
 
 ### Contenu réécrit

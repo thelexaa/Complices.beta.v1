@@ -2,7 +2,7 @@
 
 Ce fichier sert de mémoire entre les sessions de travail. Une nouvelle session commence par le lire, puis le met à jour en fin de session (état, décisions, prochaines étapes).
 
-Dernière mise à jour : 24 décembre 2026 (version 1.2).
+Dernière mise à jour : 25 décembre 2026 (version 1.3).
 
 ## Liens
 
@@ -10,6 +10,7 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 - Dépôt : https://github.com/thelexaa/Complices.beta.v1 (public, publication automatique à chaque envoi sur `main`)
 - Ancienne version sur claude.ai (page privée, jeu en ligne réservé aux comptes Claude invités) : https://claude.ai/artifact/RoKvPbCPGPEVzsVTKPXzDV
 - Études, plans et rapports d'audit : dépôt **privé** `thelexaa/complices-etudes` (à ajouter à la session pour les relire). Rapports de la v1.2 : `08-pipeline-v1.2/`. Le script `verify_quotes.py` y est aussi.
+- Version 1.3 (même dépôt privé, `10-stores/`) : `PLAN.md` (avec journal), rapports, `fiche/`, `visuels/`, `GUIDE-PUBLICATION.md`.
 - Détail des changements : `docs/CHANGELOG.md`.
 
 ## Comment on en est arrivé là
@@ -23,8 +24,20 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 7. 20 décembre 2026 : audit « œil neuf » par 5 agents indépendants (architecture, UX de soirée, game design, produit, QA adversaire), correctifs, 2 nouveaux jeux (La Mèche, Le Grand Écart), revue croisée par d'autres agents, revérification complète. Rapport complet dans le dépôt privé (« 07 - Audit œil neuf… »).
 
 8. 24 décembre 2026 : version 1.2. Contenu entièrement réécrit et sourcé, nouvelle charte « Projecteur », pipeline multi-agents (voir la section dédiée plus bas).
+9. 25 décembre 2026 : version 1.3, chantiers P0 de l'audit pour l'App Store et Google Play (applications natives, achats réels, fiche store). Travail sur la branche `claude/stores-p0`.
 
-## État actuel (version 1.2)
+## État actuel (version 1.3)
+
+- Trois builds : artefact, web (`NET=peer`) et natif (`NET=native`, Capacitor 9.2, projets `android/` et `ios/`, iPhone seulement). Le natif masque le mode en ligne.
+- Code natif dans `src/native/` uniquement, avec repli web. Capacitor n'est jamais importé ailleurs.
+- Achats réels dans le natif (`@capgo/native-purchases`), validés sur le téléphone seulement. Règle : accorder, sauvegarder, puis terminer. Simulés sur le web et l'artefact.
+- Build natif sans « bêta » ni « démo », signé « by TheLeXaa ».
+- Ajouts : demande d'avis, rappel de soirée (notification locale), pages légales `public/legal/`, `PrivacyInfo.xcprivacy`. La Mèche se suspend pendant la pause.
+- CI : `android.yml` (APK à chaque envoi, AAB signé avec les secrets) et `ios.yml` (image `xcode-27`, simulateur, TestFlight avec une clé API). Node 24 pour la CLI Capacitor.
+- Vérification : 135 tests unitaires, parcours complet OK, 11 scénarios, 288 contrastes, 36 écrans a11y avec 0 violation, web et natif OK. L'APK de debug compile. iOS n'a encore jamais été compilé.
+- Fiche store prête dans `10-stores/` : « Complices : jeux de soirée », sous-titre « 7 jeux, un seul téléphone ».
+
+### Socle de la version 1.2
 
 - Contenu : faits prouvés par une phrase de fr.wikipedia.org (`quote`), vérifiée mot pour mot par `verify_quotes.py`. Faits contestés : `caveat` affiché avec la source. JSON dans `src/content/data/*.json`, validé par `tests/content.test.ts`, champs de contrôle retirés au build par `stripContentQa`.
 - Volumes : Mytho 50 faits et 40 potins gratuits, 20 potins « Dossiers », 21 questions « Famille & fêtes ». Invités 50 questions (25 en duel). Mèche 130 thèmes. Écart 105 dilemmes. Synchro 100 mots et 10 contraintes. Trait 160 mots. Coup Monté 90 missions.
@@ -38,8 +51,8 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 
 - 7 jeux, tous jouables en se passant un seul téléphone : Mytho, La Mèche, Le Grand Écart, Spécial Invités, Synchro, Trait pour Trait, Coup Monté. Mytho se joue aussi chacun sur son téléphone (salle, code, QR, connexion directe PeerJS).
 - Pause et reprise de chaque partie depuis l'accueil ; écran de secours si un écran plante.
-- Boutique simulée : 3 packs, Pass soirée 24 h (2,49 €), Pass à vie (5,99 €), offre discrète en fin de partie. Aucun paiement réel.
-- Mesures de la bêta, locales, copiables depuis la boutique (« Mesures de la bêta »).
+- Boutique : 3 packs, Pass soirée 24 h (2,99 €), Pass à vie (19,99 €), Complices+ (14,99 € par an), offre discrète en fin de partie. Paiement réel dans les applications natives seulement.
+- Mesures de la bêta, locales, copiables depuis la boutique (« Mesures de la bêta »), hors build natif.
 
 ## Choix assumés
 
@@ -47,9 +60,16 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 - Aucune donnée sur un serveur ; prénoms et parties restent sur le téléphone (hors partie en ligne).
 - Jamais d'incitation à boire, de contact physique ou de gage humiliant.
 - Les prix sont des hypothèses à tester en soirée (voir le rapport d'audit, expériences de monétisation).
+- Ne pas mettre l'accent sur « sans alcool » dans la fiche ni le marketing, pour ne pas diviser la cible (décision de l'utilisateur, 25 décembre 2026). Le contenu reste sans alcool.
+- Achats validés sur le téléphone seulement, sans serveur : contournables, et un pack ou un pass à vie remboursé reste débloqué.
+- Retrait de « bêta » et « démo » dans le build natif : à faire valider par l'utilisateur.
 
 ## Limites connues
 
+- Aucun achat testé sur appareil ni en bac à sable. Avis, notification et navigateur système non testés sur appareil.
+- iOS jamais compilé. AAB signé jamais produit. L'envoi TestFlight n'a jamais été essayé.
+- Google Play ne donne pas d'expiration : un abonnement vu actif reste ouvert 35 jours sans nouvelle réponse du store.
+- Pages légales : textes non relus par un juriste, champs `[À COMPLÉTER]`. Elles ne sont publiées que depuis `main`.
 - **Pas encore testé entre vrais téléphones sur des réseaux différents** (4G et Wi-Fi) : c'est le premier test à faire. Le serveur PeerJS gratuit et ses relais publics ne sont pas garantis.
 - Contenus jamais joués en vrai : les votes de l'Écart et les tailles de la Mèche sont des estimations.
 - Pas de test sur de vrais téléphones pour iOS, la vibration et `inert`.
@@ -59,13 +79,20 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 
 ## Prochaines étapes
 
-1. Soirées de test réelles avec le site ; copier les « Mesures de la bêta » après chaque soirée.
-2. Test du mode en ligne entre téléphones sur des réseaux différents, et test sur de vrais téléphones (iOS, vibration, `inert`).
-3. Mesurer la performance en ligne ; éventuellement sortir les polices du HTML unique pour le build web.
-4. Tests de jeu réels des contenus (votes de l'Écart, tailles de la Mèche).
-5. Retours point par point (grille ci-dessous), puis corrections.
-6. Pistes : rituel d'ouverture de partie, palmarès de soirée partageable, ton « régisseur » des libellés.
-7. Ensuite, selon le plan : vrai paiement, appli mobile, lancement.
+À faire par l'utilisateur (détail dans `GUIDE-PUBLICATION.md`) :
+
+1. Ouvrir les comptes Apple et Google, avec contrat des apps payantes et profil de paiement.
+2. Remplir l'identité légale dans les pages légales, puis vérifier leurs liens après publication sur `main`.
+3. Renseigner l'URL App Store (`STORE_URL_IOS`) dans `src/native/links.ts`.
+4. Tester sur appareil et en bac à sable (achat, annulation, restauration, remboursement, mode avion, renouvellement).
+5. Faire le test fermé Google, exigé pour les comptes personnels (12 testeurs pendant 14 jours, à vérifier).
+
+Ensuite :
+
+6. Soirées de test réelles, avec les retours point par point (grille ci-dessous) et les « Mesures de la bêta » du site.
+7. Test du mode en ligne entre téléphones sur des réseaux différents.
+8. Tests de jeu réels des contenus (votes de l'Écart, tailles de la Mèche).
+9. Pistes : rituel d'ouverture de partie, palmarès de soirée partageable, ton « régisseur » des libellés.
 
 ## Grille de retours
 
@@ -79,7 +106,7 @@ Dernière mise à jour : 24 décembre 2026 (version 1.2).
 
 ## Pour travailler sur le code
 
-`npm run check` lance tout : types, linter, tests unitaires et simulations, builds, parcours complet des 7 jeux, scénarios limites, accessibilité et test en ligne à 3 navigateurs. Détails techniques : `CLAUDE.md` et `README.md`.
+`npm run check` lance tout : types, linter, tests unitaires et simulations, les trois builds, parcours complet des 7 jeux, scénarios limites, accessibilité, test en ligne à 3 navigateurs et test natif (`e2e/native.mjs`). La CLI Capacitor demande Node 24. Détails techniques : `CLAUDE.md` et `README.md`.
 
 ## Pipeline de la version 1.2
 
