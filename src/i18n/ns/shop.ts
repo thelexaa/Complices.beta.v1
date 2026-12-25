@@ -108,7 +108,7 @@ export const shop = defineNs({
     manageFailed: 'Não foi possível abrir: vai às definições da tua conta Apple ou Google.',
     connecting: 'A ligar à loja…',
     loadingPrices: 'A carregar os preços…',
-    retryPrice: 'Sem preço, tentar de novo',
+    retryPrice: 'Preço indisponível. Repetir',
     manage: 'Gerir subscrição',
     trialPrice: (price: string) => `3 dias de teste grátis, depois ${price} por ano`,
     yearPrice: (price: string) => `${price} por ano`,

@@ -277,7 +277,7 @@ export function Meche({ S, set }: Props) {
           <strong>{T.meche.explosions}</strong>
           {s.history.map((h, i) => (
             <div key={i} class="row between">
-              <span>{i + 1}. {h.prompt}</span>
+              <span>{i + 1}. <span lang={h.prompt && !ui.custom.includes(h.prompt) ? contentLang('meche') : undefined}>{h.prompt}</span></span>
               <span class="muted">{T.meche.historyLine(byId(s.players, h.loser)?.name ?? '', h.passes)}</span>
             </div>
           ))}

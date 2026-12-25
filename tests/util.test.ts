@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { deNom, fill, foldName, ranks, similar } from '../src/core/util';
 import { nameTaken } from '../src/store';
+import { questionLang } from '../src/content/mytho';
+import type { Question } from '../src/core/mytho';
 
 describe('ranks', () => {
   it('shares the rank on ties, then skips (1, 2, 2, 4)', () => {
@@ -23,6 +25,11 @@ describe('name token', () => {
     for (const t of ['{nom}', '{name}', '{nome}']) expect(fill('Le job de ' + t, 'Inès')).toBe('Le job d’Inès');
     expect(fill('The job of {name}, que {nom}', 'Anne', 'en')).toBe('The job of Anne, que Anne');
     expect(fill('O trabalho de {nome}', 'Inês', 'pt')).toBe('O trabalho de Inês');
+  });
+  it('elides a French question shown under an English or Portuguese interface', () => {
+    const q: Question = { id: 'x', kind: 'potin', text: 'Le pire job de {nom}', decoys: [], pack: 'free' };
+    for (const ui of ['en', 'pt'] as const) expect(fill(q.text, 'Anne', questionLang(q, ui))).toBe('Le pire job d’Anne');
+    expect(questionLang({ ...q, id: 'custom-0-1' }, 'en')).toBe('en');
   });
 });
 

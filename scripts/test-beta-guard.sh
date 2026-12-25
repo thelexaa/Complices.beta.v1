@@ -33,7 +33,34 @@ refused "workflow en plus" touch .github/workflows/release.yml
 refused "tags dans le workflow bêta" edit "s/^(\\s*)(branches: .*)\$/\$1\$2\\n\$1tags: ['v*']/m" .github/workflows/beta-android.yml
 refused "secret dans le workflow bêta" edit 's/(VERSION_CODE: ).*/$1\${{ secrets.X }}/' .github/workflows/beta-android.yml
 refused "permission en écriture" edit 's/contents: read/contents: write/' .github/workflows/beta-android.yml
-refused "achats réels (STORE)" edit 's/ && !__BETA__;/;/' src/native/index.ts
+refused "achats réels (STORE)" edit 's/ && !__BETA__;/;/' src/build.ts
+refused "STORE redéfini dans native" edit "s/^export \\{ STORE \\}.*\$/export const STORE = __NET__ === 'native';/m" src/native/index.ts
+refused "STORE local dans i18n" edit 's/^import \{ STORE \}.*$/const STORE = false;/m' src/i18n/index.ts
+
+WF=.github/workflows/beta-android.yml
+refused "secrets[...]" edit 's/(VERSION_CODE: ).*/$1\${{ secrets["X"] }}/' $WF
+refused "toJSON(secrets)" edit 's/(VERSION_CODE: ).*/$1\${{ toJSON(secrets) }}/' $WF
+refused "secret après un # entre guillemets" edit 's/(VERSION_CODE: ).*/$1"a # \${{ SECRETS.X }}"/' $WF
+for trigger in pull_request_target schedule workflow_run pull_request release repository_dispatch; do
+  refused "déclencheur $trigger" edit "s/^(  workflow_dispatch:)\$/\$1\\n  $trigger:/m" $WF
+done
+refused "déclencheur entre guillemets" edit 's/^(  workflow_dispatch:)$/$1\n  "schedule":/m' $WF
+refused "déclencheurs en ligne" edit 's/^on:\n(  .*\n)+/on: [push, pull_request_target]\n/m' $WF
+refused "permission de job entre guillemets" edit 's/^(    runs-on: .*)$/    "permissions": write-all\n$1/m' $WF
+refused "permission après une ligne vide" edit 's/(contents: read\n)/$1\n  actions: write\n/' $WF
+if node -e 'require.resolve("yaml")' 2>/dev/null || python3 -I -c 'import yaml' 2>/dev/null; then
+  refused "clé échappée (lecture YAML)" edit 's/^(    runs-on: .*)$/    "p\\x65rmissions": write-all\n$1/m' $WF
+fi
+
+add() { mkdir -p "$(dirname "$1")"; printf '%s\n' "$2" >"$1"; }
+refused "values-en app_name" add android/app/src/main/res/values-en/strings.xml '<resources><string name="app_name">Complices</string></resources>'
+refused "values-pt package_name" add android/app/src/main/res/values-pt/strings.xml "<resources><string name='package_name'>$PROD</string></resources>"
+refused "surcharge dans src/debug" add android/app/src/debug/res/values/x.xml '<resources><string name="app_name">Complices</string></resources>'
+refused "InfoPlist.strings" add ios/App/App/en.lproj/InfoPlist.strings '"CFBundleDisplayName" = "Complices";'
+refused "setApplicationId" edit "s/^(\\s*)(applicationId .*)\$/\$1\$2\\n\$1setApplicationId(\"$PROD\")/m" android/app/build.gradle
+refused "applicationIdSuffix" edit 's/^(\s*)(applicationId .*)$/$1$2\n$1applicationIdSuffix ".x"/m' android/app/build.gradle
+refused "applicationId dans un autre gradle" add android/app/extra.gradle "android { defaultConfig { applicationId \"$PROD\" } }"
+refused "langues iOS perdues" edit 's{\s*<string>pt-PT</string>}{}' ios/App/App/Info.plist
 refused "achats réels (main.tsx)" edit 's/ \|\| __BETA__\) return;/) return;/' src/main.tsx
 refused "branche feature/x" git checkout -qb feature/x
 refused "HEAD détachée" git checkout -q --detach

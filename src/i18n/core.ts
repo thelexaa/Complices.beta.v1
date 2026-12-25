@@ -2,8 +2,9 @@
  * i18n core, free of DOM code (the engines and the tests import it).
  *
  * Texts live in namespaces (`src/i18n/ns/*.ts`), each one holding the three languages side by side:
- * `defineNs({ fr, en, pt })`. French is the reference: `en` and `pt` must have the same keys and the
- * same function signatures (checked by the compiler through `Shape`), so a missing translation is a type error.
+ * `defineNs({ fr, en, pt })`. French is the reference: `en` and `pt` must have the same keys, tuple lengths and
+ * parameter types (checked by the compiler through `Shape`), so a missing translation is a type error.
+ * The compiler accepts a function with fewer parameters: tests/i18n-structure.test.ts catches that.
  */
 
 export type Lang = 'fr' | 'en' | 'pt';
@@ -23,8 +24,8 @@ export type Shape<T> = T extends (...args: infer A) => infer R
   ? (...args: A) => R extends string ? string : Shape<R>
   : T extends string
     ? string
-    : T extends readonly (infer U)[]
-      ? readonly Shape<U>[]
+    : T extends readonly unknown[]
+      ? { readonly [K in keyof T]: Shape<T[K]> } // tuples keep their length
       : T extends object
         ? { readonly [K in keyof T]: Shape<T[K]> }
         : T;

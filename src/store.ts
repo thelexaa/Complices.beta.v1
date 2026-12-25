@@ -1,3 +1,4 @@
+import { STORE } from './build';
 import { euros, isLangSetting, lang, T, type LangSetting } from './i18n';
 import type { Player } from './core/mytho';
 import type { ReviewMemo } from './core/review';
@@ -77,7 +78,7 @@ export const PACKS: Pack[] = [
   pack('fetes', 'mytho', 299),
   pack('culottees', 'coup', 299),
   // Announced packs: web builds only (a store build must not show unfinished content).
-  ...(__NET__ === 'native' && !__BETA__ ? [] : [pack('popfr', 'mytho', undefined, true), pack('trash', 'mytho', undefined, true)]),
+  ...(STORE ? [] : [pack('popfr', 'mytho', undefined, true), pack('trash', 'mytho', undefined, true)]),
 ];
 
 export const PASSES = [pass('pass24', 299), pass('lifetime', 1999)];

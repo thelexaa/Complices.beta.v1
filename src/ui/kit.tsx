@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
+import { STORE } from '../build';
 import { localizedLangs } from '../content/localized';
 import { lang, T } from '../i18n';
 import { ranks } from '../core/util';
@@ -16,9 +17,23 @@ export function Haptics({ kind }: { kind: Haptic }) {
 /** 'fr' while one of these content files still falls back to French, for the `lang` attribute. */
 export const contentLang = (...files: string[]) => (lang !== 'fr' && files.some((f) => !localizedLangs(f).includes(lang)) ? 'fr' : undefined);
 
+/** An interface sentence that quotes French fallback content: only the quoted `parts` get the `lang`. */
+export function withLang(sentence: string, parts: readonly string[], l: string | undefined): ComponentChildren {
+  if (!l) return sentence;
+  const out: ComponentChildren[] = [];
+  let rest = sentence;
+  for (const part of parts) {
+    const i = part ? rest.indexOf(part) : -1;
+    if (i < 0) continue;
+    out.push(rest.slice(0, i), <span lang={l}>{part}</span>);
+    rest = rest.slice(i + part.length);
+  }
+  return [...out, rest];
+}
+
 /** Beta only: says on a setup screen that the game content is not translated yet. */
 export function ContentLangNote({ files }: { files: string[] }) {
-  if (__NET__ === 'native' && !__BETA__) return null;
+  if (STORE) return null;
   return contentLang(...files) ? <p class="hint center">{T.demo.contentFrench}</p> : null;
 }
 

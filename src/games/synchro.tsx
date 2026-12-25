@@ -5,7 +5,7 @@ import { pick } from '../core/util';
 import { findSynchroRule, SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
-import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, Top } from '../ui/kit';
+import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, Top, withLang } from '../ui/kit';
 
 export interface SynchroUI {
   step: 'setup' | 'duel' | 'count' | 'judge' | 'result' | 'board';
@@ -61,7 +61,7 @@ export function Synchro({ S, set }: Props) {
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>{T.synchro.editPlayers}</button>
           <strong>{T.synchro.rule}</strong>
           <div class="options">
-            {SYNCHRO_RULES.map((r) => <button key={r.id} class="option" aria-pressed={picked(ui.rule).id === r.id} onClick={() => up((u) => ({ ...u, rule: r.id }))}>{r.label}</button>)}
+            {SYNCHRO_RULES.map((r) => <button key={r.id} class="option" aria-pressed={picked(ui.rule).id === r.id} onClick={() => up((u) => ({ ...u, rule: r.id }))}><span lang={contentLang('synchro')}>{r.label}</span></button>)}
           </div>
         </div>
         <button class="btn pink block sticky-cta" disabled={!enough} onClick={() => set((s) => {
@@ -90,7 +90,7 @@ export function Synchro({ S, set }: Props) {
             <>
               <p>{T.synchro.startWord}</p>
               <div class="bigword" lang={contentLang('synchro')}>{ui.start}</div>
-              <p class="muted">{T.synchro.sayStart(quote(lang, ui.start))}</p>
+              <p class="muted">{withLang(T.synchro.sayStart(quote(lang, ui.start)), [ui.start], contentLang('synchro'))}</p>
             </>
           ) : lastWords && (lastWords[0] || lastWords[1]) ? (
             <>
@@ -103,7 +103,7 @@ export function Synchro({ S, set }: Props) {
           ) : (
             <p>{T.synchro.linkFromMemory}</p>
           )}
-          <p><span class="pill">{ruleOf(ui.rule).short}</span></p>
+          <p><span class="pill" lang={contentLang('synchro')}>{ruleOf(ui.rule).short}</span></p>
         </div>
         <button class="btn pink block sticky-cta" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>{T.synchro.go}</button>
         <p class="counter center">{T.synchro.attempt(c.rounds + 1, SYNCHRO_MAX)}</p>
@@ -129,7 +129,7 @@ export function Synchro({ S, set }: Props) {
           <div class="meter" aria-label={T.synchro.meter(score)}><div style={{ width: score + '%' }} /></div>
           <strong>{score} / 100 : {compatLabel(score)}</strong>
           {c.words.some(([x, y]) => x || y) && (
-            <p class="muted">{T.synchro.chain([ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))])}</p>
+            <p class="muted">{withLang(T.synchro.chain([ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))]), [ui.start], contentLang('synchro'))}</p>
           )}
         </div>
         <button class="btn pink block sticky-cta" onClick={newDuel}>{T.synchro.nextDuel}</button>
@@ -187,9 +187,9 @@ function Judge({ a, b, onJudge, quit }: { a: string; b: string; onJudge: (match:
       <div class="paper stack">
         <h2>{T.synchro.sameQuestion}</h2>
         <p class="muted">{T.synchro.optional}</p>
-        <div class="row">
-          <input class="field grow" placeholder={T.synchro.wordOf(a)} value={wa} maxLength={30} onInput={(e) => setWa((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
-          <input class="field grow" placeholder={T.synchro.wordOf(b)} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
+        <div class="row duo">
+          <input class="field grow" placeholder={T.synchro.wordOf(a)} value={wa} maxLength={30} onInput={(e) => setWa((e.target as HTMLInputElement).value)} />
+          <input class="field grow" placeholder={T.synchro.wordOf(b)} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} />
         </div>
       </div>
       <button class="btn mint block sticky-cta" onClick={() => onJudge(true, wa.trim(), wb.trim())}>{T.synchro.same}</button>

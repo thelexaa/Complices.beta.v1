@@ -58,12 +58,24 @@ async function assertHome(page, lang) {
   assert(doc.title === UI[lang].title, `title is "${doc.title}", expected "${UI[lang].title}"`);
 }
 
-/** Visible text plus the labels read aloud or shown in empty fields, inside `selector`. */
+/**
+ * Interface text only: visible text nodes and the labels read aloud or shown in empty fields, inside `selector`.
+ * Whatever is marked lang="fr" (the language button, French fallback content) is left out.
+ */
 async function assertNoFrench(page, where, selector = 'body') {
-  const text = await page.locator(selector).first().evaluate((root) => [
-    root.innerText,
-    ...[...root.querySelectorAll('[aria-label], [placeholder], [title]')].flatMap((el) => ['aria-label', 'placeholder', 'title'].map((a) => el.getAttribute(a) ?? '')),
-  ].join('\n'));
+  const text = await page.locator(selector).first().evaluate((root) => {
+    const out = [];
+    const skip = (el) => el.closest('[lang="fr"], script, style');
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const el = n.parentElement;
+      if (!skip(el) && el.checkVisibility()) out.push(n.textContent);
+    }
+    for (const el of root.querySelectorAll('[aria-label], [placeholder], [title], img[alt]')) {
+      if (!skip(el)) out.push(...['aria-label', 'placeholder', 'title', 'alt'].map((a) => el.getAttribute(a) ?? ''));
+    }
+    return out.join('\n');
+  });
   const found = FRENCH.filter((w) => new RegExp(`(?<!\\p{L})${w}(?!\\p{L})`, 'u').test(text))
     .map((w) => `${w} (« ${text.split('\n').find((l) => l.includes(w))} »)`);
   assert(!found.length, `French left on ${where}: ${found.join(', ')}`);
@@ -96,6 +108,77 @@ async function startSynchro(page) {
   await page.locator('.gamecard.g-synchro').click();
   await page.locator('.sticky-cta').click();
   await page.locator('.vs').waitFor();
+}
+
+/** No text squashed into a narrow column: more than 3 words need at least 90 px. */
+async function assertNotSquashed(page, where) {
+  const bad = await page.evaluate(() => {
+    const out = [];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const el = n.parentElement;
+      if (n.textContent.trim().split(/\s+/).length <= 3 || !el.checkVisibility() || el.closest('.sr, .mc-sr, script, style')) continue;
+      const w = el.getBoundingClientRect().width;
+      if (w < 90) out.push(`${Math.round(w)} px « ${n.textContent.trim()} »`);
+    }
+    return out;
+  });
+  assert(!bad.length, `squashed text on ${where}: ${bad.join(', ')}`);
+}
+
+/**
+ * Plays whatever the screen asks (pass the phone, write, choose, main button) until `done` shows up,
+ * calling `check` once per kind of screen.
+ */
+async function play(page, done, check) {
+  const seen = new Set();
+  for (let i = 0; i < 200; i++) {
+    await page.waitForTimeout(500); // human pace: taps closer than 450 ms are ignored on purpose
+    const kind = await page.evaluate((d) => (document.querySelector(d) ? 'end'
+      : ['.ticket', '#answer', '.duo', '.options .option', '.reveal-card', '.scores', '.ecart-stepper', '.vs', '.count', '.sticky-cta']
+        .find((c) => document.querySelector(c))), done);
+    if (kind && !seen.has(kind)) { seen.add(kind); await check(kind.replace(/[^a-z]+/g, '')); }
+    if (kind === 'end') return;
+    if (kind === '.ticket') await page.locator('.ticket button').click();
+    else if (kind === '#answer') {
+      await page.locator('#answer').fill('zz ' + i);
+      await page.locator('button.sticky-cta').click();
+    } else if (kind === '.duo') {
+      await page.locator('.duo input').nth(0).fill('zz');
+      await page.locator('.duo input').nth(1).fill('yy');
+      await page.locator('button.btn.mint').click();
+    } else if (kind !== '.count') {
+      const option = page.locator('.options .option:not([disabled])');
+      if (await option.count()) await option.first().click();
+      await page.locator('button.sticky-cta').first().click();
+    }
+  }
+  throw new Error('never reached ' + done);
+}
+
+/** One round of Le Grand Écart and of Synchro, then a whole game of Mytho down to the offer card. */
+async function rounds(locale, lang) {
+  const games = [
+    ['ecart', '.paper[role=status] .bigword'],
+    ['synchro', '.meter'],
+    ['mytho', '.offer'],
+  ];
+  for (const [game, done] of games) {
+    log(`width 320: ${locale} ${game} to the end`);
+    const { ctx, page } = await open(locale, { width: 320, height: 640 });
+    await page.locator(`.gamecard.g-${game}`).click();
+    await click(page, UI[lang].fill);
+    await page.locator('.btn.block').last().click(); // "Play <game>"
+    if (game === 'mytho') await click(page, '5', true);
+    await play(page, done, async (screen) => {
+      const where = `${lang} ${game} ${screen}`;
+      await assertFits(page, where);
+      await assertNotSquashed(page, where);
+      await assertNoFrench(page, where);
+      await shot(page, `i18n-${lang}-${game}-${screen}`);
+    });
+    await ctx.close();
+  }
 }
 
 async function main() {
@@ -158,6 +241,7 @@ async function main() {
     const narrow = await open(locale, { width: 320, height: 640 });
     await tour(narrow.page, lang, (screen) => assertFits(narrow.page, `${lang} ${screen}`));
     await narrow.ctx.close();
+    await rounds(locale, lang);
   }
 
   for (const [game, to, option] of [['mytho', 'en', 'English'], ['synchro', 'pt', 'Português']]) {

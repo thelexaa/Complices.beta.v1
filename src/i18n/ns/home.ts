@@ -1,4 +1,4 @@
-import { defineNs } from '../core';
+import { defineNs, list } from '../core';
 
 export const home = defineNs({
   fr: {
@@ -14,7 +14,7 @@ export const home = defineNs({
     amb: { auto: 'Auto', salon: 'Salon', jour: 'Jour' },
     ambLabel: 'Ambiance',
     intro: (n: number) => `${n} jeux de soirée sur un seul téléphone. Choisis-en un, on te demandera les prénoms.`,
-    roster: (n: number, names: string) => `${n} joueur${n > 1 ? 's' : ''} : ${names}`,
+    roster: (n: number, names: readonly string[]) => `${n} joueur${n > 1 ? 's' : ''} : ${names.join(', ')}`,
     edit: 'Modifier',
     games: 'Jeux',
     startHere: 'Pour commencer',
@@ -50,7 +50,7 @@ export const home = defineNs({
     amb: { auto: 'Auto', salon: 'Lounge', jour: 'Daylight' },
     ambLabel: 'Mood',
     intro: (n: number) => `${n} party games on a single phone. Pick one and we’ll ask for names.`,
-    roster: (n: number, names: string) => `${n} player${n === 1 ? '' : 's'}: ${names}`,
+    roster: (n: number, names: readonly string[]) => `${n} player${n === 1 ? '' : 's'}: ${list('en', names)}`,
     edit: 'Edit',
     games: 'Games',
     startHere: 'Start here',
@@ -86,7 +86,7 @@ export const home = defineNs({
     amb: { auto: 'Auto', salon: 'Sala', jour: 'Dia' },
     ambLabel: 'Ambiente',
     intro: (n: number) => `${n} jogos de grupo num só telemóvel. Escolhe um e depois pedimos os nomes.`,
-    roster: (n: number, names: string) => `${n} jogador${n === 1 ? '' : 'es'}: ${names}`,
+    roster: (n: number, names: readonly string[]) => `${n} jogador${n === 1 ? '' : 'es'}: ${list('pt', names)}`,
     edit: 'Editar',
     games: 'Jogos',
     startHere: 'Para começar',
@@ -104,9 +104,9 @@ export const home = defineNs({
     maxPlayers: 'Máximo de 12 jogadores.',
     sampleNames: ['Inês', 'Hugo', 'Maria', 'Tomás'],
     fillSample: 'Preencher com 4 jogadores de exemplo',
-    play: (game: string) => `Jogar ${game}`,
+    play: (game: string) => `Jogar: ${game}`,
     done: 'Pronto',
-    moreNames: (n: number, game: string) => `${n === 1 ? 'Falta' : 'Faltam'} ${n} nome${n === 1 ? '' : 's'}${game ? ` para ${game}` : ''}.`,
+    moreNames: (n: number, game: string) => `${n === 1 ? 'Falta' : 'Faltam'} ${n} nome${n === 1 ? '' : 's'}${game ? ` para o jogo ${game}` : ''}.`,
     termsOfUse: 'Condições de utilização (em francês)',
   },
 });

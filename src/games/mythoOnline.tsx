@@ -10,8 +10,8 @@ import {
 import { T, lang, quote } from '../i18n';
 import { openTransport, type Peer, type Transport } from '../net/transport';
 import { COLORS, owns, PACKS, type Props, type SetS, type Store } from '../store';
-import { byId, Chip, Podium, Scores, Top, QuitTop } from '../ui/kit';
-import { buildPool, MODES, QuestionCard, RevealCard, ShareBlock, winLine, VoteList, WriteBox } from './mytho';
+import { byId, Chip, ContentLangNote, Podium, Scores, Top, QuitTop } from '../ui/kit';
+import { answerLang, bestLang, buildPool, MODES, QuestionCard, RevealCard, ShareBlock, winLine, VoteList, WriteBox } from './mytho';
 
 export interface HostUI { h: HostGame }
 export interface GuestUI { code: string; joined: boolean }
@@ -62,7 +62,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
       <div class="stack-lg">
         <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
         {p.tg === me ? waitBox(T.mytho.yourTruth) : done ? waitBox(T.mytho.voteSent) : sending === 'v' ? waitBox(T.mytho.sending) : (
-          <VoteList key={p.ri} title={T.mytho.which} options={p.op.map((o) => ({ id: o.id, text: o.t, mine: !!mineText && similar(mineText, o.t) }))} onVote={onVote} />
+          <VoteList key={p.ri} title={T.mytho.which} options={p.op.map((o) => ({ id: o.id, text: o.t, lang: answerLang(o.t, findQuestion(p.qid)), mine: !!mineText && similar(mineText, o.t) }))} onVote={onVote} />
         )}
       </div>
     );
@@ -76,7 +76,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
       <div class="stack-lg">
         <QuestionCard compact text={p.q} kind={p.k} index={p.ri} total={p.tot} />
         <RevealCard key={p.rvi} kind={p.k} source={fq?.source} note={fq?.note} caveat={fq?.caveat}
-          item={{ text: o.t, truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
+          item={{ text: o.t, lang: answerLang(o.t, findQuestion(p.qid)), truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
         {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? T.mytho.seePoints : T.mytho.nextAnswer}</button> : <p class="center muted">{T.mytho.hostReveals}</p>}
       </div>
     );
@@ -108,7 +108,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
         {p.best && (
           <div class="paper stack">
             <strong>{T.mytho.best}</strong>
-            <div class="q">{quote(lang, p.best.t)}</div>
+            <div class="q" lang={bestLang(p.best.t)}>{quote(lang, p.best.t)}</div>
             <p>{T.mytho.bestBy(p.best.au.map(name), p.best.f)}</p>
           </div>
         )}
@@ -230,6 +230,7 @@ function Lobby({ S, set, h, notice, kind, online, upH, close }: Props & { h: Hos
     <div class="stack-lg">
       <Top title={T.mytho.lobbyTitle} onBack={close} backLabel={T.common.close} />
       {notice && <p class="paper" role="status">{notice}</p>}
+      <ContentLangNote files={['faits', 'potins']} />
       <div class="paper stack center">
         <p>{T.mytho.roomCode}</p>
         <div class="code" data-testid="room-code">{h.code.toUpperCase()}</div>
@@ -342,6 +343,7 @@ function GuestRoom({ S, set, code }: Props & { code: string }) {
         </div>
       ) : p.ph === 'lobby' ? (
         <div class="paper stack">
+          <ContentLangNote files={['faits', 'potins']} />
           <h2>{T.mytho.youAreIn}</h2>
           <div class="row" data-testid="guest-lobby">{players(p).map((x) => <Chip key={x.id} p={x} />)}</div>
           <p class="muted">{p.pl.some((x) => x.id === me) ? T.mytho.hostStarting : T.mytho.hostConnecting}</p>

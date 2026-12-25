@@ -87,7 +87,7 @@ export function nextQuestion(
   return shuffle(candidates, rnd)[0];
 }
 
-export function startRound(state: MythoState, question: Question, rnd: Rnd = Math.random, lang: Lang = 'fr'): MythoState {
+export function startRound(state: MythoState, question: Question, rnd: Rnd = Math.random, contentLang: Lang = 'fr'): MythoState {
   const index = state.history.length;
   let targetId: string | undefined;
   let text = question.text;
@@ -98,7 +98,7 @@ export function startRound(state: MythoState, question: Question, rnd: Rnd = Mat
     const min = Math.min(...counts.values());
     const target = shuffle(state.players.filter((p) => counts.get(p.id) === min), rnd)[0];
     targetId = target.id;
-    text = fill(question.text, target.name, lang);
+    text = fill(question.text, target.name, contentLang);
   }
   return {
     ...state,

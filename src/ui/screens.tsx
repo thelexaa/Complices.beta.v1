@@ -68,7 +68,7 @@ export function Home({ S, set }: Props) {
       {S.players.length > 0 && (
         <div class="roster on-table">
           <div class="dots" aria-hidden="true">{S.players.map((p) => <Dot key={p.id} p={p} size={28} />)}</div>
-          <span class="grow">{T.home.roster(S.players.length, S.players.map((p) => p.name).join(', '))}</span>
+          <span class="grow">{T.home.roster(S.players.length, S.players.map((p) => p.name))}</span>
           <button class="ghost" onClick={() => go('players')}>{T.home.edit}</button>
         </div>
       )}

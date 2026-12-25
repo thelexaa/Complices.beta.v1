@@ -12,7 +12,7 @@ Elle vit à part de la production. Plan détaillé, barème d'audit et journal :
 | Identifiant d'app | `io.github.thelexaa.complices` | `io.github.thelexaa.complices.beta` (s'installe à côté de l'app du store) |
 | Nom affiché | Complices | Complices Beta |
 | Icône | normale | bandeau ambre « BETA » (`scripts/beta-icon.py`, puis `npm run assets`) |
-| Achats | réels dans l'app native | simulés partout (`__BETA__`, `STORE` dans `src/native/index.ts`) |
+| Achats | réels dans l'app native | simulés partout (`__BETA__`, `STORE` dans `src/build.ts`) |
 | CI | `android.yml`, `ios.yml`, `pages.yml` | `beta-android.yml` seulement, déclenché par `beta/**` : APK bêta téléchargeable dans l'onglet Actions |
 | Site | GitHub Pages depuis `main` | aucun déploiement Pages |
 
@@ -20,11 +20,15 @@ Les trois workflows de production sont **supprimés** sur cette branche : rien i
 
 ## Garde-fous
 
-- `npm run beta:guard` (`scripts/beta-guard.sh`) vérifie l'identité bêta (valeurs actives, hors commentaires), les achats simulés (`__BETA__`, `STORE`, `src/main.tsx`), que `.github/workflows/` ne contient que des `beta-*.yml` (sans `tags:`, sans secret, en lecture seule), que `BETA` ne vaut pas `0` et que la branche est `beta/*`. Il tourne en tête de `npm run check` et dans la CI bêta. `npm run beta:test` essaie les contournements connus et la synchronisation sur des dépôts jetables.
+- `npm run beta:guard` (`scripts/beta-guard.sh`) vérifie l'identité bêta (valeurs actives, hors commentaires, sans surcharge dans `values-*`, `InfoPlist.strings` ou un autre fichier Gradle), les langues iOS, les achats simulés (`__BETA__`, `STORE` dans `src/build.ts`, `src/main.tsx`), que `.github/workflows/` ne contient que des `beta-*.yml` (déclencheurs `push` et `workflow_dispatch` seulement, sans `tags:`, sans le mot `secrets`, en lecture seule ; relus aussi en YAML si le paquet `yaml` ou PyYAML est présent), que `BETA` ne vaut pas `0` et que la branche est `beta/*`. Il tourne en tête de `npm run check` et dans la CI bêta. `npm run beta:test` essaie les contournements connus et la synchronisation sur des dépôts jetables.
 - La branche n'a **pas** de branche amont : `git push` sans argument n'envoie rien vers `main`. Envoi : `git -c push.negotiate=true push origin beta/i18n`.
-- `npm run beta:sync` (`scripts/beta-sync.sh`) fusionne `origin/main` dans la bêta, dans ce sens seulement. En cas de conflit sur un fichier d'identité, il prend la version de `main` puis réapplique l'identité bêta (`scripts/beta-identity.sh`) ; pour les icônes il garde la version bêta ; tout autre conflit l'arrête, à résoudre à la main. Il retire les workflows autres que `beta-*.yml`, et ne commite que si le garde-fou, les types et les tests passent. `--push` envoie ensuite la branche bêta courante.
+- `npm run beta:sync` (`scripts/beta-sync.sh`) fusionne `origin/main` dans la bêta, dans ce sens seulement. Les fichiers d'identité sont fusionnés à trois voies après application de l'identité bêta (`scripts/beta-identity.sh`) à la base commune et à la version de `main` : les lignes propres à la bêta et les changements de `main` sont conservés. Pour les icônes il garde la version bêta ; tout vrai conflit l'arrête, à résoudre à la main. Il ne garde que les workflows `beta-*.yml` que la bêta avait déjà, dans leur version bêta (un workflow venu de `main` est retiré et signalé), et ne commite que si le garde-fou, les types et les tests passent. `--push` envoie ensuite la branche bêta courante.
 - `workflow_dispatch` de `beta-android.yml` ne fait que construire l'APK bêta (GitHub ne propose le bouton que si le fichier existe aussi sur la branche par défaut, ce qui n'est pas le cas).
 - Rien ne repart de la bêta vers `main` sans une décision explicite du propriétaire.
+
+## Plugin d'achat présent dans l'APK (accepté)
+
+L'APK bêta et le projet iOS embarquent encore le plugin natif `@capgo/native-purchases`. C'est accepté : aucun chemin JavaScript de la bêta ne l'appelle (la CI vérifie que le bundle ne contient pas `NativePurchases`), et le retirer ferait diverger `android/` et `ios/` de `main`.
 
 ## Installer l'APK bêta (Android)
 

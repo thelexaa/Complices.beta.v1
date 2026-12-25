@@ -364,6 +364,12 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 .podium .s2 { min-height: 118px; }
 .podium .s3 { min-height: 96px; }
 
+/* Narrow: three equal steps reaching into the card's padding, so long names keep the size of the others. */
+@media (max-width: 370px) {
+  .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-inline: -12px; }
+  .podium .step .n { font-size: 16px; }
+}
+
 .sharecard img { width: 100%; border-radius: 20px; border: 2px solid var(--line-strong); display: block; }
 
 /* ---------- Sheet & toast ---------- */
@@ -388,6 +394,10 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 .vs .who { text-align: center; }
 .meter { height: 16px; border-radius: 999px; border: 2px solid var(--line-strong); background: var(--surface-2); overflow: hidden; }
 .meter > div { height: 100%; background: var(--gel); }
+
+/* The two words typed after a duel: one per line on a phone, so names and hints are not cut. */
+.duo .field { flex: 1 1 45%; }
+@media (max-width: 420px) { .duo .field { flex-basis: 100%; } }
 
 /* ---------- Trait pour trait ---------- */
 
@@ -418,6 +428,9 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 /* The two passes stand apart from the packs: an amber edge (the Mytho gel text colour, checked on every ground). */
 .pack.pass { padding-left: 12px; border-left: 4px solid var(--gt-mytho); }
 .pack .price { font-family: var(--display); font-weight: 800; font-size: 20px; }
+@media (max-width: 370px) {
+  .pack { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
 .owned { color: var(--ok); font-weight: 700; }
 .lock { font-weight: 700; color: var(--text-soft); }
 details > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
@@ -440,7 +453,7 @@ details > summary { min-height: 48px; display: flex; align-items: center; cursor
 .option[disabled] { opacity: 0.55; cursor: not-allowed; }
 .option .tag { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; }
 .hint { font-size: 15px; color: var(--text-soft); }
-.offer { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 16px; padding: 8px 2px 0; }
+.offer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 16px; padding: 8px 2px 0; }
 .statbox { width: 100%; min-height: 160px; font: 14px/1.4 var(--body); }
 .drawer-banner { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); margin-bottom: 10px; }
 .drawer-banner .who { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.05; }
@@ -490,6 +503,8 @@ details.sharecard[open] > summary { margin-bottom: 12px; }
 details.soon > summary { list-style: none; }
 details.soon > summary::-webkit-details-marker { display: none; }
 details.soon[open] > summary { margin-bottom: 12px; }
+/* The text keeps a readable width: the two actions go below it when there is no room beside. */
+.offer > div:first-child { flex: 1 1 220px; }
 .offer .row { flex-wrap: nowrap; flex: none; }
 .offer .link { white-space: nowrap; }
 

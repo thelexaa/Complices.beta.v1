@@ -16,12 +16,22 @@ Référence complète : `docs/i18n.md` (architecture, règles par langue, glossa
 
 ## Ajouter une langue (exemple : `es`)
 
-1. `src/i18n/core.ts` : ajoute `'es'` à `Lang`, `LANGS`, `LANG_SETTINGS`, `LOCALE` (`es-ES`), `ENDONYM` (`Español`), `detect()`, `quote()` et `euros()` si la typographie diffère.
-2. Chaque `src/i18n/ns/*.ts` : ajoute un bloc `es` ; `defineNs` et `Ns` prennent la nouvelle clé (adapter leur type).
-3. `vite.config.ts` (`stripContentQa`) et `src/content/localized.ts` : ajoute `es` aux dossiers de contenu.
-4. Contenu : `src/content/data/es/*.json`, produit par le pipeline éditorial ci-dessous.
-5. Tests : `tests/i18n.test.ts` (liste noire de la variante à éviter, typographie), `e2e/i18n.mjs` (locale `es-ES`).
-6. Natif : `CFBundleLocalizations` dans `ios/App/App/Info.plist`, `res/xml/locales_config.xml` sur Android.
+Tous les endroits à toucher ; le compilateur n'en signale qu'une partie (les `Record<Lang, …>`).
+
+1. `src/i18n/core.ts` : `Lang`, `LANGS`, `LANG_SETTINGS`, `LOCALE` (`es-ES`), `ENDONYM` (`Español`), `Ns` et `defineNs`, `detect()` (sinon l'espagnol retombe sur l'anglais), `quote()` (et `euros()` si la typographie diffère).
+2. Chaque `src/i18n/ns/*.ts` : un bloc `es`.
+3. `src/i18n/index.ts` : `es` dans `EMPTY_DEMO` (sinon le build store plante).
+4. `src/main.tsx` : `HTML_LANG` (attribut `lang` du document).
+5. `src/ui/screens.tsx` : le `langOf` du réglage Langue (attribut `lang` de chaque choix).
+6. `src/core/util.ts` : `ARTICLES` (articles ignorés dans les réponses).
+7. `src/content/localized.ts` : le glob `./data/{en,pt}/*.json` et la liste de `localizedLangs`.
+8. `vite.config.ts` : l'expression régulière `(?:en|pt)` de `stripContentQa` (sinon les champs de relecture partent dans l'app).
+9. Contenu : `src/content/data/es/*.json`, produit par le pipeline éditorial ci-dessous.
+10. Tests : `tests/i18n.test.ts` (détection, formats, liste noire de la variante à éviter), `tests/i18n-structure.test.ts` (liste `['en', 'pt']`).
+11. e2e : `e2e/i18n.mjs` (noms des jeux, libellés, locale `es-ES`).
+12. iOS : `CFBundleLocalizations` dans `ios/App/App/Info.plist`, et la liste correspondante dans `scripts/beta-identity.sh` et `scripts/beta-guard.sh`.
+
+Android ne déclare pas encore de langues par application (`localeConfig`) : c'est facultatif, le réglage Langue de l'app suffit.
 
 ## Contenu : pipeline éditorial par langue
 

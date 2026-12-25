@@ -87,9 +87,9 @@ function close(x: string, y: string): boolean {
 export const NAME_TOKEN = /\{(?:nom|name|nome)\}/i;
 const ELIDED = new RegExp(`\\b(d|qu|lorsqu|puisqu)e(\\s+)${NAME_TOKEN.source}|${NAME_TOKEN.source}`, 'gi');
 
-/** Puts the name in. In French, « de {nom} » -> « d’Inès » (also que / lorsque / puisque) before a vowel or h, not y. */
-export function fill(template: string, name: string, lang: Lang = 'fr'): string {
-  const elide = lang === 'fr' && /^[aeiouhàâäéèêëîïôöùûüœæ]/i.test(name);
+/** Puts the name in. `contentLang` is the language of the template, not of the interface. In French, « de {nom} » -> « d’Inès » (also que / lorsque / puisque) before a vowel or h, not y. */
+export function fill(template: string, name: string, contentLang: Lang = 'fr'): string {
+  const elide = contentLang === 'fr' && /^[aeiouhàâäéèêëîïôöùûüœæ]/i.test(name);
   // Function replacement, so a name like « $& » is inserted literally.
   return template.replace(ELIDED, (m, w?: string, sp?: string) =>
     w === undefined ? name : elide ? w + '’' + name : m.slice(0, w.length + 1) + sp + name);

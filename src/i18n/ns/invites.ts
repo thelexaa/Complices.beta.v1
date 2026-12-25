@@ -69,7 +69,7 @@ export const invites = defineNs({
     answerQuestions: 'Responder às perguntas',
     passWhy: 'Três perguntas sobre ti. Responde em segredo.',
     readyTitle: 'O espetáculo pode começar',
-    readyText: 'Deem o telemóvel a quem vai apresentar. Lê cada resposta em voz alta, o grupo adivinha e depois revela quem foi.',
+    readyText: 'Deem o telemóvel a quem vai apresentar. Essa pessoa lê cada resposta em voz alta, o grupo adivinha e ela revela quem foi.',
     startShow: 'Começar o espetáculo',
     seeScores: 'Ver os pontos',
     questionOf: (n: number, total: number) => `Pergunta ${n} de ${total}`,

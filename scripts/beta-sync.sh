@@ -13,6 +13,9 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 
 checks() { bash scripts/beta-guard.sh && npx tsc && npx vitest run; }
 
+IDENTITY=(capacitor.config.ts android/app/build.gradle android/app/src/main/res/values/strings.xml
+  ios/App/App/Info.plist ios/App/App.xcodeproj/project.pbxproj)
+
 git fetch origin main
 if git merge-base --is-ancestor origin/main HEAD; then
   echo "beta-sync: déjà à jour avec origin/main"
@@ -20,37 +23,70 @@ if git merge-base --is-ancestor origin/main HEAD; then
 else
   git merge --no-ff --no-commit origin/main || git rev-parse -q --verify MERGE_HEAD >/dev/null
 
-  # Only the beta workflows may exist here (also settles "deleted here, modified on main").
-  drop_workflows() {
-    git ls-files -- .github/workflows | sort -u | { grep -vE '^\.github/workflows/beta-[^/]*\.yml$' || true; } |
-      while read -r f; do git rm -q -f --cached -- "$f"; rm -f -- "$f"; done
-  }
-  drop_workflows
-
-  # Conflicts: identity text files take main's full version (the identity is re-applied just after),
-  # icons keep the beta one. Anything else is left to a human.
-  git diff --name-only --diff-filter=U | while read -r f; do
-    case "$f" in
-      capacitor.config.ts|android/app/build.gradle|android/app/src/main/res/values/strings.xml|ios/App/App/Info.plist|ios/App/App.xcodeproj/project.pbxproj)
-        side=--theirs ;;
-      assets/icon-*.png|public/icon-*.png|public/apple-touch-icon.png|android/app/src/main/res/mipmap-*.png|ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png)
-        side=--ours ;;
-      *) continue ;;
-    esac
-    # A side that deleted the file cannot be checked out: it stays in conflict.
-    if git checkout -q "$side" -- "$f"; then git add -- "$f"; fi
+  # Workflows: only the beta-*.yml this branch already had, in the beta version. Whatever main brings is
+  # removed (also settles "deleted here, modified on main").
+  git ls-files -z -- .github/workflows | sort -zu | while IFS= read -r -d '' f; do
+    if [[ "$f" =~ ^\.github/workflows/beta-[^/]*\.yml$ ]]; then
+      if git cat-file -e "HEAD:$f" 2>/dev/null; then
+        git diff --quiet HEAD -- "$f" || echo "beta-sync: changement de main ignoré : $f"
+        git checkout -q HEAD -- "$f"
+        continue
+      fi
+      echo "beta-sync: workflow venu de main retiré : $f"
+    fi
+    git rm -q -f -- "$f"
   done
-  bash scripts/beta-identity.sh
 
-  left=$(git diff --name-only --diff-filter=U)
+  # Identity text files: real 3-way merge, after applying the beta identity to the base and to main's side,
+  # so identity lines never conflict and beta-only lines survive. A real conflict stays for a human.
+  # The few small copies stay in the system's temporary directory.
+  tmp=$(mktemp -d)
+  base=$(git merge-base HEAD origin/main)
+  for side in base:"$base" ours:HEAD theirs:origin/main; do
+    for f in "${IDENTITY[@]}"; do
+      mkdir -p "$(dirname "$tmp/${side%%:*}/$f")"
+      if git cat-file -e "${side#*:}:$f" 2>/dev/null; then git show "${side#*:}:$f" >"$tmp/${side%%:*}/$f"; fi
+    done
+  done
+  bash scripts/beta-identity.sh "$tmp/base" 2>/dev/null
+  bash scripts/beta-identity.sh "$tmp/theirs" 2>/dev/null
+  for f in "${IDENTITY[@]}"; do
+    # Deleted on a side: git's own result stands.
+    [ -f "$tmp/base/$f" ] && [ -f "$tmp/ours/$f" ] && [ -f "$tmp/theirs/$f" ] || continue
+    if git merge-file -p -L beta -L base -L main "$tmp/ours/$f" "$tmp/base/$f" "$tmp/theirs/$f" >"$tmp/merged"; then
+      cat "$tmp/merged" >"$f"
+      git add -- "$f"
+    else
+      cat "$tmp/merged" >"$f"
+      # Mark it unmerged, so that a plain `git commit` refuses it even if git had merged it alone.
+      {
+        printf '0 %040d\t%s\n' 0 "$f"
+        n=1
+        for rev in "$base" HEAD origin/main; do
+          printf '%s %d\t%s\n' "$(git ls-tree "$rev" -- "$f" | awk '{print $1, $3}')" $((n++)) "$f"
+        done
+      } | git update-index --index-info
+    fi
+  done
+
+  # Icons keep the beta version. Anything else in conflict is left to a human.
+  git diff -z --name-only --diff-filter=U | while IFS= read -r -d '' f; do
+    case "$f" in
+      assets/icon-*.png|public/icon-*.png|public/apple-touch-icon.png|android/app/src/main/res/mipmap-*.png|ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png)
+        # A side that deleted the file cannot be checked out: it stays in conflict.
+        if git checkout -q --ours -- "$f"; then git add -- "$f"; fi ;;
+    esac
+  done
+
+  left=$(git -c core.quotePath=false diff --name-only --diff-filter=U)
   if [ -n "$left" ]; then
     echo "beta-sync: ARRÊT, conflits à résoudre à la main (fusion non commitée) :" >&2
     echo "$left" >&2
     echo "Après résolution : bash scripts/beta-identity.sh && bash scripts/beta-guard.sh && npx tsc && npx vitest run, puis git commit. Pour abandonner : git merge --abort" >&2
     exit 1
   fi
-  git add -- capacitor.config.ts android/app/build.gradle android/app/src/main/res/values/strings.xml \
-    ios/App/App/Info.plist ios/App/App.xcodeproj/project.pbxproj
+  bash scripts/beta-identity.sh
+  git add -- "${IDENTITY[@]}"
 
   if ! checks; then
     echo "beta-sync: ARRÊT, les contrôles échouent : fusion NON commitée. Corrige puis git commit, ou git merge --abort." >&2

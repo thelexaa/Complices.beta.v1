@@ -110,7 +110,7 @@ export const demo = defineNs({
     ownPhones: 'Cada um no seu telemóvel (beta)',
     demoMode: 'Modo de demonstração: a sala só funciona entre separadores deste navegador.',
     soonTitle: 'Em breve: respostas antes da festa',
-    soonText: 'Na véspera, o anfitrião envia um link para o grupo da festa. Cada um responde em casa em dois minutos, sem instalar nada. À noite, o quiz está pronto.',
+    soonText: 'Na véspera, o anfitrião vai enviar um link para o grupo da festa. Cada um vai responder em casa em dois minutos, sem instalar nada. À noite, o quiz está pronto.',
     demoToast: 'Demonstração: este link vai abrir um questionário na Web, sem conta.',
     demoLink: 'Ver o link de convite (demo)',
     shareWeb: 'Mantém o dedo na imagem para a guardar.',

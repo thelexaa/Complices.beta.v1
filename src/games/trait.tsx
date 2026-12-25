@@ -6,7 +6,7 @@ import { pick } from '../core/util';
 import { findTraitWord, TRAIT_WORDS } from '../content/others';
 import { T } from '../i18n';
 import type { Props } from '../store';
-import { byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Hold, Lumieres, Pass, QuitTop, Scores, Top } from '../ui/kit';
+import { byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Hold, Lumieres, Pass, QuitTop, Scores, Top, withLang } from '../ui/kit';
 import { Dot, SHAPES } from '../ui/Dot';
 import { shapeOf } from '../store';
 import { shareFonts } from '../ui/share';
@@ -340,7 +340,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
       <div class="paper stack">
         <p>{T.trait.wordWas}</p>
         <div class="bigword" lang={contentLang('trait')}>{t.word}</div>
-        {alt && <p class="muted">{T.trait.alsoAccepted(alt.join(', '))}</p>}
+        {alt && <p class="muted">{withLang(T.trait.alsoAccepted(alt.join(', ')), [alt.join(', ')], contentLang('trait'))}</p>}
         <p>{caught ? (t.fakerGuessOk ? T.trait.caughtButGuessed(faker.name) : T.trait.caughtOut(faker.name)) : T.trait.escaped(faker.name)}</p>
       </div>
       <Board strokes={t.strokes} players={t.players} color="#000" active={false} replayKey={replay} />

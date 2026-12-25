@@ -8,6 +8,7 @@ import {
   submitAnswer, votable, type MythoState, type Player, type Question,
 } from '../core/mytho';
 import { uid } from '../core/util';
+import { questionLang } from '../content/mytho';
 import { lang } from '../i18n';
 import { COLORS } from '../store';
 import type { Peer } from './transport';
@@ -72,7 +73,7 @@ export function hostStart(h: HostGame, pool: Question[]): HostGame {
 export function nextRound(h: HostGame, pool: Question[]): HostGame {
   const g = h.game!;
   const q = nextQuestion(pool, g, h.mode);
-  return { ...h, game: startRound(g, q, Math.random, lang), rvi: 0, after: 'reveal' };
+  return { ...h, game: startRound(g, q, Math.random, questionLang(q, lang)), rvi: 0, after: 'reveal' };
 }
 
 /** Moves on when everyone is done. `force` skips players who are not answering. */

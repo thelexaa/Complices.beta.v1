@@ -6,6 +6,7 @@
  *
  * `T` and `lang` are live bindings: after `setLang()`, the next render reads the new language.
  */
+import { STORE } from '../build';
 import { LANGS, type Lang, type Shape } from './core';
 import { common } from './ns/common';
 import { home } from './ns/home';
@@ -21,9 +22,9 @@ import { demo } from './ns/demo';
 
 export * from './core';
 
-// The store build (STORE in ../native) must not carry any beta or demo wording: this constant lets Rollup drop `demo`.
+// The store build must not carry any beta or demo wording: STORE is a build constant, so Rollup drops `demo`.
 const EMPTY_DEMO = { fr: {}, en: {}, pt: {} };
-const demoNs = __NET__ === 'native' && !__BETA__ ? (EMPTY_DEMO as unknown as typeof demo) : demo;
+const demoNs = STORE ? (EMPTY_DEMO as unknown as typeof demo) : demo;
 
 const NS = { common, home, shop, mytho, meche, ecart, invites, synchro, trait, coup, demo: demoNs };
 

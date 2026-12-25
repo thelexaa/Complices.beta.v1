@@ -8,7 +8,7 @@ import { findMission, missionPool, MISSIONS } from '../content/others';
 import { T } from '../i18n';
 import { owns, type Props } from '../store';
 import { Offer } from '../ui/screens';
-import { contentLang, ContentLangNote, FitName, Hold, Pass, QuitTop, Top } from '../ui/kit';
+import { contentLang, ContentLangNote, FitName, Hold, Pass, QuitTop, Top, withLang } from '../ui/kit';
 import { Dot } from '../ui/Dot';
 
 export interface CoupUI {
@@ -232,7 +232,7 @@ export function Coup({ S, set }: Props) {
               <div class="score-row" key={p.id}><small class="rk">{rankOf(p)}</small><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>{T.coup.ghost}</small>}<span class="pts">{T.common.pts(p.points)}</span></div>
             ))}
           </div>
-          {idle.length > 0 && <p class="muted">{T.coup.noPoints(idle.map((p) => p.name).join(', '))}</p>}
+          {idle.length > 0 && <p class="muted">{T.coup.noPoints(idle.map((p) => p.name))}</p>}
         </div>
         <div class="paper stack">
           <strong>{feats.length > 0 ? T.coup.feats(feats.length) : T.coup.film}</strong>
@@ -310,7 +310,7 @@ function SecretMission({ name, target, text, rule, onNext, quit }: { name: strin
         <p>{T.coup.yourTarget}</p>
         <div class="secret-word">{target}</div>
         <p style={{ marginTop: '12px' }}><strong>{T.coup.yourMission}</strong> <span lang={contentLang('coup')}>{text}</span></p>
-        {rule && <p class="mission-rule">{T.coup.whatCounts(rule)}</p>}
+        {rule && <p class="mission-rule">{withLang(T.coup.whatCounts(rule), [rule], contentLang('coup'))}</p>}
       </Hold>
       <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>{T.coup.memorized}</button>
     </div>

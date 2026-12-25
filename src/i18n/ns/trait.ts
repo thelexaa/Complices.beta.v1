@@ -54,7 +54,7 @@ export const trait = defineNs({
   en: {
     legend: 'Line legend',
     board: 'Drawing area',
-    intro: 'Everyone gets the same secret word, except the forger, who only knows the category. Each player adds a single line to the shared drawing, two times around. Then you unmask the forger.',
+    intro: 'Everyone gets the same secret word, except the forger, who only knows the category. Each player adds a single line to the shared drawing, twice around. Then you unmask the forger.',
     tip: 'Draw enough to prove you know the word, but not so much that you give it away to the forger.',
     players: 'Players',
     needPlayers: 'You need at least 3 players (4 or more is best).',
@@ -123,7 +123,7 @@ export const trait = defineNs({
     caught: 'Apanhado',
     lastChance: (name: string) => `Última oportunidade: ${name} tem de adivinhar a palavra secreta, em voz alta.`,
     missed: 'Falhou',
-    wrong: (name: string) => `Acusaram ${name}. O falsário safa-se.`,
+    wrong: (name: string) => `${name}: acusação errada. O falsário safa-se.`,
     guessed: 'Acertou na palavra',
     notGuessed: 'Falhou',
     seeResult: 'Ver o resultado',

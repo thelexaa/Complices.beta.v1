@@ -1,3 +1,4 @@
+import { STORE } from '../build';
 import { lang, quote as quoted, T } from '../i18n';
 
 /** Public address of the game, printed on shared images. */
@@ -102,7 +103,7 @@ export function shareCard(input: ShareInput): string {
     ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
   }
   ctx.font = `800 34px ${display}`;
-  ctx.fillText(__NET__ === 'native' && !__BETA__ ? 'by TheLeXaa' : 'beta by TheLeXaa', W / 2, footY + 115);
+  ctx.fillText(STORE ? 'by TheLeXaa' : 'beta by TheLeXaa', W / 2, footY + 115);
   return c.toDataURL('image/png');
 }
 

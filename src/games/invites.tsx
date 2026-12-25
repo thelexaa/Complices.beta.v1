@@ -139,7 +139,7 @@ function AnswerForm({ p, qs, onDone, quit }: { p: Player; qs: Q[]; onDone: (t: s
         {qs.map((q, i) => (
           <div key={q.id}>
             <label class="lbl" for={'q' + i} lang={contentLang('invites')}>{q.text}</label>
-            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample ? T.invites.forExample(q.sample) : undefined} value={texts[i]} onInput={(e) => {
+            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample && !contentLang('invites') ? T.invites.forExample(q.sample) : undefined} value={texts[i]} onInput={(e) => {
               const v = (e.target as HTMLInputElement).value;
               setTexts((ts) => ts.map((t, j) => (j === i ? v : t)));
             }} />
