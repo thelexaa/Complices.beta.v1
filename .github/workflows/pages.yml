@@ -15,8 +15,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Bêta multilingue (branche beta/i18n), décision du propriétaire du 25/12/2026. Lecture seule : ce job ne peut
+  # ni publier ni toucher au site de production ; son échec ne bloque jamais la production.
+  beta:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: beta/i18n
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc && npx vitest run
+      - run: npm run build:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beta-web
+          path: dist-web
+          retention-days: 1
+
+  build:
+    needs: beta
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,25 +56,17 @@ jobs:
         run: npx tsc && npx vitest run
       - name: Construire le site (connexion directe entre téléphones)
         run: npm run build:web
-      # Bêta multilingue (fr, en, pt-PT), publiée à part dans /beta/ (décision du propriétaire, 25/12/2026).
-      # Un échec de la bêta ne bloque jamais le site de production. Mise à jour : relancer ce workflow à la main.
-      - name: Récupérer la bêta (branche beta/i18n)
-        id: beta-src
+      # Bêta multilingue construite à part (job « beta », sans aucun droit d'écriture), copiée seulement dans /beta/.
+      - name: Récupérer la bêta construite
+        if: needs.beta.result == 'success'
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/download-artifact@v4
         with:
-          ref: beta/i18n
-          path: beta-src
-      - name: Construire la bêta dans /beta/
-        if: steps.beta-src.outcome == 'success'
-        continue-on-error: true
-        working-directory: beta-src
-        run: |
-          npm ci
-          npx tsc && npx vitest run
-          npm run build:web
-          mkdir -p ../dist-web/beta
-          cp -R dist-web/. ../dist-web/beta/
+          name: beta-web
+          path: dist-web/beta
+      - name: Signaler une bêta absente
+        if: needs.beta.result != 'success'
+        run: echo "::warning::Bêta non publiée (job beta en échec) ; le site de production est publié normalement."
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -54,7 +74,10 @@ jobs:
 
   deploy:
     needs: build
+    # A failed beta job must never block the production site.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
