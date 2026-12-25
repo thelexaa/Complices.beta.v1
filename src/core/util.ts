@@ -1,4 +1,5 @@
 import { LANGS, type Lang } from '../i18n/core';
+import { read } from './numbers';
 
 export type Rnd = () => number;
 
@@ -47,6 +48,9 @@ const THOUSANDS: Record<Lang, RegExp> = {
   pt: /(?<!\d)(\d{1,3})[\s.](?=\d{3}(?!\d))/g,
 };
 
+/** A single dot or comma between digits, once the thousands are joined. Dates (14.07.1789) are not decimals. */
+const DECIMAL = /(?<![\d.,])(\d+)[.,](\d+)(?![.,]?\d)/g;
+
 /** Lowercase, strip accents, punctuation and a leading article of the language. Numbers are read as `numbers` writes them. */
 export function normalize(s: string, lang: Lang = 'fr', numbers: Lang = lang): string {
   let n = s
@@ -54,8 +58,12 @@ export function normalize(s: string, lang: Lang = 'fr', numbers: Lang = lang): s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(THOUSANDS[numbers], '$1')
+    .replace(DECIMAL, '$1\uE000$2')
     .replace(/['’`]/g, ' ')
-    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/[^a-z0-9\uE000 ]+/g, ' ')
+    .replace(/\uE000/g, '.')
+    // « 1300m » reads as « 1300 m ».
+    .replace(/(\d)(?=[a-z])/g, '$1 ')
     .replace(/\s+/g, ' ')
     .trim();
   for (let i = 0; i < 2; i++) n = n.replace(ARTICLES[lang], '');
@@ -89,10 +97,16 @@ export function similar(a: string, b: string, contentLang: Lang = 'fr'): boolean
 function close(x: string, y: string): boolean {
   if (!x || !y) return false;
   if (x === y) return true;
-  // Numbers must match exactly: « 36 minutes » is not « 38 minutes ».
-  if (/\d/.test(x) || /\d/.test(y)) return false;
+  const a = read(x);
+  const b = read(y);
+  if (!a.numbers && !b.numbers) return typo(x, y);
+  // Numbers must match exactly (« fifty » is not « forty »): typos are only tolerated on the other words.
+  return a.numbers === b.numbers && (a.units === b.units || typo(a.words, b.words));
+}
+
+function typo(x: string, y: string): boolean {
   const longest = Math.max(x.length, y.length);
-  if (longest < 4) return false;
+  if (longest < 4) return x === y;
   return levenshtein(x, y) <= Math.floor(longest / 5);
 }
 

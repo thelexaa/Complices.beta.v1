@@ -12,6 +12,8 @@ export interface SynchroUI {
   step: 'setup' | 'duel' | 'count' | 'judge' | 'result' | 'board';
   s: SynchroState;
   start: string;
+  /** Id of the start word: some words are spelled alike in two languages. Absent from old saves. */
+  startId?: string;
   rule: string;
 }
 
@@ -26,7 +28,7 @@ const picked = (id: string) => SYNCHRO_RULES.find((r) => r.id === id) ?? SYNCHRO
 function drawStart(seen: string[]) {
   const fresh = SYNCHRO_WORDS.filter((w) => !seen.includes(w.id));
   const w = pick(fresh.length ? fresh : SYNCHRO_WORDS);
-  return { word: w.word, seen: (fresh.length ? [...seen, w.id] : [w.id]).slice(-400) };
+  return { word: w.word, id: w.id, seen: (fresh.length ? [...seen, w.id] : [w.id]).slice(-400) };
 }
 
 export function Synchro({ S, set }: Props) {
@@ -37,12 +39,13 @@ export function Synchro({ S, set }: Props) {
   const pl = ui.s.players;
   const A = byId(pl, c?.a);
   const B = byId(pl, c?.b);
-  const startLang = textLang(findSynchroWord(ui.start)?.id);
+  const startId = ui.startId ?? findSynchroWord(ui.start)?.id;
+  const startLang = textLang(startId);
   const newDuel = () => set((st) => {
     const u = st.synchro ?? ui;
     const d = drawStart(st.seen.synchro ?? []);
     const s = synchroStart(u.s, synchroNextPair(u.s));
-    return { ...st, seen: { ...st.seen, synchro: d.seen }, synchro: { ...u, s, step: 'duel', start: d.word, rule: picked(u.rule).id } };
+    return { ...st, seen: { ...st.seen, synchro: d.seen }, synchro: { ...u, s, step: 'duel', start: d.word, startId: d.id, rule: picked(u.rule).id } };
   });
 
   if (ui.step === 'setup' || !c || !A || !B) {
@@ -71,7 +74,7 @@ export function Synchro({ S, set }: Props) {
           const base = s.synchro && ids(s.synchro.s.players) === ids(s.players) ? s.synchro : { ...ui, s: synchroNew(s.players) };
           const st = synchroStart(base.s, synchroNextPair(base.s));
           const d = drawStart(s.seen.synchro ?? []);
-          return { ...s, seen: { ...s.seen, synchro: d.seen }, synchro: { ...base, rule: picked(ui.rule).id, s: st, step: 'duel', start: d.word } };
+          return { ...s, seen: { ...s.seen, synchro: d.seen }, synchro: { ...base, rule: picked(ui.rule).id, s: st, step: 'duel', start: d.word, startId: d.id } };
         })}>{T.synchro.firstDuel}</button>
       </div>
     );
@@ -116,7 +119,7 @@ export function Synchro({ S, set }: Props) {
   if (ui.step === 'count') return <Countdown onDone={() => up((u) => ({ ...u, step: 'judge' }))} />;
 
   if (ui.step === 'judge') return <Judge key={c.rounds} a={A.name} b={B.name} quit={quit} onJudge={(m, wa, wb) => up((u) => {
-    const s = synchroRound(u.s, m, wa, wb, idLang(findSynchroWord(ui.start)?.id ?? '') ?? lang);
+    const s = synchroRound(u.s, m, wa, wb, idLang(startId ?? '') ?? lang);
     return { ...u, s, step: s.current!.success === null ? 'duel' : 'result' };
   })} />;
 
