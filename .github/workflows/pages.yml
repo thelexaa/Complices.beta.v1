@@ -28,6 +28,25 @@ jobs:
         run: npx tsc && npx vitest run
       - name: Construire le site (connexion directe entre téléphones)
         run: npm run build:web
+      # Bêta multilingue (fr, en, pt-PT), publiée à part dans /beta/ (décision du propriétaire, 25/12/2026).
+      # Un échec de la bêta ne bloque jamais le site de production. Mise à jour : relancer ce workflow à la main.
+      - name: Récupérer la bêta (branche beta/i18n)
+        id: beta-src
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: beta/i18n
+          path: beta-src
+      - name: Construire la bêta dans /beta/
+        if: steps.beta-src.outcome == 'success'
+        continue-on-error: true
+        working-directory: beta-src
+        run: |
+          npm ci
+          npx tsc && npx vitest run
+          npm run build:web
+          mkdir -p ../dist-web/beta
+          cp -R dist-web/. ../dist-web/beta/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
