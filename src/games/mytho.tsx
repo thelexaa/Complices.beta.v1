@@ -9,7 +9,7 @@ import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
 import { byId, Chip, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
-import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
+import { mask, maskNames, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 import { storeUrl } from '../native/links';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
@@ -182,8 +182,16 @@ export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { 
   const [fonts, setFonts] = useState(0);
   useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
   const url = useMemo(
-    () => shareCard({ game, color, headline, lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: ptsText(r.score) })), quote }),
-    [names, ranked, headline, fonts],
+    () => {
+      // Names unchecked: no first name anywhere on the image, title and quote included.
+      const hide = (t: string) => (names ? t : maskNames(t, ranked.map((r) => r.player.name)));
+      return shareCard({
+        game, color, headline: hide(headline),
+        lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: ptsText(r.score) })),
+        quote: quote && { label: hide(quote.label), text: hide(quote.text) },
+      });
+    },
+    [names, ranked, headline, quote?.label, quote?.text, fonts],
   );
   return (
     <details class="paper sharecard">
