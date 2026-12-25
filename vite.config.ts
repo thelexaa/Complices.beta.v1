@@ -65,7 +65,7 @@ export default defineConfig({
     __NET__: JSON.stringify(process.env.NET ?? 'room'),
   },
   plugins: [stripContentQa(), webMeta(), preact(), viteSingleFile()],
-  build: { target: 'es2020', assetsInlineLimit: 100000000, cssCodeSplit: false, outDir: process.env.NET === 'peer' ? 'dist-web' : 'dist' },
+  build: { target: 'es2020', assetsInlineLimit: 100000000, cssCodeSplit: false, outDir: process.env.NET === 'peer' ? 'dist-web' : process.env.NET === 'native' ? 'dist-native' : 'dist' },
   test: {
     include: ['tests/**/*.test.ts'],
     coverage: { provider: 'v8', include: ['src/core/**', 'src/net/mythoNet.ts', 'src/store.ts'], reporter: ['text-summary', 'text'] },

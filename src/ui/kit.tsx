@@ -2,7 +2,14 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
 import { ptsText, rankLabel, ranks } from '../core/util';
+import { haptic, type Haptic } from '../native';
 import { Dot } from './Dot';
+
+/** One buzz when it appears on screen (a stamp, an explosion, the end of a countdown). */
+export function Haptics({ kind }: { kind: Haptic }) {
+  useEffect(() => { void haptic(kind); }, []);
+  return null;
+}
 
 export function Top({ title, onBack, backLabel = 'Accueil', right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
   return (
@@ -32,7 +39,7 @@ export function ArmedButton({ delay = 1200, cls = 'btn block', onClick, children
   const btn = useRef<HTMLButtonElement>(null);
   // Like `Pass`: the focus lands on the button once it can be used (a screen with no title has none to take it).
   useEffect(() => { const t = setTimeout(() => { setArmed(true); btn.current?.focus({ preventScroll: true }); }, delay); return () => clearTimeout(t); }, []);
-  return <button ref={btn} class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => armed && onClick()}>{children}</button>;
+  return <button ref={btn} class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onClick(); } }}>{children}</button>;
 }
 
 let lastTap = 0;
@@ -66,7 +73,7 @@ export function Pass({ p, why, onReady, cta, onPause, sub }: { p: Player; why?: 
         <div class="to">Passe le téléphone à</div>
         <div class="name" role="heading" aria-level={sub ? 2 : 1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
         <div class="hint"><Dot p={p} size={72} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
-        <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => armed && onReady()}>{cta ?? `C’est moi, ${p.name}`}</button>
+        <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onReady(); } }}>{cta ?? `C’est moi, ${p.name}`}</button>
       </div>
       {/* Armed like the main button: a double tap on the previous screen must not land here. */}
       {onPause && <button class="link center" style={{ alignSelf: 'center' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}

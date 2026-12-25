@@ -4,14 +4,8 @@ import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type 
 import { MECHE_PROMPTS } from '../content/meche';
 import { deNom } from '../core/util';
 import type { Props } from '../store';
-import { ArmedButton, beep, byId, Chip, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
+import { ArmedButton, beep, byId, Chip, Haptics, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
 import { Dot } from '../ui/Dot';
-
-/** A short buzz with the explosion, unless the phone asks for less motion. */
-function Buzz() {
-  useEffect(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(200); }, []);
-  return null;
-}
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
 const FUSE_SPEED = typeof location !== 'undefined' && location.hostname === 'localhost' && /[?&]fastfuse\b/.test(location.search) ? 25 : 1;
@@ -100,7 +94,6 @@ export function Meche({ S, set }: Props) {
       if (elapsedRef.current >= u.s.fuseMs) {
         clearInterval(id);
         boomSound();
-        try { navigator.vibrate?.(400); } catch { /* unsupported */ }
         up((x) => (x.s ? { ...x, s: mecheExplode(x.s), step: 'boom', elapsed: 0 } : x));
       } else if (elapsedRef.current >= nextTick) {
         if (!u.mute) beep(880, 40, 0.22);
@@ -251,7 +244,7 @@ export function Meche({ S, set }: Props) {
     const loser = byId(s.players, s.lastLoser ?? s.holder) ?? holder;
     return (
       <div class="mc-boom" role="alert">
-        <Buzz />
+        <Haptics kind="boom" />
         <div class="bigword">Boum !</div>
         <Dot p={loser} size={72} />
         <div class="mc-loser">{loser.name}</div>

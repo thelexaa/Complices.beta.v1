@@ -3,6 +3,7 @@ import {
   bump, type Ambiance, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES,
   type GameId, type Props, type SetS,
 } from '../store';
+import { ONLINE } from '../native';
 import { Chip, Sheet, Top } from './kit';
 import { Dot } from './Dot';
 import { Gobo, Logo } from './icons';
@@ -57,7 +58,7 @@ export function Home({ S, set }: Props) {
         ))}
       </nav>
       <div class="homefoot">
-        <button class="btn paper-btn" onClick={() => go('join')}>Rejoindre une salle</button>
+        {ONLINE && <button class="btn paper-btn" onClick={() => go('join')}>Rejoindre une salle</button>}
         <button class="btn paper-btn" onClick={() => go('shop')}>Boutique</button>
       </div>
       <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>
@@ -169,7 +170,7 @@ export function Shop({ S, set }: Props) {
       <Top title="Boutique" onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
       <div class="paper stack">
         <h2>Les passes</h2>
-        <p class="muted">Un seul achat pour tout le groupe : sur le téléphone qu’on se passe, et pour toute la salle quand chacun rejoint Mytho en ligne.</p>
+        <p class="muted">Un seul achat pour tout le groupe : sur le téléphone qu’on se passe{ONLINE ? ', et pour toute la salle quand chacun rejoint Mytho en ligne' : ''}.</p>
         {PASSES.map((p) => {
           const active = p.id === 'lifetime' ? S.ent.lifetime : passLeft > 0;
           return (
@@ -196,7 +197,7 @@ export function Shop({ S, set }: Props) {
           </div>
         ))}
       </div>
-      <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone (sauf pendant une partie en ligne).</p>
+      <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone{ONLINE ? ' (sauf pendant une partie en ligne)' : ''}.</p>
       <details class="paper stack">
         <summary><strong>Mesures de la bêta</strong></summary>
         <p class="muted">Ces compteurs restent sur ce téléphone. Copie-les pour les envoyer après une soirée de test.</p>

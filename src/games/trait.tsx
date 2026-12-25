@@ -5,7 +5,7 @@ import { traitAccuse, traitAddStroke, traitCurrent, traitNew, traitResolve, type
 import { pick } from '../core/util';
 import { TRAIT_WORDS } from '../content/others';
 import type { Props } from '../store';
-import { byId, Chip, Hold, Lumieres, Pass, QuitTop, Scores, Top } from '../ui/kit';
+import { byId, Chip, Hold, Lumieres, Pass, Haptics, QuitTop, Scores, Top } from '../ui/kit';
 import { Dot, SHAPES } from '../ui/Dot';
 import { shapeOf } from '../store';
 import { shareFonts } from '../ui/share';
@@ -230,6 +230,7 @@ export function Trait({ S, set }: Props) {
       <div class="stack-lg">
         {quit}
         {caught && <Lumieres />}
+        <Haptics kind={caught ? 'success' : 'warning'} />
         <div class="paper center stack reveal-in" role="status">
           <p>Le faussaire était…</p>
           <div class="bigword">{faker.name}</div>

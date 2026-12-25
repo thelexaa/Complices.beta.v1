@@ -4,7 +4,7 @@ import { compatibility, compatLabel, duelScore, synchroNew, synchroNextPair, syn
 import { deNom, pick } from '../core/util';
 import { SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import type { Props } from '../store';
-import { beep, byId, Chip, QuitTop, Top } from '../ui/kit';
+import { beep, byId, Chip, Haptics, QuitTop, Top } from '../ui/kit';
 
 export interface SynchroUI {
   step: 'setup' | 'duel' | 'count' | 'judge' | 'result' | 'board';
@@ -167,6 +167,7 @@ function Countdown({ onDone }: { onDone: () => void }) {
   return (
     <div class="passwrap center" aria-live="assertive">
       <div key={n} class={'count count-anim' + (n === 0 ? ' go' : '')}>{n === 0 ? 'Top !' : n}</div>
+      {n === 0 && <Haptics kind="medium" />}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import './styles.css';
 import { bump, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
 import { Home, Paywall, Players, Shop } from './ui/screens';
 import { Toast } from './ui/kit';
+import { hideSplash, isNative, onBackButton, ONLINE, setStatusBar } from './native';
 import { Mytho } from './games/mytho';
 import { Host, Join } from './games/mythoOnline';
 import { Synchro } from './games/synchro';
@@ -13,9 +14,7 @@ import { Coup } from './games/coup';
 import { Meche } from './games/meche';
 import { Ecart } from './games/ecart';
 
-declare const __NET__: string;
-
-const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, host: Host, join: Join, synchro: Synchro, trait: Trait, invites: Invites, coup: Coup, meche: Meche, ecart: Ecart };
+const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, ...(ONLINE ? { host: Host, join: Join } : {}), synchro: Synchro, trait: Trait, invites: Invites, coup: Coup, meche: Meche, ecart: Ecart };
 const isGame = (x: string): x is GameId => (GAME_IDS as string[]).includes(x);
 const localDemo = () => /[?&]local\b/.test(location.search);
 
@@ -50,6 +49,23 @@ function App({ initial }: { initial: Store }) {
     const bars = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
     bars.forEach((m, i) => { m.content = S.amb === 'salon' ? '#1B1613' : S.amb === 'jour' ? '#ECE9F5' : i === 0 ? '#ECE9F5' : '#1B1613'; });
   }, [S.amb]);
+  // Native app: status bar in step with the look, and the Android back button.
+  useEffect(() => {
+    if (!isNative()) return;
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => void setStatusBar(S.amb === 'salon' || (S.amb === 'auto' && dark.matches));
+    apply();
+    dark.addEventListener('change', apply);
+    return () => dark.removeEventListener('change', apply);
+  }, [S.amb]);
+  useEffect(() => onBackButton(() => {
+    if (document.querySelector('.sheet')) { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true; }
+    if (current.screen === 'home') return false;
+    // The top bar already knows the way back (and asks « pause ? » during a game); pass screens have none.
+    const back = document.querySelector<HTMLButtonElement>('main .topbar button.back');
+    if (back) back.click(); else set((s) => ({ ...s, screen: 'home' }));
+    return true;
+  }), []);
   const game = isGame(S.screen) ? S.screen : S.screen === 'host' || S.screen === 'join' ? 'mytho' : S.screen === 'players' ? S.pending : null;
   useLayoutEffect(() => { if (game) document.body.dataset.game = game; else delete document.body.dataset.game; }, [game]);
   const set = (fn: (s: Store) => Store) => setS((prev) => {
@@ -133,7 +149,7 @@ function App({ initial }: { initial: Store }) {
 
   if (error) return <main><Crash S={S} set={set} reset={resetError} /></main>;
   const props = { S, set };
-  const Screen = screens[S.screen] ?? Home;
+  const Screen = (screens as Partial<Record<Store['screen'], typeof Home>>)[S.screen] ?? Home;
   return (
     <>
       <main><Screen {...props} /></main>
@@ -188,7 +204,7 @@ function tabIdentity(s: Store): Store {
 function start(hot: unknown) {
   let s = tabIdentity(load(hot));
   s = { ...s, stats: { ...s.stats, opens: s.stats.opens + 1 } };
-  const m = /^#salle-([a-z]{4})$/.exec(location.hash);
+  const m = ONLINE ? /^#salle-([a-z]{4})$/.exec(location.hash) : null;
   if (m) {
     s.screen = 'join';
     if (s.guest?.code !== m[1]) s.guest = { code: m[1], joined: false };
@@ -196,6 +212,7 @@ function start(hot: unknown) {
   current = s;
   window.claude?.hot?.snapshot?.(() => current);
   render(<App initial={s} />, document.getElementById('app')!);
+  if (isNative()) requestAnimationFrame(() => void hideSplash());
 }
 
 // Canvas drawings (share image, drawing board) need the fonts loaded before they are drawn.

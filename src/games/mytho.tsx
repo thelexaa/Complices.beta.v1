@@ -7,7 +7,8 @@ import { deNom, pick, ptsText } from '../core/util';
 import { QUESTIONS } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
-import { byId, Chip, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
+import { canShareFiles, ONLINE, share } from '../native';
+import { byId, Chip, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
 import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
@@ -123,6 +124,7 @@ export function RevealCard({ item, kind, source, note, caveat }: { item: RevealI
   return (
     <>
     <Lumieres />
+    <Haptics kind={item.truth ? 'success' : 'warning'} />
     <div class="paper reveal-card reveal-in stack" data-testid="reveal">
       <span class="svc">{item.voters.length === 0 ? 'Personne n’a voté pour' : item.voters.length === 1 ? '1 vote pour' : `${item.voters.length} votes pour`}</span>
       <div class="answer">« {item.text} »</div>
@@ -146,23 +148,22 @@ export function RevealCard({ item, kind, source, note, caveat }: { item: RevealI
   );
 }
 
-/** Native share sheet when the browser can share files (website on a phone); hidden otherwise. */
+/** Shown where the image itself can be shared (native app, website on a phone); hidden otherwise. */
 export function ShareButton({ url, name, onShare }: { url: string; name: string; onShare?: () => void }) {
-  const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
   const [file, setFile] = useState<File | null>(null);
   useEffect(() => {
     let alive = true;
     fetch(url).then((r) => r.blob()).then((b) => {
       const f = new File([b], name, { type: 'image/png' });
-      if (alive && nav.canShare?.({ files: [f] })) setFile(f);
+      if (alive && canShareFiles([f])) setFile(f);
     }).catch(() => {});
     return () => { alive = false; };
   }, [url]);
   if (!file) return null;
   return (
-    <button class="btn block" onClick={async () => {
+    <button class="btn block" onClick={() => {
       onShare?.();
-      try { await nav.share({ files: [file], title: 'Complices', text: `On a joué à Complices : ${PUBLIC_URL}` }); } catch { /* cancelled */ }
+      void share({ files: [file], title: 'Complices', text: `On a joué à Complices : ${PUBLIC_URL}` });
     }}>Partager l’image</button>
   );
 }
@@ -418,7 +419,7 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
         </div>
       )}
       <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Lancer la partie</button>
-      <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => ({ ...s, screen: 'host' }))}>Jouer chacun sur son téléphone (bêta)</button>
+      {ONLINE && <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => ({ ...s, screen: 'host' }))}>Jouer chacun sur son téléphone (bêta)</button>}
     </div>
   );
 }
