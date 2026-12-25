@@ -110,7 +110,7 @@ const NUMERIC: Record<'en' | 'pt', Record<string, string[]>> = {
     'en-f-sloth-breath': ['40', '40 mins', 'forty minutes'],
     'en-f-popsicle-age': ['11', 'eleven', '11 years old'],
     'en-f-cookie-dollar': ['1', 'one', '$1', 'a dollar'],
-    'en-f-pheasant-island': ['6', 'six', '6 months'],
+    'en-f-pheasant-island': ['6', 'six', '6 months', 'half a year'],
     'en-f-lesotho-altitude': ['4600', '4,600', '1400', '1,400 meters'],
     'en-f-olympus-mons': ['2.5', '2,5', '2.5 times', 'two and a half times'],
     'en-f-green-eggs-bet': ['50', 'fifty', '50 words'],

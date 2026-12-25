@@ -43,7 +43,7 @@ export const idLang = (id: string): Lang | undefined =>
 
 /** Thousands separators of each language: the comma is the decimal mark in French and Portuguese, the dot in English. */
 const THOUSANDS: Record<Lang, RegExp> = {
-  fr: /(?<!\d)(\d{1,3})\s(?=\d{3}(?!\d))/g,
+  fr: /(?<!\d)(\d{1,3})[\s.](?=\d{3}(?!\d))/g,
   en: /(?<!\d)(\d{1,3})[\s,](?=\d{3}(?!\d))/g,
   pt: /(?<!\d)(\d{1,3})[\s.](?=\d{3}(?!\d))/g,
 };
@@ -62,6 +62,8 @@ export function normalize(s: string, lang: Lang = 'fr', numbers: Lang = lang): s
     .replace(/['’`]/g, ' ')
     .replace(/[^a-z0-9\uE000 ]+/g, ' ')
     .replace(/\uE000/g, '.')
+    // « 8th » is 8.
+    .replace(/(\d)(st|nd|rd|th)\b/g, '$1')
     // « 1300m » reads as « 1300 m ».
     .replace(/(\d)(?=[a-z])/g, '$1 ')
     .replace(/\s+/g, ' ')
@@ -91,17 +93,21 @@ export function levenshtein(a: string, b: string): number {
  * Numbers are read in `contentLang`, the language of the content being played.
  */
 export function similar(a: string, b: string, contentLang: Lang = 'fr'): boolean {
-  return LANGS.some((l) => close(normalize(a, l, contentLang), normalize(b, l, contentLang)));
+  return LANGS.some((l) => close(normalize(a, l, contentLang), normalize(b, l, contentLang), contentLang));
 }
 
-function close(x: string, y: string): boolean {
+/** The words holding a digit: numbers, and identifiers such as « a380 » or « h30 ». */
+const digits = (s: string): string => (s.match(/\S*\d\S*/g) ?? []).join(' ');
+
+function close(x: string, y: string, lang: Lang): boolean {
   if (!x || !y) return false;
   if (x === y) return true;
-  const a = read(x);
-  const b = read(y);
-  if (!a.numbers && !b.numbers) return typo(x, y);
+  const a = read(x, lang);
+  const b = read(y, lang);
+  // A number on one side at most: plain text (« Marko Polo » reads no March), but no digit may differ.
+  if (!a.numbers || !b.numbers) return digits(x) === digits(y) && typo(x, y);
   // Numbers must match exactly (« fifty » is not « forty »): typos are only tolerated on the other words.
-  return a.numbers === b.numbers && (a.units === b.units || typo(a.words, b.words));
+  return a.numbers === b.numbers && digits(a.words) === digits(b.words) && (a.units === b.units || typo(a.words, b.words));
 }
 
 function typo(x: string, y: string): boolean {

@@ -193,7 +193,7 @@ export const common = defineNs({
       },
       culottees: {
         name: 'Missões Atrevidas',
-        desc: 'O nível 3: 30 missões mais atrevidas, sempre sem toques nem álcool.',
+        desc: 'As 30 missões do nível 3, mais atrevidas, sempre sem toques nem álcool.',
         samples: ['Leva o teu alvo a anunciar o tempo de amanhã como na televisão', 'Faz o teu alvo vender um objeto da sala como um feirante'],
       },
     },

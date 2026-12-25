@@ -317,7 +317,7 @@
  {
   "id": "pt-i-51",
   "theme": "projections",
-  "text": "Que programa de televisão apresentavas?",
+  "text": "Se apresentasses um programa de televisão, qual era?",
   "sample": "um concurso de sopas",
   "duel": false
  },
@@ -331,14 +331,14 @@
  {
   "id": "pt-i-54",
   "theme": "projections",
-  "text": "Sobre que tema escrevias um livro?",
+  "text": "Se escrevesses um livro, era sobre quê?",
   "sample": "as melhores pastelarias de bairro",
   "duel": true
  },
  {
   "id": "pt-i-55",
   "theme": "projections",
-  "text": "Para onde ias num fim de semana decidido à última hora?",
+  "text": "Num fim de semana à última hora, para onde te metias?",
   "sample": "uma aldeia com praia fluvial",
   "duel": false
  },

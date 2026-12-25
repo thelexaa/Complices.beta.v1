@@ -66,6 +66,7 @@ Ne jamais fusionner `beta/i18n` telle quelle dans `main`. À annuler ou adapter 
 7. `index.html` : le script de démarrage lit `complices.intl.v1` avant `complices.v1` ; ne garder que la clé de la production (et vérifier la clé dans `src/store.ts`).
 8. `src/net/peer.ts` : le préfixe de salon dépend de `__BETA__` (`complices-v1-` en production) : vérifier qu'il vaut bien celui de `main`.
 9. Budget de poids (`e2e/budget.mjs`) : le contenu en et pt ajoute environ 50 Ko gzip à la production ; le garder dans `check` ou ajuster les limites. Retirer aussi le job `beta` du `pages.yml` de `main`, et ne pas fusionner `docs/i18n-brief-P1.md` (consigne locale).
+10. Clé de sauvegarde écrite en dur dans les e2e : `complices.intl.v1` dans `e2e/scenarios.mjs` et `e2e/i18n.mjs`, à remettre à `complices.v1` avec celle de `src/store.ts` (`e2e/native.mjs`, sur build `BETA=0`, utilise déjà `complices.v1`).
 
 ## Écart connu (attend une décision du propriétaire)
 
