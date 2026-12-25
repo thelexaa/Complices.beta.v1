@@ -9,6 +9,8 @@ const FILE = new URL('../dist-native/index.html', import.meta.url);
 
 const html = readFileSync(FILE, 'utf8');
 assert.ok(!html.includes('NativePurchases'), 'the beta bundle must not carry the store purchase plugin');
+// The store link is only used when STORE: the beta build must not even hold the production page (`.beta` would be fine).
+assert.ok(!/id=io\.github\.thelexaa\.complices(?![.\w])/.test(html), 'the beta bundle must not share the production store page');
 
 const browser = await chromium.launch();
 try {
@@ -19,7 +21,7 @@ try {
   await page.goto(FILE.href);
 
   console.log('• beta wording on the home screen');
-  await page.getByText('beta by TheLeXaa', { exact: true }).waitFor();
+  await page.getByText('beta FR·EN·PT by TheLeXaa', { exact: true }).waitFor();
   await page.getByText(/achats sont simulés/).waitFor();
 
   console.log('• simulated purchase in the native beta');

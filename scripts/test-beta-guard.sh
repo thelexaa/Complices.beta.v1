@@ -52,6 +52,18 @@ if node -e 'require.resolve("yaml")' 2>/dev/null || python3 -I -c 'import yaml' 
   refused "clé échappée (lecture YAML)" edit 's/^(    runs-on: .*)$/    "p\\x65rmissions": write-all\n$1/m' $WF
 fi
 
+MANIFEST=android/app/src/main/AndroidManifest.xml
+refused "android:label en dur" edit 's{android:label="\@string/app_name"}{android:label="Complices"}' $MANIFEST
+refused "label d'activité en dur" edit 's{android:label="\@string/title_activity_main"}{android:label = \x27Complices\x27}' $MANIFEST
+refused "name espacé dans strings.xml" edit 's{</resources>}{<string  name = "app_name">Complices</string>\n</resources>}' android/app/src/main/res/values/strings.xml
+refused "BETA=0 dans build:native" edit 's/"NET=native vite build"/"BETA=0 NET=native vite build"/' package.json
+refused "BETA=0 en plus dans check" edit 's/"check": "/"check": "BETA=0 npm run build:native && /' package.json
+refused "BETA: 0 dans le workflow" edit 's/^(\s*)(VERSION_CODE: .*)$/$1$2\n$1BETA: \x270\x27/m' $WF
+refused "BETA=0 dans une étape" edit 's/run: npm run build:native/run: BETA=0 npm run build:native/' $WF
+refused "BETA écrit dans vite.config" edit 's/\A/process.env.BETA = \x270\x27;\n/' vite.config.ts
+refused "contrôle du bundle retiré" edit 's/^.*Vérifier que le bundle est bien la bêta\n.*\n//m' $WF
+refused "contrôle du bundle commenté" edit 's/^(\s*)(run: "! grep -q NativePurchases.*)$/$1# $2/m' $WF
+
 add() { mkdir -p "$(dirname "$1")"; printf '%s\n' "$2" >"$1"; }
 refused "values-en app_name" add android/app/src/main/res/values-en/strings.xml '<resources><string name="app_name">Complices</string></resources>'
 refused "values-pt package_name" add android/app/src/main/res/values-pt/strings.xml "<resources><string name='package_name'>$PROD</string></resources>"

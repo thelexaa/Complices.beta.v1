@@ -89,9 +89,9 @@ export const coup = defineNs({
   },
   en: {
     levels: {
-      soft: { name: 'Mild', hint: 'Get them to say a word, hold an object…' },
-      spicy: { name: 'Spicy', hint: 'Get them to dance, talk in an accent…' },
-      cheeky: { name: 'Cheeky', hint: 'Get them to sing a chorus, take a bow…' },
+      soft: { name: 'Mild', hint: 'Get them to say a word, wave at someone…' },
+      spicy: { name: 'Spicy', hint: 'Get them to whistle a tune, tell a story…' },
+      cheeky: { name: 'Cheeky', hint: 'Get them to sing two lines, mime a movie…' },
     },
     since: (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${pad(m % 60)}`),
     intro: 'Everyone secretly gets a target and a mission: get your target to do something without realizing it. Pulled it off? They’re out, and you take over their target and mission.',
@@ -172,9 +172,9 @@ export const coup = defineNs({
   },
   pt: {
     levels: {
-      soft: { name: 'Suave', hint: 'Fazer dizer uma palavra, segurar um objeto…' },
-      spicy: { name: 'Picante', hint: 'Fazer dançar, falar com sotaque…' },
-      cheeky: { name: 'Atrevida', hint: 'Fazer cantar um refrão, fazer uma vénia…' },
+      soft: { name: 'Suave', hint: 'Fazer dizer uma palavra, abrir uma gaveta…' },
+      spicy: { name: 'Picante', hint: 'Fazer assobiar, contar uma história…' },
+      cheeky: { name: 'Atrevida', hint: 'Fazer cantar um refrão, imitar um animal…' },
     },
     since: (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)}`),
     intro: 'Cada um recebe em segredo um alvo e uma missão: levar o alvo a fazer algo sem que ele dê por isso. Conseguiste? O teu alvo sai do jogo e ficas com o alvo e a missão dele.',

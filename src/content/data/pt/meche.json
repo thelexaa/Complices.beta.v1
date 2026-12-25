@@ -1,0 +1,1822 @@
+[
+ {
+  "id": "pt-m-alim-02",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que há numa pastelaria",
+  "sample": [
+   "pastel de nata",
+   "croissant",
+   "queque",
+   "sumo",
+   "bola de berlim"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-alim-03",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que se leva numa marmita",
+  "sample": [
+   "arroz",
+   "massa",
+   "frango",
+   "salada",
+   "fruta"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-alim-04",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que se come numa festa de verão",
+  "sample": [
+   "sardinha",
+   "bifana",
+   "fartura",
+   "caracóis",
+   "pão com chouriço"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-alim-05",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que pode levar uma sopa",
+  "sample": [
+   "cenoura",
+   "batata",
+   "cebola",
+   "couve",
+   "feijão"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-alim-06",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Uma sobremesa de almoço de domingo",
+  "sample": [
+   "arroz-doce",
+   "mousse de chocolate",
+   "leite-creme",
+   "pudim",
+   "salada de fruta"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-alim-07",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que se leva para o lanche",
+  "sample": [
+   "pão com manteiga",
+   "iogurte",
+   "bolachas",
+   "maçã",
+   "leite com chocolate"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-alim-01",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Coisas que se metem no pão",
+  "sample": [
+   "manteiga",
+   "queijo",
+   "fiambre",
+   "doce",
+   "chouriço"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-alim-09",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que se tempera com alho",
+  "sample": [
+   "amêijoas",
+   "bife",
+   "frango",
+   "grelos",
+   "camarão"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-alim-10",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que há numa mesa de consoada",
+  "sample": [
+   "bacalhau",
+   "couves",
+   "rabanadas",
+   "sonhos",
+   "Bolo-Rei"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-alim-11",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "O que se assa na brasa",
+  "sample": [
+   "sardinhas",
+   "febras",
+   "chouriço",
+   "frango",
+   "pimentos"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-maison-01",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que está na gaveta da tralha",
+  "sample": [
+   "pilhas",
+   "chaves velhas",
+   "fita-cola",
+   "elásticos",
+   "manuais"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-maison-02",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Coisas que há numa casa de banho",
+  "sample": [
+   "toalha",
+   "escova de dentes",
+   "espelho",
+   "sabonete",
+   "secador"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-maison-03",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que vai parar debaixo da cama",
+  "sample": [
+   "chinelos",
+   "caixas",
+   "pó",
+   "meias",
+   "mala"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-maison-04",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Um barulho que vem dos vizinhos",
+  "sample": [
+   "berbequim",
+   "aspirador",
+   "cão a ladrar",
+   "música",
+   "saltos altos"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-maison-05",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que se guarda na despensa",
+  "sample": [
+   "arroz",
+   "massa",
+   "atum",
+   "azeite",
+   "bolachas"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-maison-06",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Coisas que se ligam à tomada",
+  "sample": [
+   "torradeira",
+   "ferro",
+   "televisão",
+   "carregador",
+   "frigorífico"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-maison-07",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que se pendura no estendal",
+  "sample": [
+   "meias",
+   "lençóis",
+   "toalhas",
+   "camisolas",
+   "calças"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-maison-08",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que há em casa de uma avó",
+  "sample": [
+   "naperon",
+   "lata de bolachas",
+   "retratos",
+   "croché",
+   "rebuçados"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-maison-10",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que está sempre em cima do sofá",
+  "sample": [
+   "manta",
+   "almofada",
+   "comando",
+   "gato",
+   "portátil"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-maison-11",
+  "level": "facile",
+  "theme": "maison",
+  "text": "O que se encontra numa garagem",
+  "sample": [
+   "bicicleta",
+   "escadote",
+   "ferramentas",
+   "caixas",
+   "pneus"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-nature-01",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Um animal que se vê no campo",
+  "sample": [
+   "vaca",
+   "ovelha",
+   "cegonha",
+   "coelho",
+   "burro"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-nature-02",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Um bicho que entra em casa sem convite",
+  "sample": [
+   "mosca",
+   "aranha",
+   "formiga",
+   "melga",
+   "osga"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-nature-03",
+  "level": "facile",
+  "theme": "nature",
+  "text": "O que se encontra à beira-mar",
+  "sample": [
+   "conchas",
+   "algas",
+   "gaivotas",
+   "barcos",
+   "rochas"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-nature-04",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Uma flor",
+  "sample": [
+   "girassol",
+   "rosa",
+   "papoila",
+   "malmequer",
+   "tulipa"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-nature-05",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Um animal que vive no mar",
+  "sample": [
+   "polvo",
+   "golfinho",
+   "baleia",
+   "caranguejo",
+   "tubarão"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-nature-07",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Uma árvore",
+  "sample": [
+   "pinheiro",
+   "sobreiro",
+   "oliveira",
+   "palmeira",
+   "eucalipto"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-nature-08",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Um fruto que se apanha da árvore",
+  "sample": [
+   "figo",
+   "laranja",
+   "cereja",
+   "nêspera",
+   "pera"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-nature-09",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Um som que se ouve no campo",
+  "sample": [
+   "galo",
+   "sino",
+   "grilos",
+   "cão",
+   "trator"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-nature-10",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Um animal que mete respeito",
+  "sample": [
+   "leão",
+   "touro",
+   "cobra",
+   "crocodilo",
+   "javali"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-nature-11",
+  "level": "facile",
+  "theme": "nature",
+  "text": "O que se vê ao olhar para cima",
+  "sample": [
+   "nuvens",
+   "Lua",
+   "aviões",
+   "gaivotas",
+   "Sol"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-lieux-02",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Um sítio onde se faz fila",
+  "sample": [
+   "loja do cidadão",
+   "supermercado",
+   "correios",
+   "multibanco",
+   "bilheteira"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-lieux-03",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Um país para passar férias",
+  "sample": [
+   "Japão",
+   "Itália",
+   "Brasil",
+   "Grécia",
+   "Cabo Verde"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-lieux-04",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Uma terra portuguesa para um fim de semana",
+  "sample": [
+   "Óbidos",
+   "Évora",
+   "Braga",
+   "Gerês",
+   "Tavira"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-lieux-05",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "O que há numa área de serviço",
+  "sample": [
+   "café",
+   "casas de banho",
+   "revistas",
+   "gasóleo",
+   "sandes"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-lieux-06",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Um sítio bom para uma sesta",
+  "sample": [
+   "sofá",
+   "rede",
+   "praia",
+   "comboio",
+   "sombra de um pinheiro"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-lieux-07",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "O que se compra numa feira",
+  "sample": [
+   "meias",
+   "queijo",
+   "louça",
+   "plantas",
+   "farturas"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-lieux-08",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "O que se vê pela janela do comboio",
+  "sample": [
+   "campos",
+   "rios",
+   "casas",
+   "pontes",
+   "vacas"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-lieux-01",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "O que se leva para a praia",
+  "sample": [
+   "toalha",
+   "protetor",
+   "chapéu",
+   "geleira",
+   "raquetes"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-cult-01",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Uma personagem de desenhos animados",
+  "sample": [
+   "Son Goku",
+   "Mickey",
+   "Ruca",
+   "Noddy",
+   "Bart"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-cult-03",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Um instrumento musical",
+  "sample": [
+   "guitarra portuguesa",
+   "piano",
+   "acordeão",
+   "bateria",
+   "flauta"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-cult-04",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Uma personagem de um conto",
+  "sample": [
+   "Capuchinho Vermelho",
+   "lobo mau",
+   "Cinderela",
+   "bruxa",
+   "Pinóquio"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-cult-05",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Uma cantiga que todos sabem de cor",
+  "sample": [
+   "Atirei o pau ao gato",
+   "Parabéns a você",
+   "O balão do João",
+   "Frei João",
+   "As pombinhas"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-cult-06",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Um herói com superpoderes",
+  "sample": [
+   "Super-Homem",
+   "Homem-Aranha",
+   "Mulher-Maravilha",
+   "Hulk",
+   "Flash"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-cult-07",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Um livro que se deu na escola",
+  "sample": [
+   "Os Maias",
+   "Os Lusíadas",
+   "Memorial do Convento",
+   "Mensagem",
+   "Auto da Barca do Inferno"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-cult-08",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Um jogo de tabuleiro ou de cartas",
+  "sample": [
+   "xadrez",
+   "damas",
+   "sueca",
+   "dominó",
+   "loto"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-cult-09",
+  "level": "facile",
+  "theme": "culture",
+  "text": "Um provérbio que os avós repetem",
+  "sample": [
+   "grão a grão",
+   "devagar se vai ao longe",
+   "quem não arrisca",
+   "Abril, águas mil",
+   "mais vale tarde"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-quot-01",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "O que se perde a toda a hora",
+  "sample": [
+   "chaves",
+   "comando",
+   "óculos",
+   "carregador",
+   "meias"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-quot-03",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "O que se faz antes de sair de casa",
+  "sample": [
+   "tomar banho",
+   "calçar os sapatos",
+   "fechar as janelas",
+   "ver o tempo",
+   "apanhar as chaves"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-quot-04",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Um presente de anos de última hora",
+  "sample": [
+   "meias",
+   "chocolates",
+   "livro",
+   "vale",
+   "vela"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-quot-05",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Uma profissão que se faz de pé",
+  "sample": [
+   "empregado de mesa",
+   "cabeleireiro",
+   "professor",
+   "carteiro",
+   "cozinheiro"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-quot-06",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "O que se empresta e não volta",
+  "sample": [
+   "termo",
+   "livro",
+   "tupperware",
+   "caneta",
+   "guarda-chuva"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-quot-07",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "O que se leva para um piquenique",
+  "sample": [
+   "manta",
+   "sandes",
+   "sumo",
+   "fruta",
+   "rissóis"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-quot-08",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "O que há na mochila de um aluno",
+  "sample": [
+   "estojo",
+   "caderno",
+   "lanche",
+   "livros",
+   "garrafa de água"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-quot-09",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "O que se traz de casa dos pais",
+  "sample": [
+   "tupperware",
+   "batatas",
+   "couves",
+   "bolo",
+   "casaco"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mots-02",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Uma palavra que se ouve muito à mesa",
+  "sample": [
+   "obrigado",
+   "sal",
+   "come",
+   "mais",
+   "pão"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mots-03",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Um diminutivo que se ouve muito",
+  "sample": [
+   "cafezinho",
+   "bocadinho",
+   "jeitinho",
+   "beijinhos",
+   "obrigadinho"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mots-04",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Uma palavra inglesa que se usa cá",
+  "sample": [
+   "email",
+   "shopping",
+   "online",
+   "stress",
+   "link"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-mots-05",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Uma expressão com animais",
+  "sample": [
+   "pulga atrás da orelha",
+   "lágrimas de crocodilo",
+   "vaca fria",
+   "macaquinhos no sótão",
+   "engolir sapos"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mots-06",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Um elogio a um prato",
+  "sample": [
+   "divinal",
+   "bom",
+   "saboroso",
+   "apurado",
+   "de comer e chorar por mais"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mots-08",
+  "level": "facile",
+  "theme": "mots",
+  "text": "Uma expressão com comida",
+  "sample": [
+   "pão pão, queijo queijo",
+   "muita parra, pouca uva",
+   "estar em águas de bacalhau",
+   "ter a faca e o queijo na mão",
+   "puxar a brasa à sua sardinha"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-02",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma comida que começa por F",
+  "sample": [
+   "feijoada",
+   "frango",
+   "fiambre",
+   "favas",
+   "farófias"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-init-03",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um objeto que começa por C",
+  "sample": [
+   "cadeira",
+   "copo",
+   "caneta",
+   "chave",
+   "cesto"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-04",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um objeto que começa por T",
+  "sample": [
+   "tesoura",
+   "tacho",
+   "toalha",
+   "telemóvel",
+   "tábua"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-init-05",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um verbo que começa por R",
+  "sample": [
+   "rir",
+   "remar",
+   "roer",
+   "rasgar",
+   "regar"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-06",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um verbo que começa por D",
+  "sample": [
+   "dançar",
+   "dormir",
+   "desenhar",
+   "dar",
+   "descer"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-07",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um animal que começa por G",
+  "sample": [
+   "gato",
+   "galinha",
+   "girafa",
+   "gorila",
+   "gaivota"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-init-08",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um animal que começa por L",
+  "sample": [
+   "leão",
+   "lobo",
+   "lula",
+   "lebre",
+   "lagarto"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-09",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma profissão que começa por M",
+  "sample": [
+   "médico",
+   "mecânico",
+   "motorista",
+   "músico",
+   "marceneiro"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-10",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma profissão que começa por E",
+  "sample": [
+   "enfermeiro",
+   "eletricista",
+   "engenheiro",
+   "escritor",
+   "estofador"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-11",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma palavra que começa por V",
+  "sample": [
+   "vento",
+   "vaca",
+   "vidro",
+   "verde",
+   "vassoura"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-12",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma palavra que começa por B",
+  "sample": [
+   "bola",
+   "banco",
+   "bota",
+   "barco",
+   "brinco"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-13",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um sítio da cidade que começa por P",
+  "sample": [
+   "praça",
+   "parque",
+   "padaria",
+   "ponte",
+   "piscina"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-14",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um sítio da cidade que começa por M",
+  "sample": [
+   "mercado",
+   "museu",
+   "mercearia",
+   "metro",
+   "miradouro"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-15",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma peça de roupa que começa por C",
+  "sample": [
+   "camisa",
+   "calças",
+   "casaco",
+   "cachecol",
+   "cinto"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-18",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma fruta ou legume que começa por A",
+  "sample": [
+   "ananás",
+   "alface",
+   "ameixa",
+   "abóbora",
+   "agrião"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-init-19",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um nome de pessoa que começa por A",
+  "sample": [
+   "Ana",
+   "André",
+   "Alice",
+   "Afonso",
+   "Alexandre"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-20",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um nome de pessoa que começa por R",
+  "sample": [
+   "Rita",
+   "Rui",
+   "Rodrigo",
+   "Raquel",
+   "Ricardo"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-init-21",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma terra portuguesa que começa por S",
+  "sample": [
+   "Sintra",
+   "Setúbal",
+   "Santarém",
+   "Sagres",
+   "Seia"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-init-01",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Uma comida que começa por P",
+  "sample": [
+   "pão",
+   "pera",
+   "polvo",
+   "puré",
+   "pastel de nata"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-init-23",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Um objeto que começa por P",
+  "sample": [
+   "prato",
+   "panela",
+   "pincel",
+   "porta",
+   "pá"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-03",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra com o som «nh»",
+  "sample": [
+   "ninho",
+   "aranha",
+   "unha",
+   "banho",
+   "sonho"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-04",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que começa pelo som «ch»",
+  "sample": [
+   "chave",
+   "chuva",
+   "xarope",
+   "chapéu",
+   "xaile"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-sons-05",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que rima com «gato»",
+  "sample": [
+   "pato",
+   "rato",
+   "prato",
+   "sapato",
+   "mato"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-sons-06",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que acaba em «eiro»",
+  "sample": [
+   "chuveiro",
+   "padeiro",
+   "canteiro",
+   "travesseiro",
+   "dinheiro"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-07",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que acaba em «or»",
+  "sample": [
+   "flor",
+   "calor",
+   "motor",
+   "elevador",
+   "tambor"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-08",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que acaba em «ada»",
+  "sample": [
+   "salada",
+   "escada",
+   "estrada",
+   "almofada",
+   "fachada"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-01",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que acaba em «ão»",
+  "sample": [
+   "coração",
+   "limão",
+   "pão",
+   "feijão",
+   "avião"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-11",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que começa por «pr»",
+  "sample": [
+   "prato",
+   "praia",
+   "prenda",
+   "primo",
+   "prego"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-12",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra que acaba em «al»",
+  "sample": [
+   "jornal",
+   "sal",
+   "animal",
+   "quintal",
+   "postal"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-sons-02",
+  "level": "corse",
+  "theme": "sons",
+  "text": "Uma palavra com o som «lh»",
+  "sample": [
+   "coelho",
+   "palha",
+   "milho",
+   "telhado",
+   "ervilha"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-syll-02",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Um objeto com duas sílabas",
+  "sample": [
+   "mesa",
+   "copo",
+   "faca",
+   "balde",
+   "vela"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-syll-03",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Uma comida com duas sílabas",
+  "sample": [
+   "sopa",
+   "bolo",
+   "massa",
+   "arroz",
+   "frango"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-syll-04",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Um verbo com duas sílabas",
+  "sample": [
+   "comer",
+   "saltar",
+   "beber",
+   "pintar",
+   "correr"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-syll-05",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Um sítio com duas sílabas",
+  "sample": [
+   "café",
+   "banco",
+   "loja",
+   "praça",
+   "jardim"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-syll-07",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Uma palavra com uma só sílaba",
+  "sample": [
+   "pão",
+   "sol",
+   "mar",
+   "flor",
+   "mês"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-syll-08",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Um nome de pessoa com duas sílabas",
+  "sample": [
+   "Rita",
+   "Pedro",
+   "Marta",
+   "Hugo",
+   "Sara"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-syll-01",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Um animal com duas sílabas",
+  "sample": [
+   "gato",
+   "pato",
+   "burro",
+   "zebra",
+   "vaca"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-syll-11",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Algo da natureza com duas sílabas",
+  "sample": [
+   "vento",
+   "chuva",
+   "pedra",
+   "folha",
+   "lago"
+  ],
+  "size": 60
+ },
+ {
+  "id": "pt-m-syll-12",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Um adjetivo com duas sílabas",
+  "sample": [
+   "alto",
+   "lindo",
+   "novo",
+   "feliz",
+   "grande"
+  ],
+  "size": 100
+ },
+ {
+  "id": "pt-m-syll-13",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "Uma palavra da escola com duas sílabas",
+  "sample": [
+   "livro",
+   "lápis",
+   "nota",
+   "turma",
+   "prova"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-02",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Uma desculpa para só responder agora",
+  "sample": [
+   "não vi",
+   "sem bateria",
+   "adormeci",
+   "estava a conduzir",
+   "esqueci-me"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-01",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Uma desculpa para chegar tarde",
+  "sample": [
+   "trânsito",
+   "o autocarro",
+   "o despertador",
+   "estacionar",
+   "a chuva"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-04",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Uma resposta que não compromete",
+  "sample": [
+   "logo se vê",
+   "depois digo",
+   "pois",
+   "vamos falando",
+   "talvez"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-05",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Uma frase para fugir de uma conversa",
+  "sample": [
+   "olha, tenho de ir",
+   "depois falamos",
+   "estão a chamar-me",
+   "fica para depois",
+   "até já"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-06",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Um nome de grupo de mensagens",
+  "sample": [
+   "Família",
+   "Jantar de sexta",
+   "Vizinhos",
+   "A malta",
+   "Prenda da mãe"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-07",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Uma frase que abre um áudio comprido",
+  "sample": [
+   "olha, é assim",
+   "então é o seguinte",
+   "desculpa o áudio",
+   "não sabes o que foi",
+   "estou a andar na rua"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-08",
+  "level": "epice",
+  "theme": "messages",
+  "text": "O que se responde a um convite vago",
+  "sample": [
+   "temos de combinar",
+   "claro que sim",
+   "diz quando",
+   "logo vejo",
+   "por mim tudo bem"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-mess-09",
+  "level": "epice",
+  "theme": "messages",
+  "text": "Uma foto que se publica para dar inveja",
+  "sample": [
+   "pôr do sol",
+   "prato bonito",
+   "pés na areia",
+   "gato a dormir",
+   "vista da janela"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-01",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Uma desculpa para recusar um convite",
+  "sample": [
+   "tenho um jantar",
+   "estou de rastos",
+   "amanhã madrugo",
+   "já combinei",
+   "tenho visitas"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-11",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "O que se diz ao abrir uma prenda",
+  "sample": [
+   "não era preciso",
+   "que giro",
+   "adorei",
+   "acertaste em cheio",
+   "fazia-me falta"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-03",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Uma promessa que fica por cumprir",
+  "sample": [
+   "temos de almoçar",
+   "eu ligo-te",
+   "para o ano vou",
+   "começo segunda",
+   "depois devolvo"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-04",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Um assunto para encher um silêncio",
+  "sample": [
+   "o tempo",
+   "o trânsito",
+   "a comida",
+   "as férias",
+   "os preços"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-05",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "O que se diz sem ter percebido nada",
+  "sample": [
+   "pois é",
+   "exatamente",
+   "claro",
+   "que engraçado",
+   "a sério?"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-07",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Um filme que se finge ter visto",
+  "sample": [
+   "um clássico antigo",
+   "o premiado do ano",
+   "um filme francês",
+   "a saga toda",
+   "o do tubarão"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-08",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Uma mentirinha que se diz por educação",
+  "sample": [
+   "está ótimo",
+   "adorei",
+   "não faz mal",
+   "fica-te bem",
+   "temos de repetir"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-soc-10",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "O que se faz para evitar alguém na rua",
+  "sample": [
+   "mudar de passeio",
+   "olhar para o telemóvel",
+   "entrar numa loja",
+   "atar o sapato",
+   "fingir pressa"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-01",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Uma palavra de reunião que não diz nada",
+  "sample": [
+   "sinergia",
+   "alinhar",
+   "otimizar",
+   "transversal",
+   "dinâmica"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-02",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Uma frase para acabar uma reunião",
+  "sample": [
+   "ficamos assim",
+   "depois envio",
+   "obrigado a todos",
+   "vamos falando",
+   "alguma questão?"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-03",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Uma forma de dizer que não no trabalho",
+  "sample": [
+   "vou ver",
+   "agora é difícil",
+   "talvez para a semana",
+   "não é comigo",
+   "falamos depois"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-04",
+  "level": "epice",
+  "theme": "travail",
+  "text": "O que se faz numa chamada sem câmara",
+  "sample": [
+   "comer",
+   "arrumar",
+   "estender roupa",
+   "ver mensagens",
+   "fazer café"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-05",
+  "level": "epice",
+  "theme": "travail",
+  "text": "O que se promete enviar amanhã",
+  "sample": [
+   "relatório",
+   "orçamento",
+   "ata",
+   "fotografias",
+   "apresentação"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-09",
+  "level": "epice",
+  "theme": "travail",
+  "text": "O que se faz numa reunião sem ouvir nada",
+  "sample": [
+   "rabiscar",
+   "acenar com a cabeça",
+   "ver mensagens",
+   "contar os minutos",
+   "pensar no jantar"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-trav-08",
+  "level": "epice",
+  "theme": "travail",
+  "text": "O que se esconde na gaveta do escritório",
+  "sample": [
+   "bolachas",
+   "chocolate",
+   "chinelos",
+   "carregador",
+   "rebuçados"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-02",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Uma frase de pai ao volante",
+  "sample": [
+   "estamos quase lá",
+   "não sujem os bancos",
+   "olha a paisagem",
+   "agora não dá para parar",
+   "eu conheço um atalho"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-03",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Uma prenda que se finge adorar",
+  "sample": [
+   "meias",
+   "pijama",
+   "moldura",
+   "gel de banho",
+   "cachecol"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-04",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Uma frase de quem não nos deixa ir embora",
+  "sample": [
+   "come mais um bocadinho",
+   "leva um tupperware",
+   "já vais?",
+   "fica para o café",
+   "há sobremesa"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-05",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Um jogo que acaba em discussão",
+  "sample": [
+   "sueca",
+   "bisca",
+   "matraquilhos",
+   "dominó",
+   "damas"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-06",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Uma música que enche a pista num casamento",
+  "sample": [
+   "Apita o comboio",
+   "um pimba",
+   "um clássico dos anos 80",
+   "kizomba",
+   "a dos passarinhos"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-07",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Uma pergunta que as tias fazem sempre",
+  "sample": [
+   "então o trabalho?",
+   "já comeste?",
+   "quando apareces?",
+   "vieste de carro?",
+   "e as férias?"
+  ],
+  "size": 30
+ },
+ {
+  "id": "pt-m-fam-01",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Uma frase de mãe que se repete",
+  "sample": [
+   "leva um casaco",
+   "já comeste?",
+   "arruma o quarto",
+   "vai-te deitar",
+   "logo se vê"
+  ],
+  "size": 30
+ }
+]

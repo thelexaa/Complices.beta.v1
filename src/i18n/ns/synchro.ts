@@ -117,7 +117,7 @@ export const synchro = defineNs({
     top: 'Já!',
     sameQuestion: 'A mesma palavra?',
     optional: 'Opcional: escrevam as palavras para as terem à vista na próxima tentativa.',
-    wordOf: (name: string) => `${name}: palavra`,
+    wordOf: (name: string) => `Palavra: ${name}`,
     same: 'Acertámos!',
     different: 'Não bateu, outra vez',
     compat: {

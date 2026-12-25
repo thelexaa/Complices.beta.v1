@@ -1,0 +1,352 @@
+[
+ {
+  "id": "pt-i-03",
+  "theme": "objets",
+  "text": "Que aparelho de cozinha acabou esquecido no fundo do armário?",
+  "sample": "a máquina de fazer pão",
+  "duel": false
+ },
+ {
+  "id": "pt-i-04",
+  "theme": "objets",
+  "text": "Que objeto tens em casa em triplicado, sem explicação?",
+  "sample": "abre-latas",
+  "duel": true
+ },
+ {
+  "id": "pt-i-05",
+  "theme": "objets",
+  "text": "Que peça de roupa te recusas a deitar fora, mesmo com buracos?",
+  "sample": "uma camisola de um acampamento",
+  "duel": false
+ },
+ {
+  "id": "pt-i-06",
+  "theme": "objets",
+  "text": "O que anda sempre perdido no fundo da tua mala ou mochila?",
+  "sample": "um talão já sem letras",
+  "duel": true
+ },
+ {
+  "id": "pt-i-02",
+  "theme": "objets",
+  "text": "Qual foi a última coisa que compraste sem precisar?",
+  "sample": "um descascador de ananás",
+  "duel": false
+ },
+ {
+  "id": "pt-i-08",
+  "theme": "objets",
+  "text": "O que levas na mala de viagem por precaução e nunca usas?",
+  "sample": "uma extensão elétrica",
+  "duel": true
+ },
+ {
+  "id": "pt-i-09",
+  "theme": "objets",
+  "text": "Que objeto emprestado continua em tua casa há demasiado tempo?",
+  "sample": "um tupperware de tampa azul",
+  "duel": false
+ },
+ {
+  "id": "pt-i-10",
+  "theme": "objets",
+  "text": "Que coisa inútil da tua casa defendias com unhas e dentes?",
+  "sample": "um galo que muda de cor com o tempo",
+  "duel": true
+ },
+ {
+  "id": "pt-i-11",
+  "theme": "objets",
+  "text": "Que coisa já consertaste com fita-cola vezes sem conta?",
+  "sample": "o comando da televisão",
+  "duel": false
+ },
+ {
+  "id": "pt-i-12",
+  "theme": "objets",
+  "text": "O que há na tua mesa de cabeceira que não devia lá estar?",
+  "sample": "uma chave de fendas",
+  "duel": false
+ },
+ {
+  "id": "pt-i-13",
+  "theme": "objets",
+  "text": "Que recordação de férias ocupa espaço na tua sala?",
+  "sample": "um búzio enorme",
+  "duel": true
+ },
+ {
+  "id": "pt-i-56",
+  "theme": "objets",
+  "text": "Que coisa tens em casa e já não sabes para que serve?",
+  "sample": "um cabo preto muito comprido",
+  "duel": true
+ },
+ {
+  "id": "pt-i-15",
+  "theme": "souvenirs",
+  "text": "Que canção sabes de cor sem perceber porquê?",
+  "sample": "o genérico de uns desenhos animados",
+  "duel": true
+ },
+ {
+  "id": "pt-i-16",
+  "theme": "souvenirs",
+  "text": "O que pedias para o lanche quando chegavas da escola?",
+  "sample": "pão com marmelada",
+  "duel": true
+ },
+ {
+  "id": "pt-i-17",
+  "theme": "souvenirs",
+  "text": "Que presente da infância ainda te faz sorrir?",
+  "sample": "uma bicicleta vermelha com cesto",
+  "duel": false
+ },
+ {
+  "id": "pt-i-60",
+  "theme": "souvenirs",
+  "text": "Que brinquedo querias muito e nunca chegaste a ter?",
+  "sample": "um comboio elétrico",
+  "duel": false
+ },
+ {
+  "id": "pt-i-19",
+  "theme": "souvenirs",
+  "text": "Em que coisa da escola não havia quem te ganhasse?",
+  "sample": "o jogo do elástico",
+  "duel": false
+ },
+ {
+  "id": "pt-i-20",
+  "theme": "souvenirs",
+  "text": "Que disparate de criança ainda te faz rir?",
+  "sample": "cortar a franja com a tesoura da escola",
+  "duel": true
+ },
+ {
+  "id": "pt-i-21",
+  "theme": "souvenirs",
+  "text": "Qual foi o primeiro filme que te lembras de ver no cinema?",
+  "sample": "um com um cão que falava",
+  "duel": false
+ },
+ {
+  "id": "pt-i-22",
+  "theme": "souvenirs",
+  "text": "Que jogo fazias nas viagens longas de carro?",
+  "sample": "contar carros amarelos",
+  "duel": false
+ },
+ {
+  "id": "pt-i-61",
+  "theme": "souvenirs",
+  "text": "Que esconderijo usavas quando jogavas às escondidas?",
+  "sample": "o cesto da roupa suja",
+  "duel": true
+ },
+ {
+  "id": "pt-i-25",
+  "theme": "gouts",
+  "text": "Que música pões quando precisas de arrebitar?",
+  "sample": "música dos anos 80 aos berros",
+  "duel": true
+ },
+ {
+  "id": "pt-i-26",
+  "theme": "gouts",
+  "text": "O que petiscas de pé, na cozinha, antes do jantar?",
+  "sample": "um naco de chouriço",
+  "duel": true
+ },
+ {
+  "id": "pt-i-27",
+  "theme": "gouts",
+  "text": "Que filme consegues ver dez vezes sem te fartares?",
+  "sample": "um de piratas",
+  "duel": false
+ },
+ {
+  "id": "pt-i-28",
+  "theme": "gouts",
+  "text": "Que palavra portuguesa achas mais bonita?",
+  "sample": "alpendre",
+  "duel": true
+ },
+ {
+  "id": "pt-i-29",
+  "theme": "gouts",
+  "text": "Que palavra te irrita assim que alguém a diz?",
+  "sample": "experiência",
+  "duel": true
+ },
+ {
+  "id": "pt-i-30",
+  "theme": "gouts",
+  "text": "Que modalidade vês na televisão sem perceber as regras?",
+  "sample": "o curling",
+  "duel": false
+ },
+ {
+  "id": "pt-i-31",
+  "theme": "gouts",
+  "text": "Que sandes pedes de olhos fechados?",
+  "sample": "bifana com muita mostarda",
+  "duel": true
+ },
+ {
+  "id": "pt-i-32",
+  "theme": "gouts",
+  "text": "Que ritual tens ao domingo à noite?",
+  "sample": "preparar marmitas a ouvir rádio",
+  "duel": false
+ },
+ {
+  "id": "pt-i-34",
+  "theme": "gouts",
+  "text": "Que recanto da tua terra mostravas primeiro a uma visita?",
+  "sample": "o miradouro por cima do rio",
+  "duel": true
+ },
+ {
+  "id": "pt-i-57",
+  "theme": "gouts",
+  "text": "Que cheiro na cozinha te faz aparecer num instante?",
+  "sample": "o refogado a começar",
+  "duel": true
+ },
+ {
+  "id": "pt-i-36",
+  "theme": "anecdotes",
+  "text": "Onde é que já tiveste um ataque de riso impossível de parar?",
+  "sample": "numa aula de matemática",
+  "duel": false
+ },
+ {
+  "id": "pt-i-37",
+  "theme": "anecdotes",
+  "text": "Que avaria te complicou a vida durante mais tempo?",
+  "sample": "o esquentador em pleno janeiro",
+  "duel": false
+ },
+ {
+  "id": "pt-i-38",
+  "theme": "anecdotes",
+  "text": "Que viagem enorme fizeste por uma coisa de nada?",
+  "sample": "uma hora de carro por um gelado",
+  "duel": true
+ },
+ {
+  "id": "pt-i-39",
+  "theme": "anecdotes",
+  "text": "Qual foi a coisa mais esquisita que provaste em viagem?",
+  "sample": "gafanhotos fritos",
+  "duel": true
+ },
+ {
+  "id": "pt-i-35",
+  "theme": "anecdotes",
+  "text": "Qual foi o sítio mais estranho onde adormeceste?",
+  "sample": "um banco da estação de Coimbra-B",
+  "duel": false
+ },
+ {
+  "id": "pt-i-41",
+  "theme": "anecdotes",
+  "text": "Que coisa absurda já fizeste para ganhar um jogo?",
+  "sample": "esconder uma carta na meia",
+  "duel": true
+ },
+ {
+  "id": "pt-i-42",
+  "theme": "anecdotes",
+  "text": "Qual foi a tua pior noite fora de casa?",
+  "sample": "a tenda cheia de água às três da manhã",
+  "duel": false
+ },
+ {
+  "id": "pt-i-43",
+  "theme": "anecdotes",
+  "text": "Que objeto já encontraste no sítio mais improvável?",
+  "sample": "o comando dentro do frigorífico",
+  "duel": false
+ },
+ {
+  "id": "pt-i-45",
+  "theme": "convictions",
+  "text": "O que é que quase ninguém sabe fazer como deve ser?",
+  "sample": "arrumar a máquina da loiça",
+  "duel": true
+ },
+ {
+  "id": "pt-i-46",
+  "theme": "convictions",
+  "text": "Que coisa muito elogiada não te convence?",
+  "sample": "o brunch de domingo",
+  "duel": false
+ },
+ {
+  "id": "pt-i-47",
+  "theme": "convictions",
+  "text": "Que tarefa do dia a dia devia ensinar-se na escola?",
+  "sample": "tirar uma nódoa de gordura",
+  "duel": false
+ },
+ {
+  "id": "pt-i-48",
+  "theme": "convictions",
+  "text": "Qual é a regra de ouro de um bom piquenique?",
+  "sample": "nunca esquecer os guardanapos",
+  "duel": true
+ },
+ {
+  "id": "pt-i-50",
+  "theme": "convictions",
+  "text": "Que hábito de boa educação te parece não fazer sentido?",
+  "sample": "recusar a última fatia por cerimónia",
+  "duel": false
+ },
+ {
+  "id": "pt-i-58",
+  "theme": "convictions",
+  "text": "O que devia ser proibido numa sala de cinema?",
+  "sample": "comentar o filme em voz alta",
+  "duel": true
+ },
+ {
+  "id": "pt-i-51",
+  "theme": "projections",
+  "text": "Que programa de televisão apresentavas?",
+  "sample": "um concurso de sopas",
+  "duel": false
+ },
+ {
+  "id": "pt-i-53",
+  "theme": "projections",
+  "text": "Se mandasses na tua rua, o que mudavas primeiro?",
+  "sample": "o candeeiro que pisca",
+  "duel": false
+ },
+ {
+  "id": "pt-i-54",
+  "theme": "projections",
+  "text": "Sobre que tema escrevias um livro?",
+  "sample": "as melhores pastelarias de bairro",
+  "duel": true
+ },
+ {
+  "id": "pt-i-55",
+  "theme": "projections",
+  "text": "Para onde ias num fim de semana decidido à última hora?",
+  "sample": "uma aldeia com praia fluvial",
+  "duel": false
+ },
+ {
+  "id": "pt-i-59",
+  "theme": "projections",
+  "text": "Se abrisses uma loja, o que vendias?",
+  "sample": "só botões e fechos",
+  "duel": true
+ }
+]

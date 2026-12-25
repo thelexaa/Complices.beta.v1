@@ -6,7 +6,7 @@ import {
 import { ENDONYM, LANG_SETTINGS, lang, quote, T } from '../i18n';
 import { ONLINE, STORE } from '../native';
 import * as iap from '../native/purchases';
-import { Chip, Sheet, Top } from './kit';
+import { Chip, Sheet, Top, withLang } from './kit';
 import { LegalLink, LegalLinks } from './legal';
 import { Reminder } from './reminder';
 import { Dot } from './Dot';
@@ -63,6 +63,7 @@ export function Home({ S, set }: Props) {
       <div class="brand">
         <Logo />
         <h1>Complices</h1>
+        {__BETA__ && <span class="pill">{T.demo.badge}</span>}
         <p>{T.home.intro(GAME_IDS.length)}</p>
       </div>
       {S.players.length > 0 && (
@@ -97,10 +98,10 @@ export function Home({ S, set }: Props) {
       <Radios id="lang-label" cls="amb langs" title={T.common.langLabel} options={LANG_SETTINGS} value={S.lang}
         label={(v) => (v === 'auto' ? T.common.langAuto : ENDONYM[v])} langOf={(v) => (v === 'auto' ? undefined : v === 'pt' ? 'pt-PT' : v)}
         onPick={(l) => set((s) => ({ ...s, lang: l }))} />
-      {S.lang === 'auto' && <p class="hint lang-hint">{T.common.langAutoHint(ENDONYM[lang])}</p>}
+      {S.lang === 'auto' && <p class="hint lang-hint">{withLang(T.common.langAutoHint(ENDONYM[lang]), [ENDONYM[lang]], lang === 'pt' ? 'pt-PT' : lang)}</p>}
       {__NET__ === 'native' && <Reminder S={S} set={set} />}
       <LegalLinks />
-      <p class="signature">{STORE ? 'by TheLeXaa' : 'beta by TheLeXaa'}</p>
+      <p class="signature">{STORE ? 'by TheLeXaa' : __BETA__ ? 'beta FR·EN·PT by TheLeXaa' : 'beta by TheLeXaa'}</p>
     </div>
   );
 }

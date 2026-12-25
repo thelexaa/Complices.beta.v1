@@ -11,7 +11,7 @@ import { T, lang, quote } from '../i18n';
 import { openTransport, type Peer, type Transport } from '../net/transport';
 import { COLORS, owns, PACKS, type Props, type SetS, type Store } from '../store';
 import { byId, Chip, ContentLangNote, Podium, Scores, Top, QuitTop } from '../ui/kit';
-import { answerLang, bestLang, buildPool, MODES, QuestionCard, RevealCard, ShareBlock, winLine, VoteList, WriteBox } from './mytho';
+import { answerLang, bestLang, buildPool, MODES, QuestionCard, RevealCard, ShareBlock, VoteList, WriteBox } from './mytho';
 
 export interface HostUI { h: HostGame }
 export interface GuestUI { code: string; joined: boolean }
@@ -112,7 +112,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
             <p>{T.mytho.bestBy(p.best.au.map(name), p.best.f)}</p>
           </div>
         )}
-        <ShareBlock game={T.common.games.mytho} color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
+        <ShareBlock game={T.common.games.mytho} color="#ffd23a" ranked={ranked}
           quote={p.best ? { label: T.mytho.best, text: p.best.t } : undefined} />
       </div>
     );

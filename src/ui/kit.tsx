@@ -66,12 +66,13 @@ export function Top({ title, onBack, backLabel = T.common.home, right }: { title
   );
 }
 
-export function Chip({ p, suffix }: { p: Player | undefined; suffix?: ComponentChildren }) {
+/** `fit`: in a narrow column, the name shrinks rather than overflow. */
+export function Chip({ p, suffix, fit }: { p: Player | undefined; suffix?: ComponentChildren; fit?: boolean }) {
   if (!p) return null;
   return (
     <span class="chip">
       <Dot p={p} />
-      {p.name}
+      {fit ? <FitName>{p.name}</FitName> : p.name}
       {suffix}
     </span>
   );

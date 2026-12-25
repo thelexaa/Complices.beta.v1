@@ -1,0 +1,352 @@
+[
+ {
+  "id": "en-i-01",
+  "theme": "objets",
+  "text": "Which object would you save first, just because you love it?",
+  "sample": "a chipped mug shaped like a whale",
+  "duel": true
+ },
+ {
+  "id": "en-i-03",
+  "theme": "objets",
+  "text": "What do you always keep a spare of, just in case?",
+  "sample": "lip balm, one in every coat",
+  "duel": true
+ },
+ {
+  "id": "en-i-04",
+  "theme": "objets",
+  "text": "Which piece of clothing will you never throw out?",
+  "sample": "a green sweater with one huge hole",
+  "duel": false
+ },
+ {
+  "id": "en-i-05",
+  "theme": "objets",
+  "text": "What’s the oddest thing on your desk or table right now?",
+  "sample": "one walnut I refuse to explain",
+  "duel": false
+ },
+ {
+  "id": "en-i-06",
+  "theme": "objets",
+  "text": "What do you own far too many of?",
+  "sample": "tote bags from places I barely remember",
+  "duel": true
+ },
+ {
+  "id": "en-i-07",
+  "theme": "objets",
+  "text": "Which everyday object would you happily upgrade to a luxury version?",
+  "sample": "the ice cube tray",
+  "duel": false
+ },
+ {
+  "id": "en-i-08",
+  "theme": "objets",
+  "text": "What’s the most useful cheap thing you own?",
+  "sample": "a binder clip holding up my headphones",
+  "duel": false
+ },
+ {
+  "id": "en-i-09",
+  "theme": "objets",
+  "text": "Which gadget did you swear you’d use and never did?",
+  "sample": "a pasta maker, still in its box",
+  "duel": true
+ },
+ {
+  "id": "en-i-10",
+  "theme": "objets",
+  "text": "What on your shelf would puzzle a visitor?",
+  "sample": "a jar of very smooth pebbles",
+  "duel": true
+ },
+ {
+  "id": "en-i-11",
+  "theme": "objets",
+  "text": "What’s the best thing stuck on your fridge door?",
+  "sample": "a menu from a place that closed",
+  "duel": false
+ },
+ {
+  "id": "en-i-12",
+  "theme": "objets",
+  "text": "Which thing do you always end up losing?",
+  "sample": "the left glove, never the right one",
+  "duel": false
+ },
+ {
+  "id": "en-i-13",
+  "theme": "objets",
+  "text": "What did you beg for as a kid, then barely use?",
+  "sample": "a yo-yo that lit up",
+  "duel": false
+ },
+ {
+  "id": "en-i-14",
+  "theme": "souvenirs",
+  "text": "Which song do you know by heart without ever trying to?",
+  "sample": "a cartoon theme, all three verses",
+  "duel": true
+ },
+ {
+  "id": "en-i-15",
+  "theme": "souvenirs",
+  "text": "What did you treasure as a kid that was worth nothing?",
+  "sample": "a very shiny bottle cap",
+  "duel": true
+ },
+ {
+  "id": "en-i-16",
+  "theme": "souvenirs",
+  "text": "Which game could you play for hours when you were small?",
+  "sample": "the floor is lava",
+  "duel": false
+ },
+ {
+  "id": "en-i-17",
+  "theme": "souvenirs",
+  "text": "What was your favorite hiding spot as a child?",
+  "sample": "inside the big laundry basket",
+  "duel": false
+ },
+ {
+  "id": "en-i-18",
+  "theme": "souvenirs",
+  "text": "What’s the first meal you remember cooking by yourself?",
+  "sample": "pancakes that were mostly smoke",
+  "duel": true
+ },
+ {
+  "id": "en-i-19",
+  "theme": "souvenirs",
+  "text": "What did you truly believe as a kid that turned out to be wrong?",
+  "sample": "cows lie down to predict rain",
+  "duel": true
+ },
+ {
+  "id": "en-i-21",
+  "theme": "souvenirs",
+  "text": "What was your very first favorite movie?",
+  "sample": "the one with the singing crab",
+  "duel": false
+ },
+ {
+  "id": "en-i-22",
+  "theme": "souvenirs",
+  "text": "Which outfit did you insist on wearing as a child?",
+  "sample": "rain boots and a cape, in July",
+  "duel": true
+ },
+ {
+  "id": "en-i-23",
+  "theme": "souvenirs",
+  "text": "What’s the best thing you ever found on the ground?",
+  "sample": "a marble with a tiny swirl inside",
+  "duel": false
+ },
+ {
+  "id": "en-i-24",
+  "theme": "gouts",
+  "text": "Which dish do people ask you to make?",
+  "sample": "my suspiciously crispy potatoes",
+  "duel": false
+ },
+ {
+  "id": "en-i-25",
+  "theme": "gouts",
+  "text": "What’s your go-to snack when nobody is watching?",
+  "sample": "pickles straight from the jar",
+  "duel": true
+ },
+ {
+  "id": "en-i-26",
+  "theme": "gouts",
+  "text": "Which food do you love that others find weird?",
+  "sample": "cold spaghetti for breakfast",
+  "duel": true
+ },
+ {
+  "id": "en-i-27",
+  "theme": "gouts",
+  "text": "What word do you enjoy saying just for the sound?",
+  "sample": "kerfuffle",
+  "duel": false
+ },
+ {
+  "id": "en-i-28",
+  "theme": "gouts",
+  "text": "Which small moment of the day do you like best?",
+  "sample": "the silence when the dryer stops",
+  "duel": false
+ },
+ {
+  "id": "en-i-29",
+  "theme": "gouts",
+  "text": "Which movie do you stop and watch every single time?",
+  "sample": "any heist with a very neat plan",
+  "duel": false
+ },
+ {
+  "id": "en-i-31",
+  "theme": "gouts",
+  "text": "What song instantly improves your mood?",
+  "sample": "anything with a huge brass section",
+  "duel": false
+ },
+ {
+  "id": "en-i-32",
+  "theme": "gouts",
+  "text": "Which kind of weather secretly makes you happy?",
+  "sample": "a storm when I have nowhere to be",
+  "duel": true
+ },
+ {
+  "id": "en-i-33",
+  "theme": "gouts",
+  "text": "What’s the best sandwich filling, according to you?",
+  "sample": "fried egg with far too much pepper",
+  "duel": true
+ },
+ {
+  "id": "en-i-34",
+  "theme": "gouts",
+  "text": "Which color do you keep choosing without thinking?",
+  "sample": "the green of an old chalkboard",
+  "duel": false
+ },
+ {
+  "id": "en-i-35",
+  "theme": "anecdotes",
+  "text": "What’s the strangest place you’ve ever fallen asleep?",
+  "sample": "a pile of coats at a wedding",
+  "duel": true
+ },
+ {
+  "id": "en-i-36",
+  "theme": "anecdotes",
+  "text": "Which animal has given you the most trouble?",
+  "sample": "a goose with a personal grudge",
+  "duel": true
+ },
+ {
+  "id": "en-i-38",
+  "theme": "anecdotes",
+  "text": "Which unlikely skill have you picked up by accident?",
+  "sample": "peeling an orange in one piece",
+  "duel": false
+ },
+ {
+  "id": "en-i-39",
+  "theme": "anecdotes",
+  "text": "What’s the longest you’ve ever waited for something, and for what?",
+  "sample": "four hours for one bowl of noodles",
+  "duel": false
+ },
+ {
+  "id": "en-i-40",
+  "theme": "anecdotes",
+  "text": "What did you last break by trying to fix it?",
+  "sample": "a toaster, now in eleven pieces",
+  "duel": true
+ },
+ {
+  "id": "en-i-41",
+  "theme": "anecdotes",
+  "text": "Where did your best wrong turn take you?",
+  "sample": "straight into a llama farm",
+  "duel": true
+ },
+ {
+  "id": "en-i-42",
+  "theme": "anecdotes",
+  "text": "Which famous place was nothing like you expected?",
+  "sample": "a tiny fountain behind a huge crowd",
+  "duel": false
+ },
+ {
+  "id": "en-i-43",
+  "theme": "anecdotes",
+  "text": "What’s the best thing you’ve ever won?",
+  "sample": "a ham, at a village raffle",
+  "duel": false
+ },
+ {
+  "id": "en-i-44",
+  "theme": "convictions",
+  "text": "Which everyday skill should every school teach?",
+  "sample": "how to fold a fitted sheet",
+  "duel": true
+ },
+ {
+  "id": "en-i-45",
+  "theme": "convictions",
+  "text": "What tiny opinion will you defend forever?",
+  "sample": "soup is better the next day",
+  "duel": true
+ },
+ {
+  "id": "en-i-46",
+  "theme": "convictions",
+  "text": "What’s the correct way to spend a rainy Sunday?",
+  "sample": "a puzzle and pajamas until dinner",
+  "duel": false
+ },
+ {
+  "id": "en-i-47",
+  "theme": "convictions",
+  "text": "Which popular thing do you think is overrated?",
+  "sample": "breakfast in bed, so many crumbs",
+  "duel": true
+ },
+ {
+  "id": "en-i-48",
+  "theme": "convictions",
+  "text": "What rule would you add to every shared kitchen?",
+  "sample": "label it or it’s fair game",
+  "duel": false
+ },
+ {
+  "id": "en-i-50",
+  "theme": "convictions",
+  "text": "What’s the one thing people always do wrong at the movies?",
+  "sample": "opening the snacks during the quiet part",
+  "duel": true
+ },
+ {
+  "id": "en-i-51",
+  "theme": "projections",
+  "text": "What would your dream balcony or garden have?",
+  "sample": "a lemon tree and a squeaky chair",
+  "duel": false
+ },
+ {
+  "id": "en-i-52",
+  "theme": "projections",
+  "text": "Which job would you try for a week, just for fun?",
+  "sample": "the person who names paint colors",
+  "duel": true
+ },
+ {
+  "id": "en-i-54",
+  "theme": "projections",
+  "text": "What message would you put on a giant billboard?",
+  "sample": "please return your shopping cart",
+  "duel": false
+ },
+ {
+  "id": "en-i-55",
+  "theme": "projections",
+  "text": "What would you name a boat if you had one?",
+  "sample": "Second Breakfast",
+  "duel": true
+ },
+ {
+  "id": "en-i-56",
+  "theme": "projections",
+  "text": "Which animal would you pick as your roommate?",
+  "sample": "a capybara who pays rent on time",
+  "duel": true
+ }
+]

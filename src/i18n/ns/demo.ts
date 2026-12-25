@@ -6,6 +6,7 @@ import { defineNs } from '../core';
  */
 export const demo = defineNs({
   fr: {
+    badge: 'Bêta multilingue · FR · EN · PT',
     contentFrench: 'Le contenu de ce jeu est en français.',
     simulatedUnlocked: 'Achat simulé : c’est débloqué.',
     checkoutLabel: 'Paiement simulé',
@@ -44,6 +45,7 @@ export const demo = defineNs({
     },
   },
   en: {
+    badge: 'Multilingual beta · FR · EN · PT',
     contentFrench: 'Game content is still in French in this beta.',
     simulatedUnlocked: 'Simulated purchase: unlocked.',
     checkoutLabel: 'Simulated payment',
@@ -82,6 +84,7 @@ export const demo = defineNs({
     },
   },
   pt: {
+    badge: 'Beta multilingue · FR · EN · PT',
     contentFrench: 'O conteúdo deste jogo ainda está em francês nesta beta.',
     simulatedUnlocked: 'Compra simulada: está desbloqueado.',
     checkoutLabel: 'Pagamento simulado',

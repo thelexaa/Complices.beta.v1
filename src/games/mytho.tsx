@@ -9,9 +9,10 @@ import { QUESTIONS, questionLang } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
-import { byId, Chip, contentLang, ContentLangNote, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top, withLang } from '../ui/kit';
+import { byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top, withLang } from '../ui/kit';
 import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 import { storeUrl } from '../native/links';
+import { STORE } from '../build';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
 
@@ -35,7 +36,7 @@ export function buildPool(S: Store, packs: string[]): Question[] {
   const ok = (id: string) => packs.includes(id) && owns(S.ent, id);
   const pool = QUESTIONS.filter((q) => ok(q.pack));
   if (ok('dossiers')) {
-    S.customQ.forEach((text, i) => pool.push({ id: 'custom-' + i + '-' + text.length, kind: 'potin', text, decoys: [], pack: 'dossiers' }));
+    S.customQ.forEach((text, i) => pool.push({ id: (S.customQFr.includes(text) ? 'custom-fr-' : 'custom-') + i + '-' + text.length, kind: 'potin', text, decoys: [], pack: 'dossiers' }));
   }
   return pool;
 }
@@ -139,14 +140,14 @@ export function RevealCard({ item, kind, source, note, caveat }: { item: RevealI
       <div class="row voters-in">{item.voters.map((p) => <Chip key={p.id} p={p} />)}</div>
       {item.truth ? (
         <div role="status">
-          <span class="stamp truth stamp-in">{T.mytho.truth}</span>
+          <span class="stamp truth stamp-in"><FitName>{T.mytho.truth}</FitName></span>
           {kind === 'potin' && item.authors[0] && <p>{T.mytho.signedTruth(item.authors[0].name)}</p>}
           {note && <p class="mytho-note" lang={contentLang('faits')}>{note}</p>}
           {source && <p class="source"><small>{T.mytho.source}{' '}<a href={source.url} target="_blank" rel="noopener noreferrer" lang={contentLang('faits')}>{source.label}</a>{caveat ? <span lang={contentLang('faits')}>{` (${caveat})`}</span> : ''}</small></p>}
         </div>
       ) : (
         <div role="status">
-          <span class="stamp lie stamp-in">{T.mytho.lie}</span>
+          <span class="stamp lie stamp-in"><FitName>{T.mytho.lie}</FitName></span>
           {item.voters.length > 0 && <div class="piege reveal-in">{T.mytho.fooled(item.voters.length)}</div>}
           <p>{T.mytho.inventedBy(item.authors.map((a) => a.name), item.voters.length)}</p>
         </div>
@@ -171,8 +172,8 @@ export function ShareButton({ url, name, onShare }: { url: string; name: string;
   return (
     <button class="btn block" onClick={() => {
       onShare?.();
-      // Native app: the store page, never the website.
-      void share({ files: [file], title: 'Complices', ...(__NET__ === 'native' ? { text: T.mytho.shareText, url: storeUrl() } : { text: T.demo.shareTextUrl(PUBLIC_URL) }) });
+      // Native app: the store page, never the website. The beta has no store page of its own: no link.
+      void share({ files: [file], title: 'Complices', ...(__NET__ === 'native' ? { text: T.mytho.shareText, url: STORE ? storeUrl() : undefined } : { text: T.demo.shareTextUrl(PUBLIC_URL) }) });
     }}>{T.mytho.shareImage}</button>
   );
 }
@@ -183,13 +184,16 @@ export function winLine(ranked: { player: Player; score: number }[]): string {
   return top.length > 1 ? T.mytho.winTie(top.map((r) => r.player.name)) : T.mytho.win(ranked[0].player.name);
 }
 
-export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { game: string; color: string; headline: string; ranked: { player: Player; score: number }[]; quote?: { label: string; text: string }; onShare?: () => void }) {
+export function ShareBlock({ game, color, ranked, quote, onShare }: { game: string; color: string; ranked: { player: Player; score: number }[]; quote?: { label: string; text: string }; onShare?: () => void }) {
   const [names, setNames] = useState(false);
   // The drawing waits for the fonts; once they are there it is drawn a second time.
   const [fonts, setFonts] = useState(0);
   useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
+  // Title and rows come from the same list: hidden names stay hidden everywhere on the image.
+  const shown = names ? ranked : ranked.map((r) => ({ ...r, player: { ...r.player, name: mask(r.player.name) } }));
+  const headline = winLine(shown);
   const url = useMemo(
-    () => shareCard({ game, color, headline, lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: T.common.pts(r.score) })), quote }),
+    () => shareCard({ game, color, headline, lines: shown.map((r) => ({ name: r.player.name, score: T.common.pts(r.score) })), quote }),
     [names, ranked, headline, fonts],
   );
   return (
@@ -198,7 +202,7 @@ export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { 
       <div class="stack">
       <p class="muted">{__NET__ === 'native' ? T.mytho.shareHintNative : T.demo.shareHintWeb}</p>
       {url && <img src={url} alt={T.mytho.shareAlt} />}
-      {url && <ShareButton url={url} name="complices-mytho.png" onShare={onShare} />}
+      {url && <ShareButton url={url} name={T.mytho.fileName} onShare={onShare} />}
       <label class="row"><input type="checkbox" checked={names} onChange={(e) => setNames((e.target as HTMLInputElement).checked)} /> {T.mytho.shareNames}</label>
       </div>
     </details>
@@ -349,7 +353,7 @@ export function Mytho({ S, set }: Props) {
             <button class="btn grow" onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>{T.mytho.replay}</button>
             <button class="ghost grow" onClick={leave}>{T.common.home}</button>
           </div>
-          <ShareBlock game={T.common.games.mytho} color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
+          <ShareBlock game={T.common.games.mytho} color="#ffd23a" ranked={ranked}
             quote={g.best ? { label: T.mytho.best, text: g.best.text } : undefined}
             onShare={() => set((s) => ({ ...s, stats: { ...s.stats, shares: s.stats.shares + 1 } }))} />
           <Offer S={S} set={set} pack="dossiers" />
@@ -424,7 +428,8 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
             <button class="ghost" onClick={() => setCustom((c) => c + ' ___')}>{T.mytho.insertBlank}</button>
             <button class="btn small" disabled={!NAME_TOKEN.test(custom)} onClick={() => {
               const t = custom.includes('___') ? custom : T.mytho.withBlank(custom);
-              set((s) => ({ ...s, customQ: [...s.customQ, t.slice(0, 140)] }));
+              const q = t.slice(0, 140);
+              set((s) => ({ ...s, customQ: [...s.customQ, q], customQFr: lang === 'fr' ? [...s.customQFr, q] : s.customQFr.filter((x) => x !== q) }));
               setCustom('');
             }}>{T.mytho.add}</button>
           </div>

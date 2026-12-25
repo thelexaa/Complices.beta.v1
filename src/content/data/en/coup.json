@@ -1,0 +1,632 @@
+[
+ {
+  "id": "en-c-n1-01",
+  "level": 1,
+  "kind": "mot",
+  "text": "Get your target to say the word “volcano”",
+  "rule": "They say “volcano” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-02",
+  "level": 1,
+  "kind": "mot",
+  "text": "Steer the chat until your target says “penguin”",
+  "rule": "They say “penguin” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-03",
+  "level": 1,
+  "kind": "mot",
+  "text": "Lead your target to the word “dinosaur”",
+  "rule": "They say “dinosaur” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-04",
+  "level": 1,
+  "kind": "mot",
+  "text": "Nudge your target into saying “umbrella”",
+  "rule": "They say “umbrella” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-05",
+  "level": 1,
+  "kind": "mot",
+  "text": "Talk until your target brings up the word “pirate”",
+  "rule": "They say “pirate” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-06",
+  "level": 1,
+  "kind": "mot",
+  "text": "Set a trap so your target says “kangaroo”",
+  "rule": "They say “kangaroo” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-07",
+  "level": 1,
+  "kind": "mot",
+  "text": "Coax the word “pancake” out of your target",
+  "rule": "They say “pancake” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-08",
+  "level": 1,
+  "kind": "mot",
+  "text": "Work the chat around until your target says “robot”",
+  "rule": "They say “robot” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-09",
+  "level": 1,
+  "kind": "mot",
+  "text": "Drop hints until your target says “pajamas”",
+  "rule": "They say “pajamas” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-10",
+  "level": 1,
+  "kind": "mot",
+  "text": "Guide your target toward saying “octopus”",
+  "rule": "They say “octopus” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-12",
+  "level": 1,
+  "kind": "mot",
+  "text": "Get “spaghetti” into one of your target’s sentences",
+  "rule": "They say “spaghetti” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-13",
+  "level": 1,
+  "kind": "mot",
+  "text": "Keep hinting until your target says “tornado”",
+  "rule": "They say “tornado” and you haven’t said it first"
+ },
+ {
+  "id": "en-c-n1-14",
+  "level": 1,
+  "kind": "geste",
+  "text": "Get your target to give someone a thumbs-up",
+  "rule": "They raise a thumb at something another person said"
+ },
+ {
+  "id": "en-c-n1-15",
+  "level": 1,
+  "kind": "geste",
+  "text": "Lead your target to shrug at one of your questions",
+  "rule": "Both shoulders go up after you ask something"
+ },
+ {
+  "id": "en-c-n1-16",
+  "level": 1,
+  "kind": "geste",
+  "text": "Get your target to wave at someone across the room",
+  "rule": "They wave a hand at a person who isn’t next to them"
+ },
+ {
+  "id": "en-c-n1-17",
+  "level": 1,
+  "kind": "geste",
+  "text": "Nudge your target into pointing at the ceiling",
+  "rule": "A finger points straight up, for any reason"
+ },
+ {
+  "id": "en-c-n1-18",
+  "level": 1,
+  "kind": "geste",
+  "text": "Set things up so your target counts something on their fingers",
+  "rule": "They raise at least three fingers, one by one"
+ },
+ {
+  "id": "en-c-n1-20",
+  "level": 1,
+  "kind": "objet",
+  "text": "Get your target to set a spoon down in front of you",
+  "rule": "They put a spoon within your reach and you never touch their hand"
+ },
+ {
+  "id": "en-c-n1-21",
+  "level": 1,
+  "kind": "objet",
+  "text": "Talk your target into reading something printed in the room",
+  "rule": "One whole line, out loud: a box, a label, a magazine"
+ },
+ {
+  "id": "en-c-n1-22",
+  "level": 1,
+  "kind": "objet",
+  "text": "Lead your target to move a chair somewhere else",
+  "rule": "They pick up or drag a chair to a new spot"
+ },
+ {
+  "id": "en-c-n1-24",
+  "level": 1,
+  "kind": "question",
+  "text": "Make your target curious enough to ask where you got something",
+  "rule": "They ask where something of yours, or a story, came from"
+ },
+ {
+  "id": "en-c-n1-25",
+  "level": 1,
+  "kind": "question",
+  "text": "Lead your target to ask you about your weekend",
+  "rule": "They ask a question about your last or next weekend"
+ },
+ {
+  "id": "en-c-n1-26",
+  "level": 1,
+  "kind": "question",
+  "text": "Get your target to ask what your favorite movie is",
+  "rule": "They ask you about a favorite movie or show"
+ },
+ {
+  "id": "en-c-n1-27",
+  "level": 1,
+  "kind": "question",
+  "text": "Nudge your target into asking “what do you mean?”",
+  "rule": "They say “what do you mean” to you"
+ },
+ {
+  "id": "en-c-n1-28",
+  "level": 1,
+  "kind": "question",
+  "text": "Say something vague until your target asks “who?”",
+  "rule": "They ask “who” about a person you mentioned"
+ },
+ {
+  "id": "en-c-n1-29",
+  "level": 1,
+  "kind": "question",
+  "text": "Hint at a trip until your target asks where you went",
+  "rule": "They ask where you went or where you’re going"
+ },
+ {
+  "id": "en-c-n1-30",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Lure your target to a window",
+  "rule": "They stand at a window with you or look out of it"
+ },
+ {
+  "id": "en-c-n1-31",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Get your target to follow you into the kitchen",
+  "rule": "They walk into the kitchen or cooking area with you"
+ },
+ {
+  "id": "en-c-n1-32",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Talk your target into taking your seat",
+  "rule": "They sit down where you were just sitting"
+ },
+ {
+  "id": "en-c-n1-33",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Lead your target into another room to show you something",
+  "rule": "They walk into another room and show you one thing there"
+ },
+ {
+  "id": "en-c-n2-01",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Get your target to say “that reminds me”",
+  "rule": "They say “that reminds me” about anything"
+ },
+ {
+  "id": "en-c-n2-02",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Lead your target to answer “I had no idea”",
+  "rule": "They say “I had no idea” after some news or a fact"
+ },
+ {
+  "id": "en-c-n2-03",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Nudge your target into saying “fair enough”",
+  "rule": "They say “fair enough” to someone"
+ },
+ {
+  "id": "en-c-n2-04",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Ask until your target replies “let me think”",
+  "rule": "They say “let me think” or “let me see”"
+ },
+ {
+  "id": "en-c-n2-05",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Draw an “it depends” out of your target",
+  "rule": "They say “it depends” to answer a question"
+ },
+ {
+  "id": "en-c-n2-06",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Set up a moment where your target says “I knew it”",
+  "rule": "They say “I knew it” about a result or a piece of news"
+ },
+ {
+  "id": "en-c-n2-08",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Lead your target to say “good question”",
+  "rule": "They say “good question” or “that’s a good question”"
+ },
+ {
+  "id": "en-c-n2-09",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Get your target to tell you “you’re probably right”",
+  "rule": "They say “you’re probably right” to you"
+ },
+ {
+  "id": "en-c-n2-10",
+  "level": 2,
+  "kind": "geste",
+  "text": "Get your target to show a size with their hands",
+  "rule": "They hold their hands apart to show how big something is"
+ },
+ {
+  "id": "en-c-n2-11",
+  "level": 2,
+  "kind": "geste",
+  "text": "Lead your target to explain with their hands how to tie a shoelace",
+  "rule": "They act out the steps while explaining"
+ },
+ {
+  "id": "en-c-n2-12",
+  "level": 2,
+  "kind": "geste",
+  "text": "Nudge your target into drawing a shape in the air",
+  "rule": "Their finger traces a shape while they talk"
+ },
+ {
+  "id": "en-c-n2-13",
+  "level": 2,
+  "kind": "geste",
+  "text": "Challenge your target to drum a beat on the table",
+  "rule": "They tap out a rhythm for at least five seconds"
+ },
+ {
+  "id": "en-c-n2-14",
+  "level": 2,
+  "kind": "geste",
+  "text": "Get your target to whistle a tune",
+  "rule": "They whistle for at least three seconds, even badly"
+ },
+ {
+  "id": "en-c-n2-15",
+  "level": 2,
+  "kind": "geste",
+  "text": "Get your target to cross their fingers for good luck",
+  "rule": "They cross their fingers while hoping for something"
+ },
+ {
+  "id": "en-c-n2-17",
+  "level": 2,
+  "kind": "geste",
+  "text": "Get your target to frame something with their hands like a camera",
+  "rule": "Their fingers make a rectangle and they look through it"
+ },
+ {
+  "id": "en-c-n2-18",
+  "level": 2,
+  "kind": "geste",
+  "text": "Get your target to put a hand on their heart",
+  "rule": "Their own hand goes to their chest while they talk"
+ },
+ {
+  "id": "en-c-n2-19",
+  "level": 2,
+  "kind": "service",
+  "text": "Get your target to bring you a glass of water",
+  "rule": "They come back with water for you"
+ },
+ {
+  "id": "en-c-n2-20",
+  "level": 2,
+  "kind": "service",
+  "text": "Lead your target to offer someone a seat",
+  "rule": "They offer or pull out a seat for another person"
+ },
+ {
+  "id": "en-c-n2-21",
+  "level": 2,
+  "kind": "service",
+  "text": "Nudge your target into tidying something that isn’t theirs",
+  "rule": "They put away one thing that someone else left out"
+ },
+ {
+  "id": "en-c-n2-22",
+  "level": 2,
+  "kind": "service",
+  "text": "Persuade your target to take someone’s empty plate away",
+  "rule": "They carry off a plate or bowl another person used"
+ },
+ {
+  "id": "en-c-n2-23",
+  "level": 2,
+  "kind": "service",
+  "text": "Get your target to suggest a game to the group",
+  "rule": "They propose a game or activity out loud"
+ },
+ {
+  "id": "en-c-n2-24",
+  "level": 2,
+  "kind": "service",
+  "text": "Talk your target into saying hello to someone for you",
+  "rule": "They tell another person that you say hello"
+ },
+ {
+  "id": "en-c-n2-26",
+  "level": 2,
+  "kind": "service",
+  "text": "Get your target to hold a door for someone",
+  "rule": "They hold a door open while a person goes through"
+ },
+ {
+  "id": "en-c-n2-27",
+  "level": 2,
+  "kind": "service",
+  "text": "Arrange for your target to pass a snack around",
+  "rule": "They bring or pass food to at least one other person"
+ },
+ {
+  "id": "en-c-n2-28",
+  "level": 2,
+  "kind": "récit",
+  "text": "Get your target to tell you about a trip that went wrong",
+  "rule": "At least four sentences about the trip"
+ },
+ {
+  "id": "en-c-n2-29",
+  "level": 2,
+  "kind": "récit",
+  "text": "Lead your target to describe their perfect breakfast",
+  "rule": "They name at least three things they would eat or drink"
+ },
+ {
+  "id": "en-c-n2-30",
+  "level": 2,
+  "kind": "récit",
+  "text": "Get your target to tell you the plot of the last movie they saw",
+  "rule": "They tell the story in at least three sentences"
+ },
+ {
+  "id": "en-c-n2-31",
+  "level": 2,
+  "kind": "récit",
+  "text": "Get your target talking about an animal they once met",
+  "rule": "They say what the animal was and what happened"
+ },
+ {
+  "id": "en-c-n2-32",
+  "level": 2,
+  "kind": "récit",
+  "text": "Nudge your target into the story of something they lost and found",
+  "rule": "They say what went missing and where it turned up"
+ },
+ {
+  "id": "en-c-n2-33",
+  "level": 2,
+  "kind": "récit",
+  "text": "Lead your target to tell you about a meal they cooked",
+  "rule": "At least three sentences about what they made and how it went"
+ },
+ {
+  "id": "en-c-n3-01",
+  "level": 3,
+  "kind": "performance",
+  "text": "Dare your target to sing two lines of any song",
+  "rule": "Two lines in a row, off-key counts, humming doesn’t"
+ },
+ {
+  "id": "en-c-n3-03",
+  "level": 3,
+  "kind": "performance",
+  "text": "Lead your target to give tomorrow’s forecast like a TV presenter",
+  "rule": "They announce the weather out loud to at least two people"
+ },
+ {
+  "id": "en-c-n3-04",
+  "level": 3,
+  "kind": "performance",
+  "text": "Talk your target into selling an object like a TV shopping host",
+  "rule": "At least three sales pitch sentences to two people or more"
+ },
+ {
+  "id": "en-c-n3-05",
+  "level": 3,
+  "kind": "performance",
+  "text": "Nudge your target into commenting on a dull moment like a sports match",
+  "rule": "Live commentary for at least ten seconds"
+ },
+ {
+  "id": "en-c-n3-06",
+  "level": 3,
+  "kind": "performance",
+  "text": "Get your target to make a sound effect for others to guess",
+  "rule": "They imitate something like rain or a door, and someone guesses it"
+ },
+ {
+  "id": "en-c-n3-07",
+  "level": 3,
+  "kind": "performance",
+  "text": "Challenge your target to say a tongue twister at top speed",
+  "rule": "They reach the end, stumbles allowed"
+ },
+ {
+  "id": "en-c-n3-08",
+  "level": 3,
+  "kind": "performance",
+  "text": "Persuade your target to give a thirty-second speech",
+  "rule": "They say it’s a speech and keep going for about thirty seconds"
+ },
+ {
+  "id": "en-c-n3-09",
+  "level": 3,
+  "kind": "performance",
+  "text": "Set your target up to tell a joke",
+  "rule": "They reach the punchline, good or not"
+ },
+ {
+  "id": "en-c-n3-10",
+  "level": 3,
+  "kind": "performance",
+  "text": "Get your target to announce what happens next like a show host",
+  "rule": "They open with “ladies and gentlemen” to two or more people"
+ },
+ {
+  "id": "en-c-n3-11",
+  "level": 3,
+  "kind": "performance",
+  "text": "Lead your target to narrate a snack like a nature documentary",
+  "rule": "At least two sentences in a hushed narrator style"
+ },
+ {
+  "id": "en-c-n3-12",
+  "level": 3,
+  "kind": "mime",
+  "text": "Get your target to act out a movie for at least two people",
+  "rule": "Someone guesses the movie, and your target never speaks"
+ },
+ {
+  "id": "en-c-n3-13",
+  "level": 3,
+  "kind": "mime",
+  "text": "Lead your target to mime a job as a riddle",
+  "rule": "Someone guesses the job, and your target never speaks"
+ },
+ {
+  "id": "en-c-n3-14",
+  "level": 3,
+  "kind": "mime",
+  "text": "Talk your target into miming a zoo animal",
+  "rule": "Someone names the animal, with no sound from your target"
+ },
+ {
+  "id": "en-c-n3-15",
+  "level": 3,
+  "kind": "mime",
+  "text": "Dare your target to mime a sport for the others",
+  "rule": "One person guesses the sport, and your target never speaks"
+ },
+ {
+  "id": "en-c-n3-16",
+  "level": 3,
+  "kind": "mime",
+  "text": "Nudge your target into miming how to cook a dish",
+  "rule": "Someone guesses the dish or the step, and your target stays silent"
+ },
+ {
+  "id": "en-c-n3-17",
+  "level": 3,
+  "kind": "mime",
+  "text": "Get your target to silently show how to change a light bulb",
+  "rule": "They mime it and someone says what they’re doing"
+ },
+ {
+  "id": "en-c-n3-18",
+  "level": 3,
+  "kind": "mime",
+  "text": "Persuade your target to mime a day at the beach",
+  "rule": "Someone understands it’s the beach, with no words"
+ },
+ {
+  "id": "en-c-n3-20",
+  "level": 3,
+  "kind": "mime",
+  "text": "Get your target to mime a household chore",
+  "rule": "One person names the chore, and your target never speaks"
+ },
+ {
+  "id": "en-c-n3-21",
+  "level": 3,
+  "kind": "mime",
+  "text": "Challenge your target to play an invisible musical instrument",
+  "rule": "Someone names the instrument, with no sound from your target"
+ },
+ {
+  "id": "en-c-n3-22",
+  "level": 3,
+  "kind": "mime",
+  "text": "Lead your target to mime walking against a strong wind",
+  "rule": "Someone guesses it’s windy, with no words"
+ },
+ {
+  "id": "en-c-n3-23",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Get your target to play rock paper scissors against two people",
+  "rule": "One round against each of two people"
+ },
+ {
+  "id": "en-c-n3-24",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Lead your target to start a round of Simon says",
+  "rule": "At least two people play, and they give three orders"
+ },
+ {
+  "id": "en-c-n3-25",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Talk your target into humming songs for the group to guess",
+  "rule": "Three tunes hummed, and at least one title guessed"
+ },
+ {
+  "id": "en-c-n3-26",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Nudge your target into starting a group countdown",
+  "rule": "At least two people count down from ten with them"
+ },
+ {
+  "id": "en-c-n3-27",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Dare your target to start a wave around the table",
+  "rule": "Three people, your target included, raise their arms in turn"
+ },
+ {
+  "id": "en-c-n3-28",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Persuade your target to hold a vote on the best day of the week",
+  "rule": "At least two people vote by raising a hand"
+ },
+ {
+  "id": "en-c-n3-29",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Get your target to ask an animal riddle with three clues",
+  "rule": "They give three clues, and someone guesses the animal"
+ },
+ {
+  "id": "en-c-n3-30",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Set your target up to ask everyone for a vacation memory",
+  "rule": "At least two people answer the question they asked"
+ },
+ {
+  "id": "en-c-n3-31",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Challenge your target to teach a three-move dance",
+  "rule": "Three people, your target included, do all three moves"
+ },
+ {
+  "id": "en-c-n3-32",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Get your target to launch a story told one word at a time",
+  "rule": "Three people, your target included, each add a word"
+ }
+]

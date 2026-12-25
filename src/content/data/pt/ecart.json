@@ -1,0 +1,1157 @@
+[
+ {
+  "id": "pt-e-temp-02",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Fazer a mala uma semana antes",
+  "b": "Fazer a mala na manhã da viagem",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-03",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Dizer logo que não gostaste da prenda",
+  "b": "Fingir que adoras e ter de a usar",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-temp-04",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ler as instruções do princípio ao fim",
+  "b": "Montar tudo a olho e ver o que sobra",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-05",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Escolher o restaurante para todos",
+  "b": "Ir para onde os outros quiserem",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-temp-06",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ligar para resolver em dois minutos",
+  "b": "Escrever uma mensagem muito bem pensada",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-temp-07",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Guardar o melhor do prato para o fim",
+  "b": "Atacar o melhor do prato logo de início",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-temp-08",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Reclamar quando o pedido vem trocado",
+  "b": "Comer o que veio e sorrir ao empregado",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-10",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Marcar as férias de agosto em janeiro",
+  "b": "Decidir em julho com um «logo se vê»",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-11",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Deitar fora o que não usas há um ano",
+  "b": "Guardar tudo porque pode dar jeito",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-12",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Pedir sempre a bica e o bolo do costume",
+  "b": "Provar cada dia um bolo diferente da montra",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-13",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Perguntar o caminho a quem passa",
+  "b": "Dar três voltas até descobrir sem ajuda",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-14",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Contar a história com todos os pormenores",
+  "b": "Contar só o fim e responder a perguntas",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-temp-15",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Arrumar a cozinha antes da sobremesa",
+  "b": "Deixar a loiça para depois do cafezinho",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-temp-16",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ir ao jantar mesmo sem vontade",
+  "b": "Ficar em casa e ouvir como foi bom",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-temp-17",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ser quem organiza o jantar",
+  "b": "Ser quem faz as contas no fim",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-18",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ter a última palavra numa discussão",
+  "b": "Acabar a conversa com um «pronto, está bem»",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-temp-19",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Fazer uma lista e riscar cada tarefa",
+  "b": "Fazer o que apetecer pela ordem que calhar",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-temp-20",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Esperar pela segunda-feira para começar",
+  "b": "Começar hoje e desistir na quarta",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-temp-22",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Provar tudo enquanto cozinhas",
+  "b": "Cozinhar a olho e só provar à mesa",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-temp-23",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Falar com toda a gente numa festa",
+  "b": "Ficar a noite toda no mesmo canto",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-maison-01",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Nunca mais passar a ferro",
+  "b": "Nunca mais limpar o forno",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-maison-03",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Morar por cima de uma pastelaria",
+  "b": "Morar em frente a um jardim sossegado",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-maison-04",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Vizinhos que batem à porta a pedir salsa",
+  "b": "Vizinhos que nem dizem bom dia",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-maison-05",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Uma despensa cheia como a de uma avó",
+  "b": "Um roupeiro arrumado como o de uma loja",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-maison-06",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Cozinhar todos os dias sem lavar nada",
+  "b": "Lavar tudo sem nunca ter de cozinhar",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-maison-07",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Uma casa fresca no verão",
+  "b": "Uma casa quentinha no inverno",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-maison-09",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Uma marquise virada para o mar",
+  "b": "Uma sala com lareira acesa",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-maison-10",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Um quintal para assar sardinhas",
+  "b": "Uma sala onde cabe a consoada inteira",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-maison-11",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Encontrar sempre lugar à porta",
+  "b": "Ter sempre o elevador à tua espera",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-maison-12",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Cozinha enorme e casa de banho minúscula",
+  "b": "Casa de banho enorme e cozinha minúscula",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-voy-01",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Acampar ao pé de uma praia fluvial",
+  "b": "Alugar um quarto no centro de uma cidade",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-voy-02",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Ir de férias para a terra em agosto",
+  "b": "Ir para uma praia cheia em agosto",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-voy-03",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Ir de comboio a olhar pela janela",
+  "b": "Ir de carro e parar onde apetecer",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-voy-05",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Visitar um castelo com guia e horário",
+  "b": "Perder-te numa aldeia sem rede",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-voy-06",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Levar para a praia o para-vento e a geleira",
+  "b": "Levar só a toalha e moedas para o gelado",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-voy-07",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Praia quase vazia com água gelada",
+  "b": "Praia bem cheia com água morninha",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-voy-08",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Dormir na viagem e perder a paisagem",
+  "b": "Ver a paisagem e chegar de rastos",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-voy-09",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Comer o farnel na área de serviço",
+  "b": "Sair da autoestrada à procura de mesa",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-voy-10",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Fazer um cruzeiro com tudo organizado",
+  "b": "Fazer a Estrada Nacional 2 sem pressas",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-voy-11",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Passar o dia em Sintra com nevoeiro",
+  "b": "Passar o dia na Nazaré com ventania",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-trav-01",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Trabalhar em casa de robe e pantufas",
+  "b": "Trabalhar ao pé de uma boa pastelaria",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-trav-02",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Começar às sete e sair cedo",
+  "b": "Começar às onze e sair tarde",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-trav-04",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Almoçar de marmita num banco de jardim",
+  "b": "Almoçar o prato do dia à pressa",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-trav-05",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Um chefe que explica tudo duas vezes",
+  "b": "Um chefe que só responde «desenrasca-te»",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-trav-06",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Uma secretária junto à janela",
+  "b": "Uma secretária ao pé da máquina de café",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-trav-07",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Semana de quatro dias muito compridos",
+  "b": "Semana de cinco dias sempre curtos",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-trav-08",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Atender o telefone o dia inteiro",
+  "b": "Responder a emails o dia inteiro",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-trav-09",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Falar em frente à sala toda",
+  "b": "Escrever o relatório que ninguém vai ler",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-num-01",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Só poder ouvir áudios em velocidade normal",
+  "b": "Só poder ler mensagens sem pontuação",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-num-02",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Um telemóvel sem máquina fotográfica",
+  "b": "Um telemóvel sem mapas",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-num-03",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Um mês sem o grupo da família",
+  "b": "Um mês sem vídeos curtos",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-num-04",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Bateria sempre a meio, mas nunca a zero",
+  "b": "Bateria cheia, mas internet lenta",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-num-05",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Receber cem mensagens num grupo",
+  "b": "Receber uma chamada sem aviso",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-num-06",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Apagar fotografias uma a uma",
+  "b": "Guardar dez mil fotografias sem ordem",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-num-07",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Perder todas as palavras-passe",
+  "b": "Perder todos os contactos",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-num-08",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Só ver séries um episódio por semana",
+  "b": "Só ver filmes com intervalos longos",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-fant-01",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Perceber o que diz o teu cão",
+  "b": "Perceber o que pensa o teu gato",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-fant-02",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Parar o tempo para fazer uma sesta",
+  "b": "Avançar o tempo até sexta-feira",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-fant-03",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Nunca mais apanhar fila na rotunda",
+  "b": "Nunca mais tirar senha para esperar",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-fant-04",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Acordar a saber tocar um instrumento",
+  "b": "Acordar a falar mais uma língua",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-fant-05",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Jantar com Camões e ouvir as aventuras",
+  "b": "Jantar com alguém que vem do ano 2300",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-fant-06",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Ter sempre sol quando sais de casa",
+  "b": "Ter sempre uma sombra onde estacionar",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-fant-07",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Uma máquina que dobra toda a roupa",
+  "b": "Uma porta que dá diretamente para a praia",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-fant-09",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Ter o dom de fazer rissóis como uma avó",
+  "b": "Ter o dom de arranjar qualquer avaria",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-tps-01",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Ter a manhã de sábado toda livre",
+  "b": "Ter a noite de sexta toda livre",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-tps-02",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Uma sesta de meia hora todos os dias",
+  "b": "Um fim de semana de três dias por mês",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-tps-03",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Deitar cedo e acordar sem despertador",
+  "b": "Deitar tarde e dormir até ao meio-dia",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-tps-04",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Um domingo com cozido e a família toda",
+  "b": "Um domingo de pijama com torradas",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-tps-05",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Tirar as férias todas de uma vez",
+  "b": "Espalhar as férias em fins de semana longos",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-tps-07",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Um feriado no dia do santo da terra",
+  "b": "Um feriado no dia dos teus anos",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-gene-01",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Acenar de volta a quem não te acenava",
+  "b": "Despedir-te e seguir para o mesmo lado",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-gene-02",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Perguntar o nome pela terceira vez",
+  "b": "Falar a noite toda sem dizer o nome",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-gene-03",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Descobrir salsa nos dentes ao chegar a casa",
+  "b": "Andar a tarde toda com a camisola do avesso",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-gene-04",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Puxar uma porta que era para empurrar",
+  "b": "Falar para alguém que já tinha ido embora",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-gene-05",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Rir de uma piada que não percebeste",
+  "b": "Pedir que repitam a piada duas vezes",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-gene-06",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Entrar na reunião errada e sentar-te",
+  "b": "Chegar tarde à reunião certa",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-gene-07",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Responder «igualmente» a um «parabéns»",
+  "b": "Dizer «de nada» antes do «obrigado»",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-gene-08",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Ter o telemóvel a tocar no cinema",
+  "b": "Ter a barriga a roncar numa sala calada",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-gene-09",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Recusar três vezes e levar o tupperware",
+  "b": "Aceitar logo e ainda pedir mais um",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-gene-11",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Tropeçar em frente a uma esplanada cheia",
+  "b": "Deixar cair o tabuleiro numa cantina cheia",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-gene-12",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Esquecer os anos de um amigo chegado",
+  "b": "Dar os parabéns no dia errado",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-gene-14",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Ouvir a tua voz gravada à frente de todos",
+  "b": "Ver-te a dançar num vídeo à frente de todos",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-ami-01",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Um amigo que diz sempre a verdade",
+  "b": "Um amigo que te dá sempre razão",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-ami-02",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Um amigo que aparece à hora do jantar",
+  "b": "Um amigo que marca tudo com um mês",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-ami-03",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Organizar a prenda do grupo",
+  "b": "Escrever o postal em nome do grupo",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-ami-04",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Perder sempre à sueca com bom ar",
+  "b": "Ganhar sempre e ouvir que fizeste batota",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-ami-05",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Ser quem conta os segredos sem querer",
+  "b": "Ser a última pessoa a saber de tudo",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-ami-06",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Ajudar um amigo a mudar de casa",
+  "b": "Ouvir um amigo três horas ao telefone",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-ami-08",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Ser quem escolhe o filme e falha",
+  "b": "Ser quem adormece no filme dos outros",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-ami-09",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Um grupo de mensagens sempre aos gritos",
+  "b": "Um grupo onde ninguém te responde",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-ami-10",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Emprestar o teu casaco preferido",
+  "b": "Emprestar o teu carro um fim de semana",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-ami-12",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Um amigo que só responde «ok»",
+  "b": "Um amigo que manda áudios de cinco minutos",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-aveu-01",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admitir que nunca leste Os Maias até ao fim",
+  "b": "Admitir que ainda vês desenhos animados",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-aveu-02",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Confessar que as rabanadas eram de compra",
+  "b": "Confessar que partiste a travessa e a colaste",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-aveu-03",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Assumir que não sabes estacionar em paralelo",
+  "b": "Assumir que não sabes dobrar um lençol",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-aveu-04",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admitir que finges não ver os vizinhos",
+  "b": "Admitir que finges estar ao telefone",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-aveu-05",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Confessar que ofereceste uma prenda que te deram",
+  "b": "Confessar que deitaste fora um desenho oferecido",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-aveu-06",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Assumir que cantas sempre a letra errada",
+  "b": "Assumir que contas pelos dedos",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-aveu-08",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Confessar que não gostas de bacalhau",
+  "b": "Confessar que nunca provaste caracóis",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-aveu-09",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admitir que mandas «a caminho» ainda no sofá",
+  "b": "Admitir que não ouves os áudios até ao fim",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-fete-02",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Ser a única pessoa mascarada na festa",
+  "b": "Ser a única pessoa sem máscara na festa",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "pt-e-fete-03",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Comer doze passas sem tempo para os desejos",
+  "b": "Entrar no novo ano com o pé esquerdo",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "pt-e-fete-04",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Dançar o «Apita o comboio» até ao fim",
+  "b": "Fazer o discurso no almoço de família",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-fete-05",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Passar a consoada a fritar filhoses",
+  "b": "Fazer sala ao primo que ninguém conhece",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "pt-e-fete-06",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Passar o arraial a grelhar sardinhas",
+  "b": "Passar o arraial na fila das sardinhas",
+  "votes": [
+   3,
+   3
+  ]
+ }
+]

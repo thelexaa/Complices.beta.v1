@@ -83,7 +83,7 @@ export function Synchro({ S, set }: Props) {
       <div class="stack-lg">
         {quit}
         <div class="vs">
-          <div class="who"><Chip p={A} /></div><div class="display">{T.synchro.and}</div><div class="who"><Chip p={B} /></div>
+          <div class="who"><Chip p={A} fit /></div><div class="display">{T.synchro.and}</div><div class="who"><Chip p={B} fit /></div>
         </div>
         <div class="paper center stack">
           {c.rounds === 0 ? (

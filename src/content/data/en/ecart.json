@@ -1,0 +1,1160 @@
+[
+ {
+  "id": "en-e-temp-01",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Eat the best bite first",
+  "b": "Save the best bite for last",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-02",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Speak up first in a silent room",
+  "b": "Wait until someone else breaks the silence",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-03",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Plan your answer before you call",
+  "b": "Call and see what comes out",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-04",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Read the instructions from page one",
+  "b": "Press buttons until something happens",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-05",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Be ten minutes early everywhere",
+  "b": "Arrive right as the thing starts",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-temp-06",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Finish one book before the next",
+  "b": "Keep five books going at once",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-07",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Order the dish you always love",
+  "b": "Order the thing you can’t pronounce",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-temp-09",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Sing along even with the wrong words",
+  "b": "Hum quietly until the chorus you know",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-10",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Pack your bag the night before",
+  "b": "Pack it while your ride waits",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-temp-11",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ask a question in front of everyone",
+  "b": "Look it up later on your own",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-12",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Tell a story with every detail",
+  "b": "Jump straight to how it ended",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-13",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Start the hardest task first",
+  "b": "Warm up with three easy ones",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-14",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Keep every receipt just in case",
+  "b": "Toss everything the moment you can",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-15",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Say yes now and figure it out later",
+  "b": "Ask for a day to think it over",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-17",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Take the stairs two at a time",
+  "b": "Wait as long as it takes for the elevator",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-18",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Make a list and cross things off",
+  "b": "Keep it all in your head",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-temp-19",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Ask the noisy people to keep it down",
+  "b": "Put on headphones and let it go",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-20",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Take the last slice when offered",
+  "b": "Insist someone else should have it",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-temp-21",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Have a new hobby every month",
+  "b": "Stick with one hobby for ten years",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-temp-22",
+  "level": "tranquille",
+  "theme": "temperament",
+  "a": "Look up the ending before the movie",
+  "b": "Skip every trailer to stay surprised",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-home-02",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Make your bed every morning",
+  "b": "Leave it open to air out all day",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-home-03",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Live above a great bakery",
+  "b": "Live next to a quiet park",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-home-04",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Rearrange the furniture every season",
+  "b": "Keep every chair where it’s always been",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-home-05",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "A spotless kitchen and a messy bedroom",
+  "b": "A tidy bedroom and a chaotic kitchen",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-home-06",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Wash the dishes right after dinner",
+  "b": "Let them soak until tomorrow",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-home-07",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "A huge sofa in a tiny living room",
+  "b": "A tiny sofa in a huge living room",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-home-08",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Plants in every corner",
+  "b": "Bare shelves and lots of space",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-home-09",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Fold laundry while watching a show",
+  "b": "Dress straight from the clean basket",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-home-10",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Sleep with the window wide open",
+  "b": "Sleep in a warm, sealed cocoon",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-home-11",
+  "level": "tranquille",
+  "theme": "maison",
+  "a": "Fix the wobbly chair yourself",
+  "b": "Wedge folded paper under the leg",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-trip-01",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "A window seat with no way out",
+  "b": "An aisle seat with constant bumps",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-trip-02",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "See five cities in one week",
+  "b": "Spend the whole week in one village",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-trip-03",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Eat where the guidebook says",
+  "b": "Follow the smell down a side street",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-trip-04",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Bring a suitcase of options",
+  "b": "Wear the same three things all trip",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-trip-05",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Reach the station an hour early",
+  "b": "Sprint and jump on as doors close",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-trip-06",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "A long scenic train ride",
+  "b": "A short flight with a middle seat",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-trip-07",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Sleep in a cozy cabin in the woods",
+  "b": "Sleep in a room above a busy square",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-trip-08",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Learn ten local phrases before going",
+  "b": "Get by with gestures and a big smile",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-trip-09",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Climb to the viewpoint at sunrise",
+  "b": "Sleep in and buy the postcard",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-trip-10",
+  "level": "tranquille",
+  "theme": "voyage",
+  "a": "Come home with gifts for everyone",
+  "b": "Come home with stories and nothing else",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-work-02",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Start at dawn and leave at lunch",
+  "b": "Start at noon and finish at night",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-work-03",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "One long meeting once a week",
+  "b": "A five-minute meeting every morning",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-work-04",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "A quiet desk facing a wall",
+  "b": "A noisy desk next to the window",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-work-05",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Present the project to the whole room",
+  "b": "Do the slides and let others talk",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-work-06",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Sort every email into folders",
+  "b": "Search one giant inbox when needed",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-work-07",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Get every task in writing",
+  "b": "Have it explained over coffee",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-work-08",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Solve a tricky puzzle all alone",
+  "b": "Brainstorm it with a chatty group",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-work-09",
+  "level": "tranquille",
+  "theme": "travail",
+  "a": "Eat lunch at your desk and leave early",
+  "b": "Take a long lunch and stay later",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-web-01",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Keep fifty browser tabs open",
+  "b": "Close each tab the second you’re done",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-web-02",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Reply the moment a message lands",
+  "b": "Answer everything in one big batch",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-web-03",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Get a voice note",
+  "b": "Get a wall of text",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-web-04",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "A phone that’s always on silent",
+  "b": "A phone that rings at full volume",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-web-05",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Sort photos into labeled albums",
+  "b": "Scroll forever to find that one shot",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-web-06",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Watch a show with subtitles on",
+  "b": "Turn them off and catch what you can",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-web-08",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Read every message in the group chat",
+  "b": "Skim the last three messages and guess",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-web-09",
+  "level": "tranquille",
+  "theme": "numerique",
+  "a": "Delete an app to get your evenings back",
+  "b": "Keep it and swear you’ll use it less",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-magic-01",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "A pocket that always holds a snack",
+  "b": "A bag where nothing ever gets lost",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-magic-02",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Always find a free seat",
+  "b": "Always pick the fastest line",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-magic-03",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Speak with cats for one day",
+  "b": "Speak with birds for one day",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-magic-04",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "A fridge that restocks itself",
+  "b": "A closet that folds your clothes",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-magic-05",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Pause the world for a nap",
+  "b": "Skip straight past any boring hour",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-magic-06",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "A personal soundtrack everyone hears",
+  "b": "Subtitles for what your pet is thinking",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-magic-07",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Never have wet socks again",
+  "b": "Never stub your toe again",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-magic-09",
+  "level": "tranquille",
+  "theme": "fantaisie",
+  "a": "Instantly play any instrument",
+  "b": "Instantly cook any dish",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-time-01",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "A rainy Sunday with nowhere to go",
+  "b": "A sunny Saturday packed with plans",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-time-02",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Rewatch a show you know by heart",
+  "b": "Start a series you know nothing about",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-time-03",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Stay up late to finish the chapter",
+  "b": "Set the alarm early and read then",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-time-04",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "A free morning before everyone wakes",
+  "b": "A free evening after everyone’s asleep",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-time-05",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "One long vacation a year",
+  "b": "Many short weekends away",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-time-06",
+  "level": "tranquille",
+  "theme": "temps",
+  "a": "Nap for twenty minutes",
+  "b": "Push through and sleep early",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-awk-01",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Wave back at someone waving past you",
+  "b": "Hold the door for someone way too far",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-awk-02",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Send a long voice note to the wrong person",
+  "b": "Talk for ten minutes while muted",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-awk-04",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Keep chatting the whole way",
+  "b": "Invent an errand and escape",
+  "votes": [
+   3,
+   3
+  ],
+  "setup": "You say goodbye, then head the same way"
+ },
+ {
+  "id": "en-e-awk-05",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Laugh at a joke you didn’t hear",
+  "b": "Ask them to repeat it a third time",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-awk-06",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Trip on nothing in a busy street",
+  "b": "Push a door that clearly says pull",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-awk-07",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Sing “Happy Birthday” way too early",
+  "b": "Clap alone when the song isn’t over",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-awk-08",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Tell them they have food in their teeth",
+  "b": "Look anywhere else and say nothing",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-awk-09",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Answer a question meant for someone else",
+  "b": "Call your boss “Mom” out loud",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-awk-10",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Reply “you too” to “enjoy your meal”",
+  "b": "Wave at your own reflection by mistake",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-awk-11",
+  "level": "epice",
+  "theme": "gene",
+  "setup": "You get a text from an unsaved number",
+  "a": "Ask who it is and hurt their feelings",
+  "b": "Chat along and hope for a clue",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-awk-12",
+  "level": "epice",
+  "theme": "gene",
+  "setup": "You bump into them for the third time today",
+  "a": "Say hello all over again",
+  "b": "Become very busy reading a label",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-pals-01",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "A weekend away with eight friends",
+  "b": "A weekend away with your closest one",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-pals-02",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "The friend who plans every detail",
+  "b": "The friend who just shows up",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-pals-03",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Hear an honest opinion that stings",
+  "b": "Hear a kind one you can’t quite trust",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-pals-04",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Share your fries without being asked",
+  "b": "Order extra so nobody touches yours",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-pals-05",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Drop by a friend’s place unannounced",
+  "b": "Schedule coffee three weeks ahead",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-pals-07",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Lend a book and never see it again",
+  "b": "Borrow one and spill soup on it",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-pals-08",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Help a friend move on a Saturday",
+  "b": "Listen to their same story for an hour",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-pals-09",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Call a friend with your big news",
+  "b": "Wait to tell them face to face",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-pals-10",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Beat your friend at their favorite game",
+  "b": "Let them win and keep the peace",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-pals-11",
+  "level": "epice",
+  "theme": "amitie",
+  "a": "Text first after months of silence",
+  "b": "Wait for them to make the move",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-own-02",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admit you never saw that famous movie",
+  "b": "Nod along and quote the one line you know",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-own-03",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Confess you ate the last cookie",
+  "b": "Stay quiet and help look for it",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-own-04",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Say you forgot to reply",
+  "b": "Claim the message never arrived",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-own-05",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admit you weren’t listening",
+  "b": "Say “totally” and hope it fits",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-own-06",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Own up to breaking the mug",
+  "b": "Turn the crack toward the wall",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-own-07",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admit you don’t know the rules",
+  "b": "Play along and copy everyone else",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-own-08",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Admit you only read half the book",
+  "b": "Discuss the ending with confidence",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-own-09",
+  "level": "epice",
+  "theme": "aveux",
+  "a": "Confess you took the wrong umbrella",
+  "b": "Keep it and avoid that café",
+  "votes": [
+   4,
+   2
+  ]
+ },
+ {
+  "id": "en-e-party-01",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Get the same gift from two people",
+  "b": "Give the same gift two years in a row",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-party-03",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Host the party and clean up after",
+  "b": "Attend and bring a dish from scratch",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-party-04",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Wear the only costume in the room",
+  "b": "Be the only one without a costume",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-party-05",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Give a speech with no warning",
+  "b": "Lead the birthday song all by yourself",
+  "votes": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "en-e-party-06",
+  "level": "epice",
+  "theme": "fetes",
+  "a": "Leave first without saying goodbye",
+  "b": "Stay last and help stack the chairs",
+  "votes": [
+   2,
+   4
+  ]
+ },
+ {
+  "id": "en-e-awk-15",
+  "level": "epice",
+  "theme": "gene",
+  "a": "Come back for your bag after a big goodbye",
+  "b": "Sit in a stranger’s seat until they arrive",
+  "votes": [
+   4,
+   2
+  ]
+ }
+]

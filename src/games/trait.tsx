@@ -185,13 +185,13 @@ export function Trait({ S, set }: Props) {
       content={faker ? (
         <>
           <div class="secret-word">{T.trait.youAreFaker}</div>
-          <p>{T.trait.categoryLabel} <strong>{t.category}</strong>. {T.trait.fakerHint}</p>
+          <p>{T.trait.categoryLabel} <strong lang={contentLang('trait')}>{t.category}</strong>. {T.trait.fakerHint}</p>
         </>
       ) : (
         <>
           <p>{T.trait.secretWord}</p>
           <div class="secret-word" lang={contentLang('trait')}>{t.word}</div>
-          <p>{T.trait.category(t.category)}</p>
+          <p>{withLang(T.trait.category(t.category), [t.category], contentLang('trait'))}</p>
         </>
       )}
       onNext={() => up((u) => (u.turn + 1 >= t.order.length ? { ...u, step: 'draw', turn: 0 } : { ...u, step: 'pass', turn: u.turn + 1 }))} />;
@@ -238,12 +238,12 @@ export function Trait({ S, set }: Props) {
           <div class="bigword"><FitName>{faker.name}</FitName></div>
           {caught ? (
             <>
-              <span class="stamp truth stamp-in">{T.trait.caught}</span>
+              <span class="stamp truth stamp-in"><FitName>{T.trait.caught}</FitName></span>
               <p>{T.trait.lastChance(faker.name)}</p>
             </>
           ) : (
             <>
-              <span class="stamp lie stamp-in">{T.trait.missed}</span>
+              <span class="stamp lie stamp-in"><FitName>{T.trait.missed}</FitName></span>
               <p>{T.trait.wrong(byId(pl, t.accused ?? '')?.name ?? '')}</p>
             </>
           )}
@@ -279,7 +279,7 @@ function DrawStep({ t, quit, onCommit }: { t: TraitState; quit: JSX.Element; onC
       {quit}
       <div class="drawer-banner" aria-live="polite">
         <Dot p={p} color={color} size={34} />
-        <div class="grow"><div class="who">{T.trait.yourTurn(p.name)}</div><small>{T.trait.oneLine(t.category)}</small></div>
+        <div class="grow"><div class="who">{T.trait.yourTurn(p.name)}</div><small>{withLang(T.trait.oneLine(t.category), [t.category], contentLang('trait'))}</small></div>
         <span class="hint">{T.trait.lap(lap, t.laps)}</span>
       </div>
       <Board strokes={pending ? [...t.strokes, { by: id, color, pts: pending }] : t.strokes} players={t.players} color={color} active={!pending}

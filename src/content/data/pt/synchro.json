@@ -1,0 +1,656 @@
+{
+ "words": [
+  {
+   "id": "pt-s-falesia",
+   "word": "Falésia",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-trovoada",
+   "word": "Trovoada",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-serra",
+   "word": "Serra",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-ribeiro",
+   "word": "Ribeiro",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-nevoeiro",
+   "word": "Nevoeiro",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-pinhal",
+   "word": "Pinhal",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-mare",
+   "word": "Maré",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-duna",
+   "word": "Duna",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-pedra",
+   "word": "Pedra",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-musgo",
+   "word": "Musgo",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-raiz",
+   "word": "Raiz",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-fonte",
+   "word": "Fonte",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "pt-s-sotao",
+   "word": "Sótão",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-marquise",
+   "word": "Marquise",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-estendal",
+   "word": "Estendal",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-sofa",
+   "word": "Sofá",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-gaveta",
+   "word": "Gaveta",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-tapete",
+   "word": "Tapete",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-despensa",
+   "word": "Despensa",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-quintal",
+   "word": "Quintal",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-comando",
+   "word": "Comando",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-tomada",
+   "word": "Tomada",
+   "difficulty": 3,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-banco",
+   "word": "Banco",
+   "difficulty": 3,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-janela",
+   "word": "Janela",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "pt-s-sopa",
+   "word": "Sopa",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-torrada",
+   "word": "Torrada",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-bolo",
+   "word": "Bolo",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-caracol",
+   "word": "Caracol",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-marmelada",
+   "word": "Marmelada",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-grelhador",
+   "word": "Grelhador",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-mercearia",
+   "word": "Mercearia",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-lanche",
+   "word": "Lanche",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-sobremesa",
+   "word": "Sobremesa",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-azeite",
+   "word": "Azeite",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-massa",
+   "word": "Massa",
+   "difficulty": 3,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-canela",
+   "word": "Canela",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "pt-s-mala",
+   "word": "Mala",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-mapa",
+   "word": "Mapa",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-comboio",
+   "word": "Comboio",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-portagem",
+   "word": "Portagem",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-campismo",
+   "word": "Campismo",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-fronteira",
+   "word": "Fronteira",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-bilhete",
+   "word": "Bilhete",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-atraso",
+   "word": "Atraso",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-miradouro",
+   "word": "Miradouro",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-boleia",
+   "word": "Boleia",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-postal",
+   "word": "Postal",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-escala",
+   "word": "Escala",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "pt-s-marmita",
+   "word": "Marmita",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-recreio",
+   "word": "Recreio",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-mochila",
+   "word": "Mochila",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-reuniao",
+   "word": "Reunião",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-sumario",
+   "word": "Sumário",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-campainha",
+   "word": "Campainha",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-teste",
+   "word": "Teste",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-cola",
+   "word": "Cola",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-estagio",
+   "word": "Estágio",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-cantina",
+   "word": "Cantina",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "pt-s-manjerico",
+   "word": "Manjerico",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-balao",
+   "word": "Balão",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-mascara",
+   "word": "Máscara",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-arraial",
+   "word": "Arraial",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-baile",
+   "word": "Baile",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-fogueira",
+   "word": "Fogueira",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-foguete",
+   "word": "Foguete",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-piquenique",
+   "word": "Piquenique",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-feira",
+   "word": "Feira",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-marcha",
+   "word": "Marcha",
+   "difficulty": 3,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-convite",
+   "word": "Convite",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-barraca",
+   "word": "Barraca",
+   "difficulty": 3,
+   "theme": "fetes"
+  },
+  {
+   "id": "pt-s-toalha",
+   "word": "Toalha",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-chave",
+   "word": "Chave",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-tesoura",
+   "word": "Tesoura",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-pilha",
+   "word": "Pilha",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-carregador",
+   "word": "Carregador",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-alfinete",
+   "word": "Alfinete",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-lanterna",
+   "word": "Lanterna",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-agulha",
+   "word": "Agulha",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-corda",
+   "word": "Corda",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-mola",
+   "word": "Mola",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "pt-s-arrepio",
+   "word": "Arrepio",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-cocegas",
+   "word": "Cócegas",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-saudade",
+   "word": "Saudade",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-preguica",
+   "word": "Preguiça",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-sono",
+   "word": "Sono",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-fome",
+   "word": "Fome",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-comichao",
+   "word": "Comichão",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-sossego",
+   "word": "Sossego",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-calor",
+   "word": "Calor",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-susto",
+   "word": "Susto",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "pt-s-gaivota",
+   "word": "Gaivota",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-gato",
+   "word": "Gato",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-coruja",
+   "word": "Coruja",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-andorinha",
+   "word": "Andorinha",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-burro",
+   "word": "Burro",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-polvo",
+   "word": "Polvo",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-formiga",
+   "word": "Formiga",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-melga",
+   "word": "Melga",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-lince",
+   "word": "Lince",
+   "difficulty": 3,
+   "theme": "animaux"
+  },
+  {
+   "id": "pt-s-galo",
+   "word": "Galo",
+   "difficulty": 3,
+   "theme": "animaux"
+  }
+ ],
+ "rules": [
+  {
+   "id": "pt-sr-libre",
+   "label": "Sem restrições",
+   "short": "Sem restrições"
+  },
+  {
+   "id": "pt-sr-uma-palavra",
+   "label": "Uma só palavra, nada de expressões",
+   "short": "Uma só palavra"
+  },
+  {
+   "id": "pt-sr-consoante",
+   "label": "Uma palavra que começa por consoante",
+   "short": "Começa por consoante"
+  },
+  {
+   "id": "pt-sr-nomes",
+   "label": "Um nome, nem verbo, nem adjetivo",
+   "short": "Só nomes"
+  },
+  {
+   "id": "pt-sr-sem-verbos",
+   "label": "Qualquer palavra serve, desde que não seja um verbo",
+   "short": "Nada de verbos"
+  },
+  {
+   "id": "pt-sr-sem-comida",
+   "label": "Nada que se coma ou se beba",
+   "short": "Nada de comer nem beber"
+  },
+  {
+   "id": "pt-sr-toca-se",
+   "label": "Uma coisa em que se possa tocar, nada de ideias ou sentimentos",
+   "short": "Só coisas em que se toca"
+  },
+  {
+   "id": "pt-sr-curta",
+   "label": "Duas sílabas no máximo",
+   "short": "Duas sílabas no máximo"
+  },
+  {
+   "id": "pt-sr-sem-cores",
+   "label": "Proibido dizer o nome de uma cor",
+   "short": "Cores proibidas"
+  },
+  {
+   "id": "pt-sr-sem-animais",
+   "label": "Proibido dizer o nome de um animal",
+   "short": "Animais proibidos"
+  }
+ ]
+}

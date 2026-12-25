@@ -61,7 +61,7 @@ function App({ initial }: { initial: Store }) {
   setContentLang(uiLang);
   useLayoutEffect(() => {
     document.documentElement.lang = HTML_LANG[uiLang];
-    document.title = T.common.docTitle;
+    document.title = __BETA__ ? 'Complices Beta FR·EN·PT' : T.common.docTitle;
   }, [uiLang]);
   // A planned reminder holds its text: written again in the new language (also at start-up, after a phone language change).
   useEffect(() => {

@@ -123,6 +123,8 @@ export interface Store {
   players: Player[];
   ent: Ent;
   customQ: string[];
+  /** Those of `customQ` written under a French interface: they keep the French elision. */
+  customQFr: string[];
   me: { cid: string; name: string };
   /** Content ids already played, per game, so new games start with fresh questions. */
   seen: Record<string, string[]>;
@@ -161,6 +163,7 @@ export function initial(): Store {
     players: [],
     ent: { packs: [], passUntil: 0, lifetime: false, subUntil: 0 },
     customQ: [],
+    customQFr: [],
     me: { cid: 'c' + uid(), name: '' },
     seen: {},
     stats: emptyStats(),
@@ -210,6 +213,7 @@ export function restore(saved: unknown): Store {
     };
   }
   if (Array.isArray(saved.customQ)) s.customQ = saved.customQ.filter(isStr).slice(0, 50);
+  if (Array.isArray(saved.customQFr)) s.customQFr = saved.customQFr.filter(isStr).slice(-50);
   if (isObj(saved.me) && isStr(saved.me.cid) && /^c[a-z0-9]{1,16}$/.test(saved.me.cid)) {
     s.me = { cid: saved.me.cid, name: isStr(saved.me.name) ? saved.me.name.slice(0, 14) : '' };
   }

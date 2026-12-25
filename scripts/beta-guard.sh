@@ -26,11 +26,20 @@ only capacitor.config.ts '\bappName\b' "^[[:space:]]*appName:[[:space:]]*'Compli
 only android/app/build.gradle '\bapplicationId\b' "^[[:space:]]*applicationId[[:space:]]+\"$ID_RE\"$END"
 strings=android/app/src/main/res/values/strings.xml
 for n in app_name title_activity_main; do
-  only $strings "name=\"$n\"" "^[[:space:]]*<string name=\"$n\">Complices Beta</string>$END"
+  only $strings "name[[:space:]]*=[[:space:]]*[\"']$n[\"']" "^[[:space:]]*<string name=\"$n\">Complices Beta</string>$END"
 done
 for n in package_name custom_url_scheme; do
-  only $strings "name=\"$n\"" "^[[:space:]]*<string name=\"$n\">$ID_RE</string>$END"
+  only $strings "name[[:space:]]*=[[:space:]]*[\"']$n[\"']" "^[[:space:]]*<string name=\"$n\">$ID_RE</string>$END"
 done
+
+# Every label of every manifest comes from the guarded strings.
+while IFS= read -r -d '' f; do
+  bad=$(code "$f" | grep -oE 'android:label[[:space:]]*=[[:space:]]*("[^"]*"|'\''[^'\'']*'\'')' \
+    | grep -vE '^android:label="@string/(app_name|title_activity_main)"$' || true)
+  [ -z "$bad" ] || fail "$f : nom écrit hors de strings.xml : $bad"
+done < <(find android \( -name build -o -name node_modules -o -name .gradle \) -prune -o -name AndroidManifest.xml -type f -print0)
+code android/app/src/main/AndroidManifest.xml | grep -qF 'android:label="@string/app_name"' \
+  || fail "AndroidManifest.xml : android:label=\"@string/app_name\" manque"
 
 code ios/App/App/Info.plist | perl -0ne '
   my @k = /<key>CFBundleDisplayName<\/key>/g;
@@ -45,7 +54,7 @@ while IFS= read -r -d '' f; do
     android/app/build.gradle|"$strings") ;;
     *.gradle|*.gradle.kts)
       ! code "$f" | grep -qE 'applicationId|ApplicationId' || fail "$f : l'identifiant ne se règle que dans android/app/build.gradle" ;;
-    *) ! code "$f" | grep -qE "name=[\"'](app_name|title_activity_main|package_name|custom_url_scheme)[\"']" \
+    *) ! code "$f" | tr '\n' ' ' | grep -qE "name[[:space:]]*=[[:space:]]*[\"'](app_name|title_activity_main|package_name|custom_url_scheme)[\"']" \
          || fail "$f : surcharge du nom ou de l'identifiant" ;;
   esac
 done < <(find android \( -name build -o -name node_modules -o -name .gradle \) -prune -o \
@@ -73,10 +82,22 @@ code src/main.tsx | grep -E "^[[:space:]]*if \(__NET__ !== 'native' \|\| __BETA_
   || fail "src/main.tsx : la garde « __NET__ !== 'native' || __BETA__ » a disparu"
 only vite.config.ts '\b__BETA__:' "^[[:space:]]*__BETA__: JSON\.stringify\(process\.env\.BETA !== '0'\),?$END"
 
+# BETA=0 is only written in `npm run check`, to test the production native behaviour before rebuilding the beta.
+node -e '
+  const { scripts } = require("./package.json");
+  const prod = "BETA=0 BETA_GUARD_ALLOW_PROD_BUILD=1 npm run build:native && node e2e/native.mjs";
+  const bad = Object.entries(scripts).filter(([k, v]) => /\bBETA["\x27]?\s*=/.test(k === "check" ? v.replace(prod, "") : v));
+  process.exit(bad.length ? 1 : 0)' || fail "package.json : BETA ne se règle pas dans les scripts"
+! code vite.config.ts | grep -qE '(^|[^_A-Za-z])BETA["'\'']?\]?[[:space:]]*(=[^=]|\|\|=|\?\?=|:)' \
+  || fail "vite.config.ts : BETA ne doit pas être écrit"
+
 # Whitelist: any other workflow could sign, publish or deploy from beta/**.
 other=$(find .github/workflows -mindepth 1 ! -name 'beta-*.yml')
 [ -z "$other" ] || fail "workflow interdit sur la bêta : $other"
 [ -f .github/workflows/beta-android.yml ] || fail "beta-android.yml manque"
+grep -qF "run: \"! grep -q NativePurchases dist-native/index.html && ! grep -qE 'id=io[.]github[.]thelexaa[.]complices([^.]|\$)' dist-native/index.html && grep -q 'beta FR·EN·PT by TheLeXaa' dist-native/index.html\"" \
+  <(code_yml=$(grep -vE '^[[:space:]]*#' .github/workflows/beta-android.yml); printf '%s\n' "$code_yml") \
+  || fail "beta-android.yml : le contrôle du bundle bêta a disparu ou a changé"
 # YAML parser for a second, structural check of the workflows: node's `yaml`, else PyYAML, else text checks only.
 if node -e 'require.resolve("yaml")' 2>/dev/null; then
   to_json() { node -e 'const fs=require("fs");process.stdout.write(JSON.stringify(require("yaml").parse(fs.readFileSync(process.argv[1],"utf8"),{merge:true})))' "$1"; }
@@ -98,6 +119,7 @@ const ok = !!on && typeof on === "object" && !Array.isArray(on)
 process.exit(ok ? 0 : 1);'
 
 for wf in .github/workflows/beta-*.yml; do
+  ! grep -qE '(^|[^_A-Za-z])BETA["'\'']?[[:space:]]*[=:]' "$wf" || fail "$wf : BETA ne se règle pas dans la CI"
   # Raw file, comments included: a `#` line inside a `run:` block is still expanded by Actions.
   ! grep -qiw secrets "$wf" || fail "$wf : aucun secret autorisé"
   yml=$(perl -pe 's/(^|\s)#.*$/$1/' "$wf")

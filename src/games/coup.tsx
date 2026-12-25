@@ -75,7 +75,7 @@ export function Coup({ S, set }: Props) {
               return (
                 <button key={l.id} class="option" aria-pressed={ui.level === l.id}
                   onClick={() => (locked ? set((s) => ({ ...s, sheet: l.pack! })) : up((u) => ({ ...u, level: l.id })))}>
-                  {locked ? T.coup.locked(T.coup.levels[l.key].name) : T.coup.levels[l.key].name}<br /><small>{T.coup.levels[l.key].hint}</small>
+                  <span>{locked ? T.coup.locked(T.coup.levels[l.key].name) : T.coup.levels[l.key].name}<br /><small>{T.coup.levels[l.key].hint}</small></span>
                 </button>
               );
             })}

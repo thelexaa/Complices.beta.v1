@@ -1,0 +1,1930 @@
+[
+ {
+  "id": "en-t-giraffe",
+  "word": "Giraffe",
+  "category": "Wild animal",
+  "difficulty": 1,
+  "features": [
+   "long neck",
+   "spots",
+   "two small horns"
+  ]
+ },
+ {
+  "id": "en-t-kangaroo",
+  "word": "Kangaroo",
+  "category": "Wild animal",
+  "difficulty": 1,
+  "features": [
+   "belly pouch",
+   "thick tail",
+   "big back feet"
+  ]
+ },
+ {
+  "id": "en-t-hedgehog",
+  "word": "Hedgehog",
+  "category": "Wild animal",
+  "difficulty": 1,
+  "features": [
+   "spiky back",
+   "pointed nose",
+   "round body"
+  ]
+ },
+ {
+  "id": "en-t-snail",
+  "word": "Snail",
+  "category": "Wild animal",
+  "difficulty": 1,
+  "features": [
+   "spiral shell",
+   "two eye stalks"
+  ]
+ },
+ {
+  "id": "en-t-crocodile",
+  "word": "Crocodile",
+  "category": "Wild animal",
+  "alt": [
+   "alligator"
+  ],
+  "difficulty": 1,
+  "features": [
+   "long toothy jaws",
+   "bumpy back",
+   "thick tail"
+  ]
+ },
+ {
+  "id": "en-t-owl",
+  "word": "Owl",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "two big round eyes",
+   "ear tufts",
+   "branch"
+  ]
+ },
+ {
+  "id": "en-t-squirrel",
+  "word": "Squirrel",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "bushy curled tail",
+   "round cheeks",
+   "acorn"
+  ]
+ },
+ {
+  "id": "en-t-flamingo",
+  "word": "Flamingo",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "one folded leg",
+   "S-shaped neck",
+   "bent beak"
+  ]
+ },
+ {
+  "id": "en-t-octopus",
+  "word": "Octopus",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "round head",
+   "curly arms",
+   "suckers"
+  ]
+ },
+ {
+  "id": "en-t-walrus",
+  "word": "Walrus",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "two long tusks",
+   "whiskers",
+   "heavy body"
+  ]
+ },
+ {
+  "id": "en-t-beaver",
+  "word": "Beaver",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "big front teeth",
+   "flat tail",
+   "gnawed log"
+  ]
+ },
+ {
+  "id": "en-t-jellyfish",
+  "word": "Jellyfish",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "dome top",
+   "dangling threads"
+  ]
+ },
+ {
+  "id": "en-t-seahorse",
+  "word": "Seahorse",
+  "category": "Wild animal",
+  "difficulty": 2,
+  "features": [
+   "curled tail",
+   "long snout",
+   "ridged back"
+  ]
+ },
+ {
+  "id": "en-t-narwhal",
+  "word": "Narwhal",
+  "category": "Wild animal",
+  "difficulty": 3,
+  "features": [
+   "twisted tusk",
+   "whale body",
+   "flipper"
+  ]
+ },
+ {
+  "id": "en-t-chameleon",
+  "word": "Chameleon",
+  "category": "Wild animal",
+  "difficulty": 3,
+  "features": [
+   "curled tail",
+   "bulging eye",
+   "long tongue"
+  ]
+ },
+ {
+  "id": "en-t-pufferfish",
+  "word": "Pufferfish",
+  "category": "Wild animal",
+  "alt": [
+   "blowfish"
+  ],
+  "difficulty": 3,
+  "features": [
+   "ball body",
+   "short spikes",
+   "small fins"
+  ]
+ },
+ {
+  "id": "en-t-pig",
+  "word": "Pig",
+  "category": "Pet or farm animal",
+  "difficulty": 1,
+  "features": [
+   "curly tail",
+   "round snout",
+   "floppy ears"
+  ]
+ },
+ {
+  "id": "en-t-cow",
+  "word": "Cow",
+  "category": "Pet or farm animal",
+  "difficulty": 1,
+  "features": [
+   "patches",
+   "short horns",
+   "udder"
+  ]
+ },
+ {
+  "id": "en-t-rabbit",
+  "word": "Rabbit",
+  "category": "Pet or farm animal",
+  "alt": [
+   "bunny"
+  ],
+  "difficulty": 1,
+  "features": [
+   "long ears",
+   "pompom tail",
+   "whiskers"
+  ]
+ },
+ {
+  "id": "en-t-duck",
+  "word": "Duck",
+  "category": "Pet or farm animal",
+  "difficulty": 1,
+  "features": [
+   "flat bill",
+   "webbed feet",
+   "pond ripples"
+  ]
+ },
+ {
+  "id": "en-t-cat",
+  "word": "Cat",
+  "category": "Pet or farm animal",
+  "difficulty": 1,
+  "features": [
+   "pointed ears",
+   "whiskers",
+   "long tail"
+  ]
+ },
+ {
+  "id": "en-t-sheep",
+  "word": "Sheep",
+  "category": "Pet or farm animal",
+  "difficulty": 1,
+  "features": [
+   "woolly cloud body",
+   "dark face",
+   "thin legs"
+  ]
+ },
+ {
+  "id": "en-t-rooster",
+  "word": "Rooster",
+  "category": "Pet or farm animal",
+  "alt": [
+   "cockerel"
+  ],
+  "difficulty": 2,
+  "features": [
+   "red comb",
+   "tall tail feathers",
+   "open beak"
+  ]
+ },
+ {
+  "id": "en-t-turkey",
+  "word": "Turkey",
+  "category": "Pet or farm animal",
+  "difficulty": 2,
+  "features": [
+   "fan of feathers",
+   "dangling neck skin"
+  ]
+ },
+ {
+  "id": "en-t-donkey",
+  "word": "Donkey",
+  "category": "Pet or farm animal",
+  "difficulty": 2,
+  "features": [
+   "very long ears",
+   "short mane",
+   "tufted tail"
+  ]
+ },
+ {
+  "id": "en-t-goat",
+  "word": "Goat",
+  "category": "Pet or farm animal",
+  "difficulty": 2,
+  "features": [
+   "curved horns",
+   "chin beard",
+   "hooves"
+  ]
+ },
+ {
+  "id": "en-t-horse",
+  "word": "Horse",
+  "category": "Pet or farm animal",
+  "difficulty": 2,
+  "features": [
+   "flowing mane",
+   "long tail",
+   "hooves"
+  ]
+ },
+ {
+  "id": "en-t-hamster",
+  "word": "Hamster",
+  "category": "Pet or farm animal",
+  "difficulty": 2,
+  "features": [
+   "stuffed cheeks",
+   "tiny paws",
+   "running wheel"
+  ]
+ },
+ {
+  "id": "en-t-goldfish",
+  "word": "Goldfish",
+  "category": "Pet or farm animal",
+  "difficulty": 2,
+  "features": [
+   "round bowl",
+   "fan tail",
+   "bubbles"
+  ]
+ },
+ {
+  "id": "en-t-goose",
+  "word": "Goose",
+  "category": "Pet or farm animal",
+  "difficulty": 3,
+  "features": [
+   "long neck",
+   "orange bill",
+   "wide wings"
+  ]
+ },
+ {
+  "id": "en-t-llama",
+  "word": "Llama",
+  "category": "Pet or farm animal",
+  "alt": [
+   "alpaca"
+  ],
+  "difficulty": 3,
+  "features": [
+   "banana-shaped ears",
+   "long neck",
+   "fluffy body"
+  ]
+ },
+ {
+  "id": "en-t-poodle",
+  "word": "Poodle",
+  "category": "Pet or farm animal",
+  "difficulty": 3,
+  "features": [
+   "pompom tail",
+   "curly head tuft",
+   "puffy ankles"
+  ]
+ },
+ {
+  "id": "en-t-lamp",
+  "word": "Lamp",
+  "category": "Household object",
+  "difficulty": 1,
+  "features": [
+   "shade",
+   "stem",
+   "base"
+  ]
+ },
+ {
+  "id": "en-t-broom",
+  "word": "Broom",
+  "category": "Household object",
+  "difficulty": 1,
+  "features": [
+   "long handle",
+   "bristles"
+  ]
+ },
+ {
+  "id": "en-t-ladder",
+  "word": "Ladder",
+  "category": "Household object",
+  "difficulty": 1,
+  "features": [
+   "two side rails",
+   "rungs"
+  ]
+ },
+ {
+  "id": "en-t-clock",
+  "word": "Clock",
+  "category": "Household object",
+  "difficulty": 1,
+  "features": [
+   "round face",
+   "two hands",
+   "tick marks"
+  ]
+ },
+ {
+  "id": "en-t-umbrella",
+  "word": "Umbrella",
+  "category": "Household object",
+  "difficulty": 1,
+  "features": [
+   "dome canopy",
+   "hooked handle"
+  ]
+ },
+ {
+  "id": "en-t-iron",
+  "word": "Iron",
+  "category": "Household object",
+  "difficulty": 2,
+  "features": [
+   "pointed plate",
+   "handle",
+   "cord"
+  ]
+ },
+ {
+  "id": "en-t-toothbrush",
+  "word": "Toothbrush",
+  "category": "Household object",
+  "difficulty": 2,
+  "features": [
+   "long handle",
+   "bristles",
+   "toothpaste blob"
+  ]
+ },
+ {
+  "id": "en-t-coat-hanger",
+  "word": "Coat hanger",
+  "category": "Household object",
+  "alt": [
+   "hanger"
+  ],
+  "difficulty": 2,
+  "features": [
+   "hook",
+   "triangle shape"
+  ]
+ },
+ {
+  "id": "en-t-vacuum-cleaner",
+  "word": "Vacuum cleaner",
+  "category": "Household object",
+  "alt": [
+   "vacuum",
+   "hoover"
+  ],
+  "difficulty": 2,
+  "features": [
+   "hose",
+   "nozzle",
+   "wheeled body"
+  ]
+ },
+ {
+  "id": "en-t-washing-machine",
+  "word": "Washing machine",
+  "category": "Household object",
+  "alt": [
+   "washer"
+  ],
+  "difficulty": 2,
+  "features": [
+   "square box",
+   "round door",
+   "dials"
+  ]
+ },
+ {
+  "id": "en-t-radiator",
+  "word": "Radiator",
+  "category": "Household object",
+  "difficulty": 2,
+  "features": [
+   "row of columns",
+   "pipe",
+   "rising heat"
+  ]
+ },
+ {
+  "id": "en-t-ceiling-fan",
+  "word": "Ceiling fan",
+  "category": "Household object",
+  "alt": [
+   "fan"
+  ],
+  "difficulty": 2,
+  "features": [
+   "center disk",
+   "long blades",
+   "rod"
+  ]
+ },
+ {
+  "id": "en-t-chandelier",
+  "word": "Chandelier",
+  "category": "Household object",
+  "difficulty": 2,
+  "features": [
+   "curved arms",
+   "candle bulbs",
+   "hanging chain"
+  ]
+ },
+ {
+  "id": "en-t-hourglass",
+  "word": "Hourglass",
+  "category": "Household object",
+  "difficulty": 3,
+  "features": [
+   "two bulbs",
+   "falling sand",
+   "frame"
+  ]
+ },
+ {
+  "id": "en-t-coat-rack",
+  "word": "Coat rack",
+  "category": "Household object",
+  "alt": [
+   "coat stand"
+  ],
+  "difficulty": 3,
+  "features": [
+   "tall pole",
+   "curved hooks",
+   "hanging hat"
+  ]
+ },
+ {
+  "id": "en-t-sewing-machine",
+  "word": "Sewing machine",
+  "category": "Household object",
+  "difficulty": 3,
+  "features": [
+   "curved arm",
+   "needle",
+   "spool of thread"
+  ]
+ },
+ {
+  "id": "en-t-carrot",
+  "word": "Carrot",
+  "category": "Kitchen",
+  "difficulty": 1,
+  "features": [
+   "long cone",
+   "leafy top",
+   "small lines"
+  ]
+ },
+ {
+  "id": "en-t-frying-pan",
+  "word": "Frying pan",
+  "category": "Kitchen",
+  "alt": [
+   "skillet",
+   "pan"
+  ],
+  "difficulty": 1,
+  "features": [
+   "round pan",
+   "long handle"
+  ]
+ },
+ {
+  "id": "en-t-fried-egg",
+  "word": "Fried egg",
+  "category": "Kitchen",
+  "difficulty": 1,
+  "features": [
+   "wobbly white",
+   "round yolk"
+  ]
+ },
+ {
+  "id": "en-t-cupcake",
+  "word": "Cupcake",
+  "category": "Kitchen",
+  "alt": [
+   "muffin"
+  ],
+  "difficulty": 1,
+  "features": [
+   "paper case",
+   "swirl of frosting",
+   "cherry"
+  ]
+ },
+ {
+  "id": "en-t-watermelon",
+  "word": "Watermelon",
+  "category": "Kitchen",
+  "difficulty": 1,
+  "features": [
+   "curved slice",
+   "rind",
+   "seeds"
+  ]
+ },
+ {
+  "id": "en-t-whisk",
+  "word": "Whisk",
+  "category": "Kitchen",
+  "difficulty": 2,
+  "features": [
+   "wire loops",
+   "handle"
+  ]
+ },
+ {
+  "id": "en-t-strainer",
+  "word": "Strainer",
+  "category": "Kitchen",
+  "alt": [
+   "colander",
+   "sieve"
+  ],
+  "difficulty": 2,
+  "features": [
+   "bowl",
+   "many holes",
+   "two handles"
+  ]
+ },
+ {
+  "id": "en-t-waffle",
+  "word": "Waffle",
+  "category": "Kitchen",
+  "difficulty": 2,
+  "features": [
+   "grid",
+   "square",
+   "syrup"
+  ]
+ },
+ {
+  "id": "en-t-teapot",
+  "word": "Teapot",
+  "category": "Kitchen",
+  "difficulty": 2,
+  "features": [
+   "spout",
+   "lid knob",
+   "handle"
+  ]
+ },
+ {
+  "id": "en-t-grater",
+  "word": "Grater",
+  "category": "Kitchen",
+  "difficulty": 2,
+  "features": [
+   "tapered box",
+   "holes",
+   "top handle"
+  ]
+ },
+ {
+  "id": "en-t-pretzel",
+  "word": "Pretzel",
+  "category": "Kitchen",
+  "difficulty": 2,
+  "features": [
+   "looped knot",
+   "salt grains"
+  ]
+ },
+ {
+  "id": "en-t-spaghetti",
+  "word": "Spaghetti",
+  "category": "Kitchen",
+  "alt": [
+   "pasta"
+  ],
+  "difficulty": 2,
+  "features": [
+   "swirled strands",
+   "fork",
+   "plate"
+  ]
+ },
+ {
+  "id": "en-t-toaster",
+  "word": "Toaster",
+  "category": "Kitchen",
+  "difficulty": 2,
+  "features": [
+   "two slots",
+   "lever",
+   "bread slice"
+  ]
+ },
+ {
+  "id": "en-t-artichoke",
+  "word": "Artichoke",
+  "category": "Kitchen",
+  "difficulty": 3,
+  "features": [
+   "overlapping leaves",
+   "short stem"
+  ]
+ },
+ {
+  "id": "en-t-rolling-pin",
+  "word": "Rolling pin",
+  "category": "Kitchen",
+  "difficulty": 3,
+  "features": [
+   "long cylinder",
+   "two handles",
+   "flat dough"
+  ]
+ },
+ {
+  "id": "en-t-pepper-mill",
+  "word": "Pepper mill",
+  "category": "Kitchen",
+  "alt": [
+   "pepper grinder"
+  ],
+  "difficulty": 3,
+  "features": [
+   "waisted body",
+   "top knob",
+   "falling specks"
+  ]
+ },
+ {
+  "id": "en-t-bowling",
+  "word": "Bowling",
+  "category": "Sports and games",
+  "alt": [
+   "tenpin bowling"
+  ],
+  "difficulty": 1,
+  "features": [
+   "pins",
+   "ball with three holes",
+   "lane"
+  ]
+ },
+ {
+  "id": "en-t-skiing",
+  "word": "Skiing",
+  "category": "Sports and games",
+  "alt": [
+   "ski"
+  ],
+  "difficulty": 1,
+  "features": [
+   "two long boards",
+   "poles",
+   "snowy slope"
+  ]
+ },
+ {
+  "id": "en-t-basketball",
+  "word": "Basketball",
+  "category": "Sports and games",
+  "difficulty": 1,
+  "features": [
+   "hoop",
+   "net",
+   "lined ball"
+  ]
+ },
+ {
+  "id": "en-t-kite-flying",
+  "word": "Kite flying",
+  "category": "Sports and games",
+  "alt": [
+   "kite"
+  ],
+  "difficulty": 1,
+  "features": [
+   "diamond kite",
+   "wavy tail",
+   "string"
+  ]
+ },
+ {
+  "id": "en-t-dice",
+  "word": "Dice",
+  "category": "Sports and games",
+  "alt": [
+   "die"
+  ],
+  "difficulty": 1,
+  "features": [
+   "two cubes",
+   "dots"
+  ]
+ },
+ {
+  "id": "en-t-tennis",
+  "word": "Tennis",
+  "category": "Sports and games",
+  "difficulty": 2,
+  "features": [
+   "racket",
+   "fuzzy ball",
+   "net"
+  ]
+ },
+ {
+  "id": "en-t-chess",
+  "word": "Chess",
+  "category": "Sports and games",
+  "difficulty": 2,
+  "features": [
+   "checkered board",
+   "horse-head piece",
+   "crown piece"
+  ]
+ },
+ {
+  "id": "en-t-jump-rope",
+  "word": "Jump rope",
+  "category": "Sports and games",
+  "alt": [
+   "skipping rope",
+   "skipping"
+  ],
+  "difficulty": 2,
+  "features": [
+   "looping rope",
+   "two handles",
+   "feet in the air"
+  ]
+ },
+ {
+  "id": "en-t-trampoline",
+  "word": "Trampoline",
+  "category": "Sports and games",
+  "difficulty": 2,
+  "features": [
+   "round mat",
+   "legs",
+   "bouncing figure"
+  ]
+ },
+ {
+  "id": "en-t-skateboarding",
+  "word": "Skateboarding",
+  "category": "Sports and games",
+  "alt": [
+   "skateboard"
+  ],
+  "difficulty": 2,
+  "features": [
+   "curved board",
+   "two wheels",
+   "ramp"
+  ]
+ },
+ {
+  "id": "en-t-dominoes",
+  "word": "Dominoes",
+  "category": "Sports and games",
+  "alt": [
+   "domino"
+  ],
+  "difficulty": 2,
+  "features": [
+   "rectangle tiles",
+   "dots",
+   "falling row"
+  ]
+ },
+ {
+  "id": "en-t-table-tennis",
+  "word": "Table tennis",
+  "category": "Sports and games",
+  "alt": [
+   "ping pong"
+  ],
+  "difficulty": 2,
+  "features": [
+   "round paddle",
+   "small ball",
+   "low net"
+  ]
+ },
+ {
+  "id": "en-t-hopscotch",
+  "word": "Hopscotch",
+  "category": "Sports and games",
+  "difficulty": 2,
+  "features": [
+   "numberless squares",
+   "pebble",
+   "one leg"
+  ]
+ },
+ {
+  "id": "en-t-juggling",
+  "word": "Juggling",
+  "category": "Sports and games",
+  "difficulty": 3,
+  "features": [
+   "balls in an arc",
+   "two hands"
+  ]
+ },
+ {
+  "id": "en-t-foosball",
+  "word": "Foosball",
+  "category": "Sports and games",
+  "alt": [
+   "table football",
+   "table soccer"
+  ],
+  "difficulty": 3,
+  "features": [
+   "rods",
+   "small players",
+   "box table"
+  ]
+ },
+ {
+  "id": "en-t-marbles",
+  "word": "Marbles",
+  "category": "Sports and games",
+  "difficulty": 3,
+  "features": [
+   "small round balls",
+   "chalk circle",
+   "flicking thumb"
+  ]
+ },
+ {
+  "id": "en-t-firefighter",
+  "word": "Firefighter",
+  "category": "Job",
+  "alt": [
+   "fireman"
+  ],
+  "difficulty": 1,
+  "features": [
+   "helmet",
+   "hose",
+   "flames"
+  ]
+ },
+ {
+  "id": "en-t-chef",
+  "word": "Chef",
+  "category": "Job",
+  "alt": [
+   "cook"
+  ],
+  "difficulty": 1,
+  "features": [
+   "tall white hat",
+   "apron",
+   "steaming pot"
+  ]
+ },
+ {
+  "id": "en-t-gardener",
+  "word": "Gardener",
+  "category": "Job",
+  "difficulty": 1,
+  "features": [
+   "watering can",
+   "straw hat",
+   "flower"
+  ]
+ },
+ {
+  "id": "en-t-astronaut",
+  "word": "Astronaut",
+  "category": "Job",
+  "alt": [
+   "spaceman"
+  ],
+  "difficulty": 1,
+  "features": [
+   "bubble helmet",
+   "backpack",
+   "stars"
+  ]
+ },
+ {
+  "id": "en-t-magician",
+  "word": "Magician",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "top hat",
+   "wand",
+   "rabbit ears"
+  ]
+ },
+ {
+  "id": "en-t-baker",
+  "word": "Baker",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "long loaves",
+   "oven",
+   "paddle"
+  ]
+ },
+ {
+  "id": "en-t-pilot",
+  "word": "Pilot",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "cap",
+   "wings badge",
+   "small plane"
+  ]
+ },
+ {
+  "id": "en-t-mail-carrier",
+  "word": "Mail carrier",
+  "category": "Job",
+  "alt": [
+   "postman",
+   "mailman"
+  ],
+  "difficulty": 2,
+  "features": [
+   "shoulder bag",
+   "envelopes",
+   "mailbox"
+  ]
+ },
+ {
+  "id": "en-t-plumber",
+  "word": "Plumber",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "wrench",
+   "pipe",
+   "water drops"
+  ]
+ },
+ {
+  "id": "en-t-photographer",
+  "word": "Photographer",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "camera",
+   "flash burst",
+   "tripod"
+  ]
+ },
+ {
+  "id": "en-t-lifeguard",
+  "word": "Lifeguard",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "high chair",
+   "ring buoy",
+   "waves"
+  ]
+ },
+ {
+  "id": "en-t-beekeeper",
+  "word": "Beekeeper",
+  "category": "Job",
+  "difficulty": 2,
+  "features": [
+   "netted hat",
+   "hive",
+   "bees"
+  ]
+ },
+ {
+  "id": "en-t-window-cleaner",
+  "word": "Window cleaner",
+  "category": "Job",
+  "alt": [
+   "window washer"
+  ],
+  "difficulty": 2,
+  "features": [
+   "squeegee",
+   "ladder",
+   "window panes"
+  ]
+ },
+ {
+  "id": "en-t-conductor",
+  "word": "Conductor",
+  "category": "Job",
+  "alt": [
+   "maestro"
+  ],
+  "difficulty": 3,
+  "features": [
+   "baton",
+   "tailcoat",
+   "music notes"
+  ]
+ },
+ {
+  "id": "en-t-sculptor",
+  "word": "Sculptor",
+  "category": "Job",
+  "difficulty": 3,
+  "features": [
+   "chisel",
+   "mallet",
+   "half-carved block"
+  ]
+ },
+ {
+  "id": "en-t-tightrope-walker",
+  "word": "Tightrope walker",
+  "category": "Job",
+  "difficulty": 3,
+  "features": [
+   "taut rope",
+   "balance pole",
+   "figure"
+  ]
+ },
+ {
+  "id": "en-t-castle",
+  "word": "Castle",
+  "category": "Place or landmark",
+  "difficulty": 1,
+  "features": [
+   "towers",
+   "battlements",
+   "arched gate"
+  ]
+ },
+ {
+  "id": "en-t-lighthouse",
+  "word": "Lighthouse",
+  "category": "Place or landmark",
+  "difficulty": 1,
+  "features": [
+   "tall tower",
+   "light beam",
+   "waves"
+  ]
+ },
+ {
+  "id": "en-t-pyramid",
+  "word": "Pyramid",
+  "category": "Place or landmark",
+  "difficulty": 1,
+  "features": [
+   "triangle faces",
+   "blocks",
+   "sand"
+  ]
+ },
+ {
+  "id": "en-t-igloo",
+  "word": "Igloo",
+  "category": "Place or landmark",
+  "difficulty": 1,
+  "features": [
+   "snow dome",
+   "ice blocks",
+   "low tunnel"
+  ]
+ },
+ {
+  "id": "en-t-windmill",
+  "word": "Windmill",
+  "category": "Place or landmark",
+  "difficulty": 2,
+  "features": [
+   "four sails",
+   "tower",
+   "small door"
+  ]
+ },
+ {
+  "id": "en-t-skyscraper",
+  "word": "Skyscraper",
+  "category": "Place or landmark",
+  "difficulty": 2,
+  "features": [
+   "very tall block",
+   "rows of windows",
+   "antenna"
+  ]
+ },
+ {
+  "id": "en-t-stadium",
+  "word": "Stadium",
+  "category": "Place or landmark",
+  "difficulty": 2,
+  "features": [
+   "oval bowl",
+   "floodlights",
+   "field"
+  ]
+ },
+ {
+  "id": "en-t-eiffel-tower",
+  "word": "Eiffel Tower",
+  "category": "Place or landmark",
+  "difficulty": 2,
+  "features": [
+   "curved legs",
+   "crisscross bars",
+   "pointed top"
+  ]
+ },
+ {
+  "id": "en-t-swimming-pool",
+  "word": "Swimming pool",
+  "category": "Place or landmark",
+  "alt": [
+   "pool"
+  ],
+  "difficulty": 2,
+  "features": [
+   "rectangle of water",
+   "ladder",
+   "diving board"
+  ]
+ },
+ {
+  "id": "en-t-circus-tent",
+  "word": "Circus tent",
+  "category": "Place or landmark",
+  "alt": [
+   "circus"
+  ],
+  "difficulty": 2,
+  "features": [
+   "striped peak",
+   "flag",
+   "open flaps"
+  ]
+ },
+ {
+  "id": "en-t-treehouse",
+  "word": "Treehouse",
+  "category": "Place or landmark",
+  "alt": [
+   "tree house"
+  ],
+  "difficulty": 2,
+  "features": [
+   "big tree",
+   "wooden hut",
+   "rope ladder"
+  ]
+ },
+ {
+  "id": "en-t-water-well",
+  "word": "Water well",
+  "category": "Place or landmark",
+  "alt": [
+   "well"
+  ],
+  "difficulty": 2,
+  "features": [
+   "stone ring",
+   "small roof",
+   "bucket"
+  ]
+ },
+ {
+  "id": "en-t-playground",
+  "word": "Playground",
+  "category": "Place or landmark",
+  "difficulty": 2,
+  "features": [
+   "swings",
+   "slide",
+   "sandbox"
+  ]
+ },
+ {
+  "id": "en-t-tower-of-pisa",
+  "word": "Tower of Pisa",
+  "category": "Place or landmark",
+  "alt": [
+   "Leaning Tower",
+   "Pisa"
+  ],
+  "difficulty": 3,
+  "features": [
+   "tilted column",
+   "stacked arches"
+  ]
+ },
+ {
+  "id": "en-t-dam",
+  "word": "Dam",
+  "category": "Place or landmark",
+  "difficulty": 3,
+  "features": [
+   "high wall",
+   "water held back",
+   "spillway"
+  ]
+ },
+ {
+  "id": "en-t-control-tower",
+  "word": "Control tower",
+  "category": "Place or landmark",
+  "difficulty": 3,
+  "features": [
+   "tall shaft",
+   "glass top",
+   "radar dish"
+  ]
+ },
+ {
+  "id": "en-t-bicycle",
+  "word": "Bicycle",
+  "category": "Vehicle or machine",
+  "alt": [
+   "bike"
+  ],
+  "difficulty": 1,
+  "features": [
+   "two wheels",
+   "frame",
+   "handlebars"
+  ]
+ },
+ {
+  "id": "en-t-sailboat",
+  "word": "Sailboat",
+  "category": "Vehicle or machine",
+  "difficulty": 1,
+  "features": [
+   "hull",
+   "triangle sail",
+   "waves"
+  ]
+ },
+ {
+  "id": "en-t-rocket",
+  "word": "Rocket",
+  "category": "Vehicle or machine",
+  "difficulty": 1,
+  "features": [
+   "pointed nose",
+   "fins",
+   "flames"
+  ]
+ },
+ {
+  "id": "en-t-helicopter",
+  "word": "Helicopter",
+  "category": "Vehicle or machine",
+  "difficulty": 1,
+  "features": [
+   "top rotor",
+   "bubble cabin",
+   "skids"
+  ]
+ },
+ {
+  "id": "en-t-tractor",
+  "word": "Tractor",
+  "category": "Vehicle or machine",
+  "difficulty": 1,
+  "features": [
+   "huge back wheel",
+   "small front wheel",
+   "exhaust pipe"
+  ]
+ },
+ {
+  "id": "en-t-submarine",
+  "word": "Submarine",
+  "category": "Vehicle or machine",
+  "difficulty": 2,
+  "features": [
+   "long hull",
+   "periscope",
+   "portholes"
+  ]
+ },
+ {
+  "id": "en-t-hot-air-balloon",
+  "word": "Hot air balloon",
+  "category": "Vehicle or machine",
+  "alt": [
+   "balloon"
+  ],
+  "difficulty": 2,
+  "features": [
+   "big envelope",
+   "ropes",
+   "basket"
+  ]
+ },
+ {
+  "id": "en-t-fire-truck",
+  "word": "Fire truck",
+  "category": "Vehicle or machine",
+  "alt": [
+   "fire engine"
+  ],
+  "difficulty": 2,
+  "features": [
+   "long ladder",
+   "hose reel",
+   "wheels"
+  ]
+ },
+ {
+  "id": "en-t-excavator",
+  "word": "Excavator",
+  "category": "Vehicle or machine",
+  "alt": [
+   "digger"
+  ],
+  "difficulty": 2,
+  "features": [
+   "jointed arm",
+   "toothed bucket",
+   "tracks"
+  ]
+ },
+ {
+  "id": "en-t-sled",
+  "word": "Sled",
+  "category": "Vehicle or machine",
+  "alt": [
+   "sledge",
+   "sleigh"
+  ],
+  "difficulty": 2,
+  "features": [
+   "curved runners",
+   "seat",
+   "snow"
+  ]
+ },
+ {
+  "id": "en-t-scooter",
+  "word": "Scooter",
+  "category": "Vehicle or machine",
+  "difficulty": 2,
+  "features": [
+   "deck",
+   "tall handlebar",
+   "two small wheels"
+  ],
+  "alt": [
+   "kick scooter"
+  ]
+ },
+ {
+  "id": "en-t-wheelbarrow",
+  "word": "Wheelbarrow",
+  "category": "Vehicle or machine",
+  "difficulty": 2,
+  "features": [
+   "tray",
+   "single wheel",
+   "two handles"
+  ]
+ },
+ {
+  "id": "en-t-cable-car",
+  "word": "Cable car",
+  "category": "Vehicle or machine",
+  "alt": [
+   "gondola"
+  ],
+  "difficulty": 2,
+  "features": [
+   "cabin",
+   "cable",
+   "mountain"
+  ]
+ },
+ {
+  "id": "en-t-cement-mixer",
+  "word": "Cement mixer",
+  "category": "Vehicle or machine",
+  "alt": [
+   "concrete mixer"
+  ],
+  "difficulty": 3,
+  "features": [
+   "tilted drum",
+   "truck cab",
+   "stripes"
+  ]
+ },
+ {
+  "id": "en-t-tower-crane",
+  "word": "Tower crane",
+  "category": "Vehicle or machine",
+  "alt": [
+   "crane",
+   "construction crane"
+  ],
+  "difficulty": 3,
+  "features": [
+   "tall mast",
+   "long arm",
+   "hook"
+  ]
+ },
+ {
+  "id": "en-t-pedal-boat",
+  "word": "Pedal boat",
+  "category": "Vehicle or machine",
+  "alt": [
+   "paddle boat"
+  ],
+  "difficulty": 3,
+  "features": [
+   "two seats",
+   "pedals",
+   "paddle wheel"
+  ]
+ },
+ {
+  "id": "en-t-rainbow",
+  "word": "Rainbow",
+  "category": "Nature and weather",
+  "difficulty": 1,
+  "features": [
+   "arches",
+   "clouds"
+  ]
+ },
+ {
+  "id": "en-t-volcano",
+  "word": "Volcano",
+  "category": "Nature and weather",
+  "difficulty": 1,
+  "features": [
+   "cone",
+   "lava",
+   "smoke"
+  ]
+ },
+ {
+  "id": "en-t-cactus",
+  "word": "Cactus",
+  "category": "Nature and weather",
+  "difficulty": 1,
+  "features": [
+   "thick stem",
+   "raised arms",
+   "spines"
+  ]
+ },
+ {
+  "id": "en-t-snowflake",
+  "word": "Snowflake",
+  "category": "Nature and weather",
+  "difficulty": 1,
+  "features": [
+   "six arms",
+   "small branches"
+  ]
+ },
+ {
+  "id": "en-t-palm-tree",
+  "word": "Palm tree",
+  "category": "Nature and weather",
+  "alt": [
+   "palm"
+  ],
+  "difficulty": 1,
+  "features": [
+   "curved trunk",
+   "long fronds",
+   "coconuts"
+  ]
+ },
+ {
+  "id": "en-t-mushroom",
+  "word": "Mushroom",
+  "category": "Nature and weather",
+  "alt": [
+   "toadstool"
+  ],
+  "difficulty": 1,
+  "features": [
+   "dome cap",
+   "thick stem",
+   "spots"
+  ]
+ },
+ {
+  "id": "en-t-waterfall",
+  "word": "Waterfall",
+  "category": "Nature and weather",
+  "difficulty": 2,
+  "features": [
+   "cliff",
+   "falling lines",
+   "splash"
+  ]
+ },
+ {
+  "id": "en-t-tornado",
+  "word": "Tornado",
+  "category": "Nature and weather",
+  "alt": [
+   "twister"
+  ],
+  "difficulty": 2,
+  "features": [
+   "twisting funnel",
+   "flying debris"
+  ]
+ },
+ {
+  "id": "en-t-iceberg",
+  "word": "Iceberg",
+  "category": "Nature and weather",
+  "difficulty": 2,
+  "features": [
+   "tip above water",
+   "huge base below"
+  ]
+ },
+ {
+  "id": "en-t-sunflower",
+  "word": "Sunflower",
+  "category": "Nature and weather",
+  "difficulty": 2,
+  "features": [
+   "big round center",
+   "petals",
+   "tall stem"
+  ]
+ },
+ {
+  "id": "en-t-island",
+  "word": "Island",
+  "category": "Nature and weather",
+  "difficulty": 2,
+  "features": [
+   "mound of land",
+   "waves all around",
+   "tiny hut"
+  ]
+ },
+ {
+  "id": "en-t-sunset",
+  "word": "Sunset",
+  "category": "Nature and weather",
+  "difficulty": 2,
+  "features": [
+   "half sun",
+   "horizon",
+   "reflection"
+  ]
+ },
+ {
+  "id": "en-t-spiderweb",
+  "word": "Spiderweb",
+  "category": "Nature and weather",
+  "alt": [
+   "web",
+   "cobweb"
+  ],
+  "difficulty": 2,
+  "features": [
+   "spokes",
+   "spiral threads",
+   "spider"
+  ]
+ },
+ {
+  "id": "en-t-northern-lights",
+  "word": "Northern lights",
+  "category": "Nature and weather",
+  "alt": [
+   "aurora"
+  ],
+  "difficulty": 3,
+  "features": [
+   "wavy curtains",
+   "stars",
+   "pine silhouettes"
+  ]
+ },
+ {
+  "id": "en-t-avalanche",
+  "word": "Avalanche",
+  "category": "Nature and weather",
+  "difficulty": 3,
+  "features": [
+   "steep slope",
+   "tumbling snow cloud",
+   "buried pine"
+  ]
+ },
+ {
+  "id": "en-t-geyser",
+  "word": "Geyser",
+  "category": "Nature and weather",
+  "difficulty": 3,
+  "features": [
+   "tall water jet",
+   "steam",
+   "hole in ground"
+  ]
+ },
+ {
+  "id": "en-t-birthday-cake",
+  "word": "Birthday cake",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "cake"
+  ],
+  "difficulty": 1,
+  "features": [
+   "tiers",
+   "candles",
+   "flames"
+  ]
+ },
+ {
+  "id": "en-t-tent",
+  "word": "Tent",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 1,
+  "features": [
+   "triangle",
+   "open flap",
+   "pegs"
+  ]
+ },
+ {
+  "id": "en-t-sandcastle",
+  "word": "Sandcastle",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 1,
+  "features": [
+   "towers",
+   "paper flag",
+   "bucket"
+  ]
+ },
+ {
+  "id": "en-t-campfire",
+  "word": "Campfire",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "bonfire"
+  ],
+  "difficulty": 1,
+  "features": [
+   "crossed logs",
+   "flames",
+   "stones"
+  ]
+ },
+ {
+  "id": "en-t-present",
+  "word": "Present",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "gift"
+  ],
+  "difficulty": 1,
+  "features": [
+   "box",
+   "ribbon",
+   "bow"
+  ]
+ },
+ {
+  "id": "en-t-fireworks",
+  "word": "Fireworks",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 2,
+  "features": [
+   "bursts",
+   "trails",
+   "night sky"
+  ]
+ },
+ {
+  "id": "en-t-hammock",
+  "word": "Hammock",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 2,
+  "features": [
+   "curve",
+   "two trees",
+   "rope"
+  ]
+ },
+ {
+  "id": "en-t-carousel",
+  "word": "Carousel",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "merry-go-round"
+  ],
+  "difficulty": 2,
+  "features": [
+   "pole horses",
+   "striped roof",
+   "round base"
+  ]
+ },
+ {
+  "id": "en-t-roller-coaster",
+  "word": "Roller coaster",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 2,
+  "features": [
+   "looping track",
+   "small cars",
+   "supports"
+  ]
+ },
+ {
+  "id": "en-t-snow-globe",
+  "word": "Snow globe",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 2,
+  "features": [
+   "glass ball",
+   "base",
+   "falling flakes"
+  ]
+ },
+ {
+  "id": "en-t-jack-o-lantern",
+  "word": "Jack-o’-lantern",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "pumpkin"
+  ],
+  "difficulty": 2,
+  "features": [
+   "pumpkin",
+   "triangle eyes",
+   "jagged grin"
+  ]
+ },
+ {
+  "id": "en-t-fishing-rod",
+  "word": "Fishing rod",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "fishing"
+  ],
+  "difficulty": 2,
+  "features": [
+   "long rod",
+   "line",
+   "hooked fish"
+  ]
+ },
+ {
+  "id": "en-t-puppet",
+  "word": "Puppet",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "marionette"
+  ],
+  "difficulty": 2,
+  "features": [
+   "strings",
+   "crossbar",
+   "jointed figure"
+  ]
+ },
+ {
+  "id": "en-t-knitting",
+  "word": "Knitting",
+  "category": "Parties, vacations and hobbies",
+  "difficulty": 3,
+  "features": [
+   "two needles",
+   "yarn ball",
+   "half scarf"
+  ]
+ },
+ {
+  "id": "en-t-paper-lantern",
+  "word": "Paper lantern",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "lantern"
+  ],
+  "difficulty": 3,
+  "features": [
+   "ribbed globe",
+   "hanging cord",
+   "tassel"
+  ]
+ },
+ {
+  "id": "en-t-origami",
+  "word": "Origami",
+  "category": "Parties, vacations and hobbies",
+  "alt": [
+   "paper crane"
+  ],
+  "difficulty": 3,
+  "features": [
+   "folded bird",
+   "crease lines",
+   "square paper"
+  ]
+ }
+]

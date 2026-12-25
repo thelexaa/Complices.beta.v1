@@ -194,11 +194,11 @@ export const common = defineNs({
       culottees: {
         name: 'Missões Atrevidas',
         desc: 'O nível 3: 30 missões mais atrevidas, sempre sem toques nem álcool.',
-        samples: ['Convence o teu alvo a anunciar o resto da noite como um apresentador de televisão', 'Leva o teu alvo a comentar uma cena banal como um relato de futebol'],
+        samples: ['Convence o teu alvo a anunciar o resto da noite como um apresentador de televisão', 'Leva o teu alvo a comentar uma cena banal como se fosse um relato de futebol'],
       },
     },
     passes: {
-      pass24: { name: 'Passe Festa 24 h', desc: 'Todos os packs durante 24 horas. Uma só compra para o grupo todo.' },
+      pass24: { name: 'Passe Festa 24 h', desc: 'Todos os packs durante 24 horas. Uma só compra para todo o grupo.' },
       lifetime: { name: 'Passe Vitalício', desc: 'Todos os packs, atuais e futuros, neste telemóvel.' },
       plus: { name: 'Complices+', desc: 'Todos os packs, atuais e futuros, enquanto a subscrição estiver ativa.' },
     },

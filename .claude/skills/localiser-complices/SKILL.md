@@ -23,7 +23,7 @@ Tous les endroits à toucher ; le compilateur n'en signale qu'une partie (les `R
 3. `src/i18n/index.ts` : `es` dans `EMPTY_DEMO` (sinon le build store plante).
 4. `src/main.tsx` : `HTML_LANG` (attribut `lang` du document).
 5. `src/ui/screens.tsx` : le `langOf` du réglage Langue (attribut `lang` de chaque choix).
-6. `src/core/util.ts` : `ARTICLES` (articles ignorés dans les réponses).
+6. `src/core/util.ts` : `ARTICLES` (articles ignorés dans les réponses) et `NAME_TOKEN` (le jeton du prénom tel qu’on le tape, par exemple `{nombre}` ; sinon il n’est pas remplacé et rien ne le signale).
 7. `src/content/localized.ts` : le glob `./data/{en,pt}/*.json` et la liste de `localizedLangs`.
 8. `vite.config.ts` : l'expression régulière `(?:en|pt)` de `stripContentQa` (sinon les champs de relecture partent dans l'app).
 9. Contenu : `src/content/data/es/*.json`, produit par le pipeline éditorial ci-dessous.

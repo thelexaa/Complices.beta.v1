@@ -120,7 +120,7 @@ export const trait = defineNs({
     whoIsFaker: 'Quem é o falsário?',
     discuss: 'Discutam e apontem um suspeito, de comum acordo ou por maioria.',
     fakerWas: 'O falsário era…',
-    caught: 'Apanhado',
+    caught: 'Na mouche!',
     lastChance: (name: string) => `Última oportunidade: ${name} tem de adivinhar a palavra secreta, em voz alta.`,
     missed: 'Falhou',
     wrong: (name: string) => `${name}: acusação errada. O falsário safa-se.`,

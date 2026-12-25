@@ -11,7 +11,7 @@ die() { echo "ÉCHEC : $*" >&2; exit 1; }
 # Only the files the beta scripts read or rewrite.
 copy_tree() {
   mkdir -p "$1"
-  (cd "$SRC" && tar -cf - scripts .github capacitor.config.ts vite.config.ts README.md src/main.tsx src/build.ts src/native/index.ts src/i18n/index.ts \
-    android/app/build.gradle android/app/src/main/res/values/strings.xml \
+  (cd "$SRC" && tar -cf - scripts .github capacitor.config.ts vite.config.ts README.md src/main.tsx src/build.ts src/native/index.ts src/i18n/index.ts package.json \
+    android/app/build.gradle android/app/src/main/AndroidManifest.xml android/app/src/main/res/values/strings.xml \
     ios/App/App/Info.plist ios/App/App.xcodeproj/project.pbxproj) | tar -xf - -C "$1"
 }

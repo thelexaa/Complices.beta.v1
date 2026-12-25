@@ -1,0 +1,632 @@
+[
+ {
+  "id": "pt-c-n1-01",
+  "level": 1,
+  "kind": "mot",
+  "text": "Leva o teu alvo a dizer «marmelada»",
+  "rule": "Diz «marmelada» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-02",
+  "level": 1,
+  "kind": "mot",
+  "text": "Faz o teu alvo falar de «pantufas»",
+  "rule": "Diz «pantufas» ou «pantufa» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-03",
+  "level": 1,
+  "kind": "mot",
+  "text": "Arranja maneira de o teu alvo dizer «caracol»",
+  "rule": "Diz «caracol» ou «caracóis» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-04",
+  "level": 1,
+  "kind": "mot",
+  "text": "Puxa a conversa até o teu alvo dizer «girafa»",
+  "rule": "Diz «girafa» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-05",
+  "level": 1,
+  "kind": "mot",
+  "text": "Consegue que o teu alvo pronuncie «trotinete»",
+  "rule": "Diz «trotinete» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-06",
+  "level": 1,
+  "kind": "mot",
+  "text": "Encaminha a conversa para o teu alvo dizer «cachecol»",
+  "rule": "Diz «cachecol» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-07",
+  "level": 1,
+  "kind": "mot",
+  "text": "Leva a conversa até o teu alvo falar num «pirilampo»",
+  "rule": "Diz «pirilampo» ou «pirilampos» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-08",
+  "level": 1,
+  "kind": "mot",
+  "text": "Faz sair «aspirador» da boca do teu alvo",
+  "rule": "Diz «aspirador» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-09",
+  "level": 1,
+  "kind": "mot",
+  "text": "Dá as voltas que quiseres até o teu alvo dizer «cogumelo»",
+  "rule": "Diz «cogumelo» ou «cogumelos» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-10",
+  "level": 1,
+  "kind": "mot",
+  "text": "Atrai o teu alvo para o assunto dos «tremoços»",
+  "rule": "Diz «tremoços» ou «tremoço» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-11",
+  "level": 1,
+  "kind": "mot",
+  "text": "Manobra a conversa até o teu alvo dizer «abóbora»",
+  "rule": "Diz «abóbora» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-12",
+  "level": 1,
+  "kind": "mot",
+  "text": "Espera pela deixa e faz o teu alvo dizer «joaninha»",
+  "rule": "Diz «joaninha» ou «joaninhas» sem teres dito a palavra antes"
+ },
+ {
+  "id": "pt-c-n1-14",
+  "level": 1,
+  "kind": "geste",
+  "text": "Leva o teu alvo a bater palmas",
+  "rule": "Bate palmas pelo menos duas vezes seguidas"
+ },
+ {
+  "id": "pt-c-n1-15",
+  "level": 1,
+  "kind": "geste",
+  "text": "Faz o teu alvo levantar o polegar",
+  "rule": "Mostra o polegar para cima a alguém"
+ },
+ {
+  "id": "pt-c-n1-16",
+  "level": 1,
+  "kind": "geste",
+  "text": "Consegue que o teu alvo estale os dedos",
+  "rule": "Estala os dedos ou tenta à tua frente"
+ },
+ {
+  "id": "pt-c-n1-17",
+  "level": 1,
+  "kind": "geste",
+  "text": "Leva o teu alvo a fazer figas",
+  "rule": "Cruza os dedos de uma mão e mostra"
+ },
+ {
+  "id": "pt-c-n1-18",
+  "level": 1,
+  "kind": "geste",
+  "text": "Leva o teu alvo a pôr a mão atrás da orelha",
+  "rule": "Faz o gesto de quem quer ouvir melhor"
+ },
+ {
+  "id": "pt-c-n1-19",
+  "level": 1,
+  "kind": "objet",
+  "text": "Faz o teu alvo apanhar uma coisa que deixaste cair",
+  "rule": "Apanha o objeto do chão e devolve-to"
+ },
+ {
+  "id": "pt-c-n1-20",
+  "level": 1,
+  "kind": "objet",
+  "text": "Leva o teu alvo a endireitar uma almofada",
+  "rule": "Muda a almofada de posição ou dá-lhe forma"
+ },
+ {
+  "id": "pt-c-n1-21",
+  "level": 1,
+  "kind": "objet",
+  "text": "Faz o teu alvo abrir uma gaveta",
+  "rule": "Abre uma gaveta, nem que seja só um bocadinho"
+ },
+ {
+  "id": "pt-c-n1-24",
+  "level": 1,
+  "kind": "question",
+  "text": "Leva o teu alvo a perguntar o que estás a fazer",
+  "rule": "Pergunta-te o que estás a fazer"
+ },
+ {
+  "id": "pt-c-n1-25",
+  "level": 1,
+  "kind": "question",
+  "text": "Faz o teu alvo perguntar onde compraste alguma coisa",
+  "rule": "Pergunta-te onde compraste algo"
+ },
+ {
+  "id": "pt-c-n1-26",
+  "level": 1,
+  "kind": "question",
+  "text": "Consegue que o teu alvo te pergunte se já provaste um prato",
+  "rule": "Pergunta-te se já provaste uma comida"
+ },
+ {
+  "id": "pt-c-n1-27",
+  "level": 1,
+  "kind": "question",
+  "text": "Leva o teu alvo a perguntar-te o que vais fazer no fim de semana",
+  "rule": "Pergunta-te pelos teus planos para o fim de semana"
+ },
+ {
+  "id": "pt-c-n1-28",
+  "level": 1,
+  "kind": "question",
+  "text": "Faz o teu alvo perguntar de quem é uma canção",
+  "rule": "Pergunta quem canta uma canção"
+ },
+ {
+  "id": "pt-c-n1-29",
+  "level": 1,
+  "kind": "question",
+  "text": "Intriga o teu alvo até te perguntar de que te estás a rir",
+  "rule": "Pergunta-te porque te ris ou qual é a graça"
+ },
+ {
+  "id": "pt-c-n1-30",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Leva o teu alvo até à janela",
+  "rule": "Chega à janela e olha lá para fora"
+ },
+ {
+  "id": "pt-c-n1-31",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Faz o teu alvo ir contigo até à cozinha",
+  "rule": "Entra na cozinha contigo"
+ },
+ {
+  "id": "pt-c-n1-32",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Consegue que o teu alvo vá até à porta da rua",
+  "rule": "Chega junto à porta da rua"
+ },
+ {
+  "id": "pt-c-n1-33",
+  "level": 1,
+  "kind": "lieu",
+  "text": "Leva o teu alvo a sentar-se no chão",
+  "rule": "Senta-se no chão, nem que seja por uns segundos"
+ },
+ {
+  "id": "pt-c-n2-01",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Leva o teu alvo a dizer «no meu tempo é que era»",
+  "rule": "Diz a frase inteira, a sério ou a brincar"
+ },
+ {
+  "id": "pt-c-n2-02",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Faz o teu alvo dizer «quem não arrisca não petisca»",
+  "rule": "Diz o provérbio completo"
+ },
+ {
+  "id": "pt-c-n2-03",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Consegue que o teu alvo diga «leva um casaco»",
+  "rule": "Diz a frase a alguém, a sério ou a brincar"
+ },
+ {
+  "id": "pt-c-n2-04",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Puxa pelo teu alvo até ouvires «grão a grão enche a galinha o papo»",
+  "rule": "Diz o provérbio até ao fim"
+ },
+ {
+  "id": "pt-c-n2-05",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Leva o teu alvo a dizer «abril, águas mil»",
+  "rule": "Diz as três palavras seguidas"
+ },
+ {
+  "id": "pt-c-n2-06",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Faz o teu alvo dizer «isso é que era bom»",
+  "rule": "Diz a frase inteira"
+ },
+ {
+  "id": "pt-c-n2-07",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Arranja maneira de o teu alvo dizer «devagar se vai ao longe»",
+  "rule": "Diz o provérbio completo"
+ },
+ {
+  "id": "pt-c-n2-08",
+  "level": 2,
+  "kind": "phrase",
+  "text": "Faz com que o teu alvo te diga «tens toda a razão»",
+  "rule": "Diz-te a frase, com estas palavras"
+ },
+ {
+  "id": "pt-c-n2-10",
+  "level": 2,
+  "kind": "geste",
+  "text": "Faz o teu alvo assobiar uma música",
+  "rule": "Assobia pelo menos algumas notas"
+ },
+ {
+  "id": "pt-c-n2-12",
+  "level": 2,
+  "kind": "geste",
+  "text": "Consegue que o teu alvo desenhe um coração no ar",
+  "rule": "Desenha a forma com o dedo, à vista de alguém"
+ },
+ {
+  "id": "pt-c-n2-13",
+  "level": 2,
+  "kind": "geste",
+  "text": "Leva o teu alvo a fazer continência",
+  "rule": "Leva a mão à testa como um soldado"
+ },
+ {
+  "id": "pt-c-n2-14",
+  "level": 2,
+  "kind": "geste",
+  "text": "Leva o teu alvo a contar pelos dedos até cinco",
+  "rule": "Conta em voz alta e levanta um dedo de cada vez"
+ },
+ {
+  "id": "pt-c-n2-16",
+  "level": 2,
+  "kind": "geste",
+  "text": "Faz o teu alvo tamborilar um ritmo na mesa",
+  "rule": "Bate um ritmo na mesa com os dedos"
+ },
+ {
+  "id": "pt-c-n2-17",
+  "level": 2,
+  "kind": "geste",
+  "text": "Leva o teu alvo a tentar mexer só uma sobrancelha",
+  "rule": "Tenta levantar uma sobrancelha à tua frente"
+ },
+ {
+  "id": "pt-c-n2-18",
+  "level": 2,
+  "kind": "geste",
+  "text": "Consegue que o teu alvo faça uma vénia",
+  "rule": "Inclina-se como um artista no fim do espetáculo"
+ },
+ {
+  "id": "pt-c-n2-19",
+  "level": 2,
+  "kind": "service",
+  "text": "Consegue que o teu alvo te vá buscar um copo de água",
+  "rule": "Volta com um copo de água para ti"
+ },
+ {
+  "id": "pt-c-n2-20",
+  "level": 2,
+  "kind": "service",
+  "text": "Leva o teu alvo a guardar-te o lugar",
+  "rule": "Aceita guardar o teu lugar enquanto te levantas"
+ },
+ {
+  "id": "pt-c-n2-21",
+  "level": 2,
+  "kind": "service",
+  "text": "Faz o teu alvo segurar uma porta para ti",
+  "rule": "Segura a porta enquanto passas"
+ },
+ {
+  "id": "pt-c-n2-23",
+  "level": 2,
+  "kind": "service",
+  "text": "Leva o teu alvo a puxar-te uma cadeira",
+  "rule": "Puxa ou traz uma cadeira para ti"
+ },
+ {
+  "id": "pt-c-n2-24",
+  "level": 2,
+  "kind": "service",
+  "text": "Faz o teu alvo ensinar-te a dizer uma palavra noutra língua",
+  "rule": "Diz a palavra e espera que a repitas"
+ },
+ {
+  "id": "pt-c-n2-25",
+  "level": 2,
+  "kind": "service",
+  "text": "Leva o teu alvo a ajudar-te a encontrar uma coisa que procuras",
+  "rule": "Procura contigo durante uns momentos"
+ },
+ {
+  "id": "pt-c-n2-26",
+  "level": 2,
+  "kind": "service",
+  "text": "Consegue que o teu alvo te dê uma sugestão de filme",
+  "rule": "Diz-te o título de um filme para veres"
+ },
+ {
+  "id": "pt-c-n2-28",
+  "level": 2,
+  "kind": "récit",
+  "text": "Leva o teu alvo a contar uma visita de estudo",
+  "rule": "Conta um episódio de uma visita da escola"
+ },
+ {
+  "id": "pt-c-n2-29",
+  "level": 2,
+  "kind": "récit",
+  "text": "Puxa pelo teu alvo até contar umas férias de verão em criança",
+  "rule": "Conta pelo menos duas coisas dessas férias"
+ },
+ {
+  "id": "pt-c-n2-30",
+  "level": 2,
+  "kind": "récit",
+  "text": "Faz o teu alvo explicar como se faz um prato",
+  "rule": "Diz três passos da receita"
+ },
+ {
+  "id": "pt-c-n2-31",
+  "level": 2,
+  "kind": "récit",
+  "text": "Leva o teu alvo a contar o filme que mais revê",
+  "rule": "Conta a história em três frases, pelo menos"
+ },
+ {
+  "id": "pt-c-n2-32",
+  "level": 2,
+  "kind": "récit",
+  "text": "Consegue que o teu alvo conte um sonho estranho",
+  "rule": "Descreve o que acontecia no sonho"
+ },
+ {
+  "id": "pt-c-n2-33",
+  "level": 2,
+  "kind": "récit",
+  "text": "Faz o teu alvo contar uma vez em que se perdeu no caminho",
+  "rule": "Conta como se enganou e onde foi parar"
+ },
+ {
+  "id": "pt-c-n2-34",
+  "level": 2,
+  "kind": "geste",
+  "text": "Leva o teu alvo a tapar os olhos com as mãos",
+  "rule": "Tapa os dois olhos, nem que seja um instante"
+ },
+ {
+  "id": "pt-c-n2-35",
+  "level": 2,
+  "kind": "service",
+  "text": "Faz o teu alvo ir perguntar uma coisa a alguém por ti",
+  "rule": "Faz a tua pergunta a outra pessoa e traz a resposta"
+ },
+ {
+  "id": "pt-c-n3-01",
+  "level": 3,
+  "kind": "performance",
+  "text": "Leva o teu alvo a anunciar o tempo de amanhã como na televisão",
+  "rule": "Anuncia o tempo em voz alta, para duas pessoas"
+ },
+ {
+  "id": "pt-c-n3-02",
+  "level": 3,
+  "kind": "performance",
+  "text": "Faz o teu alvo cantar o refrão de uma canção",
+  "rule": "Canta pelo menos dois versos em voz alta"
+ },
+ {
+  "id": "pt-c-n3-03",
+  "level": 3,
+  "kind": "performance",
+  "text": "Consegue que o teu alvo faça o relato de um golo inventado",
+  "rule": "Faz o relato à maneira da rádio, até gritar golo"
+ },
+ {
+  "id": "pt-c-n3-04",
+  "level": 3,
+  "kind": "performance",
+  "text": "Desafia o teu alvo a dizer um trava-línguas",
+  "rule": "Diz o trava-línguas até ao fim, mesmo aos tropeções"
+ },
+ {
+  "id": "pt-c-n3-05",
+  "level": 3,
+  "kind": "performance",
+  "text": "Leva o teu alvo a apresentar a comida como num programa de culinária",
+  "rule": "Descreve um prato em voz de apresentador"
+ },
+ {
+  "id": "pt-c-n3-06",
+  "level": 3,
+  "kind": "performance",
+  "text": "Faz o teu alvo inventar uma quadra de manjerico",
+  "rule": "Diz quatro versos à frente de alguém"
+ },
+ {
+  "id": "pt-c-n3-08",
+  "level": 3,
+  "kind": "performance",
+  "text": "Leva o teu alvo a imitar o aviso de partida de um comboio",
+  "rule": "Faz o anúncio em voz de altifalante"
+ },
+ {
+  "id": "pt-c-n3-09",
+  "level": 3,
+  "kind": "performance",
+  "text": "Faz o teu alvo apresentar-te como a grande estrela da noite",
+  "rule": "Anuncia o teu nome em voz de apresentador"
+ },
+ {
+  "id": "pt-c-n3-10",
+  "level": 3,
+  "kind": "performance",
+  "text": "Faz o teu alvo vender um objeto da sala como um feirante",
+  "rule": "Apregoa o objeto em voz alta"
+ },
+ {
+  "id": "pt-c-n3-11",
+  "level": 3,
+  "kind": "performance",
+  "text": "Leva o teu alvo a dar uns passos de dança sem música",
+  "rule": "Dança sem par durante uns segundos, à vista de todos"
+ },
+ {
+  "id": "pt-c-n3-12",
+  "level": 3,
+  "kind": "mime",
+  "text": "Faz o teu alvo imitar alguém a estacionar num lugar apertado",
+  "rule": "Uma pessoa adivinha o que é, antes de acabar a mímica"
+ },
+ {
+  "id": "pt-c-n3-13",
+  "level": 3,
+  "kind": "mime",
+  "text": "Leva o teu alvo a imitar uma gaivota",
+  "rule": "Faz o animal com gestos ou som, à frente de alguém"
+ },
+ {
+  "id": "pt-c-n3-14",
+  "level": 3,
+  "kind": "mime",
+  "text": "Consegue que o teu alvo imite a entrada na água gelada do mar",
+  "rule": "Representa o arrepio e os passos, de pé"
+ },
+ {
+  "id": "pt-c-n3-15",
+  "level": 3,
+  "kind": "mime",
+  "text": "Faz o teu alvo representar a luta com um lençol de elásticos",
+  "rule": "Faz a mímica de quem está a fazer a cama"
+ },
+ {
+  "id": "pt-c-n3-16",
+  "level": 3,
+  "kind": "mime",
+  "text": "Desafia o teu alvo a imitar um robô a servir sopa",
+  "rule": "Mexe os braços como um robô a encher um prato"
+ },
+ {
+  "id": "pt-c-n3-18",
+  "level": 3,
+  "kind": "mime",
+  "text": "Puxa pelo teu alvo até mostrar como se monta um guarda-sol ao vento",
+  "rule": "Faz a mímica até alguém perceber"
+ },
+ {
+  "id": "pt-c-n3-19",
+  "level": 3,
+  "kind": "mime",
+  "text": "Faz o teu alvo imitar um gato a acordar",
+  "rule": "Representa o gato com o corpo todo"
+ },
+ {
+  "id": "pt-c-n3-20",
+  "level": 3,
+  "kind": "mime",
+  "text": "Leva o teu alvo a tocar uma guitarra imaginária",
+  "rule": "Faz de conta que toca durante uns segundos"
+ },
+ {
+  "id": "pt-c-n3-21",
+  "level": 3,
+  "kind": "mime",
+  "text": "Consegue que o teu alvo imite quem procura o comando no sofá",
+  "rule": "Representa a busca, sem falar"
+ },
+ {
+  "id": "pt-c-n3-22",
+  "level": 3,
+  "kind": "mime",
+  "text": "Faz o teu alvo imitar um maestro",
+  "rule": "Dirige uma orquestra imaginária com os braços"
+ },
+ {
+  "id": "pt-c-n3-23",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Desafia o teu alvo a fazer adivinhar um animal com três pistas",
+  "rule": "Dá três pistas e uma pessoa acerta no animal"
+ },
+ {
+  "id": "pt-c-n3-24",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Leva o teu alvo a lançar uma votação sobre a melhor sobremesa",
+  "rule": "Pede a opinião de pelo menos duas pessoas"
+ },
+ {
+  "id": "pt-c-n3-25",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Faz o teu alvo começar uma história a várias vozes",
+  "rule": "Diz a primeira frase e pede a alguém que continue"
+ },
+ {
+  "id": "pt-c-n3-26",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Consegue que o teu alvo organize um campeonato de caretas",
+  "rule": "Lança o desafio e pelo menos uma pessoa alinha"
+ },
+ {
+  "id": "pt-c-n3-27",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Leva o teu alvo a pôr o grupo a cantar os parabéns, mesmo sem festa",
+  "rule": "Começa a cantar e pelo menos uma pessoa acompanha"
+ },
+ {
+  "id": "pt-c-n3-28",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Desafia o teu alvo a juntar três pessoas para uma onda como no estádio",
+  "rule": "Faz a onda com mais duas pessoas"
+ },
+ {
+  "id": "pt-c-n3-29",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Faz o teu alvo propor o jogo do telefone estragado",
+  "rule": "Explica o jogo e diz baixinho a primeira frase"
+ },
+ {
+  "id": "pt-c-n3-30",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Arranja maneira de o teu alvo pedir a atenção de todos",
+  "rule": "Pede silêncio e anuncia alguma coisa"
+ },
+ {
+  "id": "pt-c-n3-32",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Consegue que o teu alvo ensine um jogo da infância a duas pessoas",
+  "rule": "Explica as regras a pelo menos duas pessoas"
+ },
+ {
+  "id": "pt-c-n3-33",
+  "level": 3,
+  "kind": "groupe",
+  "text": "Puxa pelo teu alvo até pedir a todos que digam um destino de férias",
+  "rule": "Pede uma resposta a pelo menos duas pessoas"
+ }
+]

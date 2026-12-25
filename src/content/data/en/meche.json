@@ -1,0 +1,1822 @@
+[
+ {
+  "id": "en-m-food-01",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A food you eat for breakfast",
+  "sample": [
+   "eggs",
+   "cereal",
+   "toast",
+   "yogurt",
+   "pancakes"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-food-02",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A pizza topping",
+  "sample": [
+   "mushrooms",
+   "olives",
+   "onions",
+   "pepperoni",
+   "basil"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-food-03",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A food you eat with your fingers",
+  "sample": [
+   "fries",
+   "chicken wings",
+   "popcorn",
+   "tacos",
+   "olives"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-food-04",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A fruit or vegetable",
+  "sample": [
+   "apple",
+   "carrot",
+   "mango",
+   "leek",
+   "plum"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-food-05",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "An ice cream flavor",
+  "sample": [
+   "vanilla",
+   "pistachio",
+   "mango",
+   "mint chip",
+   "lemon"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-food-06",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A food you can eat cold",
+  "sample": [
+   "pizza",
+   "chicken",
+   "pasta salad",
+   "melon",
+   "soup"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-food-07",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "Something that goes in a sandwich",
+  "sample": [
+   "cheese",
+   "ham",
+   "pickles",
+   "egg",
+   "avocado"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-food-08",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A snack for a long movie",
+  "sample": [
+   "popcorn",
+   "nachos",
+   "pretzels",
+   "candy",
+   "grapes"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-food-09",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A food that makes a mess",
+  "sample": [
+   "spaghetti",
+   "ribs",
+   "mango",
+   "powdered donuts",
+   "tacos"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-food-11",
+  "level": "facile",
+  "theme": "alimentation",
+  "text": "A food that crunches",
+  "sample": [
+   "carrot",
+   "toast",
+   "celery",
+   "peanuts",
+   "crackers"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-home-02",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Something hiding under the couch",
+  "sample": [
+   "sock",
+   "coin",
+   "remote",
+   "crumbs",
+   "pen"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-home-03",
+  "level": "facile",
+  "theme": "maison",
+  "text": "A thing that runs on batteries",
+  "sample": [
+   "remote",
+   "flashlight",
+   "clock",
+   "toy car",
+   "smoke alarm"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-home-04",
+  "level": "facile",
+  "theme": "maison",
+  "text": "What lives in the junk drawer",
+  "sample": [
+   "dead batteries",
+   "tape",
+   "takeout menus",
+   "keys",
+   "string"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-home-05",
+  "level": "facile",
+  "theme": "maison",
+  "text": "A thing you find in a bathroom",
+  "sample": [
+   "soap",
+   "towel",
+   "mirror",
+   "toothbrush",
+   "shampoo"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-home-06",
+  "level": "facile",
+  "theme": "maison",
+  "text": "A thing at home that makes noise",
+  "sample": [
+   "vacuum",
+   "blender",
+   "doorbell",
+   "pipes",
+   "dryer"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-home-07",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Something with a lid",
+  "sample": [
+   "jar",
+   "pot",
+   "trash can",
+   "shoebox",
+   "teapot"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-home-08",
+  "level": "facile",
+  "theme": "maison",
+  "text": "A chore people put off",
+  "sample": [
+   "ironing",
+   "windows",
+   "dishes",
+   "filing papers",
+   "dusting"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-home-09",
+  "level": "facile",
+  "theme": "maison",
+  "text": "A thing with buttons",
+  "sample": [
+   "remote",
+   "shirt",
+   "elevator",
+   "keyboard",
+   "coat"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-home-10",
+  "level": "facile",
+  "theme": "maison",
+  "text": "Something you plug in",
+  "sample": [
+   "lamp",
+   "kettle",
+   "toaster",
+   "phone",
+   "hair dryer"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-home-11",
+  "level": "facile",
+  "theme": "maison",
+  "text": "A thing you keep by the bed",
+  "sample": [
+   "lamp",
+   "book",
+   "glass of water",
+   "charger",
+   "alarm clock"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-nat-01",
+  "level": "facile",
+  "theme": "nature",
+  "text": "An animal you could see in a park",
+  "sample": [
+   "squirrel",
+   "duck",
+   "pigeon",
+   "swan",
+   "hedgehog"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-nat-02",
+  "level": "facile",
+  "theme": "nature",
+  "text": "A thing that flies",
+  "sample": [
+   "bee",
+   "kite",
+   "plane",
+   "bat",
+   "balloon"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-nat-03",
+  "level": "facile",
+  "theme": "nature",
+  "text": "An animal with stripes or spots",
+  "sample": [
+   "zebra",
+   "leopard",
+   "bee",
+   "ladybug",
+   "giraffe"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-nat-04",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Something you find in a forest",
+  "sample": [
+   "mushroom",
+   "pine cone",
+   "moss",
+   "fox",
+   "stream"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-nat-05",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Something that floats",
+  "sample": [
+   "boat",
+   "cork",
+   "leaf",
+   "rubber duck",
+   "ice cube"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-nat-06",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Something yellow outdoors",
+  "sample": [
+   "sun",
+   "dandelion",
+   "banana",
+   "duckling",
+   "sand"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-nat-07",
+  "level": "facile",
+  "theme": "nature",
+  "text": "Something green",
+  "sample": [
+   "grass",
+   "frog",
+   "lime",
+   "moss",
+   "pea"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-nat-08",
+  "level": "facile",
+  "theme": "nature",
+  "text": "An animal that comes out at night",
+  "sample": [
+   "bat",
+   "owl",
+   "fox",
+   "moth",
+   "raccoon"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-nat-09",
+  "level": "facile",
+  "theme": "nature",
+  "text": "A plant that grows in a garden",
+  "sample": [
+   "tomatoes",
+   "roses",
+   "mint",
+   "weeds",
+   "carrots"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-nat-11",
+  "level": "facile",
+  "theme": "nature",
+  "text": "A sound you hear outdoors",
+  "sample": [
+   "birds",
+   "traffic",
+   "wind",
+   "a siren",
+   "a lawnmower"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-01",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "A place where you wait in line",
+  "sample": [
+   "bakery",
+   "post office",
+   "airport",
+   "checkout",
+   "museum"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-place-02",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "A thing you bring to the beach",
+  "sample": [
+   "towel",
+   "sunscreen",
+   "bucket",
+   "umbrella",
+   "book"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-03",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "A place that’s usually noisy",
+  "sample": [
+   "playground",
+   "stadium",
+   "café",
+   "station",
+   "school"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-04",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "What you see from a train window",
+  "sample": [
+   "cows",
+   "houses",
+   "bridges",
+   "rivers",
+   "graffiti"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-05",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "A shop on a busy street",
+  "sample": [
+   "bakery",
+   "pharmacy",
+   "bookstore",
+   "florist",
+   "shoe store"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-06",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "A thing you see at an airport",
+  "sample": [
+   "gate",
+   "suitcase",
+   "passport control",
+   "café",
+   "escalator"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-07",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "A place where people take photos",
+  "sample": [
+   "beach",
+   "viewpoint",
+   "wedding",
+   "museum",
+   "summit"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-place-09",
+  "level": "facile",
+  "theme": "lieux",
+  "text": "Something you pack for camping",
+  "sample": [
+   "tent",
+   "flashlight",
+   "sleeping bag",
+   "matches",
+   "map"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-cult-01",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A villain from a movie",
+  "sample": [
+   "Darth Vader",
+   "the Joker",
+   "Scar",
+   "Voldemort",
+   "Cruella"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-cult-02",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A fairy tale character",
+  "sample": [
+   "wolf",
+   "Cinderella",
+   "witch",
+   "giant",
+   "Snow White"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-cult-03",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A song everyone knows by heart",
+  "sample": [
+   "Happy Birthday",
+   "Let It Be",
+   "Jingle Bells",
+   "Yesterday",
+   "YMCA"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-cult-04",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A musical instrument",
+  "sample": [
+   "piano",
+   "drums",
+   "violin",
+   "flute",
+   "banjo"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-cult-05",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A superpower from comics or movies",
+  "sample": [
+   "flight",
+   "strength",
+   "speed",
+   "telepathy",
+   "shrinking"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-cult-06",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A cartoon character",
+  "sample": [
+   "Mickey",
+   "Tom",
+   "Snoopy",
+   "Shrek",
+   "Elsa"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-cult-07",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A board game or card game",
+  "sample": [
+   "chess",
+   "checkers",
+   "dominoes",
+   "solitaire",
+   "bingo"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-cult-08",
+  "level": "facile",
+  "theme": "culture",
+  "text": "A movie with an animal hero",
+  "sample": [
+   "Babe",
+   "Lassie",
+   "The Lion King",
+   "Ratatouille",
+   "Paddington"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-day-02",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "What people carry in their pockets",
+  "sample": [
+   "keys",
+   "phone",
+   "tissues",
+   "coins",
+   "receipts"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-day-03",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "What you do right after waking up",
+  "sample": [
+   "stretch",
+   "yawn",
+   "shower",
+   "check phone",
+   "make coffee"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-day-04",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Something you do while waiting",
+  "sample": [
+   "scroll",
+   "read signs",
+   "daydream",
+   "hum",
+   "people-watch"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-day-05",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Something you borrow from a neighbor",
+  "sample": [
+   "sugar",
+   "ladder",
+   "drill",
+   "eggs",
+   "a charger"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-day-06",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Something you use every day",
+  "sample": [
+   "phone",
+   "towel",
+   "fork",
+   "keys",
+   "soap"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-day-07",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "A thing you do before leaving home",
+  "sample": [
+   "grab keys",
+   "lock up",
+   "check hair",
+   "feed the cat",
+   "charge phone"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-day-08",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Something that ruins your morning",
+  "sample": [
+   "no coffee",
+   "flat tire",
+   "rain",
+   "dead phone",
+   "spilled milk"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-day-09",
+  "level": "facile",
+  "theme": "quotidien",
+  "text": "Something in a backpack",
+  "sample": [
+   "notebook",
+   "water bottle",
+   "snack",
+   "charger",
+   "umbrella"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-word-02",
+  "level": "facile",
+  "theme": "mots",
+  "text": "A job that needs a uniform",
+  "sample": [
+   "pilot",
+   "chef",
+   "nurse",
+   "firefighter",
+   "police officer"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-word-03",
+  "level": "facile",
+  "theme": "mots",
+  "text": "A sport or game played outdoors",
+  "sample": [
+   "soccer",
+   "tag",
+   "golf",
+   "hopscotch",
+   "frisbee"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-word-04",
+  "level": "facile",
+  "theme": "mots",
+  "text": "A color you could paint a wall",
+  "sample": [
+   "white",
+   "sage green",
+   "navy",
+   "terracotta",
+   "beige"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-word-05",
+  "level": "facile",
+  "theme": "mots",
+  "text": "A language people want to learn",
+  "sample": [
+   "Spanish",
+   "Japanese",
+   "Italian",
+   "French",
+   "Korean"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-word-06",
+  "level": "facile",
+  "theme": "mots",
+  "text": "A country with a coastline",
+  "sample": [
+   "Portugal",
+   "Japan",
+   "Brazil",
+   "Australia",
+   "Italy"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-word-07",
+  "level": "facile",
+  "theme": "mots",
+  "text": "A word for “very good”",
+  "sample": [
+   "great",
+   "superb",
+   "excellent",
+   "fantastic",
+   "terrific"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-init-02",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "An animal that starts with C",
+  "sample": [
+   "cat",
+   "cow",
+   "camel",
+   "crab",
+   "cheetah"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-03",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A city or country that starts with B",
+  "sample": [
+   "Brazil",
+   "Berlin",
+   "Belgium",
+   "Bangkok",
+   "Boston"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-init-04",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A job that starts with M",
+  "sample": [
+   "mechanic",
+   "manager",
+   "musician",
+   "mayor",
+   "magician"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-init-05",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A thing in a kitchen starting with S",
+  "sample": [
+   "spoon",
+   "sink",
+   "stove",
+   "saucepan",
+   "sponge"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-init-06",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A first name that starts with M",
+  "sample": [
+   "Maria",
+   "Max",
+   "Mia",
+   "Michael",
+   "Maya"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-07",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A city that starts with L",
+  "sample": [
+   "London",
+   "Lisbon",
+   "Lima",
+   "Los Angeles",
+   "Lagos"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-init-08",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Something you wear that starts with S",
+  "sample": [
+   "sock",
+   "scarf",
+   "sandals",
+   "sweater",
+   "sunglasses"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-init-09",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A food that starts with C",
+  "sample": [
+   "cake",
+   "carrot",
+   "cheese",
+   "cherry",
+   "cookie"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-10",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A food that starts with B",
+  "sample": [
+   "bread",
+   "banana",
+   "bean",
+   "bagel",
+   "broccoli"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-11",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "An animal that starts with M",
+  "sample": [
+   "monkey",
+   "mouse",
+   "moose",
+   "mole",
+   "manatee"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-init-12",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A word that starts with F",
+  "sample": [
+   "fork",
+   "friend",
+   "funny",
+   "forest",
+   "frog"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-13",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "An object that starts with B",
+  "sample": [
+   "bag",
+   "book",
+   "bucket",
+   "brush",
+   "bottle"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-14",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A movie title that starts with S",
+  "sample": [
+   "Shrek",
+   "Star Wars",
+   "Speed",
+   "Skyfall",
+   "Shark Tale"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-init-15",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A job that starts with P",
+  "sample": [
+   "pilot",
+   "painter",
+   "plumber",
+   "professor",
+   "photographer"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-init-16",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A first name that starts with J",
+  "sample": [
+   "Julia",
+   "Jack",
+   "Jane",
+   "James",
+   "Jasmine"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-17",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "An action that starts with C",
+  "sample": [
+   "cook",
+   "clap",
+   "climb",
+   "carry",
+   "count"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-18",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A word that starts with T",
+  "sample": [
+   "table",
+   "tiger",
+   "tall",
+   "today",
+   "ticket"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-init-19",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "A thing in a house that starts with C",
+  "sample": [
+   "chair",
+   "couch",
+   "carpet",
+   "clock",
+   "curtain"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-init-20",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Something you do that starts with D",
+  "sample": [
+   "dance",
+   "drive",
+   "draw",
+   "dig",
+   "dream"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-init-22",
+  "level": "corse",
+  "theme": "initiale",
+  "text": "Something outdoors that starts with R",
+  "sample": [
+   "rock",
+   "river",
+   "road",
+   "rain",
+   "rose"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-son-01",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “day”",
+  "sample": [
+   "play",
+   "say",
+   "gray",
+   "stay",
+   "tray"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-son-02",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “tree”",
+  "sample": [
+   "bee",
+   "key",
+   "sea",
+   "knee",
+   "free"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-son-03",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “night”",
+  "sample": [
+   "light",
+   "kite",
+   "bite",
+   "white",
+   "fight"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-son-04",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “go”",
+  "sample": [
+   "snow",
+   "toe",
+   "slow",
+   "show",
+   "dough"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-son-05",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “blue”",
+  "sample": [
+   "shoe",
+   "glue",
+   "two",
+   "zoo",
+   "new"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-son-06",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “cake”",
+  "sample": [
+   "lake",
+   "snake",
+   "bake",
+   "rake",
+   "steak"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-son-07",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “ring”",
+  "sample": [
+   "king",
+   "sing",
+   "wing",
+   "thing",
+   "spring"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-son-08",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “cat”",
+  "sample": [
+   "hat",
+   "bat",
+   "mat",
+   "flat",
+   "rat"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-son-09",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “bed”",
+  "sample": [
+   "red",
+   "head",
+   "bread",
+   "sled",
+   "said"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-son-10",
+  "level": "corse",
+  "theme": "sons",
+  "text": "A word that rhymes with “rain”",
+  "sample": [
+   "train",
+   "plane",
+   "chain",
+   "brain",
+   "lane"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-syl-02",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A food with two syllables",
+  "sample": [
+   "pizza",
+   "apple",
+   "carrot",
+   "waffle",
+   "noodle"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-syl-03",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A first name with three syllables",
+  "sample": [
+   "Jennifer",
+   "Anthony",
+   "Jonathan",
+   "Elena",
+   "Isabel"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-syl-04",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A country with three syllables",
+  "sample": [
+   "Canada",
+   "Mexico",
+   "Germany",
+   "Morocco",
+   "Portugal"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-syl-05",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A piece of clothing with one syllable",
+  "sample": [
+   "hat",
+   "sock",
+   "shirt",
+   "dress",
+   "coat"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-syl-06",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "An object in a house with two syllables",
+  "sample": [
+   "table",
+   "pillow",
+   "sofa",
+   "carpet",
+   "kettle"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-syl-07",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A job with two syllables",
+  "sample": [
+   "doctor",
+   "teacher",
+   "baker",
+   "pilot",
+   "farmer"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-syl-08",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "An animal with one syllable",
+  "sample": [
+   "dog",
+   "fish",
+   "bear",
+   "goat",
+   "frog"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-syl-09",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A word with a double letter",
+  "sample": [
+   "coffee",
+   "balloon",
+   "summer",
+   "rabbit",
+   "letter"
+  ],
+  "size": 100
+ },
+ {
+  "id": "en-m-syl-10",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A kitchen object with one syllable",
+  "sample": [
+   "pan",
+   "pot",
+   "cup",
+   "fork",
+   "spoon"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-syl-11",
+  "level": "corse",
+  "theme": "syllabes",
+  "text": "A place with two syllables",
+  "sample": [
+   "airport",
+   "market",
+   "garden",
+   "office",
+   "classroom"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-msg-01",
+  "level": "epice",
+  "theme": "messages",
+  "text": "An excuse for replying three days late",
+  "sample": [
+   "busy week",
+   "phone died",
+   "didn’t see it",
+   "forgot to hit send",
+   "thought I replied"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-msg-02",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A reply when you didn’t read it all",
+  "sample": [
+   "sounds good",
+   "totally",
+   "love it",
+   "noted",
+   "haha yes"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-msg-03",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A text you don’t want to get",
+  "sample": [
+   "we need to talk",
+   "call me",
+   "running late",
+   "it’s cancelled",
+   "who is this"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-msg-04",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A way to end a chat that drags on",
+  "sample": [
+   "gotta run",
+   "talk soon",
+   "good night",
+   "my battery’s low",
+   "see you"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-msg-05",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A reason you muted a group chat",
+  "sample": [
+   "too many messages",
+   "memes",
+   "arguments",
+   "voice notes",
+   "late-night pings"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-msg-06",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A message sent to the wrong chat",
+  "sample": [
+   "love you",
+   "see you at 8",
+   "buy milk",
+   "so annoying",
+   "happy birthday"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-msg-07",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A message you type and then delete",
+  "sample": [
+   "I miss you",
+   "whatever",
+   "are you serious",
+   "sorry to bother",
+   "never mind"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-msg-09",
+  "level": "epice",
+  "theme": "messages",
+  "text": "A text people send at midnight",
+  "sample": [
+   "happy birthday",
+   "did you lock up",
+   "can’t sleep",
+   "made it home",
+   "did you see this"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-soc-01",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "A movie people pretend to have seen",
+  "sample": [
+   "The Godfather",
+   "Casablanca",
+   "Citizen Kane",
+   "Star Wars",
+   "Jaws"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-soc-02",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "An excuse to leave a party early",
+  "sample": [
+   "early start",
+   "feeding the cat",
+   "early shift",
+   "last train",
+   "babysitter"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-soc-03",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "A question people ask at parties",
+  "sample": [
+   "what do you do",
+   "how do you know them",
+   "where from",
+   "having fun",
+   "been here long"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-soc-04",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "A topic people use to fill a silence",
+  "sample": [
+   "weather",
+   "traffic",
+   "work",
+   "weekend plans",
+   "food"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-soc-06",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "A hobby people won’t stop talking about",
+  "sample": [
+   "running",
+   "baking",
+   "climbing",
+   "plants",
+   "chess"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-soc-07",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "A thing people claim they’ll do someday",
+  "sample": [
+   "run a marathon",
+   "write a book",
+   "learn guitar",
+   "get fit",
+   "travel"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-soc-08",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "Something people say just to be polite",
+  "sample": [
+   "love it",
+   "no rush",
+   "you too",
+   "we should meet up",
+   "not at all"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-soc-09",
+  "level": "epice",
+  "theme": "sociabilite",
+  "text": "A thing people exaggerate",
+  "sample": [
+   "fish size",
+   "hours of sleep",
+   "commute",
+   "workload",
+   "cooking skills"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-work-01",
+  "level": "epice",
+  "theme": "travail",
+  "text": "Something people say in meetings",
+  "sample": [
+   "circle back",
+   "good point",
+   "you’re muted",
+   "next steps",
+   "any questions"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-work-03",
+  "level": "epice",
+  "theme": "travail",
+  "text": "What people do to look busy",
+  "sample": [
+   "type loudly",
+   "carry papers",
+   "frown",
+   "open spreadsheets",
+   "walk fast"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-work-04",
+  "level": "epice",
+  "theme": "travail",
+  "text": "A thing that goes wrong on a video call",
+  "sample": [
+   "frozen face",
+   "echo",
+   "muted mic",
+   "dog barking",
+   "wrong screen"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-work-05",
+  "level": "epice",
+  "theme": "travail",
+  "text": "A phrase you see in work emails",
+  "sample": [
+   "quick question",
+   "as discussed",
+   "see attached",
+   "kind regards",
+   "per my last email"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-work-06",
+  "level": "epice",
+  "theme": "travail",
+  "text": "A thing that disappears at work",
+  "sample": [
+   "pens",
+   "chargers",
+   "mugs",
+   "staplers",
+   "lunches"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-work-07",
+  "level": "epice",
+  "theme": "travail",
+  "text": "An annoying habit in a shared office",
+  "sample": [
+   "loud calls",
+   "smelly lunch",
+   "pen clicking",
+   "dirty mugs",
+   "humming"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-work-08",
+  "level": "epice",
+  "theme": "travail",
+  "text": "A thing that makes a meeting run long",
+  "sample": [
+   "questions",
+   "bad audio",
+   "tangents",
+   "latecomers",
+   "too many slides"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-fam-01",
+  "level": "epice",
+  "theme": "famille",
+  "text": "A gift you pretend to love",
+  "sample": [
+   "socks",
+   "candle",
+   "mug",
+   "scarf",
+   "picture frame"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-fam-02",
+  "level": "epice",
+  "theme": "famille",
+  "text": "A game that ends in an argument",
+  "sample": [
+   "chess",
+   "charades",
+   "cards",
+   "dominoes",
+   "trivia"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-fam-03",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Something a relative always asks you",
+  "sample": [
+   "are you eating",
+   "any plans",
+   "how’s work",
+   "when will you visit",
+   "aren’t you cold"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-fam-04",
+  "level": "epice",
+  "theme": "famille",
+  "text": "A dish that shows up at every big meal",
+  "sample": [
+   "potatoes",
+   "salad",
+   "bread",
+   "rice",
+   "pie"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-fam-06",
+  "level": "epice",
+  "theme": "famille",
+  "text": "A thing people argue about at home",
+  "sample": [
+   "thermostat",
+   "TV remote",
+   "dishes",
+   "bathroom time",
+   "laundry"
+  ],
+  "size": 30
+ },
+ {
+  "id": "en-m-fam-07",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Something parents say all the time",
+  "sample": [
+   "because I said so",
+   "ask your mother",
+   "we’ll see",
+   "shoes off",
+   "turn it down"
+  ],
+  "size": 60
+ },
+ {
+  "id": "en-m-fam-08",
+  "level": "epice",
+  "theme": "famille",
+  "text": "Something that ruins a family photo",
+  "sample": [
+   "a blink",
+   "a thumb",
+   "the dog",
+   "bad light",
+   "a sneeze"
+  ],
+  "size": 30
+ }
+]

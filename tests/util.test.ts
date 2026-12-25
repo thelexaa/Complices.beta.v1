@@ -30,6 +30,7 @@ describe('name token', () => {
     const q: Question = { id: 'x', kind: 'potin', text: 'Le pire job de {nom}', decoys: [], pack: 'free' };
     for (const ui of ['en', 'pt'] as const) expect(fill(q.text, 'Anne', questionLang(q, ui))).toBe('Le pire job d’Anne');
     expect(questionLang({ ...q, id: 'custom-0-1' }, 'en')).toBe('en');
+    expect(fill(q.text, 'Anne', questionLang({ ...q, id: 'custom-fr-0-1' }, 'pt'))).toBe('Le pire job d’Anne');
   });
 });
 

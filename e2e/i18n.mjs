@@ -23,10 +23,11 @@ const GAMES = {
   en: ['Tall Tales', 'Short Fuse', 'Split Decision', 'Guest of Honor', 'In Sync', 'Line by Line', 'Inside Job'],
   pt: ['Petas', 'Rastilho', 'Ou Sim ou Sopas', 'Convidado de Honra', 'Em Sintonia', 'Traço a Traço', 'Cilada'],
 };
+const BETA_TITLE = 'Complices Beta FR·EN·PT';
 const UI = {
-  fr: { html: 'fr', title: 'Complices, jeux de soirée' },
-  en: { html: 'en', title: 'Complices, party games', shop: 'Shop', fill: 'Fill in 4 demo players', pauseHome: 'Pause and go home', resume: 'Resume', crash: 'This screen crashed' },
-  pt: { html: 'pt-PT', title: 'Complices, jogos de grupo', shop: 'Loja', fill: 'Preencher com 4 jogadores de demo', pauseHome: 'Pausar e ir ao início', resume: 'Retomar', crash: 'Este ecrã foi abaixo' },
+  fr: { html: 'fr', title: BETA_TITLE },
+  en: { html: 'en', title: BETA_TITLE, shop: 'Shop', fill: 'Fill in 4 demo players', pauseHome: 'Pause and go home', resume: 'Resume', crash: 'This screen crashed' },
+  pt: { html: 'pt-PT', title: BETA_TITLE, shop: 'Loja', fill: 'Preencher com 4 jogadores de demo', pauseHome: 'Pausar e ir ao início', resume: 'Retomar', crash: 'Este ecrã foi abaixo' },
 };
 const FRENCH = ['Accueil', 'Boutique', 'joueur', 'joueurs', 'partie', 'téléphone', 'Passe le', 'Retour', 'Débloquer', 'Acheter', 'Ambiance', 'Langue', 'Jouer', 'Règles', 'Suivant', 'Valider'];
 
@@ -36,9 +37,10 @@ const log = (s) => { step = s; console.log('•', s); };
 const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
 
 let browser;
-async function open(locale, viewport = { width: 390, height: 844 }) {
+async function open(locale, viewport = { width: 390, height: 844 }, clock = false) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, locale });
   const page = await ctx.newPage();
+  if (clock) await page.clock.install();
   page.on('pageerror', (e) => errors.push(`[${step}] pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(`[${step}] console: ${m.text()}`); });
   await page.goto(BASE);
@@ -102,6 +104,23 @@ async function tour(page, lang, check) {
   await check('players');
 }
 
+/** Only Mytho is still French in en and pt: its setup says so, the six other setups do not. */
+async function contentNotes(page, lang) {
+  const note = { en: 'still in French', pt: 'ainda está em francês' }[lang];
+  await page.locator('.gamecard.g-mytho').click();
+  await click(page, UI[lang].fill);
+  for (const game of ['mytho', 'meche', 'ecart', 'invites', 'synchro', 'trait', 'coup']) {
+    if (game !== 'mytho') await page.locator(`.gamecard.g-${game}`).click();
+    else await page.locator('.btn.block').last().click();
+    await page.locator('.topbar button.back').waitFor();
+    await page.locator('.sticky-cta, .btn.block').first().waitFor();
+    assert((await page.getByText(note).count() > 0) === (game === 'mytho'), `${lang} ${game}: wrong French content note`);
+    await assertNoFrench(page, `${lang} ${game} setup`);
+    await page.locator('.topbar button.back').click();
+    if (game === 'mytho') await page.locator('.gamecard.g-mytho').waitFor();
+  }
+}
+
 /** Starts a Synchro duel: a pause sheet reachable without any game content in it. */
 async function startSynchro(page) {
   // The group is already there: the card opens the game.
@@ -117,13 +136,31 @@ async function assertNotSquashed(page, where) {
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const el = n.parentElement;
-      if (n.textContent.trim().split(/\s+/).length <= 3 || !el.checkVisibility() || el.closest('.sr, .mc-sr, script, style')) continue;
+      if (n.textContent.trim().split(/\s+/).length <= 3 || !el.checkVisibility() || el.closest('.sr, .mc-sr, .drawer-banner .hint, script, style')) continue; // (the lap counter is a narrow side label)
       const w = el.getBoundingClientRect().width;
       if (w < 90) out.push(`${Math.round(w)} px « ${n.textContent.trim()} »`);
     }
     return out;
   });
   assert(!bad.length, `squashed text on ${where}: ${bad.join(', ')}`);
+}
+
+/** A verdict or a name in a narrow place shrinks: no word of it is ever cut over two lines. */
+async function assertWholeWords(page, where) {
+  const cut = await page.evaluate(() => [...document.querySelectorAll('.stamp, .fitname')].flatMap((box) => {
+    const out = [];
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      for (const w of n.textContent.matchAll(/[^\s-]+/g)) {
+        const r = document.createRange();
+        r.setStart(n, w.index);
+        r.setEnd(n, w.index + w[0].length);
+        if (r.getClientRects().length > 1) out.push(w[0]);
+      }
+    }
+    return out;
+  }));
+  assert(!cut.length, `word cut on ${where}: ${cut.join(', ')}`);
 }
 
 /**
@@ -135,11 +172,37 @@ async function play(page, done, check) {
   for (let i = 0; i < 200; i++) {
     await page.waitForTimeout(500); // human pace: taps closer than 450 ms are ignored on purpose
     const kind = await page.evaluate((d) => (document.querySelector(d) ? 'end'
-      : ['.ticket', '#answer', '.duo', '.options .option', '.reveal-card', '.scores', '.ecart-stepper', '.vs', '.count', '.sticky-cta']
+      : ['.ticket', '.mc-boom', '.mc-play', '[data-testid=hold]', '.drawer-banner', '#q0', '.dash-grid', '#answer', '.duo', '.options .option', '.reveal-card', '.scores', '.ecart-stepper', '.vs', '.count', '.sticky-cta']
         .find((c) => document.querySelector(c))), done);
     if (kind && !seen.has(kind)) { seen.add(kind); await check(kind.replace(/[^a-z]+/g, '')); }
     if (kind === 'end') return;
     if (kind === '.ticket') await page.locator('.ticket button').click();
+    else if (kind === '.mc-boom') await page.locator('.mc-boom button').click();
+    else if (kind === '.mc-play') await page.clock.runFor(130_000); // the fuse burns out
+    else if (kind === '[data-testid=hold]') {
+      await page.getByTestId('hold').focus();
+      await page.keyboard.down(' ');
+      await page.keyboard.up(' ');
+      await page.locator('button.sticky-cta').click();
+    } else if (kind === '.drawer-banner') {
+      const confirm = page.locator('.row .btn.nowrap');
+      if (!(await confirm.count())) {
+        const board = page.getByTestId('board');
+        await board.scrollIntoViewIfNeeded();
+        const b = await board.boundingBox();
+        await page.mouse.move(b.x + 30, b.y + 30);
+        await page.mouse.down();
+        await page.mouse.move(b.x + b.width - 30, b.y + b.height - 30, { steps: 8 });
+        await page.mouse.up();
+      }
+      await confirm.click();
+    } else if (kind === '#q0') {
+      for (const input of await page.locator('input[id^=q]').all()) await input.fill('zz ' + i);
+      await page.locator('button.sticky-cta').click();
+    } else if (kind === '.dash-grid') {
+      await page.locator('.dash-grid ~ button.ghost').click(); // end the game
+      await page.locator('.btn.red').click();
+    }
     else if (kind === '#answer') {
       await page.locator('#answer').fill('zz ' + i);
       await page.locator('button.sticky-cta').click();
@@ -148,24 +211,50 @@ async function play(page, done, check) {
       await page.locator('.duo input').nth(1).fill('yy');
       await page.locator('button.btn.mint').click();
     } else if (kind !== '.count') {
+      // The accusation is a grid of players, and its verdict is a screen of its own.
+      const accuse = page.locator('.choice-grid .option');
+      if (await accuse.count()) { await accuse.first().click(); continue; }
+      // A duel ends on two name buttons.
       const option = page.locator('.options .option:not([disabled])');
       if (await option.count()) await option.first().click();
-      await page.locator('button.sticky-cta').first().click();
+      const cta = page.locator('button.sticky-cta, .sticky-cta button');
+      if (await cta.count()) await cta.first().click();
     }
   }
   throw new Error('never reached ' + done);
 }
 
-/** One round of Le Grand Écart and of Synchro, then a whole game of Mytho down to the offer card. */
+/** The share image hides the real names everywhere (title included) until the box is ticked. */
+async function assertShareNames(page, where) {
+  const names = (await page.locator('.podium .n').allInnerTexts()).map((n) => n.trim()).filter(Boolean);
+  const leaked = () => page.evaluate((ns) => window.drawn.filter((t) => ns.some((n) => t.includes(n))), names);
+  assert(names.length && await page.evaluate(() => window.drawn.some((t) => t.includes('•••'))), `${where}: share image not drawn`);
+  assert(!(await leaked()).length, `${where}: names on the share image: ${await leaked()}`);
+  await page.locator('.sharecard summary').click();
+  await page.locator('.sharecard input[type=checkbox]').check();
+  await page.waitForTimeout(300);
+  assert((await leaked()).length, `${where}: names missing once asked for`);
+}
+
+/** Every game to its end screen; one round where a whole game would not bring a new screen. */
 async function rounds(locale, lang) {
   const games = [
     ['ecart', '.paper[role=status] .bigword'],
     ['synchro', '.meter'],
     ['mytho', '.offer'],
+    ['meche', '.stack.sticky-cta .btn.pink'],
+    ['invites', '.podium'],
+    ['trait', '.sharecard'],
+    ['coup', '.paper .scores'],
   ];
   for (const [game, done] of games) {
     log(`width 320: ${locale} ${game} to the end`);
-    const { ctx, page } = await open(locale, { width: 320, height: 640 });
+    const { ctx, page } = await open(locale, { width: 320, height: 640 }, game === 'meche');
+    await page.evaluate(() => {
+      window.drawn = [];
+      const draw = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...at) { window.drawn.push(String(text)); return draw.call(this, text, ...at); };
+    });
     await page.locator(`.gamecard.g-${game}`).click();
     await click(page, UI[lang].fill);
     await page.locator('.btn.block').last().click(); // "Play <game>"
@@ -175,8 +264,10 @@ async function rounds(locale, lang) {
       await assertFits(page, where);
       await assertNotSquashed(page, where);
       await assertNoFrench(page, where);
+      await assertWholeWords(page, where);
       await shot(page, `i18n-${lang}-${game}-${screen}`);
     });
+    if (game === 'mytho') await assertShareNames(page, `${lang} ${game}`);
     await ctx.close();
   }
 }
@@ -236,6 +327,11 @@ async function main() {
     await page.getByRole('dialog').waitFor();
     await assertNoFrench(page, `${lang} pause sheet`, '[role=dialog]');
     await ctx.close();
+
+    log(`French content note on Mytho only: ${lang}`);
+    const notes = await open(locale);
+    await contentNotes(notes.page, lang);
+    await notes.ctx.close();
 
     log(`width 320: ${locale}`);
     const narrow = await open(locale, { width: 320, height: 640 });

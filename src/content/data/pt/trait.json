@@ -1,0 +1,1855 @@
+[
+ {
+  "id": "pt-t-girafa",
+  "word": "Girafa",
+  "category": "Animal selvagem",
+  "difficulty": 1,
+  "features": [
+   "pescoço comprido",
+   "manchas",
+   "dois cornos curtos"
+  ]
+ },
+ {
+  "id": "pt-t-elefante",
+  "word": "Elefante",
+  "category": "Animal selvagem",
+  "difficulty": 1,
+  "features": [
+   "tromba",
+   "orelhas enormes",
+   "presas"
+  ]
+ },
+ {
+  "id": "pt-t-leao",
+  "word": "Leão",
+  "category": "Animal selvagem",
+  "difficulty": 1,
+  "features": [
+   "juba",
+   "cauda com tufo",
+   "focinho largo"
+  ]
+ },
+ {
+  "id": "pt-t-tartaruga",
+  "word": "Tartaruga",
+  "category": "Animal selvagem",
+  "difficulty": 1,
+  "features": [
+   "carapaça redonda",
+   "cabeça de fora",
+   "quatro patas curtas"
+  ]
+ },
+ {
+  "id": "pt-t-cegonha",
+  "word": "Cegonha",
+  "category": "Animal selvagem",
+  "difficulty": 1,
+  "features": [
+   "bico comprido",
+   "patas altas",
+   "ninho"
+  ]
+ },
+ {
+  "id": "pt-t-camelo",
+  "word": "Camelo",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "duas bossas",
+   "pescoço curvo",
+   "patas compridas"
+  ]
+ },
+ {
+  "id": "pt-t-canguru",
+  "word": "Canguru",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "bolsa na barriga",
+   "cauda grossa",
+   "patas traseiras grandes"
+  ]
+ },
+ {
+  "id": "pt-t-crocodilo",
+  "word": "Crocodilo",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "alt": [
+   "jacaré"
+  ],
+  "features": [
+   "boca comprida com dentes",
+   "lombo aos altos",
+   "cauda grossa"
+  ]
+ },
+ {
+  "id": "pt-t-ourico",
+  "word": "Ouriço",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "alt": [
+   "ouriço-cacheiro"
+  ],
+  "features": [
+   "costas cheias de picos",
+   "focinho pontiagudo"
+  ]
+ },
+ {
+  "id": "pt-t-coruja",
+  "word": "Coruja",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "alt": [
+   "mocho"
+  ],
+  "features": [
+   "dois olhos redondos",
+   "bico pequeno",
+   "ramo"
+  ]
+ },
+ {
+  "id": "pt-t-morcego",
+  "word": "Morcego",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "asas recortadas",
+   "orelhas em bico",
+   "pendurado ao contrário"
+  ]
+ },
+ {
+  "id": "pt-t-polvo",
+  "word": "Polvo",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "cabeça redonda",
+   "tentáculos ondulados",
+   "ventosas"
+  ]
+ },
+ {
+  "id": "pt-t-pinguim",
+  "word": "Pinguim",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "barriga oval",
+   "asas curtas",
+   "patas espalmadas"
+  ]
+ },
+ {
+  "id": "pt-t-esquilo",
+  "word": "Esquilo",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "cauda farfalhuda",
+   "bolota",
+   "bochechas redondas"
+  ]
+ },
+ {
+  "id": "pt-t-flamingo",
+  "word": "Flamingo",
+  "category": "Animal selvagem",
+  "difficulty": 2,
+  "features": [
+   "uma perna dobrada",
+   "pescoço em curva",
+   "bico torto"
+  ]
+ },
+ {
+  "id": "pt-t-castor",
+  "word": "Castor",
+  "category": "Animal selvagem",
+  "difficulty": 3,
+  "features": [
+   "dentes grandes",
+   "cauda achatada",
+   "tronco roído"
+  ]
+ },
+ {
+  "id": "pt-t-porco",
+  "word": "Porco",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 1,
+  "features": [
+   "cauda em caracol",
+   "focinho redondo",
+   "orelhas caídas"
+  ]
+ },
+ {
+  "id": "pt-t-gato",
+  "word": "Gato",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 1,
+  "features": [
+   "orelhas em bico",
+   "bigodes",
+   "cauda comprida"
+  ]
+ },
+ {
+  "id": "pt-t-cao",
+  "word": "Cão",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 1,
+  "alt": [
+   "cachorro"
+  ],
+  "features": [
+   "orelhas caídas",
+   "língua de fora",
+   "cauda a abanar"
+  ]
+ },
+ {
+  "id": "pt-t-vaca",
+  "word": "Vaca",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 1,
+  "features": [
+   "manchas",
+   "úbere",
+   "cornos"
+  ]
+ },
+ {
+  "id": "pt-t-coelho",
+  "word": "Coelho",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "features": [
+   "orelhas compridas",
+   "cauda redonda",
+   "dentes da frente"
+  ]
+ },
+ {
+  "id": "pt-t-galinha",
+  "word": "Galinha",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 1,
+  "features": [
+   "crista pequena",
+   "bico",
+   "ovo"
+  ]
+ },
+ {
+  "id": "pt-t-pato",
+  "word": "Pato",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "features": [
+   "bico achatado",
+   "patas com membranas",
+   "água"
+  ]
+ },
+ {
+  "id": "pt-t-cavalo",
+  "word": "Cavalo",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 1,
+  "features": [
+   "crina",
+   "cauda comprida",
+   "cascos"
+  ]
+ },
+ {
+  "id": "pt-t-peixe-dourado",
+  "word": "Peixe-dourado",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "alt": [
+   "peixinho dourado"
+  ],
+  "features": [
+   "aquário redondo",
+   "cauda em leque"
+  ]
+ },
+ {
+  "id": "pt-t-carneiro",
+  "word": "Carneiro",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "alt": [
+   "ovelha"
+  ],
+  "features": [
+   "cornos enrolados",
+   "lã aos caracóis",
+   "quatro patas"
+  ]
+ },
+ {
+  "id": "pt-t-burro",
+  "word": "Burro",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "alt": [
+   "jumento",
+   "asno"
+  ],
+  "features": [
+   "orelhas muito compridas",
+   "cauda com tufo",
+   "focinho claro"
+  ]
+ },
+ {
+  "id": "pt-t-galo",
+  "word": "Galo",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "alt": [
+   "Galo de Barcelos"
+  ],
+  "features": [
+   "crista grande",
+   "cauda em arco",
+   "bico aberto"
+  ]
+ },
+ {
+  "id": "pt-t-hamster",
+  "word": "Hamster",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "alt": [
+   "hámster"
+  ],
+  "features": [
+   "bochechas cheias",
+   "roda",
+   "patas pequenas"
+  ]
+ },
+ {
+  "id": "pt-t-periquito",
+  "word": "Periquito",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 2,
+  "features": [
+   "gaiola",
+   "poleiro",
+   "cauda comprida"
+  ]
+ },
+ {
+  "id": "pt-t-porquinho-da-india",
+  "word": "Porquinho-da-índia",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 3,
+  "alt": [
+   "cobaia"
+  ],
+  "features": [
+   "corpo redondo sem cauda",
+   "orelhas pequenas",
+   "focinho achatado"
+  ]
+ },
+ {
+  "id": "pt-t-ganso",
+  "word": "Ganso",
+  "category": "Animal de estimação ou de quinta",
+  "difficulty": 3,
+  "features": [
+   "pescoço comprido",
+   "bico aberto",
+   "asas levantadas"
+  ]
+ },
+ {
+  "id": "pt-t-cadeira",
+  "word": "Cadeira",
+  "category": "Objeto da casa",
+  "difficulty": 1,
+  "features": [
+   "assento",
+   "quatro pernas",
+   "costas"
+  ]
+ },
+ {
+  "id": "pt-t-cama",
+  "word": "Cama",
+  "category": "Objeto da casa",
+  "difficulty": 1,
+  "features": [
+   "colchão",
+   "almofada",
+   "cabeceira"
+  ]
+ },
+ {
+  "id": "pt-t-candeeiro",
+  "word": "Candeeiro",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "features": [
+   "abajur",
+   "pé",
+   "fio"
+  ]
+ },
+ {
+  "id": "pt-t-vassoura",
+  "word": "Vassoura",
+  "category": "Objeto da casa",
+  "difficulty": 1,
+  "features": [
+   "cabo comprido",
+   "pelos"
+  ]
+ },
+ {
+  "id": "pt-t-televisao",
+  "word": "Televisão",
+  "category": "Objeto da casa",
+  "difficulty": 1,
+  "alt": [
+   "televisor"
+  ],
+  "features": [
+   "retângulo",
+   "pés",
+   "antenas"
+  ]
+ },
+ {
+  "id": "pt-t-guarda-chuva",
+  "word": "Guarda-chuva",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "alt": [
+   "chapéu de chuva",
+   "sombrinha"
+  ],
+  "features": [
+   "cúpula",
+   "cabo curvo",
+   "varetas"
+  ]
+ },
+ {
+  "id": "pt-t-sofa",
+  "word": "Sofá",
+  "category": "Objeto da casa",
+  "difficulty": 1,
+  "features": [
+   "dois braços",
+   "almofadas",
+   "pés curtos"
+  ]
+ },
+ {
+  "id": "pt-t-estendal",
+  "word": "Estendal",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "features": [
+   "corda",
+   "molas",
+   "meia pendurada"
+  ]
+ },
+ {
+  "id": "pt-t-aspirador",
+  "word": "Aspirador",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "features": [
+   "tubo",
+   "rodas",
+   "cabo elétrico"
+  ]
+ },
+ {
+  "id": "pt-t-ferro-de-engomar",
+  "word": "Ferro de engomar",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "alt": [
+   "ferro de passar"
+  ],
+  "features": [
+   "base pontiaguda",
+   "pega",
+   "fio"
+  ]
+ },
+ {
+  "id": "pt-t-autoclismo",
+  "word": "Autoclismo",
+  "category": "Objeto da casa",
+  "difficulty": 3,
+  "features": [
+   "depósito",
+   "botão",
+   "cano"
+  ]
+ },
+ {
+  "id": "pt-t-espelho",
+  "word": "Espelho",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "features": [
+   "moldura",
+   "riscos de reflexo"
+  ]
+ },
+ {
+  "id": "pt-t-cabide",
+  "word": "Cabide",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "features": [
+   "gancho",
+   "triângulo"
+  ]
+ },
+ {
+  "id": "pt-t-escadote",
+  "word": "Escadote",
+  "category": "Objeto da casa",
+  "difficulty": 2,
+  "alt": [
+   "escada"
+  ],
+  "features": [
+   "duas pernas abertas",
+   "degraus"
+  ]
+ },
+ {
+  "id": "pt-t-dedal",
+  "word": "Dedal",
+  "category": "Objeto da casa",
+  "difficulty": 3,
+  "features": [
+   "forma de copo pequeno",
+   "pintinhas",
+   "ponta do dedo"
+  ]
+ },
+ {
+  "id": "pt-t-ampulheta",
+  "word": "Ampulheta",
+  "category": "Objeto da casa",
+  "difficulty": 3,
+  "features": [
+   "dois cones unidos",
+   "areia a cair"
+  ]
+ },
+ {
+  "id": "pt-t-garfo",
+  "word": "Garfo",
+  "category": "Cozinha",
+  "difficulty": 1,
+  "features": [
+   "quatro dentes",
+   "cabo"
+  ]
+ },
+ {
+  "id": "pt-t-panela",
+  "word": "Panela",
+  "category": "Cozinha",
+  "difficulty": 1,
+  "alt": [
+   "tacho"
+  ],
+  "features": [
+   "duas asas",
+   "tampa",
+   "vapor"
+  ]
+ },
+ {
+  "id": "pt-t-frigideira",
+  "word": "Frigideira",
+  "category": "Cozinha",
+  "difficulty": 2,
+  "alt": [
+   "sertã"
+  ],
+  "features": [
+   "fundo redondo",
+   "cabo comprido"
+  ]
+ },
+ {
+  "id": "pt-t-chavena",
+  "word": "Chávena",
+  "category": "Cozinha",
+  "difficulty": 1,
+  "features": [
+   "asa",
+   "pires",
+   "fumo"
+  ]
+ },
+ {
+  "id": "pt-t-frigorifico",
+  "word": "Frigorífico",
+  "category": "Cozinha",
+  "difficulty": 1,
+  "features": [
+   "duas portas",
+   "pegas",
+   "retângulo alto"
+  ]
+ },
+ {
+  "id": "pt-t-ovo-estrelado",
+  "word": "Ovo estrelado",
+  "category": "Cozinha",
+  "difficulty": 1,
+  "features": [
+   "clara irregular",
+   "gema redonda"
+  ]
+ },
+ {
+  "id": "pt-t-torradeira",
+  "word": "Torradeira",
+  "category": "Cozinha",
+  "difficulty": 2,
+  "features": [
+   "duas ranhuras",
+   "pão a saltar",
+   "alavanca"
+  ]
+ },
+ {
+  "id": "pt-t-ralador",
+  "word": "Ralador",
+  "category": "Cozinha",
+  "difficulty": 2,
+  "features": [
+   "forma de torre",
+   "buracos",
+   "pega"
+  ]
+ },
+ {
+  "id": "pt-t-cataplana",
+  "word": "Cataplana",
+  "category": "Cozinha",
+  "difficulty": 3,
+  "features": [
+   "duas metades redondas",
+   "dobradiça",
+   "pega"
+  ]
+ },
+ {
+  "id": "pt-t-almofariz",
+  "word": "Almofariz",
+  "category": "Cozinha",
+  "difficulty": 3,
+  "alt": [
+   "pilão"
+  ],
+  "features": [
+   "taça grossa",
+   "pilão"
+  ]
+ },
+ {
+  "id": "pt-t-funil",
+  "word": "Funil",
+  "category": "Cozinha",
+  "difficulty": 2,
+  "features": [
+   "boca larga",
+   "tubo fino"
+  ]
+ },
+ {
+  "id": "pt-t-avental",
+  "word": "Avental",
+  "category": "Cozinha",
+  "difficulty": 2,
+  "features": [
+   "alças",
+   "bolso",
+   "laço atrás"
+  ]
+ },
+ {
+  "id": "pt-t-passador",
+  "word": "Passador",
+  "category": "Cozinha",
+  "difficulty": 3,
+  "alt": [
+   "escorredor"
+  ],
+  "features": [
+   "meia esfera",
+   "furos",
+   "duas asas"
+  ]
+ },
+ {
+  "id": "pt-t-abre-latas",
+  "word": "Abre-latas",
+  "category": "Cozinha",
+  "difficulty": 3,
+  "features": [
+   "duas pegas",
+   "roda dentada",
+   "lata"
+  ]
+ },
+ {
+  "id": "pt-t-espremedor",
+  "word": "Espremedor",
+  "category": "Cozinha",
+  "difficulty": 3,
+  "features": [
+   "cone com gomos",
+   "prato",
+   "meia laranja"
+  ]
+ },
+ {
+  "id": "pt-t-quebra-nozes",
+  "word": "Quebra-nozes",
+  "category": "Cozinha",
+  "difficulty": 3,
+  "features": [
+   "duas pegas compridas",
+   "dobradiça",
+   "noz"
+  ]
+ },
+ {
+  "id": "pt-t-baliza",
+  "word": "Baliza",
+  "category": "Desporto e jogos",
+  "difficulty": 1,
+  "features": [
+   "dois postes",
+   "travessa",
+   "rede"
+  ]
+ },
+ {
+  "id": "pt-t-papagaio-de-papel",
+  "word": "Papagaio de papel",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "alt": [
+   "papagaio"
+  ],
+  "features": [
+   "losango",
+   "cauda com laços",
+   "fio"
+  ]
+ },
+ {
+  "id": "pt-t-baloico",
+  "word": "Baloiço",
+  "category": "Desporto e jogos",
+  "difficulty": 1,
+  "features": [
+   "duas cordas",
+   "assento",
+   "trave"
+  ]
+ },
+ {
+  "id": "pt-t-escorrega",
+  "word": "Escorrega",
+  "category": "Desporto e jogos",
+  "difficulty": 1,
+  "features": [
+   "escada",
+   "rampa"
+  ]
+ },
+ {
+  "id": "pt-t-dado",
+  "word": "Dado",
+  "category": "Desporto e jogos",
+  "difficulty": 1,
+  "features": [
+   "cubo",
+   "pintas"
+  ]
+ },
+ {
+  "id": "pt-t-trotinete",
+  "word": "Trotinete",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "duas rodas pequenas",
+   "guiador",
+   "base"
+  ]
+ },
+ {
+  "id": "pt-t-matraquilhos",
+  "word": "Matraquilhos",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "mesa",
+   "varões",
+   "bonecos"
+  ]
+ },
+ {
+  "id": "pt-t-xadrez",
+  "word": "Xadrez",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "tabuleiro aos quadrados",
+   "cavalo",
+   "peão"
+  ]
+ },
+ {
+  "id": "pt-t-bowling",
+  "word": "Bowling",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "pinos",
+   "esfera com três furos"
+  ]
+ },
+ {
+  "id": "pt-t-piao",
+  "word": "Pião",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "forma de pera",
+   "bico",
+   "cordel"
+  ]
+ },
+ {
+  "id": "pt-t-ioio",
+  "word": "Ioiô",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "dois discos",
+   "fio",
+   "dedo"
+  ]
+ },
+ {
+  "id": "pt-t-cesto-de-basquete",
+  "word": "Cesto de basquete",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "alt": [
+   "tabela"
+  ],
+  "features": [
+   "aro",
+   "rede",
+   "tabela"
+  ]
+ },
+ {
+  "id": "pt-t-prancha-de-surf",
+  "word": "Prancha de surf",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "forma alongada",
+   "quilha",
+   "onda"
+  ]
+ },
+ {
+  "id": "pt-t-domino",
+  "word": "Dominó",
+  "category": "Desporto e jogos",
+  "difficulty": 2,
+  "features": [
+   "peça retangular",
+   "risco ao meio",
+   "pintas"
+  ]
+ },
+ {
+  "id": "pt-t-macaca",
+  "word": "Macaca",
+  "category": "Desporto e jogos",
+  "difficulty": 3,
+  "alt": [
+   "jogo da macaca"
+  ],
+  "features": [
+   "quadrados no chão",
+   "pedra"
+  ]
+ },
+ {
+  "id": "pt-t-puzzle",
+  "word": "Puzzle",
+  "category": "Desporto e jogos",
+  "difficulty": 3,
+  "alt": [
+   "quebra-cabeças"
+  ],
+  "features": [
+   "peça com encaixes",
+   "peça com buraco"
+  ]
+ },
+ {
+  "id": "pt-t-bombeiro",
+  "word": "Bombeiro",
+  "category": "Profissão",
+  "difficulty": 1,
+  "features": [
+   "capacete",
+   "mangueira",
+   "chamas"
+  ]
+ },
+ {
+  "id": "pt-t-cozinheiro",
+  "word": "Cozinheiro",
+  "category": "Profissão",
+  "difficulty": 1,
+  "alt": [
+   "chef"
+  ],
+  "features": [
+   "chapéu alto",
+   "avental",
+   "colher de pau"
+  ]
+ },
+ {
+  "id": "pt-t-pintor",
+  "word": "Pintor",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "pincel",
+   "paleta",
+   "cavalete"
+  ]
+ },
+ {
+  "id": "pt-t-carteiro",
+  "word": "Carteiro",
+  "category": "Profissão",
+  "difficulty": 2,
+  "alt": [
+   "estafeta"
+  ],
+  "features": [
+   "mala a tiracolo",
+   "envelope",
+   "boné"
+  ]
+ },
+ {
+  "id": "pt-t-medico",
+  "word": "Médico",
+  "category": "Profissão",
+  "difficulty": 1,
+  "features": [
+   "estetoscópio",
+   "bata"
+  ]
+ },
+ {
+  "id": "pt-t-pescador",
+  "word": "Pescador",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "cana",
+   "anzol",
+   "peixe"
+  ]
+ },
+ {
+  "id": "pt-t-policia",
+  "word": "Polícia",
+  "category": "Profissão",
+  "difficulty": 1,
+  "alt": [
+   "agente"
+  ],
+  "features": [
+   "boné",
+   "apito",
+   "distintivo"
+  ]
+ },
+ {
+  "id": "pt-t-palhaco",
+  "word": "Palhaço",
+  "category": "Profissão",
+  "difficulty": 1,
+  "features": [
+   "nariz redondo",
+   "sapatos enormes",
+   "cabelo aos caracóis"
+  ]
+ },
+ {
+  "id": "pt-t-nadador-salvador",
+  "word": "Nadador-salvador",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "boia",
+   "apito",
+   "cadeira alta"
+  ]
+ },
+ {
+  "id": "pt-t-jardineiro",
+  "word": "Jardineiro",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "regador",
+   "tesoura de podar",
+   "flores"
+  ]
+ },
+ {
+  "id": "pt-t-padeiro",
+  "word": "Padeiro",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "pá comprida",
+   "forno",
+   "pão"
+  ]
+ },
+ {
+  "id": "pt-t-dentista",
+  "word": "Dentista",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "cadeira reclinada",
+   "dente",
+   "espelho redondo"
+  ]
+ },
+ {
+  "id": "pt-t-astronauta",
+  "word": "Astronauta",
+  "category": "Profissão",
+  "difficulty": 2,
+  "features": [
+   "capacete redondo",
+   "fato largo",
+   "foguetão"
+  ]
+ },
+ {
+  "id": "pt-t-maestro",
+  "word": "Maestro",
+  "category": "Profissão",
+  "difficulty": 3,
+  "features": [
+   "batuta",
+   "casaca",
+   "estante de partitura"
+  ]
+ },
+ {
+  "id": "pt-t-arqueologo",
+  "word": "Arqueólogo",
+  "category": "Profissão",
+  "difficulty": 3,
+  "features": [
+   "pincel fino",
+   "osso",
+   "buraco na terra"
+  ]
+ },
+ {
+  "id": "pt-t-apicultor",
+  "word": "Apicultor",
+  "category": "Profissão",
+  "difficulty": 3,
+  "features": [
+   "chapéu com rede",
+   "colmeia",
+   "abelhas"
+  ]
+ },
+ {
+  "id": "pt-t-castelo",
+  "word": "Castelo",
+  "category": "Lugar ou monumento",
+  "difficulty": 1,
+  "features": [
+   "torres",
+   "ameias",
+   "porta em arco"
+  ]
+ },
+ {
+  "id": "pt-t-farol",
+  "word": "Farol",
+  "category": "Lugar ou monumento",
+  "difficulty": 1,
+  "features": [
+   "torre às riscas",
+   "luz",
+   "rochas"
+  ]
+ },
+ {
+  "id": "pt-t-moinho",
+  "word": "Moinho",
+  "category": "Lugar ou monumento",
+  "difficulty": 1,
+  "features": [
+   "torre redonda",
+   "quatro velas",
+   "porta"
+  ]
+ },
+ {
+  "id": "pt-t-ponte",
+  "word": "Ponte",
+  "category": "Lugar ou monumento",
+  "difficulty": 1,
+  "features": [
+   "arco",
+   "tabuleiro",
+   "água"
+  ]
+ },
+ {
+  "id": "pt-t-piramide",
+  "word": "Pirâmide",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "triângulo",
+   "blocos",
+   "areia"
+  ]
+ },
+ {
+  "id": "pt-t-praia",
+  "word": "Praia",
+  "category": "Lugar ou monumento",
+  "difficulty": 1,
+  "features": [
+   "guarda-sol",
+   "ondas",
+   "toalha"
+  ]
+ },
+ {
+  "id": "pt-t-torre-eiffel",
+  "word": "Torre Eiffel",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "quatro pés curvos",
+   "ponta fina",
+   "andares"
+  ]
+ },
+ {
+  "id": "pt-t-torre-de-belem",
+  "word": "Torre de Belém",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "torre quadrada",
+   "guaritas redondas",
+   "rio"
+  ]
+ },
+ {
+  "id": "pt-t-aqueduto",
+  "word": "Aqueduto",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "fila de arcos",
+   "canal em cima"
+  ]
+ },
+ {
+  "id": "pt-t-coreto",
+  "word": "Coreto",
+  "category": "Lugar ou monumento",
+  "difficulty": 3,
+  "features": [
+   "telhado em cúpula",
+   "colunas",
+   "degraus"
+  ]
+ },
+ {
+  "id": "pt-t-parque-infantil",
+  "word": "Parque infantil",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "baloiço",
+   "escorrega",
+   "cerca"
+  ]
+ },
+ {
+  "id": "pt-t-aeroporto",
+  "word": "Aeroporto",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "torre de controlo",
+   "pista",
+   "avião"
+  ]
+ },
+ {
+  "id": "pt-t-pastelaria",
+  "word": "Pastelaria",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "alt": [
+   "café"
+  ],
+  "features": [
+   "balcão com montra",
+   "bolos",
+   "mesa redonda"
+  ]
+ },
+ {
+  "id": "pt-t-rotunda",
+  "word": "Rotunda",
+  "category": "Lugar ou monumento",
+  "difficulty": 2,
+  "features": [
+   "círculo ao centro",
+   "setas a rodar",
+   "estradas"
+  ]
+ },
+ {
+  "id": "pt-t-anfiteatro-romano",
+  "word": "Coliseu",
+  "category": "Lugar ou monumento",
+  "difficulty": 3,
+  "alt": [
+   "anfiteatro",
+   "anfiteatro romano"
+  ],
+  "features": [
+   "oval",
+   "filas de arcos",
+   "topo partido"
+  ]
+ },
+ {
+  "id": "pt-t-cais",
+  "word": "Cais",
+  "category": "Lugar ou monumento",
+  "difficulty": 3,
+  "alt": [
+   "pontão"
+  ],
+  "features": [
+   "tábuas",
+   "estacas",
+   "água"
+  ]
+ },
+ {
+  "id": "pt-t-aviao",
+  "word": "Avião",
+  "category": "Transporte e máquina",
+  "difficulty": 1,
+  "features": [
+   "asas",
+   "cauda",
+   "janelas redondas"
+  ]
+ },
+ {
+  "id": "pt-t-barco-a-vela",
+  "word": "Barco à vela",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "alt": [
+   "veleiro"
+  ],
+  "features": [
+   "casco",
+   "mastro",
+   "vela triangular"
+  ]
+ },
+ {
+  "id": "pt-t-bicicleta",
+  "word": "Bicicleta",
+  "category": "Transporte e máquina",
+  "difficulty": 1,
+  "features": [
+   "duas rodas",
+   "guiador",
+   "selim"
+  ]
+ },
+ {
+  "id": "pt-t-comboio",
+  "word": "Comboio",
+  "category": "Transporte e máquina",
+  "difficulty": 1,
+  "features": [
+   "carruagens",
+   "carril",
+   "chaminé"
+  ]
+ },
+ {
+  "id": "pt-t-helicoptero",
+  "word": "Helicóptero",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "features": [
+   "hélice em cima",
+   "cauda fina",
+   "patins"
+  ]
+ },
+ {
+  "id": "pt-t-autocarro",
+  "word": "Autocarro",
+  "category": "Transporte e máquina",
+  "difficulty": 1,
+  "features": [
+   "muitas janelas",
+   "porta",
+   "retângulo comprido"
+  ]
+ },
+ {
+  "id": "pt-t-foguetao",
+  "word": "Foguetão",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "alt": [
+   "foguete"
+  ],
+  "features": [
+   "ponta em cone",
+   "aletas",
+   "chamas"
+  ]
+ },
+ {
+  "id": "pt-t-eletrico",
+  "word": "Elétrico",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "features": [
+   "carril",
+   "cabo por cima",
+   "janelas"
+  ]
+ },
+ {
+  "id": "pt-t-trator",
+  "word": "Trator",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "features": [
+   "roda grande atrás",
+   "roda pequena",
+   "chaminé"
+  ]
+ },
+ {
+  "id": "pt-t-submarino",
+  "word": "Submarino",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "features": [
+   "corpo oval",
+   "periscópio",
+   "vigias"
+  ]
+ },
+ {
+  "id": "pt-t-balao-de-ar-quente",
+  "word": "Balão de ar quente",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "features": [
+   "balão grande",
+   "cesto",
+   "cordas"
+  ]
+ },
+ {
+  "id": "pt-t-grua",
+  "word": "Grua",
+  "category": "Transporte e máquina",
+  "difficulty": 2,
+  "features": [
+   "torre alta",
+   "braço comprido",
+   "gancho"
+  ]
+ },
+ {
+  "id": "pt-t-teleferico",
+  "word": "Teleférico",
+  "category": "Transporte e máquina",
+  "difficulty": 3,
+  "features": [
+   "cabo inclinado",
+   "cabine suspensa"
+  ]
+ },
+ {
+  "id": "pt-t-carrinho-de-mao",
+  "word": "Carrinho de mão",
+  "category": "Transporte e máquina",
+  "difficulty": 3,
+  "features": [
+   "caixa inclinada",
+   "uma roda",
+   "duas pegas"
+  ]
+ },
+ {
+  "id": "pt-t-gaivota-a-pedais",
+  "word": "Gaivota a pedais",
+  "category": "Transporte e máquina",
+  "difficulty": 3,
+  "alt": [
+   "gaivota",
+   "barco a pedais"
+  ],
+  "features": [
+   "dois flutuadores",
+   "dois bancos lado a lado",
+   "água"
+  ]
+ },
+ {
+  "id": "pt-t-maquina-de-costura",
+  "word": "Máquina de costura",
+  "category": "Transporte e máquina",
+  "difficulty": 3,
+  "features": [
+   "braço curvo",
+   "agulha",
+   "carrinho de linhas"
+  ]
+ },
+ {
+  "id": "pt-t-sol",
+  "word": "Sol",
+  "category": "Natureza e meteorologia",
+  "difficulty": 1,
+  "features": [
+   "círculo",
+   "raios"
+  ]
+ },
+ {
+  "id": "pt-t-arco-iris",
+  "word": "Arco-íris",
+  "category": "Natureza e meteorologia",
+  "difficulty": 1,
+  "features": [
+   "arcos paralelos",
+   "nuvens nas pontas"
+  ]
+ },
+ {
+  "id": "pt-t-arvore",
+  "word": "Árvore",
+  "category": "Natureza e meteorologia",
+  "difficulty": 1,
+  "features": [
+   "tronco",
+   "copa redonda"
+  ]
+ },
+ {
+  "id": "pt-t-vulcao",
+  "word": "Vulcão",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "features": [
+   "cone",
+   "cratera",
+   "lava"
+  ]
+ },
+ {
+  "id": "pt-t-chuva",
+  "word": "Chuva",
+  "category": "Natureza e meteorologia",
+  "difficulty": 1,
+  "features": [
+   "nuvem",
+   "gotas"
+  ]
+ },
+ {
+  "id": "pt-t-lua",
+  "word": "Lua",
+  "category": "Natureza e meteorologia",
+  "difficulty": 1,
+  "features": [
+   "crescente",
+   "estrelas"
+  ]
+ },
+ {
+  "id": "pt-t-relampago",
+  "word": "Relâmpago",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "alt": [
+   "raio"
+  ],
+  "features": [
+   "risco em ziguezague",
+   "nuvem escura"
+  ]
+ },
+ {
+  "id": "pt-t-boneco-de-neve",
+  "word": "Boneco de neve",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "features": [
+   "três bolas",
+   "nariz de cenoura",
+   "cachecol"
+  ]
+ },
+ {
+  "id": "pt-t-cascata",
+  "word": "Cascata",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "features": [
+   "queda de água",
+   "rochas",
+   "espuma"
+  ]
+ },
+ {
+  "id": "pt-t-girassol",
+  "word": "Girassol",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "features": [
+   "disco grande",
+   "pétalas pequenas",
+   "caule alto"
+  ]
+ },
+ {
+  "id": "pt-t-cogumelo",
+  "word": "Cogumelo",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "alt": [
+   "tortulho"
+  ],
+  "features": [
+   "chapéu",
+   "pé",
+   "pintas"
+  ]
+ },
+ {
+  "id": "pt-t-cato",
+  "word": "Cato",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "alt": [
+   "cacto"
+  ],
+  "features": [
+   "braços levantados",
+   "picos"
+  ]
+ },
+ {
+  "id": "pt-t-gruta",
+  "word": "Gruta",
+  "category": "Natureza e meteorologia",
+  "difficulty": 3,
+  "alt": [
+   "caverna"
+  ],
+  "features": [
+   "boca escura",
+   "estalactites"
+  ]
+ },
+ {
+  "id": "pt-t-ilha",
+  "word": "Ilha",
+  "category": "Natureza e meteorologia",
+  "difficulty": 2,
+  "features": [
+   "monte de areia",
+   "palmeira",
+   "mar à volta"
+  ]
+ },
+ {
+  "id": "pt-t-trevo",
+  "word": "Trevo",
+  "category": "Natureza e meteorologia",
+  "difficulty": 3,
+  "features": [
+   "quatro folhas em coração",
+   "pé curvo"
+  ]
+ },
+ {
+  "id": "pt-t-icebergue",
+  "word": "Icebergue",
+  "category": "Natureza e meteorologia",
+  "difficulty": 3,
+  "features": [
+   "pico acima da água",
+   "parte maior submersa",
+   "linha do mar"
+  ]
+ },
+ {
+  "id": "pt-t-presente",
+  "word": "Presente",
+  "category": "Festas, férias e lazer",
+  "difficulty": 1,
+  "alt": [
+   "prenda"
+  ],
+  "features": [
+   "caixa",
+   "laço",
+   "fita"
+  ]
+ },
+ {
+  "id": "pt-t-balao",
+  "word": "Balão",
+  "category": "Festas, férias e lazer",
+  "difficulty": 1,
+  "features": [
+   "forma oval",
+   "nó",
+   "fio"
+  ]
+ },
+ {
+  "id": "pt-t-bolo-de-anos",
+  "word": "Bolo de anos",
+  "category": "Festas, férias e lazer",
+  "difficulty": 1,
+  "features": [
+   "velas",
+   "camadas",
+   "prato"
+  ]
+ },
+ {
+  "id": "pt-t-tenda",
+  "word": "Tenda",
+  "category": "Festas, férias e lazer",
+  "difficulty": 1,
+  "features": [
+   "triângulo",
+   "fecho aberto",
+   "estacas"
+  ]
+ },
+ {
+  "id": "pt-t-guarda-sol",
+  "word": "Guarda-sol",
+  "category": "Festas, férias e lazer",
+  "difficulty": 1,
+  "features": [
+   "cúpula às riscas",
+   "haste",
+   "areia"
+  ]
+ },
+ {
+  "id": "pt-t-gelado",
+  "word": "Gelado",
+  "category": "Festas, férias e lazer",
+  "difficulty": 1,
+  "features": [
+   "cone",
+   "bolas"
+  ]
+ },
+ {
+  "id": "pt-t-manjerico",
+  "word": "Manjerico",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "features": [
+   "vaso",
+   "bola de folhas",
+   "bandeirinha"
+  ]
+ },
+ {
+  "id": "pt-t-fogo-de-artificio",
+  "word": "Fogo de artifício",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "alt": [
+   "foguetes"
+  ],
+  "features": [
+   "riscos em estrela",
+   "rasto a subir"
+  ]
+ },
+ {
+  "id": "pt-t-castelo-de-areia",
+  "word": "Castelo de areia",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "features": [
+   "torres",
+   "bandeira",
+   "balde"
+  ]
+ },
+ {
+  "id": "pt-t-geleira",
+  "word": "Geleira",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "alt": [
+   "mala térmica"
+  ],
+  "features": [
+   "caixa",
+   "tampa",
+   "pega"
+  ]
+ },
+ {
+  "id": "pt-t-rabanada",
+  "word": "Rabanada",
+  "category": "Festas, férias e lazer",
+  "difficulty": 3,
+  "alt": [
+   "fatia dourada"
+  ],
+  "features": [
+   "fatia grossa",
+   "prato",
+   "pau de canela"
+  ]
+ },
+ {
+  "id": "pt-t-carrossel",
+  "word": "Carrossel",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "features": [
+   "telhado em bico",
+   "varões",
+   "cavalinhos"
+  ]
+ },
+ {
+  "id": "pt-t-acordeao",
+  "word": "Acordeão",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "alt": [
+   "concertina"
+  ],
+  "features": [
+   "fole às pregas",
+   "teclas",
+   "botões"
+  ]
+ },
+ {
+  "id": "pt-t-bolo-rei",
+  "word": "Bolo-Rei",
+  "category": "Festas, férias e lazer",
+  "difficulty": 2,
+  "features": [
+   "anel",
+   "frutas por cima"
+  ]
+ },
+ {
+  "id": "pt-t-barbatanas",
+  "word": "Barbatanas",
+  "category": "Festas, férias e lazer",
+  "difficulty": 3,
+  "alt": [
+   "pés de pato"
+  ],
+  "features": [
+   "duas pás largas",
+   "encaixe do pé"
+  ]
+ },
+ {
+  "id": "pt-t-serpentina",
+  "word": "Serpentina",
+  "category": "Festas, férias e lazer",
+  "difficulty": 3,
+  "features": [
+   "fita em espiral",
+   "rolo"
+  ]
+ }
+]

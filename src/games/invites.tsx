@@ -7,7 +7,7 @@ import type { Player } from '../core/mytho';
 import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
 import { Dot } from '../ui/Dot';
-import { byId, Chip, contentLang, ContentLangNote, Pass, Podium, QuitTop, Scores, Top } from '../ui/kit';
+import { byId, FitName, Chip, contentLang, ContentLangNote, Pass, Podium, QuitTop, Scores, Top } from '../ui/kit';
 
 type Q = Pick<InviteQuestion, 'id' | 'text' | 'sample'>;
 
@@ -164,7 +164,7 @@ function Qui({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'qui' 
         <div class="q">{quote(lang, item.answer.text)}</div>
         {shown && (
           <div class="stack">
-            <div role="status"><span class="stamp truth stamp-in">{T.invites.itWas(author.name)}</span></div>
+            <div role="status"><span class="stamp truth stamp-in"><FitName>{T.invites.itWas(author.name)}</FitName></span></div>
             <strong>{T.invites.whoGotIt}</strong>
             <div class="choice-grid">
               {players.filter((p) => p.id !== author.id).map((p) => (

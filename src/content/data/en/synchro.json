@@ -1,0 +1,656 @@
+{
+ "words": [
+  {
+   "id": "en-s-beach",
+   "word": "Beach",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-mountain",
+   "word": "Mountain",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-jungle",
+   "word": "Jungle",
+   "difficulty": 1,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-river",
+   "word": "River",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-storm",
+   "word": "Storm",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-shadow",
+   "word": "Shadow",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-cave",
+   "word": "Cave",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-fog",
+   "word": "Fog",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-puddle",
+   "word": "Puddle",
+   "difficulty": 2,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-echo",
+   "word": "Echo",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-season",
+   "word": "Season",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-moss",
+   "word": "Moss",
+   "difficulty": 3,
+   "theme": "nature"
+  },
+  {
+   "id": "en-s-kitchen",
+   "word": "Kitchen",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-garden",
+   "word": "Garden",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-bathtub",
+   "word": "Bathtub",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-window",
+   "word": "Window",
+   "difficulty": 1,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-attic",
+   "word": "Attic",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-blanket",
+   "word": "Blanket",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-stairs",
+   "word": "Stairs",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-fireplace",
+   "word": "Fireplace",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-laundry",
+   "word": "Laundry",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-neighbor",
+   "word": "Neighbor",
+   "difficulty": 2,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-corner",
+   "word": "Corner",
+   "difficulty": 3,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-drawer",
+   "word": "Drawer",
+   "difficulty": 3,
+   "theme": "maison"
+  },
+  {
+   "id": "en-s-pancake",
+   "word": "Pancake",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-breakfast",
+   "word": "Breakfast",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-soup",
+   "word": "Soup",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-bakery",
+   "word": "Bakery",
+   "difficulty": 1,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-dessert",
+   "word": "Dessert",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-barbecue",
+   "word": "Barbecue",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-picnic",
+   "word": "Picnic",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-spice",
+   "word": "Spice",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-leftovers",
+   "word": "Leftovers",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-recipe",
+   "word": "Recipe",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-sandwich",
+   "word": "Sandwich",
+   "difficulty": 2,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-crumb",
+   "word": "Crumb",
+   "difficulty": 3,
+   "theme": "nourriture"
+  },
+  {
+   "id": "en-s-suitcase",
+   "word": "Suitcase",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-tourist",
+   "word": "Tourist",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-hotel",
+   "word": "Hotel",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-train",
+   "word": "Train",
+   "difficulty": 1,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-passport",
+   "word": "Passport",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-map",
+   "word": "Map",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-souvenir",
+   "word": "Souvenir",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-adventure",
+   "word": "Adventure",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-postcard",
+   "word": "Postcard",
+   "difficulty": 2,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-detour",
+   "word": "Detour",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-delay",
+   "word": "Delay",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-shortcut",
+   "word": "Shortcut",
+   "difficulty": 3,
+   "theme": "voyage"
+  },
+  {
+   "id": "en-s-birthday",
+   "word": "Birthday",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-candle",
+   "word": "Candle",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-gift",
+   "word": "Gift",
+   "difficulty": 1,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-costume",
+   "word": "Costume",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-balloon",
+   "word": "Balloon",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-decoration",
+   "word": "Decoration",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-parade",
+   "word": "Parade",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-confetti",
+   "word": "Confetti",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-surprise",
+   "word": "Surprise",
+   "difficulty": 2,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-wish",
+   "word": "Wish",
+   "difficulty": 3,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-invitation",
+   "word": "Invitation",
+   "difficulty": 3,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-tradition",
+   "word": "Tradition",
+   "difficulty": 3,
+   "theme": "fetes"
+  },
+  {
+   "id": "en-s-teacher",
+   "word": "Teacher",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-homework",
+   "word": "Homework",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-library",
+   "word": "Library",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-pencil",
+   "word": "Pencil",
+   "difficulty": 1,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-backpack",
+   "word": "Backpack",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-meeting",
+   "word": "Meeting",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-boss",
+   "word": "Boss",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-exam",
+   "word": "Exam",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-desk",
+   "word": "Desk",
+   "difficulty": 2,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-deadline",
+   "word": "Deadline",
+   "difficulty": 3,
+   "theme": "ecole"
+  },
+  {
+   "id": "en-s-bucket",
+   "word": "Bucket",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-mirror",
+   "word": "Mirror",
+   "difficulty": 1,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-glue",
+   "word": "Glue",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-basket",
+   "word": "Basket",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-magnet",
+   "word": "Magnet",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-battery",
+   "word": "Battery",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-whistle",
+   "word": "Whistle",
+   "difficulty": 2,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-button",
+   "word": "Button",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-string",
+   "word": "String",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-box",
+   "word": "Box",
+   "difficulty": 3,
+   "theme": "objets"
+  },
+  {
+   "id": "en-s-laughter",
+   "word": "Laughter",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-silence",
+   "word": "Silence",
+   "difficulty": 1,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-comfort",
+   "word": "Comfort",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-sparkle",
+   "word": "Sparkle",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-goosebumps",
+   "word": "Goosebumps",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-relief",
+   "word": "Relief",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-suspense",
+   "word": "Suspense",
+   "difficulty": 2,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-breeze",
+   "word": "Breeze",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-nostalgia",
+   "word": "Nostalgia",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-daydream",
+   "word": "Daydream",
+   "difficulty": 3,
+   "theme": "sensations"
+  },
+  {
+   "id": "en-s-penguin",
+   "word": "Penguin",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-elephant",
+   "word": "Elephant",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-puppy",
+   "word": "Puppy",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-shark",
+   "word": "Shark",
+   "difficulty": 1,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-nest",
+   "word": "Nest",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-turtle",
+   "word": "Turtle",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-butterfly",
+   "word": "Butterfly",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-parrot",
+   "word": "Parrot",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-feather",
+   "word": "Feather",
+   "difficulty": 2,
+   "theme": "animaux"
+  },
+  {
+   "id": "en-s-shell",
+   "word": "Shell",
+   "difficulty": 3,
+   "theme": "animaux"
+  }
+ ],
+ "rules": [
+  {
+   "id": "en-sr-free",
+   "label": "No twist",
+   "short": "No twist"
+  },
+  {
+   "id": "en-sr-one",
+   "label": "One word only, no set phrases",
+   "short": "One word, no phrases"
+  },
+  {
+   "id": "en-sr-consonant",
+   "label": "A word that starts with a consonant",
+   "short": "Starts with a consonant"
+  },
+  {
+   "id": "en-sr-describe",
+   "label": "A describing word, like “cold” or “shiny”",
+   "short": "Describing words only"
+  },
+  {
+   "id": "en-sr-action",
+   "label": "An action, something you can do",
+   "short": "An action"
+  },
+  {
+   "id": "en-sr-thing",
+   "label": "An object or a place, nothing alive",
+   "short": "An object or a place"
+  },
+  {
+   "id": "en-sr-alive",
+   "label": "A person or an animal",
+   "short": "A person or an animal"
+  },
+  {
+   "id": "en-sr-two",
+   "label": "Two syllables at most",
+   "short": "Two syllables max"
+  },
+  {
+   "id": "en-sr-food",
+   "label": "Nothing you can eat or drink",
+   "short": "Nothing edible"
+  },
+  {
+   "id": "en-sr-family",
+   "label": "No word from the same family as the starting word",
+   "short": "No related words"
+  }
+ ]
+}

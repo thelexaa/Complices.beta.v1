@@ -103,7 +103,7 @@ export function shareCard(input: ShareInput): string {
     ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
   }
   ctx.font = `800 34px ${display}`;
-  ctx.fillText(STORE ? 'by TheLeXaa' : 'beta by TheLeXaa', W / 2, footY + 115);
+  ctx.fillText(STORE ? 'by TheLeXaa' : __BETA__ ? 'beta FR·EN·PT by TheLeXaa' : 'beta by TheLeXaa', W / 2, footY + 115);
   return c.toDataURL('image/png');
 }
 
