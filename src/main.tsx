@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './styles.css';
-import { resolve, setLang, T, type Lang } from './i18n';
+import { resolve, setLang, T, type Lang, type LangSetting } from './i18n';
 import { setContentLang } from './content';
 import { canAskReview } from './core/review';
 import { bump, finishedGames, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
@@ -9,6 +9,7 @@ import { Home, Paywall, Players, Shop } from './ui/screens';
 import { Toast } from './ui/kit';
 import { hideSplash, isNative, onBackButton, ONLINE, requestReview, setStatusBar } from './native';
 import { bindEntitlements, listenTransactions, refreshEntitlements } from './native/purchases';
+import { scheduleReminder } from './native/reminder';
 import { Mytho } from './games/mytho';
 import { Host, Join } from './games/mythoOnline';
 import { Synchro } from './games/synchro';
@@ -22,6 +23,7 @@ const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, ...(ON
 const HTML_LANG: Record<Lang, string> = { fr: 'fr', en: 'en', pt: 'pt-PT' };
 const isGame = (x: string): x is GameId => (GAME_IDS as string[]).includes(x);
 const localDemo = () => /[?&]local\b/.test(location.search);
+const uiLangOf = (setting: LangSetting) => resolve(setting, navigator.languages?.length ? navigator.languages : [navigator.language]);
 
 let current: Store;
 
@@ -47,12 +49,23 @@ function App({ initial }: { initial: Store }) {
   const [S, setS] = useState<Store>(initial);
   current = S;
   // Before anything renders: `T` must be in the chosen language.
-  const uiLang = resolve(S.lang, navigator.languages);
+  // Auto follows the phone while the app is open.
+  const [, setDeviceChange] = useState(0);
+  useEffect(() => {
+    const on = () => { if (current.lang === 'auto') setDeviceChange((n) => n + 1); };
+    window.addEventListener('languagechange', on);
+    return () => window.removeEventListener('languagechange', on);
+  }, []);
+  const uiLang = uiLangOf(S.lang);
   setLang(uiLang);
   setContentLang(uiLang);
   useLayoutEffect(() => {
     document.documentElement.lang = HTML_LANG[uiLang];
     document.title = T.common.docTitle;
+  }, [uiLang]);
+  // A planned reminder holds its text: written again in the new language (also at start-up, after a phone language change).
+  useEffect(() => {
+    if (current.reminderAt > Date.now()) void scheduleReminder(current.reminderAt, false);
   }, [uiLang]);
   const [error, resetError] = useErrorBoundary();
   // Look chosen by the user (Auto, Salon, Jour) and the game's gel, both read by the CSS.
@@ -265,8 +278,8 @@ function start(hot: unknown) {
     if (s.guest?.code !== m[1]) s.guest = { code: m[1], joined: false };
   }
   current = s;
-  setLang(resolve(s.lang, navigator.languages));
-  setContentLang(resolve(s.lang, navigator.languages));
+  setLang(uiLangOf(s.lang));
+  setContentLang(uiLangOf(s.lang));
   window.claude?.hot?.snapshot?.(() => current);
   render(<App initial={s} />, document.getElementById('app')!);
   if (isNative()) requestAnimationFrame(() => void hideSplash());

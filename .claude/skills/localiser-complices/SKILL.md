@@ -33,7 +33,7 @@ Modèle : `08-pipeline-v1.2/` du dépôt privé `complices-etudes` (bible A1, au
 - faits sourcés sur `<lang>.wikipedia.org`, phrase-preuve exacte dans `quote`, vérifiée par `verify_quotes.py` ;
 - outils : `check.py <jeu> <fichier> --lang <lang>`, `langcheck.py --lang <lang>` (LanguageTool), `wiki.py --lang <lang>`.
 
-Garder les mêmes `id` d'un élément à l'autre n'est **pas** requis (contenu adapté) ; les identifiants portent le préfixe de la langue (`en-f-…`, `pt-p-…`) et les recherches par identifiant passent par toutes les langues, pour qu'une partie reprise après un changement de langue ne plante pas.
+Garder les mêmes `id` d'un élément à l'autre n'est **pas** requis (contenu adapté). Règle pour la P2 : les identifiants du contenu `en` et `pt` sont préfixés par la langue (`en-f-…`, `pt-p-…`), pour ne jamais entrer en collision avec le français ni entre eux. Les recherches par identifiant d'une partie en cours passent par les helpers de `src/content/` (`findQuestion`, `findMission`, `missionPool`, `findSynchroRule`, `findTraitWord`), qui cherchent dans la langue courante puis dans toutes les autres : ne jamais faire `LISTE.find(…)` sur un identifiant sorti de l'état.
 
 ## Contrôles finaux
 

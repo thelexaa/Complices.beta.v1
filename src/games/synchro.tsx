@@ -1,11 +1,11 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { compatibility, compatLabel, duelScore, synchroNew, synchroNextPair, synchroRound, synchroStart, SYNCHRO_MAX, type SynchroState } from '../core/others';
+import { compatibility, compatKey, duelScore, synchroNew, synchroNextPair, synchroRound, synchroStart, SYNCHRO_MAX, type SynchroState } from '../core/others';
 import { pick } from '../core/util';
-import { SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
+import { findSynchroRule, SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
-import { beep, byId, Chip, Haptics, QuitTop, Top } from '../ui/kit';
+import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, Top } from '../ui/kit';
 
 export interface SynchroUI {
   step: 'setup' | 'duel' | 'count' | 'judge' | 'result' | 'board';
@@ -14,8 +14,12 @@ export interface SynchroUI {
   rule: string;
 }
 
-/** Rule by id; an unknown value (old save holding a label) falls back to the first rule. */
-const ruleOf = (id: string) => SYNCHRO_RULES.find((r) => r.id === id) ?? SYNCHRO_RULES[0];
+const compatLabel = (score: number) => T.synchro.compat[compatKey(score)];
+
+/** Rule by id, in any language; an unknown value (old save holding a label) falls back to the first rule. */
+const ruleOf = (id: string) => findSynchroRule(id) ?? SYNCHRO_RULES[0];
+/** The rule picked in the setup list: one of the current language (the first after a language switch). */
+const picked = (id: string) => SYNCHRO_RULES.find((r) => r.id === id) ?? SYNCHRO_RULES[0];
 
 /** Draws a start word, preferring ids not seen yet, and records it in `seen.synchro`. */
 function drawStart(seen: string[]) {
@@ -44,6 +48,7 @@ export function Synchro({ S, set }: Props) {
     return (
       <div class="stack-lg">
         <Top title={T.common.games.synchro} onBack={home} />
+        <ContentLangNote files={['synchro']} />
         <div class="paper stack">
           <h2>{T.common.games.synchro}</h2>
           <p>{T.synchro.intro}</p>
@@ -56,7 +61,7 @@ export function Synchro({ S, set }: Props) {
           <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>{T.synchro.editPlayers}</button>
           <strong>{T.synchro.rule}</strong>
           <div class="options">
-            {SYNCHRO_RULES.map((r) => <button key={r.id} class="option" aria-pressed={ruleOf(ui.rule).id === r.id} onClick={() => up((u) => ({ ...u, rule: r.id }))}>{r.label}</button>)}
+            {SYNCHRO_RULES.map((r) => <button key={r.id} class="option" aria-pressed={picked(ui.rule).id === r.id} onClick={() => up((u) => ({ ...u, rule: r.id }))}>{r.label}</button>)}
           </div>
         </div>
         <button class="btn pink block sticky-cta" disabled={!enough} onClick={() => set((s) => {
@@ -64,7 +69,7 @@ export function Synchro({ S, set }: Props) {
           const base = s.synchro && ids(s.synchro.s.players) === ids(s.players) ? s.synchro : { ...ui, s: synchroNew(s.players) };
           const st = synchroStart(base.s, synchroNextPair(base.s));
           const d = drawStart(s.seen.synchro ?? []);
-          return { ...s, seen: { ...s.seen, synchro: d.seen }, synchro: { ...base, rule: ruleOf(ui.rule).id, s: st, step: 'duel', start: d.word } };
+          return { ...s, seen: { ...s.seen, synchro: d.seen }, synchro: { ...base, rule: picked(ui.rule).id, s: st, step: 'duel', start: d.word } };
         })}>{T.synchro.firstDuel}</button>
       </div>
     );
@@ -84,7 +89,7 @@ export function Synchro({ S, set }: Props) {
           {c.rounds === 0 ? (
             <>
               <p>{T.synchro.startWord}</p>
-              <div class="bigword">{ui.start}</div>
+              <div class="bigword" lang={contentLang('synchro')}>{ui.start}</div>
               <p class="muted">{T.synchro.sayStart(quote(lang, ui.start))}</p>
             </>
           ) : lastWords && (lastWords[0] || lastWords[1]) ? (

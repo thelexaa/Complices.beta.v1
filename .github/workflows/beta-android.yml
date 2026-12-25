@@ -40,6 +40,8 @@ jobs:
       - name: Types et tests unitaires
         run: npx tsc && npx vitest run
       - run: npm run build:native
+      - name: Vérifier que le bundle est bien la bêta
+        run: "! grep -q NativePurchases dist-native/index.html && grep -q 'beta by TheLeXaa' dist-native/index.html"
       - run: npx cap sync android
       - name: Compiler l'APK bêta
         working-directory: android

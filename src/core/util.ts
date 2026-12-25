@@ -1,4 +1,4 @@
-import { lang, T } from '../i18n';
+import { LANGS, type Lang } from '../i18n/core';
 
 export type Rnd = () => number;
 
@@ -30,10 +30,14 @@ export function seeded(seed: number): Rnd {
   };
 }
 
-const ARTICLES = /^(le|la|les|l|un|une|des|du|de|d|son|sa|ses|ce|cette)\s+/;
+const ARTICLES: Record<Lang, RegExp> = {
+  fr: /^(le|la|les|l|un|une|des|du|de|d|son|sa|ses|ce|cette)\s+/,
+  en: /^(the|a|an)\s+/,
+  pt: /^(o|a|os|as|um|uma|uns|umas)\s+/,
+};
 
-/** Lowercase, strip accents, punctuation and a leading article. */
-export function normalize(s: string): string {
+/** Lowercase, strip accents, punctuation and a leading article of the language. */
+export function normalize(s: string, lang: Lang = 'fr'): string {
   let n = s
     .toLowerCase()
     .normalize('NFD')
@@ -42,7 +46,7 @@ export function normalize(s: string): string {
     .replace(/[^a-z0-9 ]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  for (let i = 0; i < 2; i++) n = n.replace(ARTICLES, '');
+  for (let i = 0; i < 2; i++) n = n.replace(ARTICLES[lang], '');
   return n;
 }
 
@@ -61,10 +65,15 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
-/** Loose match: same words despite accents, case, typos (about 1 error per 5 letters). */
+/**
+ * Loose match: same words despite accents, case, typos (about 1 error per 5 letters).
+ * The articles of every language are tried, one language at a time: answers and content may not be in the UI language.
+ */
 export function similar(a: string, b: string): boolean {
-  const x = normalize(a);
-  const y = normalize(b);
+  return LANGS.some((l) => close(normalize(a, l), normalize(b, l)));
+}
+
+function close(x: string, y: string): boolean {
   if (!x || !y) return false;
   if (x === y) return true;
   // Numbers must match exactly: « 36 minutes » is not « 38 minutes ».
@@ -74,29 +83,25 @@ export function similar(a: string, b: string): boolean {
   return levenshtein(x, y) <= Math.floor(longest / 5);
 }
 
-/** « de {nom} » -> « d’Inès » (also que / lorsque / puisque) before a vowel or h, not y. */
-export function fill(template: string, name: string): string {
+/** The player-name token of a template, as typed in any of the three languages. */
+export const NAME_TOKEN = /\{(?:nom|name|nome)\}/i;
+const ELIDED = new RegExp(`\\b(d|qu|lorsqu|puisqu)e(\\s+)${NAME_TOKEN.source}|${NAME_TOKEN.source}`, 'gi');
+
+/** Puts the name in. In French, « de {nom} » -> « d’Inès » (also que / lorsque / puisque) before a vowel or h, not y. */
+export function fill(template: string, name: string, lang: Lang = 'fr'): string {
   const elide = lang === 'fr' && /^[aeiouhàâäéèêëîïôöùûüœæ]/i.test(name);
   // Function replacement, so a name like « $& » is inserted literally.
-  return template.replace(/\b(d|qu|lorsqu|puisqu)e(\s+)\{nom\}|\{nom\}/gi, (m, w?: string, sp?: string) =>
+  return template.replace(ELIDED, (m, w?: string, sp?: string) =>
     w === undefined ? name : elide ? w + '’' + name : m.slice(0, w.length + 1) + sp + name);
 }
 
-/** « de {nom} » for interface text: « d’Inès », « de Hugo ». */
+/** « de {nom} » for French interface text: « d’Inès », « de Hugo ». */
 export const deNom = (name: string): string => fill('de {nom}', name);
 
 /** Sports rank of scores already sorted high to low: 10, 8, 8, 5 gives 1, 2, 2, 4. */
 export function ranks(scores: number[]): number[] {
   return scores.map((s) => scores.indexOf(s) + 1);
 }
-
-/** « 1er », « 2e », « 2e ex æquo », in the current language. */
-export function rankLabel(rank: number, tie: boolean): string {
-  return T.common.rank(rank, tie);
-}
-
-/** « 0 pt », « 1 pt », « 3 pts », in the current language. */
-export const ptsText = (n: number): string => T.common.pts(n);
 
 /** Same first name for the player list: case, accents and edge spaces ignored. */
 export function foldName(s: string): string {

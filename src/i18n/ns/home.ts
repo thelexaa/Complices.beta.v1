@@ -71,12 +71,12 @@ export const home = defineNs({
     play: (game: string) => `Play ${game}`,
     done: 'All set',
     moreNames: (n: number, game: string) => `${n} more name${n === 1 ? '' : 's'} to go${game ? ` for ${game}` : ''}.`,
-    termsOfUse: 'Terms of Use',
+    termsOfUse: 'Terms of Use (in French)',
   },
   pt: {
     cards: {
       mytho: { pitch: 'Inventem respostas falsas, descubram a verdadeira e enganem os amigos.', meta: '3 a 12 jogadores, 20 min' },
-      meche: { pitch: 'Uma resposta e passa-se o telemóvel, antes que expluda.', meta: '3 a 12 jogadores, 10 min' },
+      meche: { pitch: 'Uma resposta e passa-se o telemóvel, antes que rebente.', meta: '3 a 12 jogadores, 10 min' },
       ecart: { pitch: 'Um dilema, um palpite: quem conhece mesmo o grupo?', meta: '3 a 12 jogadores, 15 min' },
       invites: { pitch: 'O quiz em que as perguntas são vocês.', meta: '3 a 12 jogadores, 25 min' },
       synchro: { pitch: '3, 2, 1… digam a mesma palavra ao mesmo tempo.', meta: '2 a 12 jogadores, 10 min' },
@@ -85,7 +85,7 @@ export const home = defineNs({
     },
     amb: { auto: 'Auto', salon: 'Sala', jour: 'Dia' },
     ambLabel: 'Ambiente',
-    intro: (n: number) => `${n} jogos para a noite num só telemóvel. Escolhe um e depois pedimos os nomes.`,
+    intro: (n: number) => `${n} jogos de grupo num só telemóvel. Escolhe um e depois pedimos os nomes.`,
     roster: (n: number, names: string) => `${n} jogador${n === 1 ? '' : 'es'}: ${names}`,
     edit: 'Editar',
     games: 'Jogos',
@@ -107,6 +107,6 @@ export const home = defineNs({
     play: (game: string) => `Jogar ${game}`,
     done: 'Pronto',
     moreNames: (n: number, game: string) => `${n === 1 ? 'Falta' : 'Faltam'} ${n} nome${n === 1 ? '' : 's'}${game ? ` para ${game}` : ''}.`,
-    termsOfUse: 'Condições de utilização',
+    termsOfUse: 'Condições de utilização (em francês)',
   },
 });

@@ -156,3 +156,10 @@ describe('mytho round, potin', () => {
     expect(nextQuestion([FAIT, POTIN], { ...s, history: [{ question: '', truth: '' }] }, 'melange').kind).toBe('potin');
   });
 });
+
+describe('mytho, target without answer', () => {
+  it('stores an empty truth option with a flag, worded at display', () => {
+    const s = startVote(startRound(newGame(P, 1), POTIN, seeded(7)), seeded(1));
+    expect(s.round!.options).toMatchObject([{ text: '', truth: true, noAnswer: true }]);
+  });
+});

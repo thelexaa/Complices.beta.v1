@@ -20,9 +20,10 @@ Les trois workflows de production sont **supprimés** sur cette branche : rien i
 
 ## Garde-fous
 
-- `npm run beta:guard` (`scripts/beta-guard.sh`) vérifie l'identité bêta (appId, nom, bundle iOS, `__BETA__`), l'absence des workflows de production et la branche. Il tourne en tête de `npm run check` et dans la CI bêta.
+- `npm run beta:guard` (`scripts/beta-guard.sh`) vérifie l'identité bêta (valeurs actives, hors commentaires), les achats simulés (`__BETA__`, `STORE`, `src/main.tsx`), que `.github/workflows/` ne contient que des `beta-*.yml` (sans `tags:`, sans secret, en lecture seule), que `BETA` ne vaut pas `0` et que la branche est `beta/*`. Il tourne en tête de `npm run check` et dans la CI bêta. `npm run beta:test` essaie les contournements connus et la synchronisation sur des dépôts jetables.
 - La branche n'a **pas** de branche amont : `git push` sans argument n'envoie rien vers `main`. Envoi : `git -c push.negotiate=true push origin beta/i18n`.
-- `npm run beta:sync` (`scripts/beta-sync.sh`) fusionne `origin/main` dans la bêta, dans ce sens seulement. Il garde la version bêta des fichiers d'identité et des icônes, retire les workflows de production, puis lance le garde-fou, les types et les tests. `--push` envoie ensuite `beta/i18n`.
+- `npm run beta:sync` (`scripts/beta-sync.sh`) fusionne `origin/main` dans la bêta, dans ce sens seulement. En cas de conflit sur un fichier d'identité, il prend la version de `main` puis réapplique l'identité bêta (`scripts/beta-identity.sh`) ; pour les icônes il garde la version bêta ; tout autre conflit l'arrête, à résoudre à la main. Il retire les workflows autres que `beta-*.yml`, et ne commite que si le garde-fou, les types et les tests passent. `--push` envoie ensuite la branche bêta courante.
+- `workflow_dispatch` de `beta-android.yml` ne fait que construire l'APK bêta (GitHub ne propose le bouton que si le fichier existe aussi sur la branche par défaut, ce qui n'est pas le cas).
 - Rien ne repart de la bêta vers `main` sans une décision explicite du propriétaire.
 
 ## Installer l'APK bêta (Android)
@@ -34,3 +35,17 @@ Les trois workflows de production sont **supprimés** sur cette branche : rien i
 ## Phases
 
 Voir `PLAN-BETA.md`. P0 isolation · P1 architecture i18n et interface · P2 contenu en et pt-PT · P3 diffusion pour les tests au Portugal · P4 rapport final.
+
+## Retour vers main (décision du propriétaire seulement)
+
+Ne jamais fusionner `beta/i18n` telle quelle dans `main`. À annuler ou adapter d'abord :
+
+1. `__BETA__` : la valeur par défaut doit devenir `false` (ou le `define` disparaître, avec `STORE` et `src/main.tsx` adaptés). Aujourd'hui, sans `BETA=0`, l'app native a des achats **simulés**.
+2. Fichiers d'identité (`capacitor.config.ts`, `android/app/build.gradle`, `strings.xml`, `Info.plist`, `project.pbxproj`) et icônes : reprendre les valeurs de `main` (garder `CFBundleLocalizations`).
+3. Restaurer `android.yml`, `ios.yml` et `pages.yml` supprimés ici ; retirer `beta-android.yml`.
+4. Retirer de `npm run check` les scripts bêta (`beta-guard.sh`, `beta:test`, le second build natif et `e2e/beta.mjs`, sans `BETA=0` devant le premier), ainsi que `scripts/beta-*` et `scripts/test-*`.
+5. Retirer le paragraphe bêta de `CLAUDE.md`.
+
+## Réglages GitHub recommandés (au propriétaire, non faits)
+
+`main` n'est pas protégée et les secrets du dépôt sont lisibles par un workflow poussé sur n'importe quelle branche. Activer la protection de branche sur `main`, et déplacer les secrets de signature dans un « environment » limité à `main` et aux tags `v*`.

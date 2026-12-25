@@ -7,7 +7,7 @@ import { Sheet } from './kit';
 /** Monday first, as Date.getDay numbers. */
 const DAYS = [1, 2, 3, 4, 5, 6, 0];
 const two = (n: number) => String(n).padStart(2, '0');
-const when = (at: number) => new Date(at).toLocaleString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', ...(lang === 'en' ? {} : { hourCycle: 'h23' as const }) });
 
 export function Reminder({ S, set }: Props) {
   const [open, setOpen] = useState(false);

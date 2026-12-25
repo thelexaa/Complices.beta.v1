@@ -3,13 +3,13 @@ import {
   castVote, isLastRound, newGame, nextQuestion, ranking, revealOrder, scoreRound, startRound, startVote, submitAnswer,
   voters, type MythoState, type Player, type Question,
 } from '../core/mytho';
-import { pick } from '../core/util';
+import { NAME_TOKEN, pick } from '../core/util';
 import { T, lang, quote } from '../i18n';
 import { QUESTIONS } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
-import { byId, Chip, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
+import { byId, Chip, contentLang, ContentLangNote, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
 import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 import { storeUrl } from '../native/links';
 
@@ -47,7 +47,7 @@ function nextMytho(S: Store, ui: MythoUI): Store {
   const g = ui.game!;
   const seen = S.seen.mytho ?? [];
   const q = nextQuestion(buildPool(S, ui.packs), g, ui.mode, Math.random, seen);
-  const game = startRound(g, q);
+  const game = startRound(g, q, Math.random, lang);
   const mytho: MythoUI = { ...ui, game, step: 'intro', order: rotate(game.players.map((p) => p.id), game.history.length), turn: 0, note: null, rev: 0 };
   return { ...S, mytho, seen: { ...S.seen, mytho: [...seen.filter((id) => id !== q.id), q.id].slice(-400) } };
 }
@@ -68,7 +68,7 @@ export function QuestionCard({ text, kind, index, total, target, compact }: { te
         <span class={'kind ' + kind}>{kind === 'fait' ? T.mytho.kindFact : T.mytho.kindGossip}</span>
         <span class="svc">{T.mytho.round(index + 1, total)}</span>
       </div>
-      <div class="q"><QText text={text} /></div>
+      <div class="q" lang={contentLang(kind === 'fait' ? 'faits' : 'potins')}><QText text={text} /></div>
       {target && <About name={target.name} />}
     </div>
   );
@@ -110,7 +110,7 @@ export function VoteList({ title, options, onVote }: { title: string; options: {
       <div class="options" role="radiogroup">
         {options.map((o) => (
           <button key={o.id} class="option" role="radio" disabled={o.mine} aria-checked={sel === o.id} onClick={() => setSel(o.id)}>
-            {o.text}{o.mine && <span class="tag">{T.mytho.yourAnswer}</span>}
+            {o.text || T.common.noAnswer}{o.mine && <span class="tag">{T.mytho.yourAnswer}</span>}
           </button>
         ))}
       </div>
@@ -128,7 +128,7 @@ export function RevealCard({ item, kind, source, note, caveat }: { item: RevealI
     <Haptics kind={item.truth ? 'success' : 'warning'} />
     <div class="paper reveal-card reveal-in stack" data-testid="reveal">
       <span class="svc">{T.mytho.votesFor(item.voters.length)}</span>
-      <div class="answer">{quote(lang, item.text)}</div>
+      <div class="answer">{quote(lang, item.text || T.common.noAnswer)}</div>
       <div class="row voters-in">{item.voters.map((p) => <Chip key={p.id} p={p} />)}</div>
       {item.truth ? (
         <div role="status">
@@ -357,9 +357,12 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
   const enough = S.players.length >= 3;
   const [custom, setCustom] = useState('');
   const hasDossiers = owns(S.ent, 'dossiers');
+  // The name token is shown in the current language; all three are accepted.
+  const token = (text: string) => text.replaceAll('{nom}', T.mytho.tokenName);
   return (
     <div class="stack-lg">
       <Top title={T.common.games.mytho} onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
+      <ContentLangNote files={['faits', 'potins']} />
       <div class="paper stack">
         <h2>{T.common.games.mytho}</h2>
         <p>{T.mytho.rules}</p>
@@ -404,15 +407,15 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
       {hasDossiers && ui.packs.includes('dossiers') && (
         <div class="paper stack">
           <strong>{T.mytho.customTitle}</strong>
-          <p class="muted">{T.mytho.customHelp}</p>
+          <p class="muted">{token(T.mytho.customHelp)}</p>
           {S.customQ.map((q, i) => (
-            <div class="row between" key={i}><span>{q.replace('{nom}', '…')}</span><button class="link" onClick={() => set((s) => ({ ...s, customQ: s.customQ.filter((_, j) => j !== i) }))}>{T.mytho.remove}</button></div>
+            <div class="row between" key={i}><span>{q.replace(NAME_TOKEN, '…')}</span><button class="link" onClick={() => set((s) => ({ ...s, customQ: s.customQ.filter((_, j) => j !== i) }))}>{T.mytho.remove}</button></div>
           ))}
-          <input class="field" value={custom} placeholder={T.mytho.customPlaceholder} onInput={(e) => setCustom((e.target as HTMLInputElement).value)} />
+          <input class="field" value={custom} placeholder={token(T.mytho.customPlaceholder)} onInput={(e) => setCustom((e.target as HTMLInputElement).value)} />
           <div class="row">
-            <button class="ghost" onClick={() => setCustom((c) => c + '{nom}')}>{T.mytho.insertName}</button>
+            <button class="ghost" onClick={() => setCustom((c) => c + T.mytho.tokenName)}>{token(T.mytho.insertName)}</button>
             <button class="ghost" onClick={() => setCustom((c) => c + ' ___')}>{T.mytho.insertBlank}</button>
-            <button class="btn small" disabled={!custom.includes('{nom}')} onClick={() => {
+            <button class="btn small" disabled={!NAME_TOKEN.test(custom)} onClick={() => {
               const t = custom.includes('___') ? custom : T.mytho.withBlank(custom);
               set((s) => ({ ...s, customQ: [...s.customQ, t.slice(0, 140)] }));
               setCustom('');

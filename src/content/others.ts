@@ -4,7 +4,7 @@ import synchro from './data/synchro.json';
 import trait from './data/trait.json';
 import invites from './data/invites.json';
 import coup from './data/coup.json';
-import { localized } from './localized';
+import { findIn, localized } from './localized';
 
 export interface SynchroWord { id: string; word: string; difficulty: number; theme: string }
 export interface SynchroRule { id: string; label: string; short: string }
@@ -28,3 +28,14 @@ export function setOthersLang(l: Lang): void {
   INVITES_QUESTIONS = localized('invites', fr.invites, l);
   MISSIONS = localized('coup', fr.coup, l);
 }
+
+/* Lookups in any language (see findIn): saved games survive a language switch. */
+const missionIn = (id: string | null) => findIn(MISSIONS, (l) => localized('coup', fr.coup, l), (m) => m.id === id);
+export const findMission = (id: string | null): Mission | undefined => missionIn(id)?.item;
+/** The list a dealt mission comes from, so accusation choices are all in its language. */
+export const missionPool = (id: string | null): Mission[] => missionIn(id)?.list ?? MISSIONS;
+export const findSynchroRule = (id: string): SynchroRule | undefined =>
+  findIn(SYNCHRO_RULES, (l) => localized('synchro', fr.synchro, l).rules, (r) => r.id === id)?.item;
+/** Trait for Trait saves the word itself, not its id. */
+export const findTraitWord = (word: string): TraitWord | undefined =>
+  findIn(TRAIT_WORDS, (l) => localized('trait', fr.trait, l), (w) => w.word === word)?.item;

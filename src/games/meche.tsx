@@ -4,7 +4,7 @@ import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type 
 import { MECHE_PROMPTS } from '../content/meche';
 import { T } from '../i18n';
 import type { Props } from '../store';
-import { ArmedButton, beep, byId, Chip, Haptics, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
+import { ArmedButton, beep, byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
 import { Dot } from '../ui/Dot';
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
@@ -139,6 +139,7 @@ export function Meche({ S, set }: Props) {
     return (
       <div class="stack-lg">
         <Top title={T.common.games.meche} onBack={home} />
+        <ContentLangNote files={['meche']} />
         <div class="paper stack">
           <h2>{T.common.games.meche}</h2>
           <ol class="mc-steps">
@@ -216,7 +217,7 @@ export function Meche({ S, set }: Props) {
           onReady={() => { beep(660, 80); elapsedRef.current = 0; up((u) => ({ ...u, step: 'play', elapsed: 0 })); }} />
         <div class="paper center stack">
           <span class="kind">{T.meche.topic}</span>
-          <div class="mc-prompt">{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
+          <div class="mc-prompt" lang={s.prompt && s.prompt.level !== 'perso' ? contentLang('meche') : undefined}>{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
           {(ui.rerolls ?? 0) < 2 && pool(ui).length > 1 && (
             <button class="ghost" onClick={() => go((u, seen) => (u.s ? { ...u, s: mecheRound({ ...u.s, round: u.s.round - 1 }, pool(u), Math.random, seen), rerolls: (u.rerolls ?? 0) + 1 } : u))}>{T.meche.otherTopic}</button>
           )}
@@ -251,7 +252,7 @@ export function Meche({ S, set }: Props) {
         <Haptics kind="boom" />
         <div class="bigword">{T.meche.boom}</div>
         <Dot p={loser} size={72} />
-        <div class="mc-loser">{loser.name}</div>
+        <div class="mc-loser"><FitName>{loser.name}</FitName></div>
         <div class="mc-holder">{T.meche.losesRound}</div>
         {s.mode === 'solo'
           ? <div>{T.meche.nameColon(loser.name)} <Lives n={s.lives[loser.id] ?? 0} max={mecheLives(s.players.length)} /></div>
@@ -296,12 +297,12 @@ export function Meche({ S, set }: Props) {
       {quit}
       <div class="mc-card" ref={cardRef}>
         <span class="kind">{T.meche.round(s.round)}</span>
-        <div class="mc-prompt">{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
+        <div class="mc-prompt" lang={s.prompt && s.prompt.level !== 'perso' ? contentLang('meche') : undefined}>{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
       </div>
       <div class="mc-who">
         <Dot p={holder} size={40} />
         <div class="mc-whotxt">
-          <div class="mc-name">{holder.name}</div>
+          <div class="mc-name"><FitName>{holder.name}</FitName></div>
           {s.mode === 'solo'
             ? <div class="mc-info"><Lives n={s.lives[holder.id] ?? 0} max={mecheLives(s.players.length)} /><span>{T.meche.playersLeft(left)}</span></div>
             : <div class="mc-info"><strong class="mc-team-tag">{T.meche.team((s.teams[holder.id] ?? 0) + 1)}</strong><span>{T.meche.score(s.teamScores[0], s.teamScores[1])}</span></div>}

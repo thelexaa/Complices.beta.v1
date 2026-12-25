@@ -1,4 +1,4 @@
-import { defineNs } from '../core';
+import { defineNs, list } from '../core';
 import { deNom } from '../../core/util';
 
 const pad = (m: number) => String(m).padStart(2, '0');
@@ -47,7 +47,7 @@ export const coup = defineNs({
     flashSwap: 'Les cibles sont redistribuées',
     random: 'Au hasard',
     gameOver: 'Fin de la partie',
-    names: (list: readonly string[]) => list.join(' et '),
+    names: (all: readonly string[]) => list('fr', all),
     winsWith: (winners: number, points: string) => `${winners > 1 ? 'gagnent ex æquo' : 'gagne'} avec ${points}`,
     ghost: 'fantôme',
     noPoints: (names: string) => `Sans point : ${names}.`,
@@ -130,7 +130,7 @@ export const coup = defineNs({
     flashSwap: 'Targets get reshuffled',
     random: 'Surprise me',
     gameOver: 'Game over',
-    names: (list: readonly string[]) => list.join(' and '),
+    names: (all: readonly string[]) => list('en', all),
     winsWith: (winners: number, points: string) => `${winners > 1 ? 'tie for the win' : 'wins'} with ${points}`,
     ghost: 'ghost',
     noPoints: (names: string) => `No points: ${names}.`,
@@ -177,7 +177,7 @@ export const coup = defineNs({
       cheeky: { name: 'Atrevida', hint: 'Fazer cantar um refrão, fazer uma vénia…' },
     },
     since: (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)}`),
-    intro: 'Cada um recebe em segredo um alvo e uma missão: levar o alvo a fazer algo sem dar por isso. Conseguiste? O teu alvo sai do jogo e ficas com o alvo e a missão dele.',
+    intro: 'Cada um recebe em segredo um alvo e uma missão: levar o alvo a fazer algo sem que ele dê por isso. Conseguiste? O teu alvo sai do jogo e ficas com o alvo e a missão dele.',
     counter: 'Achas que sabes quem te anda a caçar? Acusa essa pessoa e adivinha a missão: se acertares, é ela que cai. Mas uma acusação falsa custa-te um escudo.',
     allNight: 'O jogo dura a noite toda. Este telemóvel faz de mestre de jogo: pousem-no num sítio qualquer.',
     players: 'Jogadores',
@@ -200,7 +200,7 @@ export const coup = defineNs({
     yesTrapped: 'Sim, fui na conversa',
     whoHunts: (name: string) => `${name}, quem te caça?`,
     shieldsLeft: (n: number) => `Escudos restantes: ${n}. Sem escudo, uma acusação falsa tira-te do jogo.`,
-    whatMission: (name: string) => `Qual é a missão de ${name}?`,
+    whatMission: (name: string) => `Qual é a missão? Suspeito: ${name}.`,
     unmaskedToast: (accused: string, me: string) => `Na mouche! ${accused} sai do jogo, ${me} ganha 3 pontos. Quem caçava ${accused} recebe um novo alvo.`,
     lostShield: (name: string) => `Falhou, ${name} perde um escudo.`,
     accuserOut: (name: string) => `Falhou, e já sem escudos: ${name} sai do jogo.`,
@@ -213,7 +213,7 @@ export const coup = defineNs({
     flashSwap: 'Os alvos são redistribuídos',
     random: 'À sorte',
     gameOver: 'Fim do jogo',
-    names: (list: readonly string[]) => list.join(' e '),
+    names: (all: readonly string[]) => list('pt', all),
     winsWith: (winners: number, points: string) => `${winners > 1 ? 'empatam na vitória' : 'ganha'} com ${points}`,
     ghost: 'fantasma',
     noPoints: (names: string) => `Sem pontos: ${names}.`,
@@ -230,7 +230,7 @@ export const coup = defineNs({
     shields: (n: number) => `${n} ${n === 1 ? 'escudo' : 'escudos'}`,
     ghosts: 'Fantasmas',
     out: 'fora',
-    journal: 'Diário',
+    journal: 'Registo do jogo',
     endNow: 'Terminar já',
     cancel: 'Cancelar',
     endGame: 'Terminar o jogo',
@@ -248,7 +248,7 @@ export const coup = defineNs({
       double: 'Evento-relâmpago: as eliminações valem a dobrar durante 10 minutos.',
       missions: 'Evento-relâmpago: todos mudam de missão. Vão vê-la!',
       swap: 'Evento-relâmpago: os alvos foram redistribuídos. Vejam a vossa missão!',
-      survivor: (name: string) => `${name} é o último sobrevivente (+3).`,
+      survivor: (name: string) => `${name} sobrevive até ao fim (+3).`,
       over: 'Fim do jogo.',
       ended: 'Fim do jogo: cada sobrevivente ganha +1.',
     },

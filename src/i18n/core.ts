@@ -36,15 +36,15 @@ export function defineNs<const F extends object>(ns: { fr: F; en: Shape<F>; pt: 
 }
 
 /** Language of the device: the first supported one in the list, English for any other language. */
-export function detect(langs: readonly string[] | undefined): Lang {
-  for (const tag of langs ?? []) {
+export function detect(langs: readonly string[]): Lang {
+  for (const tag of langs) {
     const base = tag.toLowerCase().split(/[-_]/)[0];
     if (base === 'fr' || base === 'en' || base === 'pt') return base;
   }
   return 'en';
 }
 
-export function resolve(setting: LangSetting, langs: readonly string[] | undefined): Lang {
+export function resolve(setting: LangSetting, langs: readonly string[]): Lang {
   return setting === 'auto' ? detect(langs) : setting;
 }
 
@@ -57,7 +57,14 @@ export function quote(lang: Lang, text: string): string {
   return lang === 'fr' ? `«\u00A0${text}\u00A0»` : lang === 'pt' ? `«${text}»` : `“${text}”`;
 }
 
+const LISTS: Partial<Record<Lang, Intl.ListFormat>> = {};
+/** Names joined as the language does: « A, B et C », “A, B, and C”, «A, B e C». */
+export function list(lang: Lang, items: readonly string[]): string {
+  return (LISTS[lang] ??= new Intl.ListFormat(LOCALE[lang], { type: 'conjunction' })).format(items);
+}
+
+const EUROS: Partial<Record<Lang, Intl.NumberFormat>> = {};
 /** Euro price from cents, in the language's format: 2,99 € (fr, pt) or €2.99 (en). */
 export function euros(lang: Lang, cents: number): string {
-  return new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'EUR' }).format(cents / 100).replace(/\u202F/g, '\u00A0');
+  return (EUROS[lang] ??= new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'EUR' })).format(cents / 100).replace(/\u202F/g, '\u00A0');
 }

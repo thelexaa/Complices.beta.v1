@@ -19,12 +19,12 @@ export function reminderText(rnd = Math.random): { title: string; body: string }
   return { title: T.common.notifTitle(T.common.games[g]), body: T.common.notifLines[g] };
 }
 
-/** Replaces any earlier reminder. The permission is asked here, and only here. */
-export async function scheduleReminder(at: number): Promise<'ok' | 'denied' | 'error'> {
+/** Replaces any earlier reminder. The permission is asked here, and only here (`ask` false: only checked). */
+export async function scheduleReminder(at: number, ask = true): Promise<'ok' | 'denied' | 'error'> {
   if (!(__NET__ === 'native' && isNative())) return 'error';
   try {
     const { LocalNotifications } = await import('@capacitor/local-notifications');
-    if ((await LocalNotifications.requestPermissions()).display !== 'granted') return 'denied';
+    if ((await LocalNotifications[ask ? 'requestPermissions' : 'checkPermissions']()).display !== 'granted') return 'denied';
     await LocalNotifications.cancel({ notifications: [{ id: ID }] });
     // Inexact alarm: a few minutes late is fine, and it needs no special Android permission.
     await LocalNotifications.schedule({ notifications: [{ id: ID, ...reminderText(), schedule: { at: new Date(at), allowWhileIdle: true }, isExactNotification: false }] });

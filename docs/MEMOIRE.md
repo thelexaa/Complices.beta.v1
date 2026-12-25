@@ -13,6 +13,12 @@ Dernière mise à jour : 25 décembre 2026 (version 1.3).
 - Version 1.3 (même dépôt privé, `10-stores/`) : `PLAN.md` (avec journal), rapports, `fiche/`, `visuels/`, `GUIDE-PUBLICATION.md`.
 - Détail des changements : `docs/CHANGELOG.md`.
 
+## Bêta multilingue (branche `beta/i18n`)
+
+- Depuis le 25 décembre 2026, une bêta en français, anglais (en-US) et portugais du Portugal vit à part : branche `beta/i18n`, dossier `complices-beta/` (worktree), app « Complices Beta » (`io.github.thelexaa.complices.beta`), achats simulés, CI `beta-android.yml` seule. Voir `BETA.md` et `docs/i18n.md` sur cette branche.
+- Plan, audits et journal : `11-beta-i18n/` du dépôt privé `complices-etudes`.
+- Rien ne revient dans `main` sans décision explicite du propriétaire.
+
 ## Comment on en est arrivé là
 
 1. Étude de marché : applis du top américain sans équivalent en France, puis marché des jeux mobiles.

@@ -23,6 +23,13 @@ export function openGame(set: SetS, g: GameId) {
 
 const AMBS: Ambiance[] = ['auto', 'salon', 'jour'];
 
+/** Switching language changes the height of what is above: the tapped button stays under the finger. */
+function keepInPlace(el: HTMLElement, act: () => void) {
+  const top = el.getBoundingClientRect().top;
+  act();
+  requestAnimationFrame(() => window.scrollBy(0, el.getBoundingClientRect().top - top));
+}
+
 /** Segmented control: one radio per option, arrow keys move the selection and the focus. */
 function Radios<V extends string>({ id, cls, title, options, value, label, langOf, onPick }: {
   id: string; cls: string; title: string; options: readonly V[]; value: V; label: (v: V) => string; langOf?: (v: V) => string | undefined; onPick: (v: V) => void;
@@ -33,7 +40,7 @@ function Radios<V extends string>({ id, cls, title, options, value, label, langO
       <div role="radiogroup" aria-labelledby={id}>
         {options.map((v, i) => (
           <button key={v} role="radio" lang={langOf?.(v)} aria-checked={value === v} tabIndex={value === v ? 0 : -1}
-            onClick={() => onPick(v)}
+            onClick={(e) => keepInPlace(e.currentTarget as HTMLElement, () => onPick(v))}
             onKeyDown={(e) => {
               const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
               if (!d) return;
@@ -90,6 +97,7 @@ export function Home({ S, set }: Props) {
       <Radios id="lang-label" cls="amb langs" title={T.common.langLabel} options={LANG_SETTINGS} value={S.lang}
         label={(v) => (v === 'auto' ? T.common.langAuto : ENDONYM[v])} langOf={(v) => (v === 'auto' ? undefined : v === 'pt' ? 'pt-PT' : v)}
         onPick={(l) => set((s) => ({ ...s, lang: l }))} />
+      {S.lang === 'auto' && <p class="hint lang-hint">{T.common.langAutoHint(ENDONYM[lang])}</p>}
       {__NET__ === 'native' && <Reminder S={S} set={set} />}
       <LegalLinks />
       <p class="signature">{STORE ? 'by TheLeXaa' : 'beta by TheLeXaa'}</p>

@@ -19,7 +19,7 @@
 .mc-who { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 12px; border-radius: 24px; background: var(--surface-2); }
 .mc-who .dot { flex: none; }
 .mc-whotxt { min-width: 0; }
-.mc-name { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 8vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
+.mc-name { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 8vw, 34px); line-height: 1.1; min-width: 0; }
 .mc-info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 16px; color: var(--text-soft); }
 .mc-big { flex: none; border-radius: 40px; min-height: clamp(120px, 26vh, 220px); min-height: clamp(120px, 26dvh, 220px); font-size: clamp(22px, 6vw, 30px); text-align: center; }
 .mc-tools { flex: none; justify-content: center; margin-top: 8px; }
@@ -28,7 +28,7 @@
 /* Boom: white text on a deep red, at least 6:1 in both states of the flash; no white ever. */
 .mc-boom { position: fixed; inset: 0; z-index: 50; background: var(--boom-bg); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 24px; text-align: center; }
 .mc-boom .bigword { font-size: clamp(64px, 24vw, 140px); }
-.mc-boom .mc-loser { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 12vw, 64px); line-height: 1.05; overflow-wrap: anywhere; max-width: 100%; }
+.mc-boom .mc-loser { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 12vw, 64px); line-height: 1.05; max-width: 100%; align-self: stretch; }
 .mc-boom .mc-holder { margin-top: -10px; }
 .mc-boom .btn, .mc-boom .btn[disabled] { max-width: 420px; background: #FFF4E4; color: #1B1613; border: 2px solid transparent; filter: none; box-shadow: none; }
 /* Waiting for the button to arm: dimmed label and a dashed frame, visible even without the gauge. */

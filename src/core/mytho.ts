@@ -1,4 +1,4 @@
-import { T } from '../i18n';
+import type { Lang } from '../i18n/core';
 import { fill, shuffle, similar, uid, type Rnd } from './util';
 
 export interface Player { id: string; name: string; color: string }
@@ -24,7 +24,8 @@ export interface Question {
   caveat?: string;
 }
 
-export interface Option { id: string; text: string; authors: string[]; truth: boolean }
+/** `noAnswer`: the target wrote nothing; `text` is empty and the screen says so in its own language. */
+export interface Option { id: string; text: string; authors: string[]; truth: boolean; noAnswer?: boolean }
 
 export interface Round {
   index: number;
@@ -86,7 +87,7 @@ export function nextQuestion(
   return shuffle(candidates, rnd)[0];
 }
 
-export function startRound(state: MythoState, question: Question, rnd: Rnd = Math.random): MythoState {
+export function startRound(state: MythoState, question: Question, rnd: Rnd = Math.random, lang: Lang = 'fr'): MythoState {
   const index = state.history.length;
   let targetId: string | undefined;
   let text = question.text;
@@ -97,7 +98,7 @@ export function startRound(state: MythoState, question: Question, rnd: Rnd = Mat
     const min = Math.min(...counts.values());
     const target = shuffle(state.players.filter((p) => counts.get(p.id) === min), rnd)[0];
     targetId = target.id;
-    text = fill(question.text, target.name);
+    text = fill(question.text, target.name, lang);
   }
   return {
     ...state,
@@ -183,7 +184,7 @@ export function startVote(state: MythoState, rnd: Rnd = Math.random): MythoState
     if (same) same.authors.push(pid);
     else lies.push({ id: uid(rnd), text, authors: [pid], truth: false });
   }
-  const truth: Option = { id: uid(rnd), text: r.truth || T.common.noAnswer, authors: r.targetId ? [r.targetId] : [], truth: true };
+  const truth: Option = { id: uid(rnd), text: r.truth, authors: r.targetId ? [r.targetId] : [], truth: true, ...(r.truth ? {} : { noAnswer: true }) };
   return { ...state, phase: 'vote', round: { ...r, found, options: shuffle([...lies, truth], rnd), votes: {} } };
 }
 

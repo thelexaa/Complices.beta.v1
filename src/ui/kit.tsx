@@ -1,8 +1,9 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
-import { T } from '../i18n';
-import { ptsText, rankLabel, ranks } from '../core/util';
+import { localizedLangs } from '../content/localized';
+import { lang, T } from '../i18n';
+import { ranks } from '../core/util';
 import { haptic, type Haptic } from '../native';
 import { Dot } from './Dot';
 
@@ -10,6 +11,34 @@ import { Dot } from './Dot';
 export function Haptics({ kind }: { kind: Haptic }) {
   useEffect(() => { void haptic(kind); }, []);
   return null;
+}
+
+/** 'fr' while one of these content files still falls back to French, for the `lang` attribute. */
+export const contentLang = (...files: string[]) => (lang !== 'fr' && files.some((f) => !localizedLangs(f).includes(lang)) ? 'fr' : undefined);
+
+/** Beta only: says on a setup screen that the game content is not translated yet. */
+export function ContentLangNote({ files }: { files: string[] }) {
+  if (__NET__ === 'native' && !__BETA__) return null;
+  return contentLang(...files) ? <p class="hint center">{T.demo.contentFrench}</p> : null;
+}
+
+/** A name that shrinks until its longest word fits: names are never cut in the middle. */
+export function FitName({ children }: { children: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    const fit = () => {
+      el.style.fontSize = el.style.overflowWrap = '';
+      for (let s = parseFloat(getComputedStyle(el).fontSize); el.scrollWidth > el.clientWidth && s > 10;) el.style.fontSize = `${--s}px`;
+      // Only a name that no readable size can hold (14 wide capitals on the podium) is allowed to break.
+      if (el.scrollWidth > el.clientWidth) el.style.overflowWrap = 'anywhere';
+    };
+    fit();
+    void document.fonts?.ready.then(fit);
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  });
+  return <span ref={ref} class="fitname">{children}</span>;
 }
 
 export function Top({ title, onBack, backLabel = T.common.home, right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
@@ -72,7 +101,7 @@ export function Pass({ p, why, onReady, cta, onPause, sub }: { p: Player; why?: 
     <div class="passwrap">
       <div class="ticket" role="region" aria-label={T.common.passToName(p.name)}>
         <div class="to">{T.common.passTo}</div>
-        <div class="name" role="heading" aria-level={sub ? 2 : 1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
+        <div class="name" role="heading" aria-level={sub ? 2 : 1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}><FitName>{p.name}</FitName></div>
         <div class="hint"><Dot p={p} size={72} />{why ?? T.common.passHint}</div>
         <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onReady(); } }}>{cta ?? T.common.itsMe(p.name)}</button>
       </div>
@@ -185,10 +214,10 @@ export function Scores({ players, scores, gains, of }: { players: Player[]; scor
         const r = rk[all.findIndex((x) => x.id === p.id)];
         return (
           <div class="score-row" key={p.id}>
-            <small class="rk">{rankLabel(r, rk.filter((x) => x === r).length > 1)}</small>
+            <small class="rk">{T.common.rank(r, rk.filter((x) => x === r).length > 1)}</small>
             <Chip p={p} />
             {gains && <span class="gain">{gains[p.id] ? '+' + gains[p.id] : ''}</span>}
-            <span class="pts">{ptsText(sc(p))}</span>
+            <span class="pts">{T.common.pts(sc(p))}</span>
           </div>
         );
       })}
@@ -205,9 +234,9 @@ export function Podium({ ranked }: { ranked: { player: Player; score: number }[]
     const r = rk[i];
     return (
       <div class={'step s' + Math.min(r, 3)}>
-        <div class="n">{x.player.name}</div>
-        <div class="sc">{ptsText(x.score)}</div>
-        <small style={{ color: 'inherit' }}>{rankLabel(r, rk.filter((y) => y === r).length > 1)}</small>
+        <div class="n"><FitName>{x.player.name}</FitName></div>
+        <div class="sc">{T.common.pts(x.score)}</div>
+        <small style={{ color: 'inherit' }}>{T.common.rank(r, rk.filter((y) => y === r).length > 1)}</small>
       </div>
     );
   };

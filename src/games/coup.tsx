@@ -1,14 +1,14 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import {
-  accuseChoices, hunterOf, killerAccuse, killerEliminate, killerEnd, killerFlash, killerNew, type FlashEvent, type KillerState,
+  accuseChoices, hunterOf, killerAccuse, killerEliminate, killerEnd, killerFlash, killerNew, type FlashEvent, type KillerLog, type KillerState,
 } from '../core/others';
-import { pick, ptsText, rankLabel, ranks } from '../core/util';
-import { MISSIONS } from '../content/others';
+import { pick, ranks } from '../core/util';
+import { findMission, missionPool, MISSIONS } from '../content/others';
 import { T } from '../i18n';
 import { owns, type Props } from '../store';
 import { Offer } from '../ui/screens';
-import { Hold, Pass, QuitTop, Top } from '../ui/kit';
+import { contentLang, ContentLangNote, FitName, Hold, Pass, QuitTop, Top } from '../ui/kit';
 import { Dot } from '../ui/Dot';
 
 export interface CoupUI {
@@ -29,7 +29,14 @@ const LEVELS: { id: 1 | 2 | 3; key: 'soft' | 'spicy' | 'cheeky'; pack?: string }
   { id: 3, key: 'cheeky', pack: 'culottees' },
 ];
 
-const mission = (id: string | null) => MISSIONS.find((m) => m.id === id)?.text ?? '';
+const mission = (id: string | null) => findMission(id)?.text ?? '';
+
+/** A log entry in the current language (entries of older saves already hold their text). */
+function logText(l: KillerLog): string {
+  if (!l.k) return l.text ?? '';
+  const t = T.coup.log[l.k] as unknown as string | ((...a: (string | number)[]) => string);
+  return typeof t === 'function' ? t(...(l.a ?? [])) : t;
+}
 
 function since(start: number, now = Date.now()): string {
   return T.coup.since(Math.floor((now - start) / 60000));
@@ -49,6 +56,7 @@ export function Coup({ S, set }: Props) {
     return (
       <div class="stack-lg">
         <Top title={T.common.games.coup} onBack={home} />
+        <ContentLangNote files={['coup']} />
         <div class="paper stack">
           <h2>{T.common.games.coup}</h2>
           <p>{T.coup.intro}</p>
@@ -92,7 +100,7 @@ export function Coup({ S, set }: Props) {
   }
   if (ui.step === 'secret' || ui.step === 'mission') {
     const p = ui.step === 'secret' ? k.players[ui.turn] : P(ui.sel)!;
-    return <SecretMission key={p.id + ui.step} name={p.name} target={P(p.target)?.name ?? '—'} text={mission(p.mission)} rule={MISSIONS.find((m) => m.id === p.mission)?.rule} quit={quit}
+    return <SecretMission key={p.id + ui.step} name={p.name} target={P(p.target)?.name ?? '—'} text={mission(p.mission)} rule={findMission(p.mission)?.rule} quit={quit}
       onNext={() => up((u) => {
         if (u.step === 'mission') return dash(u);
         return u.turn + 1 >= k.players.length ? dash(u) : { ...u, step: 'pass', turn: u.turn + 1 };
@@ -146,7 +154,7 @@ export function Coup({ S, set }: Props) {
           <p class="muted">{T.coup.shieldsLeft(me.shields)}</p>
           <div class="choice-grid">
             {alive.filter((p) => p.id !== me.id).map((p) => (
-              <button key={p.id} class="option" onClick={() => up((u) => ({ ...u, target: p.id, choices: accuseChoices(u.k!, p.id, MISSIONS).map((m) => m.id), step: 'acc-mission' }))}>{p.name}</button>
+              <button key={p.id} class="option" onClick={() => up((u) => ({ ...u, target: p.id, choices: accuseChoices(u.k!, p.id, missionPool(p.mission)).map((m) => m.id), step: 'acc-mission' }))}>{p.name}</button>
             ))}
           </div>
         </div>
@@ -170,7 +178,7 @@ export function Coup({ S, set }: Props) {
                 toast(res.success
                   ? T.coup.unmaskedToast(acc.name, me.name)
                   : after.alive ? T.coup.lostShield(me.name) : T.coup.accuserOut(me.name));
-              }}>{mission(id)}</button>
+              }}><span lang={contentLang('coup')}>{mission(id)}</span></button>
             ))}
           </div>
         </div>
@@ -203,10 +211,10 @@ export function Coup({ S, set }: Props) {
     const scorers = ranked.filter((p) => p.points > 0);
     const idle = ranked.filter((p) => p.points <= 0);
     const rk = ranks(ranked.map((p) => p.points));
-    const rankOf = (p: (typeof ranked)[number]) => { const r = rk[ranked.indexOf(p)]; return rankLabel(r, rk.filter((x) => x === r).length > 1); };
+    const rankOf = (p: (typeof ranked)[number]) => { const r = rk[ranked.indexOf(p)]; return T.common.rank(r, rk.filter((x) => x === r).length > 1); };
     const winners = scorers.filter((p) => p.points === scorers[0]?.points);
     // The regex only serves saves made before entries carried `feat` (all in French).
-    const feats = k.log.filter((l) => l.feat || /a piégé|démasqué|dernier survivant/.test(l.text));
+    const feats = k.log.filter((l) => l.feat || /a piégé|démasqué|dernier survivant/.test(l.text ?? ''));
     return (
       <div class="stack-lg">
         <Top title={T.common.games.coup} onBack={() => set((s) => ({ ...s, screen: 'home', coup: { ...ui, step: 'setup', k: null } }))} />
@@ -215,20 +223,20 @@ export function Coup({ S, set }: Props) {
           {scorers[0] && (
             <div class="winner g-coup" role="status">
               <Dot p={scorers[0]} size={72} />
-              <div class="who">{T.coup.names(winners.map((p) => p.name))}</div>
-              <div>{T.coup.winsWith(winners.length, ptsText(scorers[0].points))}</div>
+              <div class="who"><FitName>{T.coup.names(winners.map((p) => p.name))}</FitName></div>
+              <div>{T.coup.winsWith(winners.length, T.common.pts(scorers[0].points))}</div>
             </div>
           )}
           <div class="scores">
             {scorers.slice(winners.length).map((p) => (
-              <div class="score-row" key={p.id}><small class="rk">{rankOf(p)}</small><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>{T.coup.ghost}</small>}<span class="pts">{ptsText(p.points)}</span></div>
+              <div class="score-row" key={p.id}><small class="rk">{rankOf(p)}</small><span class="chip"><Dot p={p} />{p.name}</span>{!p.alive && <small>{T.coup.ghost}</small>}<span class="pts">{T.common.pts(p.points)}</span></div>
             ))}
           </div>
           {idle.length > 0 && <p class="muted">{T.coup.noPoints(idle.map((p) => p.name).join(', '))}</p>}
         </div>
         <div class="paper stack">
           <strong>{feats.length > 0 ? T.coup.feats(feats.length) : T.coup.film}</strong>
-          <div class="log">{(feats.length > 0 ? feats : k.log.slice(1)).map((l, i) => <div key={i}>{l.at - k.startedAt >= 60000 && <strong>+{since(k.startedAt, l.at)} </strong>}{l.text}</div>)}</div>
+          <div class="log">{(feats.length > 0 ? feats : k.log.slice(1)).map((l, i) => <div key={i}>{l.at - k.startedAt >= 60000 && <strong>+{since(k.startedAt, l.at)} </strong>}{logText(l)}</div>)}</div>
         </div>
         <div class="row sticky-cta">
           <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'setup', k: null }))}>{T.coup.newGame}</button>
@@ -273,14 +281,14 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
             <span class="shields grow" role="img" aria-label={T.coup.shields(p.shields)}>{[0, 1].map((i) => (
               <svg key={i} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3L21 12L12 21L3 12z" fill={i < p.shields ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /></svg>
             ))}</span>
-            <strong>{ptsText(p.points)}</strong>
+            <strong>{T.common.pts(p.points)}</strong>
           </div>
         ))}
-        {ghosts.length > 0 && <><strong>{T.coup.ghosts}</strong>{ghosts.map((p) => <div class="player-line dead" key={p.id}>{p.name}<small class="grow">{T.coup.out}</small><strong>{ptsText(p.points)}</strong></div>)}</>}
+        {ghosts.length > 0 && <><strong>{T.coup.ghosts}</strong>{ghosts.map((p) => <div class="player-line dead" key={p.id}>{p.name}<small class="grow">{T.coup.out}</small><strong>{T.common.pts(p.points)}</strong></div>)}</>}
       </div>
       <div class="paper stack">
         <strong>{T.coup.journal}</strong>
-        <div class="log">{k.log.slice().reverse().map((l, i) => <div key={i}>{l.at - k.startedAt >= 60000 && <strong>+{since(k.startedAt, l.at)} </strong>}{l.text}</div>)}</div>
+        <div class="log">{k.log.slice().reverse().map((l, i) => <div key={i}>{l.at - k.startedAt >= 60000 && <strong>+{since(k.startedAt, l.at)} </strong>}{logText(l)}</div>)}</div>
       </div>
       {askEnd ? (
         <div class="row sticky-cta">
@@ -301,7 +309,7 @@ function SecretMission({ name, target, text, rule, onNext, quit }: { name: strin
       <Hold onSeen={() => setSeen(true)}>
         <p>{T.coup.yourTarget}</p>
         <div class="secret-word">{target}</div>
-        <p style={{ marginTop: '12px' }}><strong>{T.coup.yourMission}</strong> {text}</p>
+        <p style={{ marginTop: '12px' }}><strong>{T.coup.yourMission}</strong> <span lang={contentLang('coup')}>{text}</span></p>
         {rule && <p class="mission-rule">{T.coup.whatCounts(rule)}</p>}
       </Hold>
       <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>{T.coup.memorized}</button>

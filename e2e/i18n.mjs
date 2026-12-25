@@ -26,7 +26,7 @@ const GAMES = {
 const UI = {
   fr: { html: 'fr', title: 'Complices, jeux de soirée' },
   en: { html: 'en', title: 'Complices, party games', shop: 'Shop', fill: 'Fill in 4 demo players', pauseHome: 'Pause and go home', resume: 'Resume', crash: 'This screen crashed' },
-  pt: { html: 'pt-PT', title: 'Complices, jogos para a noite', shop: 'Loja', fill: 'Preencher com 4 jogadores de demo', pauseHome: 'Pausa e voltar ao início', resume: 'Retomar', crash: 'Este ecrã foi abaixo' },
+  pt: { html: 'pt-PT', title: 'Complices, jogos de grupo', shop: 'Loja', fill: 'Preencher com 4 jogadores de demo', pauseHome: 'Pausar e ir ao início', resume: 'Retomar', crash: 'Este ecrã foi abaixo' },
 };
 const FRENCH = ['Accueil', 'Boutique', 'joueur', 'joueurs', 'partie', 'téléphone', 'Passe le', 'Retour', 'Débloquer', 'Acheter', 'Ambiance', 'Langue', 'Jouer', 'Règles', 'Suivant', 'Valider'];
 

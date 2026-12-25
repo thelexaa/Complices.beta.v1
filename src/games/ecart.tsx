@@ -5,7 +5,7 @@ import { aloneEligible, ecartGuess, ecartNew, ecartResolve, ecartRound, ranking,
 import { DILEMMAS } from '../content/ecart';
 import { T } from '../i18n';
 import type { Props } from '../store';
-import { beep, byId, Chip, Lumieres, Podium, QuitTop, Scores, Top } from '../ui/kit';
+import { beep, byId, Chip, contentLang, ContentLangNote, Lumieres, Podium, QuitTop, Scores, Top } from '../ui/kit';
 
 export interface EcartUI {
   step: 'setup' | 'guess' | 'count' | 'actual' | 'alone' | 'result' | 'end';
@@ -53,6 +53,7 @@ export function Ecart({ S, set }: Props) {
     return (
       <div class="stack-lg">
         <Top title={T.common.games.ecart} onBack={home} />
+        <ContentLangNote files={['ecart']} />
         <div class="paper stack">
           <h2>{T.common.games.ecart}</h2>
           <ul class="rules">
@@ -87,10 +88,10 @@ export function Ecart({ S, set }: Props) {
   const last = st.index === st.total - 1;
   const cards = (
     <div class="stack">
-      {d.setup && <p class="ecart-setup">{d.setup}</p>}
-      <div class="ecart-card a"><span class="kind">A</span><br />{d.a}</div>
+      {d.setup && <p class="ecart-setup" lang={d.level === 'perso' ? undefined : contentLang('ecart')}>{d.setup}</p>}
+      <div class="ecart-card a"><span class="kind">A</span><br /><span lang={d.level === 'perso' ? undefined : contentLang('ecart')}>{d.a}</span></div>
       <p class="ecart-ou">{T.ecart.or}</p>
-      <div class="ecart-card b"><span class="kind">B</span><br />{d.b}</div>
+      <div class="ecart-card b"><span class="kind">B</span><br /><span lang={d.level === 'perso' ? undefined : contentLang('ecart')}>{d.b}</span></div>
     </div>
   );
   const head = (

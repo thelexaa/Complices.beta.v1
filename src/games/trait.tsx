@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
 import { traitAccuse, traitAddStroke, traitCurrent, traitNew, traitResolve, type Stroke, type TraitState } from '../core/others';
 import { pick } from '../core/util';
-import { TRAIT_WORDS } from '../content/others';
+import { findTraitWord, TRAIT_WORDS } from '../content/others';
 import { T } from '../i18n';
 import type { Props } from '../store';
-import { byId, Chip, Hold, Lumieres, Pass, Haptics, QuitTop, Scores, Top } from '../ui/kit';
+import { byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Hold, Lumieres, Pass, QuitTop, Scores, Top } from '../ui/kit';
 import { Dot, SHAPES } from '../ui/Dot';
 import { shapeOf } from '../store';
 import { shareFonts } from '../ui/share';
@@ -154,6 +154,7 @@ export function Trait({ S, set }: Props) {
     return (
       <div class="stack-lg">
         <Top title={T.common.games.trait} onBack={home} />
+        <ContentLangNote files={['trait']} />
         <div class="paper stack">
           <h2>{T.common.games.trait}</h2>
           <p>{T.trait.intro}</p>
@@ -189,7 +190,7 @@ export function Trait({ S, set }: Props) {
       ) : (
         <>
           <p>{T.trait.secretWord}</p>
-          <div class="secret-word">{t.word}</div>
+          <div class="secret-word" lang={contentLang('trait')}>{t.word}</div>
           <p>{T.trait.category(t.category)}</p>
         </>
       )}
@@ -234,7 +235,7 @@ export function Trait({ S, set }: Props) {
         <Haptics kind={caught ? 'success' : 'warning'} />
         <div class="paper center stack reveal-in" role="status">
           <p>{T.trait.fakerWas}</p>
-          <div class="bigword">{faker.name}</div>
+          <div class="bigword"><FitName>{faker.name}</FitName></div>
           {caught ? (
             <>
               <span class="stamp truth stamp-in">{T.trait.caught}</span>
@@ -313,7 +314,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
   const [replay, setReplay] = useState<number | undefined>(undefined);
   const caught = t.accused === t.fakerId;
   const faker = byId(t.players, t.fakerId)!;
-  const alt = TRAIT_WORDS.find((w) => w.word === t.word)?.alt;
+  const alt = findTraitWord(t.word)?.alt;
   const [fonts, setFonts] = useState(0);
   useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
   const png = useMemo(() => {
@@ -338,7 +339,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
       <Top title={T.common.games.trait} onBack={onHome} />
       <div class="paper stack">
         <p>{T.trait.wordWas}</p>
-        <div class="bigword">{t.word}</div>
+        <div class="bigword" lang={contentLang('trait')}>{t.word}</div>
         {alt && <p class="muted">{T.trait.alsoAccepted(alt.join(', '))}</p>}
         <p>{caught ? (t.fakerGuessOk ? T.trait.caughtButGuessed(faker.name) : T.trait.caughtOut(faker.name)) : T.trait.escaped(faker.name)}</p>
       </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deNom, foldName, ptsText, rankLabel, ranks } from '../src/core/util';
+import { deNom, fill, foldName, ranks, similar } from '../src/core/util';
 import { nameTaken } from '../src/store';
 
 describe('ranks', () => {
@@ -9,13 +9,20 @@ describe('ranks', () => {
     expect(ranks([9, 4, 4, 4, 0])).toEqual([1, 2, 2, 2, 5]);
     expect(ranks([])).toEqual([]);
   });
-  it('labels', () => {
-    expect(rankLabel(1, false)).toBe('1er');
-    expect(rankLabel(2, true)).toBe('2e ex æquo');
-    expect(rankLabel(4, false)).toBe('4e');
+});
+
+describe('leading articles', () => {
+  it('ignores those of French, English and Portuguese', () => {
+    for (const [a, b] of [['o gato', 'gato'], ['uma banana', 'banana'], ['the cat', 'cat'], ['a dog', 'dog'], ['the Eiffel Tower', 'Eiffel Tower'], ['le chat', 'chat'], ['l’Élan', 'elan']]) expect(similar(a, b), a).toBe(true);
+    expect(similar('the cat', 'dog')).toBe(false);
   });
-  it('writes points', () => {
-    expect([0, 1, 3].map(ptsText)).toEqual(['0 pt', '1 pt', '3 pts']);
+});
+
+describe('name token', () => {
+  it('accepts the token of each language and elides in French only', () => {
+    for (const t of ['{nom}', '{name}', '{nome}']) expect(fill('Le job de ' + t, 'Inès')).toBe('Le job d’Inès');
+    expect(fill('The job of {name}, que {nom}', 'Anne', 'en')).toBe('The job of Anne, que Anne');
+    expect(fill('O trabalho de {nome}', 'Inês', 'pt')).toBe('O trabalho de Inês');
   });
 });
 

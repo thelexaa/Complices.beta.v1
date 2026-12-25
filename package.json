@@ -9,7 +9,7 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "e2e": "node e2e/smoke.mjs && node e2e/scenarios.mjs && node e2e/i18n.mjs && node e2e/a11y.mjs",
-    "check": "bash scripts/beta-guard.sh && tsc && oxlint src e2e && vitest run && vite build && node e2e/smoke.mjs && node e2e/scenarios.mjs && node e2e/i18n.mjs && node e2e/contrast.mjs && node e2e/a11y.mjs && NET=peer vite build && node e2e/web.mjs && BETA=0 npm run build:native && node e2e/native.mjs && npm run build:native && node e2e/beta.mjs",
+    "check": "bash scripts/beta-guard.sh && npm run beta:test && tsc && oxlint src e2e && vitest run && vite build && node e2e/smoke.mjs && node e2e/scenarios.mjs && node e2e/i18n.mjs && node e2e/contrast.mjs && node e2e/a11y.mjs && NET=peer vite build && node e2e/web.mjs && { (BETA=0 BETA_GUARD_ALLOW_PROD_BUILD=1 npm run build:native && node e2e/native.mjs); s=$?; npm run build:native && node e2e/beta.mjs && exit $s; }",
     "build:web": "NET=peer vite build",
     "e2e:web": "node e2e/web.mjs",
     "lint": "oxlint src e2e",
@@ -17,6 +17,7 @@
     "build:native": "NET=native vite build",
     "beta:guard": "bash scripts/beta-guard.sh",
     "beta:sync": "bash scripts/beta-sync.sh",
+    "beta:test": "bash scripts/test-beta-guard.sh && bash scripts/test-beta-sync.sh",
     "assets": "npx --yes @capacitor/assets@4.0.0 generate --iconBackgroundColor \"#1B1613\" --iconBackgroundColorDark \"#1B1613\" --splashBackgroundColor \"#1B1613\" --splashBackgroundColorDark \"#1B1613\" --ios --android && sed -i.bak '/<background>/,/<\\/background>/c\\    <background android:drawable=\"@color/ic_launcher_background\" />' android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml && rm android/app/src/main/res/mipmap-anydpi-v26/*.bak"
   },
   "keywords": [],

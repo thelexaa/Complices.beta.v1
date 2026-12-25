@@ -102,6 +102,9 @@ for (const [name, T] of Object.entries(themes)) {
   check('--gt-mytho piégés on --surface', c('--gt-mytho'), c('--surface'), 4.5);
   check('--gt-mytho pass edge on --surface', c('--gt-mytho'), c('--surface'), 3);
   check('shop text --text-soft on --surface', c('--text-soft'), c('--surface'), 4.5);
+  // Selected setting (Ambiance, Langue): inverted ink, label and fill versus its track.
+  check('selected setting --bg on --text', c('--bg'), c('--text'), 4.5);
+  check('selected setting --text on --surface-2 track', c('--text'), c('--surface-2'), 3);
   // Selected state fill versus page, tick and label use --cta-fg on --cta-bg (checked above).
 }
 console.log(`CONTRAST: ${n} paires, ${bad} échec${bad > 1 ? 's' : ''}`);

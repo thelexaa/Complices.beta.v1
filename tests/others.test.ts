@@ -146,3 +146,12 @@ describe('coup monté flash swap', () => {
     expect(cur.id).toBe(alive[0].id);
   });
 });
+
+describe('coup monté log', () => {
+  it('stores keys and arguments, not text', () => {
+    const pool: Mission[] = Array.from({ length: 6 }, (_, i) => ({ id: 'm' + i, text: 'm', level: 1 }));
+    const s = killerEliminate(killerNew(P.slice(0, 3), pool, 1, 0, seeded(1)), 'p0', pool, 1, seeded(2));
+    expect(s.log.map((l) => l.k)).toEqual(['start', 'trapped']);
+    expect(s.log[0]).toEqual({ at: 0, k: 'start', a: [3] });
+  });
+});

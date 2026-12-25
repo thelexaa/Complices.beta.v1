@@ -2,7 +2,7 @@ import qrcode from 'qrcode-generator';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { castVote, submitAnswer } from '../core/mytho';
 import { similar } from '../core/util';
-import { QUESTIONS } from '../content/mytho';
+import { findQuestion } from '../content/mytho';
 import {
   advance, fit, fold, hostNew, hostStart, newCode, nextRound, parsePub, players, pruneLobby, pub,
   type HostGame, type Pub,
@@ -71,7 +71,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     const o = p.rv[Math.min(p.rvi, p.rv.length - 1)];
     if (!o) return null;
     const last = p.rvi >= p.rv.length - 1;
-    const fq = o.tr ? QUESTIONS.find((x) => x.id === p.qid) : undefined;
+    const fq = o.tr ? findQuestion(p.qid) : undefined;
     return (
       <div class="stack-lg">
         <QuestionCard compact text={p.q} kind={p.k} index={p.ri} total={p.tot} />

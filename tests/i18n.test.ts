@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detect, euros, LANGS, quote, resolve, textsOf } from '../src/i18n';
+import { detect, euros, LANGS, list, quote, resolve, textsOf } from '../src/i18n';
 
 describe('language', () => {
   it('follows the first supported language of the device, else English', () => {
@@ -14,6 +14,9 @@ describe('language', () => {
     expect(LANGS.map((l) => euros(l, 299))).toEqual(['2,99\u00A0€', '€2.99', '2,99\u00A0€']);
     expect(LANGS.map((l) => quote(l, 'x'))).toEqual(['«\u00A0x\u00A0»', '“x”', '«x»']);
   });
+  it('joins names', () => {
+    expect(LANGS.map((l) => list(l, ['A', 'B', 'C']))).toEqual(['A, B et C', 'A, B, and C', 'A, B e C']);
+  });
   it('writes points and ranks', () => {
     const [fr, en, pt] = LANGS.map((l) => textsOf(l).common);
     expect([0, 1, 2].map(fr.pts)).toEqual(['0 pt', '1 pt', '2 pts']);
@@ -22,7 +25,7 @@ describe('language', () => {
     expect([1, 2, 3, 4, 11, 12, 13, 21].map((r) => en.rank(r, false))).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st']);
     expect([fr.rank(1, false), fr.rank(2, true)]).toEqual(['1er', '2e ex æquo']);
     expect(en.rank(2, true)).toBe('2nd (tied)');
-    expect([pt.rank(1, false), pt.rank(2, true)]).toEqual(['1.º', '2.º empatado']);
+    expect([pt.rank(1, false), pt.rank(2, true)]).toEqual(['1.º', '2.º emp.']);
   });
 });
 
@@ -43,7 +46,10 @@ function strings(node: unknown, path: string): [string, string][] {
   return [];
 }
 
-const BRAZILIAN = /(?<!\p{L})(você|celular|tela|compartilhar|salvar|usuário|time|arquivo|registro|contato|a gente)(?!\p{L})/iu;
+const words = (list: string) => new RegExp(`(?<!\\p{L})(${list})(?!\\p{L})`, 'iu');
+// « vocês » (the group) is fine in pt-PT, « você » is not.
+const BRAZILIAN = words('você|celular(es)?|telas?|compartilhar|salvar|salve|usuários?|times?|arquivos?|registros?|contatos?|fatos?|a gente|ônibus|trem|baixar|jogando|fazendo|estando|passando|tocando|escrevendo|esperando');
+const BRITISH = words('colours?|favourites?|centres?|organised?|realised?|behaviours?|whilst|mum');
 
 describe.each(LANGS)('texts in %s', (l) => {
   const all = strings(textsOf(l), '');
@@ -55,4 +61,5 @@ describe.each(LANGS)('texts in %s', (l) => {
   it('uses the typographic apostrophe', () => expect(bad((s) => s.includes("'"))).toEqual([]));
   if (l === 'pt') it('has no Brazilian word', () => expect(bad((s) => BRAZILIAN.test(s))).toEqual([]));
   if (l === 'en') it('has no French quotation mark', () => expect(bad((s) => /[«»]/.test(s))).toEqual([]));
+  if (l === 'en') it('has no British spelling', () => expect(bad((s) => BRITISH.test(s))).toEqual([]));
 });
