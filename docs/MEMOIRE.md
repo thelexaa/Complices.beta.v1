@@ -62,7 +62,7 @@ Dernière mise à jour : 25 décembre 2026 (version 1.3).
 - Les prix sont des hypothèses à tester en soirée (voir le rapport d'audit, expériences de monétisation).
 - Ne pas mettre l'accent sur « sans alcool » dans la fiche ni le marketing, pour ne pas diviser la cible (décision de l'utilisateur, 25 décembre 2026). Le contenu reste sans alcool.
 - Achats validés sur le téléphone seulement, sans serveur : contournables, et un pack ou un pass à vie remboursé reste débloqué.
-- Retrait de « bêta » et « démo » dans le build natif : à faire valider par l'utilisateur.
+- Retrait de « bêta » et « démo » dans le build natif, signature « by TheLeXaa » : validé par l’utilisateur le 25 décembre 2026.
 
 ## Limites connues
 
