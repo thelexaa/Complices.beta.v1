@@ -8,7 +8,7 @@ import { findMission, missionPool, MISSIONS } from '../content/others';
 import { T } from '../i18n';
 import { owns, type Props } from '../store';
 import { Offer } from '../ui/screens';
-import { contentLang, ContentLangNote, FitName, Hold, Pass, QuitTop, Top, withLang } from '../ui/kit';
+import { ContentLangNote, FitName, Hold, Pass, QuitTop, textLang, Top, withLang } from '../ui/kit';
 import { Dot } from '../ui/Dot';
 
 export interface CoupUI {
@@ -100,7 +100,7 @@ export function Coup({ S, set }: Props) {
   }
   if (ui.step === 'secret' || ui.step === 'mission') {
     const p = ui.step === 'secret' ? k.players[ui.turn] : P(ui.sel)!;
-    return <SecretMission key={p.id + ui.step} name={p.name} target={P(p.target)?.name ?? '—'} text={mission(p.mission)} rule={findMission(p.mission)?.rule} quit={quit}
+    return <SecretMission key={p.id + ui.step} name={p.name} target={P(p.target)?.name ?? '—'} text={mission(p.mission)} textIn={textLang(p.mission ?? undefined)} rule={findMission(p.mission)?.rule} quit={quit}
       onNext={() => up((u) => {
         if (u.step === 'mission') return dash(u);
         return u.turn + 1 >= k.players.length ? dash(u) : { ...u, step: 'pass', turn: u.turn + 1 };
@@ -178,7 +178,7 @@ export function Coup({ S, set }: Props) {
                 toast(res.success
                   ? T.coup.unmaskedToast(acc.name, me.name)
                   : after.alive ? T.coup.lostShield(me.name) : T.coup.accuserOut(me.name));
-              }}><span lang={contentLang('coup')}>{mission(id)}</span></button>
+              }}><span lang={textLang(id)}>{mission(id)}</span></button>
             ))}
           </div>
         </div>
@@ -300,7 +300,7 @@ function Dash({ k, quit, alive, ghosts, act, flash, end }: {
   );
 }
 
-function SecretMission({ name, target, text, rule, onNext, quit }: { name: string; target: string; text: string; rule?: string; onNext: () => void; quit: JSX.Element }) {
+function SecretMission({ name, target, text, textIn, rule, onNext, quit }: { name: string; target: string; text: string; textIn?: string; rule?: string; onNext: () => void; quit: JSX.Element }) {
   const [seen, setSeen] = useState(false);
   return (
     <div class="stack-lg">
@@ -309,8 +309,8 @@ function SecretMission({ name, target, text, rule, onNext, quit }: { name: strin
       <Hold onSeen={() => setSeen(true)}>
         <p>{T.coup.yourTarget}</p>
         <div class="secret-word">{target}</div>
-        <p style={{ marginTop: '12px' }}><strong>{T.coup.yourMission}</strong> <span lang={contentLang('coup')}>{text}</span></p>
-        {rule && <p class="mission-rule">{withLang(T.coup.whatCounts(rule), [rule], contentLang('coup'))}</p>}
+        <p style={{ marginTop: '12px' }}><strong>{T.coup.yourMission}</strong> <span lang={textIn}>{text}</span></p>
+        {rule && <p class="mission-rule">{withLang(T.coup.whatCounts(rule), [rule], textIn)}</p>}
       </Hold>
       <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>{T.coup.memorized}</button>
     </div>

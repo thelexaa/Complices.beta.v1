@@ -5,11 +5,11 @@ import {
 } from '../core/mytho';
 import { NAME_TOKEN, pick } from '../core/util';
 import { T, lang, quote } from '../i18n';
-import { findByDecoy, idLang, QUESTIONS, questionLang } from '../content/mytho';
+import { findByDecoy, QUESTIONS, questionLang } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
-import { byId, Chip, ContentLangNote, FitName, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top, withLang } from '../ui/kit';
+import { byId, Chip, ContentLangNote, FitName, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, textLang, Top, withLang } from '../ui/kit';
 import { mask, maskNames, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 import { storeUrl } from '../native/links';
 import { STORE } from '../build';
@@ -55,11 +55,6 @@ function nextMytho(S: Store, ui: MythoUI): Store {
 
 /* ------------------------------ shared pieces ------------------------------ */
 
-/** `lang` attribute of a question's own texts: only when they are not in the interface language. */
-export function textLang(qid: string) {
-  const l = idLang(qid);
-  return l && l !== lang ? (l === 'pt' ? 'pt-PT' : l) : undefined;
-}
 /** Same for a listed answer: a fact's truth or a ready-made lie, not something a player typed. */
 export function answerLang(text: string, q: Question | undefined) {
   return q && (q.truth === text || q.decoys.includes(text)) ? textLang(q.id) : undefined;

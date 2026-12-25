@@ -2,10 +2,10 @@ import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { compatibility, compatKey, duelScore, synchroNew, synchroNextPair, synchroRound, synchroStart, SYNCHRO_MAX, type SynchroState } from '../core/others';
 import { pick } from '../core/util';
-import { findSynchroRule, SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
+import { findSynchroRule, findSynchroWord, SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
-import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, Top, withLang } from '../ui/kit';
+import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, textLang, Top, withLang } from '../ui/kit';
 
 export interface SynchroUI {
   step: 'setup' | 'duel' | 'count' | 'judge' | 'result' | 'board';
@@ -36,11 +36,12 @@ export function Synchro({ S, set }: Props) {
   const pl = ui.s.players;
   const A = byId(pl, c?.a);
   const B = byId(pl, c?.b);
+  const startLang = textLang(findSynchroWord(ui.start)?.id);
   const newDuel = () => set((st) => {
     const u = st.synchro ?? ui;
     const d = drawStart(st.seen.synchro ?? []);
     const s = synchroStart(u.s, synchroNextPair(u.s));
-    return { ...st, seen: { ...st.seen, synchro: d.seen }, synchro: { ...u, s, step: 'duel', start: d.word } };
+    return { ...st, seen: { ...st.seen, synchro: d.seen }, synchro: { ...u, s, step: 'duel', start: d.word, rule: picked(u.rule).id } };
   });
 
   if (ui.step === 'setup' || !c || !A || !B) {
@@ -89,8 +90,8 @@ export function Synchro({ S, set }: Props) {
           {c.rounds === 0 ? (
             <>
               <p>{T.synchro.startWord}</p>
-              <div class="bigword" lang={contentLang('synchro')}>{ui.start}</div>
-              <p class="muted">{withLang(T.synchro.sayStart(quote(lang, ui.start)), [ui.start], contentLang('synchro'))}</p>
+              <div class="bigword" lang={startLang}>{ui.start}</div>
+              <p class="muted">{withLang(T.synchro.sayStart(quote(lang, ui.start)), [ui.start], startLang)}</p>
             </>
           ) : lastWords && (lastWords[0] || lastWords[1]) ? (
             <>
@@ -103,7 +104,7 @@ export function Synchro({ S, set }: Props) {
           ) : (
             <p>{T.synchro.linkFromMemory}</p>
           )}
-          <p><span class="pill" lang={contentLang('synchro')}>{ruleOf(ui.rule).short}</span></p>
+          <p><span class="pill" lang={textLang(ruleOf(ui.rule).id)}>{ruleOf(ui.rule).short}</span></p>
         </div>
         <button class="btn pink block sticky-cta" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>{T.synchro.go}</button>
         <p class="counter center">{T.synchro.attempt(c.rounds + 1, SYNCHRO_MAX)}</p>
@@ -129,7 +130,7 @@ export function Synchro({ S, set }: Props) {
           <div class="meter" aria-label={T.synchro.meter(score)}><div style={{ width: score + '%' }} /></div>
           <strong>{score} / 100 : {compatLabel(score)}</strong>
           {c.words.some(([x, y]) => x || y) && (
-            <p class="muted">{withLang(T.synchro.chain([ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))]), [ui.start], contentLang('synchro'))}</p>
+            <p class="muted">{withLang(T.synchro.chain([ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))]), [ui.start], startLang)}</p>
           )}
         </div>
         <button class="btn pink block sticky-cta" onClick={newDuel}>{T.synchro.nextDuel}</button>

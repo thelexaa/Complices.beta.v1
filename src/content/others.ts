@@ -37,5 +37,8 @@ export const missionPool = (id: string | null): Mission[] => missionIn(id)?.list
 export const findSynchroRule = (id: string): SynchroRule | undefined =>
   findIn(SYNCHRO_RULES, (l) => localized('synchro', fr.synchro, l).rules, (r) => r.id === id)?.item;
 /** Trait for Trait saves the word itself, not its id. */
-export const findTraitWord = (word: string): TraitWord | undefined =>
-  findIn(TRAIT_WORDS, (l) => localized('trait', fr.trait, l), (w) => w.word === word)?.item;
+export const findTraitWord = (word: string, category?: string): TraitWord | undefined =>
+  findIn(TRAIT_WORDS, (l) => localized('trait', fr.trait, l), (w) => w.word === word && (!category || w.category === category))?.item;
+/** Synchro saves the start word itself too. */
+export const findSynchroWord = (word: string): SynchroWord | undefined =>
+  findIn(SYNCHRO_WORDS, (l) => localized('synchro', fr.synchro, l).words, (w) => w.word === word)?.item;

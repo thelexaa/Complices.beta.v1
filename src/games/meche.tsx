@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import './meche.css';
 import { alive, mecheExplode, mecheLives, mecheNew, mechePass, mecheRound, type MecheLevel, type MecheMode, type MechePrompt, type MecheState } from '../core/meche';
-import { MECHE_PROMPTS } from '../content/meche';
+import { findPrompt, MECHE_PROMPTS } from '../content/meche';
 import { T } from '../i18n';
 import type { Props } from '../store';
-import { ArmedButton, beep, byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Pass, QuitTop, tapOnce, Top } from '../ui/kit';
+import { ArmedButton, beep, byId, Chip, ContentLangNote, FitName, Haptics, Pass, QuitTop, tapOnce, textLang, Top } from '../ui/kit';
 import { Dot } from '../ui/Dot';
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
@@ -217,7 +217,7 @@ export function Meche({ S, set }: Props) {
           onReady={() => { beep(660, 80); elapsedRef.current = 0; up((u) => ({ ...u, step: 'play', elapsed: 0 })); }} />
         <div class="paper center stack">
           <span class="kind">{T.meche.topic}</span>
-          <div class="mc-prompt" lang={s.prompt && s.prompt.level !== 'perso' ? contentLang('meche') : undefined}>{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
+          <div class="mc-prompt" lang={s.prompt && s.prompt.level !== 'perso' ? textLang(s.prompt.id) : undefined}>{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
           {(ui.rerolls ?? 0) < 2 && pool(ui).length > 1 && (
             <button class="ghost" onClick={() => go((u, seen) => (u.s ? { ...u, s: mecheRound({ ...u.s, round: u.s.round - 1 }, pool(u), Math.random, seen), rerolls: (u.rerolls ?? 0) + 1 } : u))}>{T.meche.otherTopic}</button>
           )}
@@ -277,7 +277,7 @@ export function Meche({ S, set }: Props) {
           <strong>{T.meche.explosions}</strong>
           {s.history.map((h, i) => (
             <div key={i} class="row between">
-              <span>{i + 1}. <span lang={h.prompt && !ui.custom.includes(h.prompt) ? contentLang('meche') : undefined}>{h.prompt}</span></span>
+              <span>{i + 1}. <span lang={ui.custom.includes(h.prompt) ? undefined : textLang(findPrompt(h.prompt)?.id)}>{h.prompt}</span></span>
               <span class="muted">{T.meche.historyLine(byId(s.players, h.loser)?.name ?? '', h.passes)}</span>
             </div>
           ))}
@@ -297,7 +297,7 @@ export function Meche({ S, set }: Props) {
       {quit}
       <div class="mc-card" ref={cardRef}>
         <span class="kind">{T.meche.round(s.round)}</span>
-        <div class="mc-prompt" lang={s.prompt && s.prompt.level !== 'perso' ? contentLang('meche') : undefined}>{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
+        <div class="mc-prompt" lang={s.prompt && s.prompt.level !== 'perso' ? textLang(s.prompt.id) : undefined}>{s.prompt?.text ?? T.meche.fallbackPrompt}</div>
       </div>
       <div class="mc-who">
         <Dot p={holder} size={40} />

@@ -63,6 +63,11 @@ refused "BETA=0 dans une étape" edit 's/run: npm run build:native/run: BETA=0 n
 refused "BETA écrit dans vite.config" edit 's/\A/process.env.BETA = \x270\x27;\n/' vite.config.ts
 refused "contrôle du bundle retiré" edit 's/^.*Vérifier que le bundle est bien la bêta\n.*\n//m' $WF
 refused "contrôle du bundle commenté" edit 's/^(\s*)(run: "! grep -q NativePurchases.*)$/$1# $2/m' $WF
+STEP='Vérifier que le bundle est bien la bêta'
+refused "continue-on-error sur le contrôle du bundle" edit "s/^(\\s*)(run: \"! grep -q NativePurchases.*)\$/\$1\$2\\n\$1continue-on-error: true/m" $WF
+refused "if: sur le contrôle du bundle" edit "s/^(\\s*)(run: \"! grep -q NativePurchases.*)\$/\$1if: false\\n\$1\$2/m" $WF
+refused "if: avant le nom de l'étape" edit "s/- name: $STEP/- if: false\\n        name: $STEP/" $WF
+refused "continue-on-error sur le job" edit 's/^(    runs-on: .*)$/    continue-on-error: true\n$1/m' $WF
 
 add() { mkdir -p "$(dirname "$1")"; printf '%s\n' "$2" >"$1"; }
 refused "values-en app_name" add android/app/src/main/res/values-en/strings.xml '<resources><string name="app_name">Complices</string></resources>'

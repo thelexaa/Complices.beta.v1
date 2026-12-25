@@ -1,7 +1,7 @@
 // Interface languages: automatic detection, the picker, no French left in en and pt, narrow screens,
 // and switching language in the middle of a game. Run after `npm run build`.
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -236,6 +236,36 @@ async function assertShareNames(page, where) {
   assert((await leaked()).length, `${where}: names missing once asked for`);
 }
 
+/** Smallest phone: with a long name and the longest category, the drawing banner leaves the whole canvas on screen. */
+async function assertCanvasFits(locale, lang) {
+  const file = new URL(`../src/content/data/${lang === 'fr' ? '' : lang + '/'}trait.json`, import.meta.url);
+  const category = readFileSync(file, 'utf8').match(/"category":\s*"[^"]*"/g).map((m) => JSON.parse(`{${m}}`).category)
+    .sort((a, b) => b.length - a.length)[0];
+  const { ctx, page } = await open(locale, { width: 320, height: 640 });
+  await page.locator('.gamecard.g-trait').click();
+  await click(page, lang === 'fr' ? 'Remplir avec 4 joueurs de démo' : UI[lang].fill);
+  await page.locator('.btn.block').last().click(); // "Play <game>"
+  await page.locator('.sticky-cta').click(); // deal
+  await page.locator('.ticket').waitFor();
+  await page.waitForTimeout(800); // saved
+  const saved = await page.evaluate(() => localStorage.getItem('complices.intl.v1'));
+  const state = JSON.parse(saved);
+  for (const p of [...state.players, ...state.trait.t.players]) p.name = 'Anne-Sophie';
+  state.trait.t.category = category;
+  state.trait.step = 'draw';
+  await page.addInitScript((v) => localStorage.setItem('complices.intl.v1', v), JSON.stringify(state));
+  await page.reload();
+  if (!(await page.locator('.drawer-banner').count())) await page.locator('.gamecard.g-trait').click();
+  await page.locator('.drawer-banner').getByText(category).waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await shot(page, `i18n-${lang}-trait-long-banner`);
+  await page.evaluate(() => scrollTo(0, 0));
+  const b = await page.getByTestId('board').boundingBox();
+  assert(b.y + b.height <= 640, `${lang} trait: canvas bottom ${Math.round(b.y + b.height)} > 640`);
+  await assertFits(page, `${lang} trait long banner`);
+  await ctx.close();
+}
+
 /** Every game to its end screen; one round where a whole game would not bring a new screen. */
 async function rounds(locale, lang) {
   const games = [
@@ -340,6 +370,11 @@ async function main() {
     await rounds(locale, lang);
   }
 
+  for (const [locale, lang] of [['fr-FR', 'fr'], ['en-US', 'en'], ['pt-PT', 'pt']]) {
+    log(`width 320: ${lang} whole canvas under a long drawing banner`);
+    await assertCanvasFits(locale, lang);
+  }
+
   for (const [game, to, option] of [['mytho', 'en', 'English'], ['synchro', 'pt', 'Português']]) {
     log(`language switch mid-game: ${game}, fr -> ${to}`);
     const { ctx, page } = await open('fr-FR');
@@ -364,7 +399,9 @@ async function main() {
     await page.waitForTimeout(500);
     assert(!(await page.getByText(UI[to].crash).count()), 'crash screen after switching language');
     // Still the game in progress, not its setup screen.
+    // The word and rule already dealt stay French, and are read as such.
     if (game === 'synchro') await page.locator('.vs').waitFor();
+    if (game === 'synchro') assert(await page.locator('.pill[lang=fr]').count() === 1, 'the dealt rule lost its lang="fr"');
     else await page.locator('.paper .q').waitFor();
     await ctx.close();
   }

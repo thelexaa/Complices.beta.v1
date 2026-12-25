@@ -6,7 +6,7 @@ import { pick } from '../core/util';
 import { findTraitWord, TRAIT_WORDS } from '../content/others';
 import { T } from '../i18n';
 import type { Props } from '../store';
-import { byId, Chip, contentLang, ContentLangNote, FitName, Haptics, Hold, Lumieres, Pass, QuitTop, Scores, Top, withLang } from '../ui/kit';
+import { byId, Chip, ContentLangNote, FitName, Haptics, Hold, Lumieres, Pass, QuitTop, Scores, textLang, Top, withLang } from '../ui/kit';
 import { Dot, SHAPES } from '../ui/Dot';
 import { shapeOf } from '../store';
 import { shareFonts } from '../ui/share';
@@ -19,6 +19,9 @@ export interface TraitUI {
   scores: Record<string, number>;
   rounds: number;
 }
+
+/** A dealt word and its category keep the language they were dealt in. */
+const wordLang = (t: TraitState) => textLang(findTraitWord(t.word, t.category)?.id);
 
 const INK = ['#ff3b3b', '#2340ff', '#11a36a', '#ff8a2a', '#b03adf', '#14123a', '#e6007e', '#0097b2', '#8a5a00', '#6b7a00', '#5b6b8c', '#d4a000'];
 const SIZE = 1000;
@@ -185,13 +188,13 @@ export function Trait({ S, set }: Props) {
       content={faker ? (
         <>
           <div class="secret-word">{T.trait.youAreFaker}</div>
-          <p>{T.trait.categoryLabel} <strong lang={contentLang('trait')}>{t.category}</strong>. {T.trait.fakerHint}</p>
+          <p>{T.trait.categoryLabel} <strong lang={wordLang(t)}>{t.category}</strong>. {T.trait.fakerHint}</p>
         </>
       ) : (
         <>
           <p>{T.trait.secretWord}</p>
-          <div class="secret-word" lang={contentLang('trait')}>{t.word}</div>
-          <p>{withLang(T.trait.category(t.category), [t.category], contentLang('trait'))}</p>
+          <div class="secret-word" lang={wordLang(t)}>{t.word}</div>
+          <p>{withLang(T.trait.category(t.category), [t.category], wordLang(t))}</p>
         </>
       )}
       onNext={() => up((u) => (u.turn + 1 >= t.order.length ? { ...u, step: 'draw', turn: 0 } : { ...u, step: 'pass', turn: u.turn + 1 }))} />;
@@ -279,7 +282,7 @@ function DrawStep({ t, quit, onCommit }: { t: TraitState; quit: JSX.Element; onC
       {quit}
       <div class="drawer-banner" aria-live="polite">
         <Dot p={p} color={color} size={34} />
-        <div class="grow"><div class="who">{T.trait.yourTurn(p.name)}</div><small>{withLang(T.trait.oneLine(t.category), [t.category], contentLang('trait'))}</small></div>
+        <div class="grow"><div class="who">{T.trait.yourTurn(p.name)}</div><small>{withLang(T.trait.oneLine(t.category), [t.category], wordLang(t))}</small></div>
         <span class="hint">{T.trait.lap(lap, t.laps)}</span>
       </div>
       <Board strokes={pending ? [...t.strokes, { by: id, color, pts: pending }] : t.strokes} players={t.players} color={color} active={!pending}
@@ -339,8 +342,8 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
       <Top title={T.common.games.trait} onBack={onHome} />
       <div class="paper stack">
         <p>{T.trait.wordWas}</p>
-        <div class="bigword" lang={contentLang('trait')}>{t.word}</div>
-        {alt && <p class="muted">{withLang(T.trait.alsoAccepted(alt.join(', ')), [alt.join(', ')], contentLang('trait'))}</p>}
+        <div class="bigword" lang={wordLang(t)}>{t.word}</div>
+        {alt && <p class="muted">{withLang(T.trait.alsoAccepted(alt.join(', ')), [alt.join(', ')], wordLang(t))}</p>}
         <p>{caught ? (t.fakerGuessOk ? T.trait.caughtButGuessed(faker.name) : T.trait.caughtOut(faker.name)) : T.trait.escaped(faker.name)}</p>
       </div>
       <Board strokes={t.strokes} players={t.players} color="#000" active={false} replayKey={replay} />

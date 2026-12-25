@@ -1,5 +1,6 @@
 /** A game saved in one language keeps working after a switch: ids are searched in every language. */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { langAttr } from '../src/content/localized';
 import { setContentLang } from '../src/content';
 import { setTestContent } from '../src/content/localized';
 import { findQuestion, QUESTIONS } from '../src/content/mytho';
@@ -33,5 +34,15 @@ describe('lookup after a language switch', () => {
     expect(findMission('pt-m')?.text).toBe(fr.m.text);
     expect(findTraitWord('Girafa')?.id).toBe('pt-t');
     expect(findMission('nope')).toBeUndefined();
+  });
+});
+
+describe('lang attribute of a dealt text', () => {
+  it('follows the id of the text, not the interface', () => {
+    expect(langAttr('pt-s-falesia', 'en')).toBe('pt-PT');
+    expect(langAttr('en-s-beach', 'pt')).toBe('en');
+    expect(langAttr('m-food-01', 'en')).toBe('fr');
+    expect(langAttr('en-s-beach', 'en')).toBeUndefined();
+    expect(langAttr(undefined, 'en')).toBeUndefined();
   });
 });

@@ -460,6 +460,14 @@ details > summary { min-height: 48px; display: flex; align-items: center; cursor
 .statbox { width: 100%; min-height: 160px; font: 14px/1.4 var(--body); }
 .drawer-banner { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); margin-bottom: 10px; }
 .drawer-banner .who { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.05; }
+/* Smallest phones: a long name and category must not push the bottom of the canvas off screen. */
+@media (max-width: 360px) {
+  .drawer-banner { flex-wrap: wrap; gap: 2px 8px; padding: 6px 10px; }
+  .drawer-banner .who { font-size: 18px; }
+  .drawer-banner small { display: block; font-size: 13px; line-height: 1.2; }
+  .drawer-banner .grow { flex-basis: calc(100% - 42px); }
+  .drawer-banner .hint { margin: 0 0 0 auto; font-size: 12px; line-height: 1.2; }
+}
 
 @media (orientation: landscape) and (max-height: 520px) {
   .canvas-wrap { max-width: calc(100vh - 120px); max-width: calc(100dvh - 120px); margin: 0 auto; }

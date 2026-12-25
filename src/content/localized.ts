@@ -15,6 +15,16 @@ export function localized<T>(name: string, fr: T, l: Lang): T {
 export const localizedLangs = (name: string): Lang[] =>
   (['en', 'pt'] as const).filter((l) => `./data/${l}/${name}.json` in FILES);
 
+/** Language a content text is in, read from its id (a saved game or a guest may hold another language than the interface). Unknown for a custom question not written under a French interface. */
+export const idLang = (id: string): Lang | undefined =>
+  id.startsWith('en-') ? 'en' : id.startsWith('pt-') ? 'pt' : id.startsWith('custom-') && !id.startsWith('custom-fr-') ? undefined : 'fr';
+
+/** `lang` attribute of the text holding this id: only when it is not in the interface language `ui`. */
+export function langAttr(id: string | undefined, ui: Lang): string | undefined {
+  const l = id ? idLang(id) : undefined;
+  return l && l !== ui ? (l === 'pt' ? 'pt-PT' : l) : undefined;
+}
+
 /**
  * Lookup that survives a language switch: a saved game holds ids of the language it was dealt in.
  * Searches the current list, then every language; returns the item and the list that holds it.

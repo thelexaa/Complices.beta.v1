@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
 import { STORE } from '../build';
-import { localizedLangs } from '../content/localized';
+import { langAttr, localizedLangs } from '../content/localized';
 import { lang, T } from '../i18n';
 import { ranks } from '../core/util';
 import { haptic, type Haptic } from '../native';
@@ -14,7 +14,10 @@ export function Haptics({ kind }: { kind: Haptic }) {
   return null;
 }
 
-/** 'fr' while one of these content files still falls back to French, for the `lang` attribute. */
+/** `lang` attribute of a dealt text: that of the language it was dealt in, read from its id. */
+export const textLang = (id: string | undefined) => langAttr(id, lang);
+
+/** 'fr' while one of these content files still falls back to French: lists of the current language, setup notes. */
 export const contentLang = (...files: string[]) => (lang !== 'fr' && files.some((f) => !localizedLangs(f).includes(lang)) ? 'fr' : undefined);
 
 /** An interface sentence that quotes French fallback content: only the quoted `parts` get the `lang`. */

@@ -2,7 +2,7 @@ import { STORE } from '../build';
 import { lang, quote as quoted, T } from '../i18n';
 
 /** Public address of the game, printed on shared images. */
-export const PUBLIC_URL = 'https://thelexaa.github.io/Complices.beta.v1/';
+export const PUBLIC_URL = `https://thelexaa.github.io/Complices.beta.v1/${__BETA__ ? 'beta/' : ''}`;
 
 /** Draws a 9:16 share image and returns it as a data URL (shown in an <img> so people can long-press to save). */
 export interface ShareInput {

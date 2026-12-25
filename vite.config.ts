@@ -1,3 +1,5 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
@@ -40,22 +42,34 @@ function stripContentQa(): Plugin {
 
 /** GitHub Pages build only: link previews (Open Graph), install as an app (manifest), home screen icon. */
 function webMeta(): Plugin {
-  const site = 'https://thelexaa.github.io/Complices.beta.v1/';
-  const title = 'Complices, jeux de soirée';
-  const desc = '7 jeux de soirée sur un seul téléphone qu’on se passe : bluff, dilemmes, dessin, missions secrètes. Gratuit, sans compte.';
+  // The beta lives in /beta/ under its own name, and is not indexed: nobody must take it for the real site.
+  const beta = process.env.BETA !== '0';
+  const site = 'https://thelexaa.github.io/Complices.beta.v1/' + (beta ? 'beta/' : '');
+  const name = beta ? 'Complices Beta FR·EN·PT' : 'Complices';
+  const title = beta ? name : 'Complices, jeux de soirée';
+  const desc = (beta ? name + ', version de test. ' : '') + '7 jeux de soirée sur un seul téléphone qu’on se passe : bluff, dilemmes, dessin, missions secrètes. Gratuit, sans compte.';
+  let outDir = '';
   return {
     name: 'web-meta',
     apply: () => process.env.NET === 'peer',
-    transformIndexHtml: (): HtmlTagDescriptor[] => [
+    configResolved: (c) => { outDir = resolve(c.root, c.build.outDir); },
+    closeBundle() {
+      if (!beta) return;
+      const file = resolve(outDir, 'manifest.webmanifest');
+      const manifest = JSON.parse(readFileSync(file, 'utf8'));
+      writeFileSync(file, JSON.stringify({ ...manifest, name, short_name: 'Complices Beta', description: desc }, null, 2) + '\n');
+    },
+    transformIndexHtml: (html): { html: string; tags: HtmlTagDescriptor[] } => ({ html: html.replace(/<title>.*<\/title>/, `<title>${title}</title>`), tags: [
+      ...(beta ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' } as HtmlTagDescriptor] : []),
       ...[
-        ['og:type', 'website'], ['og:locale', 'fr_FR'], ['og:site_name', 'Complices'], ['og:title', title],
+        ['og:type', 'website'], ['og:locale', 'fr_FR'], ['og:site_name', name], ['og:title', title],
         ['og:description', desc], ['og:url', site], ['og:image', site + 'og.jpg'], ['og:image:width', '1200'],
         ['og:image:height', '630'], ['og:image:alt', 'Logo Complices : deux disques de lumière qui se croisent'],
       ].map(([property, content]): HtmlTagDescriptor => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' })),
       { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
       { tag: 'link', attrs: { rel: 'manifest', href: './manifest.webmanifest' }, injectTo: 'head' },
       { tag: 'link', attrs: { rel: 'apple-touch-icon', href: './apple-touch-icon.png' }, injectTo: 'head' },
-    ],
+    ] }),
   };
 }
 

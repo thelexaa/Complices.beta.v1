@@ -98,6 +98,11 @@ other=$(find .github/workflows -mindepth 1 ! -name 'beta-*.yml')
 grep -qF "run: \"! grep -q NativePurchases dist-native/index.html && ! grep -qE 'id=io[.]github[.]thelexaa[.]complices([^.]|\$)' dist-native/index.html && grep -q 'beta FR·EN·PT by TheLeXaa' dist-native/index.html\"" \
   <(code_yml=$(grep -vE '^[[:space:]]*#' .github/workflows/beta-android.yml); printf '%s\n' "$code_yml") \
   || fail "beta-android.yml : le contrôle du bundle bêta a disparu ou a changé"
+# Nor may it be switched off: no continue-on-error anywhere, no `if:` on the step that holds it.
+perl -0e '$_ = <STDIN>; s/^[ \t]*#.*$//mg;
+  exit 1 if /continue-on-error/;
+  exit((grep { /NativePurchases/ && /^[ \t]*(?:-[ \t]+)?["\x27]?if["\x27]?[ \t]*:/m } split /^(?=[ \t]*-[ \t])/m) ? 1 : 0)' \
+  <.github/workflows/beta-android.yml || fail "beta-android.yml : ni continue-on-error, ni if: sur le contrôle du bundle"
 # YAML parser for a second, structural check of the workflows: node's `yaml`, else PyYAML, else text checks only.
 if node -e 'require.resolve("yaml")' 2>/dev/null; then
   to_json() { node -e 'const fs=require("fs");process.stdout.write(JSON.stringify(require("yaml").parse(fs.readFileSync(process.argv[1],"utf8"),{merge:true})))' "$1"; }
@@ -114,7 +119,8 @@ const ok = !!on && typeof on === "object" && !Array.isArray(on)
   && Object.keys(on).every((k) => k === "push" || k === "workflow_dispatch")
   && JSON.stringify(Object.keys(on.push ?? {})) === "[\"branches\"]" && JSON.stringify(on.push.branches) === "[\"beta/**\"]"
   && JSON.stringify(d.permissions) === "{\"contents\":\"read\"}"
-  && Object.values(d.jobs ?? {}).every((j) => !("permissions" in j))
+  && Object.values(d.jobs ?? {}).every((j) => !("permissions" in j) && !("continue-on-error" in j)
+    && (j.steps ?? []).every((s) => !("continue-on-error" in s) && !("if" in s && String(s.run).includes("NativePurchases"))))
   && !/secrets/i.test(JSON.stringify(d));
 process.exit(ok ? 0 : 1);'
 

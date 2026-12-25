@@ -7,7 +7,7 @@ import type { Player } from '../core/mytho';
 import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
 import { Dot } from '../ui/Dot';
-import { byId, FitName, Chip, contentLang, ContentLangNote, Pass, Podium, QuitTop, Scores, Top } from '../ui/kit';
+import { byId, FitName, Chip, ContentLangNote, Pass, Podium, QuitTop, Scores, textLang, Top } from '../ui/kit';
 
 type Q = Pick<InviteQuestion, 'id' | 'text' | 'sample'>;
 
@@ -138,8 +138,8 @@ function AnswerForm({ p, qs, onDone, quit }: { p: Player; qs: Q[]; onDone: (t: s
         <strong>{T.invites.yourTurn(p.name)}</strong>
         {qs.map((q, i) => (
           <div key={q.id}>
-            <label class="lbl" for={'q' + i} lang={contentLang('invites')}>{q.text}</label>
-            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample && !contentLang('invites') ? T.invites.forExample(q.sample) : undefined} value={texts[i]} onInput={(e) => {
+            <label class="lbl" for={'q' + i} lang={textLang(q.id)}>{q.text}</label>
+            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample && !textLang(q.id) ? T.invites.forExample(q.sample) : undefined} value={texts[i]} onInput={(e) => {
               const v = (e.target as HTMLInputElement).value;
               setTexts((ts) => ts.map((t, j) => (j === i ? v : t)));
             }} />
@@ -160,7 +160,7 @@ function Qui({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'qui' 
     <>
       <div class="paper stack reveal-in">
         <span class="kind">{T.invites.whoSaid}</span>
-        <p lang={contentLang('invites')}>{item.answer.question}</p>
+        <p lang={textLang(item.answer.questionId)}>{item.answer.question}</p>
         <div class="q">{quote(lang, item.answer.text)}</div>
         {shown && (
           <div class="stack">
@@ -194,7 +194,7 @@ function Duel({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'duel
     <>
       <div class="paper stack reveal-in">
         <span class="kind">{T.invites.duel}</span>
-        <p lang={contentLang('invites')}>{item.question}</p>
+        <p lang={textLang(item.left.questionId)}>{item.question}</p>
         <div class="choice-grid">
           {[{ a: item.left, p: L }, { a: item.right, p: R }].map(({ a, p }) => (
             <div key={p.id} class="paper tight stack" style={{ boxShadow: 'none' }}>
