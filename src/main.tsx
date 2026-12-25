@@ -1,10 +1,11 @@
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './styles.css';
-import { bump, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
+import { canAskReview } from './core/review';
+import { bump, finishedGames, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
 import { Home, Paywall, Players, Shop } from './ui/screens';
 import { Toast } from './ui/kit';
-import { hideSplash, isNative, onBackButton, ONLINE, setStatusBar } from './native';
+import { hideSplash, isNative, onBackButton, ONLINE, requestReview, setStatusBar } from './native';
 import { bindEntitlements, listenTransactions, refreshEntitlements } from './native/purchases';
 import { Mytho } from './games/mytho';
 import { Host, Join } from './games/mythoOnline';
@@ -138,6 +139,28 @@ function App({ initial }: { initial: Store }) {
     const h = document.querySelector<HTMLElement>('main h1');
     h?.focus({ preventScroll: true });
   }, [S.screen, step]);
+  // Games played to the end, counted when an end screen appears (not when it is found again after a reload).
+  const ended = finishedGames(S).join();
+  const prevEnded = useRef(ended);
+  useEffect(() => {
+    const before = prevEnded.current.split(',');
+    const count = ended.split(',').filter((g) => g && !before.includes(g)).length;
+    prevEnded.current = ended;
+    if (count) set((s) => ({ ...s, review: { ...s.review, finished: s.review.finished + count } }));
+  }, [ended]);
+  // Native app: the store rating is only asked on a podium, a group result with nothing secret on screen.
+  const podium = (S.screen === 'mytho' || S.screen === 'ecart' || S.screen === 'invites') && S[S.screen]?.step === 'end';
+  useEffect(() => {
+    if (!podium || !isNative()) return;
+    // Let the group see the ranking first; leaving the screen cancels the request.
+    const t = setTimeout(() => {
+      const now = Date.now();
+      if (current.sheet || !canAskReview(current.review, current.stats.opens, now)) return;
+      set((s) => ({ ...s, review: { ...s.review, askedAt: now } }));
+      void requestReview();
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [podium]);
   const lastSheet = useRef<string | null>(null);
   useEffect(() => {
     if (S.sheet && S.sheet !== lastSheet.current) setS((s) => ({ ...s, stats: bump(s.stats, 'paywall', S.sheet!) }));

@@ -1,4 +1,5 @@
 import type { Player } from './core/mytho';
+import type { ReviewMemo } from './core/review';
 import { foldName, uid } from './core/util';
 import type { MythoUI } from './games/mytho';
 import type { HostUI, GuestUI } from './games/mythoOnline';
@@ -128,6 +129,9 @@ export interface Store {
   toast: string | null;
   /** The end-of-game offer was already shown in this session. */
   offered: boolean;
+  review: ReviewMemo;
+  /** Date of the planned evening reminder (native app), 0 without one. */
+  reminderAt: number;
 }
 
 export type SetS = (fn: (s: Store) => Store) => void;
@@ -159,6 +163,8 @@ export function initial(): Store {
     sheet: null,
     toast: null,
     offered: false,
+    review: { finished: 0, askedAt: 0 },
+    reminderAt: 0,
   };
 }
 
@@ -197,6 +203,11 @@ export function restore(saved: unknown): Store {
   }
   if (isObj(saved.stats)) s.stats = { ...emptyStats(), ...(saved.stats as Partial<Stats>) };
   if (typeof saved.rev === 'number') s.rev = saved.rev;
+  if (isObj(saved.review)) {
+    const r = saved.review;
+    s.review = { finished: typeof r.finished === 'number' ? r.finished : 0, askedAt: typeof r.askedAt === 'number' ? r.askedAt : 0 };
+  }
+  if (typeof saved.reminderAt === 'number') s.reminderAt = saved.reminderAt;
   const screens: Screen[] = ['home', 'players', 'shop', ...GAME_IDS, 'host', 'join'];
   if (isStr(saved.screen) && screens.includes(saved.screen as Screen)) s.screen = saved.screen as Screen;
   if (isStr(saved.pending) && (GAME_IDS as string[]).includes(saved.pending)) s.pending = saved.pending as GameId;
@@ -276,6 +287,11 @@ export function inProgress(s: Store, g: GameId): boolean {
     case 'meche': return !!s.meche && !['setup', 'end'].includes(String(s.meche.step));
     case 'ecart': return !!s.ecart && !['setup', 'end'].includes(String(s.ecart.step));
   }
+}
+
+/** Games currently showing their end screen. */
+export function finishedGames(s: Store): GameId[] {
+  return GAME_IDS.filter((g) => (s[g] as { step?: string } | null)?.step === (g === 'trait' ? 'result' : 'end'));
 }
 
 export const go = (set: SetS, screen: Screen) => set((s) => ({ ...s, screen }));

@@ -109,3 +109,23 @@ export async function hideSplash(): Promise<void> {
     await SplashScreen.hide();
   } catch { /* already hidden */ }
 }
+
+/** Asks the system for its rating dialog. No question of our own first (Apple forbids it). */
+export async function requestReview(): Promise<void> {
+  if (!(__NET__ === 'native' && isNative())) return;
+  try {
+    const { InAppReview } = await import('@capacitor-community/in-app-review');
+    await InAppReview.requestReview();
+  } catch { /* quota reached or store unavailable: nothing to say */ }
+}
+
+/** Opens a web page outside the app. */
+export async function openExternal(url: string): Promise<void> {
+  if (!(__NET__ === 'native' && isNative())) return;
+  try {
+    const { Browser } = await import('@capacitor/browser');
+    await Browser.open({ url });
+  } catch {
+    window.open(url, '_blank', 'noopener');
+  }
+}

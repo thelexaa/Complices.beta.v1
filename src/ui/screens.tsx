@@ -6,6 +6,8 @@ import {
 import { ONLINE } from '../native';
 import * as iap from '../native/purchases';
 import { Chip, Sheet, Top } from './kit';
+import { LegalLink, LegalLinks } from './legal';
+import { Reminder } from './reminder';
 import { Dot } from './Dot';
 import { Gobo, Logo } from './icons';
 
@@ -80,6 +82,8 @@ export function Home({ S, set }: Props) {
           ))}
         </div>
       </div>
+      {__NET__ === 'native' && <Reminder S={S} set={set} />}
+      <LegalLinks />
       <p class="signature">{__NET__ === 'native' ? 'by TheLeXaa' : 'beta by TheLeXaa'}</p>
     </div>
   );
@@ -145,8 +149,6 @@ export function buy(id: string, set: Props['set']) {
   });
 }
 
-const LEGAL = 'https://thelexaa.github.io/Complices.beta.v1/legal/';
-
 /** Native app: localised prices, and the state of the purchase or restore in progress. */
 function useStoreFront(set: SetS) {
   const [info, setInfo] = useState<Record<string, iap.ProductInfo> | null>(null);
@@ -192,7 +194,7 @@ function StoreStatus({ store }: { store: StoreFront }) {
 }
 
 /** Complices+ with the terms Apple and Google require next to a subscription's buy button. */
-function Plus({ S, store }: { S: Props['S']; store: StoreFront }) {
+function Plus({ S, store, quiet }: { S: Props['S']; store: StoreFront; quiet?: boolean }) {
   const price = store.price(PLUS);
   const trial = store.plus ? store.plus.trial : true;
   const [now] = useState(() => Date.now());
@@ -203,13 +205,18 @@ function Plus({ S, store }: { S: Props['S']; store: StoreFront }) {
       <p><strong>{trial ? `3 jours d’essai gratuit${store.plus ? '' : ' pour les nouveaux abonnés'}, puis ${price} par an` : `${price} par an`}</strong></p>
       {S.ent.subUntil > now
         ? <span class="owned">Abonnement actif</span>
-        : <button class="btn block" disabled={store.busy} onClick={() => void store.buy(PLUS.id)}>{trial ? 'Essayer Complices+ gratuitement' : 'S’abonner à Complices+'}</button>}
+        : <button class={quiet ? 'btn paper-btn block' : 'btn block'} disabled={store.busy} onClick={() => void store.buy(PLUS.id)}>{trial ? 'Essayer Complices+ gratuitement' : 'S’abonner à Complices+'}</button>}
       <p class="muted"><small>
         Abonnement d’un an, renouvelé automatiquement au même prix sauf résiliation au moins 24 h avant la fin de la période{trial ? ' (ou de l’essai)' : ''}.
-        Gestion et résiliation dans les réglages de ton compte Apple ou Google.{' '}
-        <a href={LEGAL + 'conditions.html'} target="_blank" rel="noopener">Conditions d’utilisation</a>{' · '}
-        <a href={LEGAL + 'confidentialite.html'} target="_blank" rel="noopener">Confidentialité</a>
+        Gestion et résiliation dans les réglages de ton compte Apple ou Google.
       </small></p>
+      {/* In the shop these links are at the bottom of the page; the sheet needs its own. */}
+      {quiet && (
+        <div class="legal">
+          <LegalLink page="conditions">Conditions d’utilisation</LegalLink>
+          <LegalLink page="confidentialite">Confidentialité</LegalLink>
+        </div>
+      )}
     </div>
   );
 }
@@ -287,6 +294,7 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
         ))}
       </div>
       <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone{ONLINE ? ' (sauf pendant une partie en ligne)' : ''}.</p>
+      <LegalLinks />
       {__NET__ !== 'native' && <details class="paper stack">
         <summary><strong>Mesures de la bêta</strong></summary>
         <p class="muted">Ces compteurs restent sur ce téléphone. Copie-les pour les envoyer après une soirée de test.</p>
@@ -323,22 +331,29 @@ function PaywallView({ S, set, store }: Props & { store?: StoreFront }) {
   const close = () => set((s) => ({ ...s, sheet: null }));
   const pass = PASSES[0];
   const life = PASSES[1];
+  const about = (
+    <div class="stack">
+      <p>{pack.desc}</p>
+      {pack.samples && (
+        <div class="stack">
+          <strong>Par exemple</strong>
+          {pack.samples.map((x) => <p key={x} class="hint">« {x} »</p>)}
+        </div>
+      )}
+    </div>
+  );
   return (
     <Sheet label={`Débloquer ${pack.name}`} onClose={close}>
       <div class="stack">
         <span class="pill">{pack.game}</span>
         <h3>{pack.name}</h3>
-        <p>{pack.desc}</p>
-        {pack.samples && (
-          <div class="stack">
-            <strong>Par exemple</strong>
-            {pack.samples.map((x) => <p key={x} class="hint">« {x} »</p>)}
-          </div>
-        )}
+        {/* Opened in the middle of a game: the one-evening pass for the whole table comes first. */}
+        <p><strong>{pass.name}, pour tout le groupe</strong></p>
         {__NET__ === 'native' && store ? (
           <>
-            <Plus S={S} store={store} />
-            <button class="btn paper-btn block" disabled={store.busy} onClick={() => void store.buy(pass.id)}>Tout débloquer ce soir : {store.price(pass)}</button>
+            <button class="btn block" disabled={store.busy} onClick={() => void store.buy(pass.id)}>Tout débloquer ce soir : {store.price(pass)}</button>
+            <Plus S={S} store={store} quiet />
+            {about}
             <button class="btn paper-btn block" disabled={store.busy} onClick={() => void store.buy(pack.id)}>Seulement ce pack, pour toujours : {store.price(pack)}</button>
             <button class="link" disabled={store.busy} onClick={() => void store.buy(life.id)}>Ou le pass à vie, tous les packs : {store.price(life)}</button>
             <StoreStatus store={store} />
@@ -346,6 +361,7 @@ function PaywallView({ S, set, store }: Props & { store?: StoreFront }) {
         ) : __NET__ !== 'native' && (
           <>
             <button class="btn block" onClick={() => buy(pass.id, set)}>Tout débloquer ce soir : {pass.price} (démo)</button>
+            {about}
             <button class="btn paper-btn block" onClick={() => buy(pack.id, set)}>Seulement ce pack, pour toujours : {pack.price} (démo)</button>
             <button class="link" onClick={() => buy(life.id, set)}>Ou le pass à vie, tous les packs : {life.price} (démo)</button>
             <p class="muted"><small>Paiement simulé : rien n’est débité. Un seul achat suffit pour tout le groupe.</small></p>

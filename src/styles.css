@@ -493,3 +493,11 @@ details.soon[open] > summary { margin-bottom: 12px; }
 .field { scroll-margin-bottom: 110px; }
 /* On a short screen the bar inside a card would cover the field above it: it stays in the flow. */
 @media (max-height: 600px) { .paper > button.sticky-cta { position: static; } }
+
+/* Legal links and evening reminder. */
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 12px; }
+.legal-link { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--text); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.legal + .signature { margin-top: 4px; }
+.remind { display: block; margin: 10px auto 0; }
+.remind-field { display: grid; grid-template-columns: 5em 1fr; align-items: center; gap: 12px; font-weight: 700; }
+.remind-field .field { width: 100%; min-height: 48px; }

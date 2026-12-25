@@ -77,7 +77,9 @@ export function Meche({ S, set }: Props) {
   const [draft, setDraft] = useState('');
   const bigRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const playing = ui.step === 'play' && !reloaded;
+  // The « pause ? » sheet holds the fuse: it resumes where it stopped when the sheet closes.
+  const [asking, setAsking] = useState(false);
+  const playing = ui.step === 'play' && !reloaded && !asking;
 
   const pause = () => up((u) => ({ ...u, step: 'paused', elapsed: elapsedRef.current }));
 
@@ -104,7 +106,12 @@ export function Meche({ S, set }: Props) {
     }, 50);
     const vis = () => { if (document.hidden) pause(); };
     document.addEventListener('visibilitychange', vis);
-    return () => { clearInterval(id); document.removeEventListener('visibilitychange', vis); };
+    return () => {
+      clearInterval(id);
+      // Count the time burnt since the last tick, unless the round ended meanwhile.
+      if (latestRef.current.step === 'play') elapsedRef.current += (performance.now() - last) * FUSE_SPEED;
+      document.removeEventListener('visibilitychange', vis);
+    };
   }, [playing]);
 
   /** Starts a round (or swaps the prompt) and records the picked prompt in `seen.meche`. */
@@ -199,7 +206,7 @@ export function Meche({ S, set }: Props) {
     );
   }
 
-  const quit = <QuitTop title="La Mèche"
+  const quit = <QuitTop title="La Mèche" onAsk={setAsking}
     onPause={() => set((s) => ({ ...s, screen: 'home', meche: s.meche && s.meche.step === 'play' ? { ...s.meche, step: 'paused', elapsed: elapsedRef.current } : s.meche }))}
     onQuit={() => { elapsedRef.current = 0; up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 })); }} />;
   const teamOf = (id: string) => s.teams[id];

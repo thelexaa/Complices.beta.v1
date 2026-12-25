@@ -42,6 +42,20 @@ async function scenario(name, fn) {
   try { await fn(); results.push(['OK', name]); } catch (e) { results.push(['ÉCHEC', name + ' : ' + e.message.split('\n')[0]]); }
 }
 
+await scenario('La Mèche : la mèche ne brûle pas pendant la question « pause ? »', async () => {
+  const { ctx, page } = await fresh();
+  await page.goto(BASE + '?fastfuse'); // 15 to 45 s of fuse burn in 0.6 to 1.8 s
+  await withPlayers(page, 'meche');
+  await click(page, 'Allumer la mèche');
+  await page.locator('.ticket button:not([disabled])').click();
+  await page.locator('.topbar button.back').click();
+  await page.waitForTimeout(3000);
+  if (await page.getByText('Boum !').count()) throw new Error('la mèche a brûlé pendant la pause');
+  await click(page, 'Continuer à jouer');
+  await page.getByText('Boum !').first().waitFor({ timeout: 5000 });
+  await ctx.close();
+});
+
 await scenario('Rechargement sur un écran secret : retour au ticket « Passe le téléphone »', async () => {
   const { ctx, page } = await fresh();
   await withPlayers(page);

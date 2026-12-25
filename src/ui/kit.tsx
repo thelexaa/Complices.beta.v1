@@ -239,8 +239,9 @@ export const byId = (players: Player[], id: string | undefined) => players.find(
  * Top bar of a game in progress. With `onPause`, leaving keeps the game (resumable from the
  * home screen) and abandoning needs a second, explicit choice.
  */
-export function QuitTop({ title, onQuit, onPause, label }: { title: string; onQuit: () => void; onPause?: () => void; label?: string }) {
+export function QuitTop({ title, onQuit, onPause, label, onAsk }: { title: string; onQuit: () => void; onPause?: () => void; label?: string; /** The question is open: a running clock must wait. */ onAsk?: (open: boolean) => void }) {
   const [ask, setAsk] = useState(false);
+  useEffect(() => { onAsk?.(ask); }, [ask]);
   return (
     <>
       <Top title={title} onBack={() => setAsk(true)} backLabel={label ?? (onPause ? 'Pause' : 'Quitter')} />

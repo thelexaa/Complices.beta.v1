@@ -27,8 +27,11 @@ function fakeAndroid() {
       header('SplashScreen', ['hide']),
       header('StatusBar', ['setBackgroundColor']),
       header('SystemBars', ['setStyle']),
+      header('Browser', ['open']),
+      header('InAppReview', ['requestReview']),
+      header('LocalNotifications', ['requestPermissions', 'cancel', 'schedule']),
     ],
-    nativePromise: async (plugin, method, options) => { window.calls.push([plugin + '.' + method, options ?? null]); return {}; },
+    nativePromise: async (plugin, method, options) => { window.calls.push([plugin + '.' + method, options ?? null]); return method === 'requestPermissions' ? { display: 'granted' } : {}; },
     nativeCallback: (plugin, method, options, callback) => { window.listeners[options.eventName] = callback; return Promise.resolve('1'); },
   };
 }
@@ -136,6 +139,65 @@ async function main() {
   // Home: the app quits.
   await back();
   await called('App.exitApp');
+
+  console.log('• legal links, evening reminder');
+  const count = async (name) => (await calls(name)).length;
+  for (const name of ['Confidentialité', 'Conditions', 'Mentions légales']) {
+    const box = await page.getByRole('link', { name }).boundingBox();
+    assert.ok(box.height >= 48, name);
+  }
+  await page.getByRole('link', { name: 'Mentions légales' }).click();
+  await called('Browser.open');
+  assert.match((await calls('Browser.open'))[0].url, /^https:\/\/.*\/legal\/mentions-legales\.html$/);
+  assert.equal(await count('LocalNotifications.requestPermissions'), 0);
+  await click(page, 'Me rappeler une soirée');
+  assert.equal(await page.getByLabel('Jour').last().inputValue(), '5');
+  assert.equal(await page.getByLabel('Heure').inputValue(), '20:00');
+  await click(page, 'Programmer le rappel');
+  await page.getByText(/Rappel prévu vendredi .*20/).waitFor();
+  const [{ notifications: [n] }] = await calls('LocalNotifications.schedule');
+  assert.equal(n.isExactNotification, false);
+  assert.equal(new Date(n.schedule.at).getDay(), 5);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: SHOTS + 'native-reminder.png' });
+  await click(page, 'Annuler le rappel');
+  await page.getByText('Aucun rappel prévu.').waitFor();
+  assert.equal(await count('LocalNotifications.cancel'), 2);
+
+  console.log('• paywall in a game: the 24 h pass then Complices+, both visible without scrolling');
+  page = await open(fakeAndroid);
+  await page.locator('.gamecard.g-mytho').click();
+  await click(page, 'Remplir avec 4 joueurs d’exemple');
+  await click(page, 'Jouer à Mytho');
+  await click(page, 'Débloquer');
+  await page.getByRole('dialog').waitFor();
+  await page.getByText('pour tout le groupe').first().waitFor();
+  await page.waitForTimeout(400);
+  const passBox = await page.getByRole('button', { name: /^Tout débloquer ce soir/ }).boundingBox();
+  const plusBox = await page.getByRole('button', { name: 'Essayer Complices+ gratuitement' }).boundingBox();
+  assert.ok(passBox.y < plusBox.y && plusBox.y + plusBox.height <= 844, `pass ${passBox.y}, plus ${plusBox.y}`);
+  await page.screenshot({ path: SHOTS + 'native-paywall.png' });
+
+  console.log('• store rating: on a podium, not in the first session, once');
+  const podium = (opens) => `(${fakeAndroid})(); if (!localStorage.getItem('complices.v1')) localStorage.setItem('complices.v1', JSON.stringify({ v: 1, rev: 1, screen: 'invites',
+    stats: { opens: ${opens} }, review: { finished: 2, askedAt: 0 },
+    invites: { step: 'end', players: [{ id: 'a', name: 'Inès', color: '#ff8a5b' }, { id: 'b', name: 'Hugo', color: '#5ec8ff' }, { id: 'c', name: 'Maya', color: '#c6f168' }], common: [], personal: {}, answers: [], turn: 0, show: [], idx: 0, scores: { a: 3, b: 2, c: 1 } } }));`;
+  for (const [opens, expected] of [[0, 0], [1, 1]]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.addInitScript(podium(opens));
+    page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(BASE);
+    await page.locator('.podium').waitFor();
+    await page.waitForTimeout(3500);
+    assert.equal(await count('InAppReview.requestReview'), expected, `session ${opens + 1}`);
+    if (expected) {
+      await page.reload();
+      await page.locator('.podium').waitFor();
+      await page.waitForTimeout(3500);
+      assert.equal(await count('InAppReview.requestReview'), 0, 'not twice within 60 days');
+    }
+  }
   await browser.close();
 }
 
