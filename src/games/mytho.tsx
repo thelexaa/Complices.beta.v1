@@ -10,6 +10,7 @@ import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
 import { byId, Chip, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, Top } from '../ui/kit';
 import { mask, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
+import { storeUrl } from '../native/links';
 
 export type MythoMode = 'faits' | 'potins' | 'melange';
 
@@ -163,7 +164,8 @@ export function ShareButton({ url, name, onShare }: { url: string; name: string;
   return (
     <button class="btn block" onClick={() => {
       onShare?.();
-      void share({ files: [file], title: 'Complices', text: `On a joué à Complices : ${PUBLIC_URL}` });
+      // Native app: the store page, never the website.
+      void share({ files: [file], title: 'Complices', ...(__NET__ === 'native' ? { text: 'On a joué à Complices', url: storeUrl() } : { text: `On a joué à Complices : ${PUBLIC_URL}` }) });
     }}>Partager l’image</button>
   );
 }
@@ -187,7 +189,7 @@ export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { 
     <details class="paper sharecard">
       <summary><strong>Image à partager</strong></summary>
       <div class="stack">
-      <p class="muted">Appui long sur l’image pour l’enregistrer, puis partagez-la en story.</p>
+      <p class="muted">{__NET__ === 'native' ? 'Le bouton sous l’image permet de la partager ou de la garder.' : 'Appui long sur l’image pour l’enregistrer, puis partagez-la en story.'}</p>
       {url && <img src={url} alt="Image de résultat à partager" />}
       {url && <ShareButton url={url} name="complices-mytho.png" onShare={onShare} />}
       <label class="row"><input type="checkbox" checked={names} onChange={(e) => setNames((e.target as HTMLInputElement).checked)} /> Afficher les prénoms sur l’image</label>

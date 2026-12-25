@@ -4,6 +4,7 @@ import { initial, type Ent } from '../src/store';
 const plugin = {
   getProducts: vi.fn(), purchaseProduct: vi.fn(), getPurchases: vi.fn(), restorePurchases: vi.fn(),
   consumePurchase: vi.fn(), acknowledgePurchase: vi.fn(), addListener: vi.fn(),
+  getUnfinishedTransactions: vi.fn(), finishTransaction: vi.fn(), manageSubscriptions: vi.fn(),
 };
 vi.mock('@capgo/native-purchases', () => ({ NativePurchases: plugin }));
 
@@ -11,13 +12,20 @@ const DAY = 24 * 3600 * 1000;
 const NOW = Date.UTC(2027, 0, 1);
 let ent: Ent;
 let iap: typeof import('../src/native/purchases');
+/** What happened, in order: the saves and the calls that close a transaction. */
+let log: string[];
+let canSave: boolean;
 
 const on = async (os: 'android' | 'ios' | null) => {
   if (os === 'android') vi.stubGlobal('androidBridge', {});
   if (os === 'ios') vi.stubGlobal('webkit', { messageHandlers: { bridge: {} } });
   vi.resetModules();
   iap = await import('../src/native/purchases');
-  iap.bindEntitlements((change) => { ent = change(ent); });
+  iap.bindEntitlements((change) => {
+    ent = change(ent);
+    if (canSave) log.push('saved ' + JSON.stringify([ent.passUntil > 0, ent.lifetime, ent.packs.length]));
+    return canSave;
+  });
 };
 const tx = (sku: string, more: object = {}) => ({ transactionId: '1', productIdentifier: sku, purchaseDate: new Date(NOW).toISOString(), purchaseState: '1', isAcknowledged: true, purchaseToken: 'tok', willCancel: null, ...more });
 const fail = (message: string, code?: string) => Object.assign(new Error(message), { code });
@@ -25,9 +33,15 @@ const fail = (message: string, code?: string) => Object.assign(new Error(message
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: NOW });
   ent = initial().ent;
+  log = [];
+  canSave = true;
   for (const f of Object.values(plugin)) f.mockReset().mockResolvedValue(undefined);
   plugin.getProducts.mockResolvedValue({ products: [] });
   plugin.getPurchases.mockResolvedValue({ purchases: [] });
+  plugin.getUnfinishedTransactions.mockResolvedValue({ transactions: [] });
+  for (const name of ['consumePurchase', 'acknowledgePurchase', 'finishTransaction'] as const) {
+    plugin[name].mockImplementation(async () => { log.push(name); });
+  }
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
@@ -146,13 +160,15 @@ describe('refresh and restore', () => {
     expect(ent).toMatchObject({ subUntil: 0, packs: ['fetes'] });
   });
 
-  it('delivers a pass never consumed on Play, only if the consume succeeds', async () => {
+  it('delivers a pass left open on Play once, and consumes it again until it works', async () => {
     await on('android');
     plugin.getPurchases.mockResolvedValue({ purchases: [tx('complices.pass24')] });
     plugin.consumePurchase.mockRejectedValueOnce(fail('offline'));
     await iap.refreshEntitlements();
-    expect(ent.passUntil).toBe(0);
+    expect(ent.passUntil).toBe(NOW + DAY);
+    vi.setSystemTime(NOW + 3600_000);
     await iap.refreshEntitlements();
+    expect(plugin.consumePurchase).toHaveBeenCalledTimes(2);
     expect(plugin.consumePurchase).toHaveBeenLastCalledWith({ purchaseToken: 'tok' });
     expect(ent.passUntil).toBe(NOW + DAY);
   });
@@ -175,5 +191,119 @@ describe('refresh and restore', () => {
     listener(tx('complices.pass24'));
     await vi.waitFor(() => expect(ent.passUntil).toBe(NOW + DAY));
     expect(ent.lifetime).toBe(false);
+  });
+});
+
+describe('delivery: grant, save, then close', () => {
+  const flows: [string, 'android' | 'ios', string, object, string][] = [
+    ['Play pass', 'android', 'pass24', {}, 'consumePurchase'],
+    ['Play pack', 'android', 'fetes', { isAcknowledged: false }, 'acknowledgePurchase'],
+    ['Play subscription', 'android', 'plus', { isAcknowledged: false }, 'acknowledgePurchase'],
+    ['StoreKit pass', 'ios', 'pass24', { needsFinish: true }, 'finishTransaction'],
+    ['StoreKit lifetime', 'ios', 'lifetime', { needsFinish: true }, 'finishTransaction'],
+  ];
+
+  it.each(flows)('%s', async (_, os, id, more, closing) => {
+    await on(os);
+    plugin.purchaseProduct.mockResolvedValue(tx(iap.SKUS[id], more));
+    expect(await iap.buy(id)).toBe('ok');
+    expect(log).toHaveLength(2);
+    expect(log[0]).toMatch(/^saved/);
+    expect(log[1]).toBe(closing);
+  });
+
+  it.each(flows)('%s stays open when the save fails', async (_, os, id, more) => {
+    await on(os);
+    canSave = false;
+    plugin.purchaseProduct.mockResolvedValue(tx(iap.SKUS[id], more));
+    await iap.buy(id);
+    for (const f of [plugin.consumePurchase, plugin.acknowledgePurchase, plugin.finishTransaction]) expect(f).not.toHaveBeenCalled();
+  });
+
+  it('never credits one pass twice, even after a restart', async () => {
+    await on('ios');
+    const t = tx('complices.pass24', { needsFinish: true });
+    plugin.purchaseProduct.mockResolvedValue(t);
+    await iap.buy('pass24');
+    vi.setSystemTime(NOW + 2 * DAY);
+    await on('ios'); // the module starts afresh, the saved entitlements remain
+    plugin.getUnfinishedTransactions.mockResolvedValue({ transactions: [t] });
+    await iap.refreshEntitlements();
+    await iap.listenTransactions();
+    plugin.addListener.mock.calls[0][1](t);
+    await iap.refreshEntitlements();
+    expect(ent.passUntil).toBe(NOW + DAY);
+    expect(ent.delivered).toEqual(['1']);
+    expect(plugin.finishTransaction).toHaveBeenCalledWith({ transactionId: '1' });
+  });
+
+  it('keeps a bounded list of delivered passes', async () => {
+    await on('android');
+    ent = { ...ent, delivered: Array.from({ length: 100 }, (_, i) => 'old' + i) };
+    plugin.purchaseProduct.mockResolvedValue(tx('complices.pass24', { transactionId: 'new' }));
+    await iap.buy('pass24');
+    expect(ent.delivered).toHaveLength(100);
+    expect(ent.delivered!.at(-1)).toBe('new');
+  });
+
+  it('iOS start-up: delivers a pass approved while the app was closed, then finishes it', async () => {
+    await on('ios');
+    const old = new Date(NOW - 3 * DAY).toISOString();
+    plugin.getUnfinishedTransactions.mockResolvedValue({ transactions: [tx('complices.pass24', { needsFinish: true, purchaseDate: old })] });
+    await iap.refreshEntitlements();
+    expect(ent.passUntil).toBe(NOW + DAY);
+    expect(log.filter((x) => !x.startsWith('saved'))).toEqual(['finishTransaction']);
+  });
+
+  it('iOS start-up: clears a past renewal and a refund without granting them', async () => {
+    await on('ios');
+    plugin.getUnfinishedTransactions.mockResolvedValue({ transactions: [
+      tx('complices.plus.annual', { transactionId: '2', needsFinish: true, expirationDate: new Date(NOW - DAY).toISOString() }),
+      tx('complices.lifetime', { transactionId: '3', needsFinish: true, revocationDate: 'x' }),
+    ] });
+    await iap.refreshEntitlements();
+    expect(ent).toMatchObject({ subUntil: 0, lifetime: false });
+    expect(plugin.finishTransaction.mock.calls.map((c) => c[0].transactionId)).toEqual(['2', '3']);
+  });
+
+  it('Android start-up: acknowledges what is not, only that', async () => {
+    await on('android');
+    plugin.getPurchases.mockResolvedValue({ purchases: [tx('complices.lifetime', { isAcknowledged: false, purchaseToken: 'a' }), tx('complices.pack.fetes', { purchaseToken: 'b' })] });
+    await iap.refreshEntitlements();
+    expect(plugin.acknowledgePurchase.mock.calls).toEqual([[{ purchaseToken: 'a' }]]);
+    expect(plugin.getUnfinishedTransactions).not.toHaveBeenCalled();
+  });
+});
+
+describe('one plugin call at a time', () => {
+  it.each(['android', 'ios'] as const)('%s: concurrent operations never overlap', async (os) => {
+    await on(os);
+    let running = 0;
+    const overlaps: string[] = [];
+    const answers: Record<string, unknown> = {
+      getProducts: { products: [] }, getPurchases: { purchases: [tx('complices.pack.fetes', { isAcknowledged: false, needsFinish: true })] },
+      getUnfinishedTransactions: { transactions: [] }, purchaseProduct: tx('complices.pass24', { transactionId: '9', needsFinish: true }),
+    };
+    for (const [name, f] of Object.entries(plugin)) {
+      f.mockImplementation(async () => {
+        if (running++) overlaps.push(name);
+        await new Promise((r) => setTimeout(r, 2));
+        running--;
+        return answers[name];
+      });
+    }
+    await Promise.all([
+      iap.loadProducts(), iap.listenTransactions(), iap.refreshEntitlements(), iap.buy('pass24'),
+      iap.buy('plus'), iap.restore(), iap.manageSubscriptions(), iap.loadProducts(),
+    ]);
+    expect(overlaps).toEqual([]);
+    for (const name of ['getProducts', 'purchaseProduct', 'getPurchases', 'restorePurchases', 'manageSubscriptions', 'addListener'] as const) expect(plugin[name]).toHaveBeenCalled();
+  });
+
+  it('a failed operation does not block the next one', async () => {
+    await on('android');
+    plugin.getPurchases.mockRejectedValueOnce(fail('offline'));
+    await Promise.all([iap.refreshEntitlements(), iap.restore()]);
+    expect(plugin.restorePurchases).toHaveBeenCalled();
   });
 });

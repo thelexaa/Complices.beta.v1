@@ -11,3 +11,9 @@ android/app/build
 android/local.properties
 ios/App/build
 ios/DerivedData
+
+# Signing keys never enter the repository
+*.jks
+*.keystore
+*.p8
+*.p12

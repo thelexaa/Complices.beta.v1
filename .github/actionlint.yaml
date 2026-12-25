@@ -1,0 +1,4 @@
+# GitHub-hosted label newer than actionlint 1.7.12 (actions/runner-images).
+self-hosted-runner:
+  labels:
+    - xcode-27

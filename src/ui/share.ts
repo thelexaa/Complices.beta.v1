@@ -94,8 +94,11 @@ export function shareCard(input: ShareInput): string {
   ctx.fillStyle = '#FFF4E4';
   ctx.font = `700 44px ${body}`;
   ctx.fillText('Jeux de soirée, un téléphone suffit', W / 2, footY);
-  ctx.font = `800 38px ${body}`;
-  ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
+  // The native app does not print the website's address.
+  if (__NET__ !== 'native') {
+    ctx.font = `800 38px ${body}`;
+    ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
+  }
   ctx.font = `800 34px ${display}`;
   ctx.fillText(__NET__ === 'native' ? 'by TheLeXaa' : 'beta by TheLeXaa', W / 2, footY + 115);
   return c.toDataURL('image/png');

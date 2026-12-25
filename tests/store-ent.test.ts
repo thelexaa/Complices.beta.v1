@@ -27,6 +27,9 @@ describe('entitlements', () => {
     expect(restore(old).ent).toEqual({ packs: ['fetes'], passUntil: 5, lifetime: true, subUntil: 0 });
     expect(restore({ ...old, ent: { subUntil: 7 } }).ent.subUntil).toBe(7);
   });
+  it('delivered passes survive a restart', () => {
+    expect(restore({ ...initial(), ent: { ...none, delivered: ['a', 2, 'b'] } }).ent.delivered).toEqual(['a', 'b']);
+  });
   it('price grid', () => {
     expect([...PASSES, PLUS].map((p) => p.price)).toEqual(['2,99 €', '19,99 €', '14,99 €']);
     expect(PACKS.filter((p) => !p.soon).map((p) => p.price)).toEqual(['2,99 €', '2,99 €', '2,99 €']);

@@ -30,8 +30,23 @@ function fakeAndroid() {
       header('Browser', ['open']),
       header('InAppReview', ['requestReview']),
       header('LocalNotifications', ['requestPermissions', 'cancel', 'schedule']),
+      header('NativePurchases', ['getProducts', 'purchaseProduct', 'getPurchases', 'getUnfinishedTransactions', 'restorePurchases', 'consumePurchase', 'acknowledgePurchase', 'manageSubscriptions'], ['addListener']),
     ],
-    nativePromise: async (plugin, method, options) => { window.calls.push([plugin + '.' + method, options ?? null]); return method === 'requestPermissions' ? { display: 'granted' } : {}; },
+    nativePromise: async (plugin, method, options) => {
+      window.calls.push([plugin + '.' + method, options ?? null]);
+      if (method === 'requestPermissions') return { display: 'granted' };
+      // A Play store with the six products; nothing is owned.
+      if (method === 'getProducts') {
+        return { products: options.productType === 'subs'
+          ? [{ identifier: 'annual', planIdentifier: 'complices.plus.annual', priceString: 'CHF 15', offerToken: 'free', introductoryPrice: { price: 0 } }]
+          : options.productIdentifiers.map((identifier) => ({ identifier, priceString: identifier === 'complices.lifetime' ? 'CHF 20' : 'CHF 3' })) };
+      }
+      if (method === 'getPurchases') return { purchases: [] };
+      if (method === 'purchaseProduct') return { transactionId: 'tok', purchaseToken: 'tok', productIdentifier: options.productIdentifier, purchaseState: '1', isAcknowledged: false, purchaseDate: new Date().toISOString() };
+      // What is on disk at the moment the transaction is closed.
+      if (method === 'consumePurchase') window.savedAtConsume = JSON.parse(localStorage.getItem('complices.v1')).ent;
+      return {};
+    },
     nativeCallback: (plugin, method, options, callback) => { window.listeners[options.eventName] = callback; return Promise.resolve('1'); },
   };
 }
@@ -72,21 +87,66 @@ async function main() {
   page = await open(null, BASE + '#salle-abcd');
   await none(page, /Rejoindre|Entrer dans la salle/);
 
-  console.log('• store: Complices+, restore, fallback prices, error without the store');
+  console.log('• store unreachable: no price shown, nothing can be bought');
   page = await open();
   await page.getByText('by TheLeXaa', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Assistance' }).waitFor();
   await click(page, 'Boutique');
   await page.getByRole('heading', { name: 'Complices+' }).waitFor();
-  await page.getByRole('button', { name: 'Restaurer mes achats' }).waitFor();
-  for (const price of ['14,99 € par an', '2,99 €', '19,99 €']) await page.getByText(price).first().waitFor();
+  await page.getByRole('button', { name: 'Prix indisponible, réessayer' }).click();
+  await page.getByRole('button', { name: 'Prix indisponible, réessayer' }).waitFor();
+  assert.doesNotMatch(await page.locator('main').innerText(), /€|essai gratuit|bêta|démo|simulé|bientôt|18 \+/i);
+  for (const b of await page.getByRole('button', { name: /^(Acheter|S’abonner)/ }).all()) assert.ok(await b.isDisabled());
   await none(page, /Ça m’intéresse|mesures|démo/i);
-  assert.doesNotMatch(await page.locator('main').innerText(), /bêta|démo|simulé|bientôt|18 \+/i);
-  await click(page, 'Essayer Complices+ gratuitement');
-  await page.getByRole('alert').filter({ hasText: 'n’a pas abouti' }).waitFor();
   await click(page, 'Restaurer mes achats');
   await page.getByRole('alert').filter({ hasText: 'Restauration impossible' }).waitFor();
-  await page.locator('.pack:not(.pass)').first().getByRole('button', { name: 'Acheter' }).click();
-  await page.getByRole('alert').filter({ hasText: 'n’a pas abouti' }).waitFor();
+
+  console.log('• store: real prices, subscription label, purchase saved before it is consumed');
+  page = await open(fakeAndroid);
+  await click(page, 'Boutique');
+  await page.getByRole('button', { name: 'S’abonner : 3 jours gratuits, puis CHF 15/an' }).waitFor();
+  await page.getByRole('button', { name: 'Gérer mon abonnement' }).click();
+  await page.waitForFunction(() => window.calls.some((c) => c[0] === 'NativePurchases.manageSubscriptions'));
+  await page.getByRole('button', { name: 'Acheter Famille & fêtes, CHF 3' }).waitFor();
+  await page.getByRole('button', { name: 'Acheter Pass soirée 24 h, CHF 3' }).click();
+  await page.waitForFunction(() => window.savedAtConsume);
+  const saved = await page.evaluate(() => window.savedAtConsume);
+  assert.ok(saved.passUntil > Date.now());
+  assert.deepEqual(saved.delivered, ['tok']);
+
+  console.log('• shop by what is owned');
+  const owner = (ent) => `(${fakeAndroid})(); localStorage.setItem('complices.v1', JSON.stringify({ v: 1, rev: 1, screen: 'shop', ent: ${JSON.stringify(ent)} }));
+    const inner = window.Capacitor.nativePromise;
+    window.Capacitor.nativePromise = async (p, m, o) => m === 'getPurchases' && ${JSON.stringify(!!ent.subUntil)}
+      ? { purchases: [{ transactionId: 's', purchaseToken: 's', productIdentifier: 'complices.plus.annual', purchaseState: '1', isAcknowledged: true }] } : inner(p, m, o);`;
+  const shop = async (ent) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+    await ctx.addInitScript(owner(ent));
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto(BASE);
+    await p.getByRole('button', { name: 'Restaurer mes achats' }).waitFor();
+    await p.waitForFunction(() => window.calls.filter((c) => c[0] === 'NativePurchases.getProducts').length === 2);
+    await p.waitForTimeout(300);
+    return p;
+  };
+  const YEAR = Date.now() + 365 * 24 * 3600 * 1000;
+  page = await shop({ packs: [] });
+  await page.screenshot({ path: SHOTS + 'native-shop-none.png', fullPage: true });
+  page = await shop({ packs: [], subUntil: YEAR });
+  await page.getByText('Abonnement actif').waitFor();
+  await page.getByRole('button', { name: 'Gérer mon abonnement' }).waitFor();
+  await page.getByText('si tu prends le pass à vie').waitFor();
+  await page.getByRole('button', { name: 'Acheter Pass à vie, CHF 20' }).waitFor();
+  await none(page, /S’abonner|Pass soirée|Acheter (Famille|Potins|Missions)/);
+  await page.screenshot({ path: SHOTS + 'native-shop-subscribed.png', fullPage: true });
+  page = await shop({ packs: [], lifetime: true });
+  await page.getByRole('heading', { name: 'Tout est débloqué' }).waitFor();
+  await none(page, /Acheter|S’abonner|Gérer/);
+  await page.screenshot({ path: SHOTS + 'native-shop-lifetime.png', fullPage: true });
+  page = await shop({ packs: [], lifetime: true, subUntil: YEAR });
+  await page.getByText('résilie-le').waitFor();
+  await page.getByRole('button', { name: 'Gérer mon abonnement' }).waitFor();
 
   console.log('• no beta, demo or simulation wording in the native bundle');
   // The repository name in the site's address is not interface text.
@@ -142,7 +202,7 @@ async function main() {
 
   console.log('• legal links, evening reminder');
   const count = async (name) => (await calls(name)).length;
-  for (const name of ['Confidentialité', 'Conditions', 'Mentions légales']) {
+  for (const name of ['Confidentialité', 'Conditions', 'Mentions légales', 'Assistance']) {
     const box = await page.getByRole('link', { name }).boundingBox();
     assert.ok(box.height >= 48, name);
   }
@@ -173,8 +233,9 @@ async function main() {
   await page.getByRole('dialog').waitFor();
   await page.getByText('pour tout le groupe').first().waitFor();
   await page.waitForTimeout(400);
-  const passBox = await page.getByRole('button', { name: /^Tout débloquer ce soir/ }).boundingBox();
-  const plusBox = await page.getByRole('button', { name: 'Essayer Complices+ gratuitement' }).boundingBox();
+  await page.getByRole('button', { name: 'Restaurer mes achats' }).waitFor();
+  const passBox = await page.getByRole('button', { name: 'Tout débloquer ce soir : CHF 3' }).boundingBox();
+  const plusBox = await page.getByRole('button', { name: 'S’abonner : 3 jours gratuits, puis CHF 15/an' }).boundingBox();
   assert.ok(passBox.y < plusBox.y && plusBox.y + plusBox.height <= 844, `pass ${passBox.y}, plus ${plusBox.y}`);
   await page.screenshot({ path: SHOTS + 'native-paywall.png' });
 

@@ -10,8 +10,15 @@ permissions:
 
 jobs:
   simulator:
-    name: Compilation simulateur (sans compte Apple)
-    runs-on: macos-latest
+    name: Compilation simulateur (${{ matrix.runner }})
+    # Capacitor 9 exige Xcode 27, présent seulement sur l’image GitHub « xcode-27 » (disponible depuis octobre 2026).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: xcode-27
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -21,6 +28,11 @@ jobs:
       - run: npm ci
       - run: npm run build:native
       - run: npx cap sync ios
+      - name: Choisir Xcode 27
+        run: |
+          XC=$(find /Applications -maxdepth 1 -name 'Xcode_27*.app' | sort -V | tail -n 1)
+          if [ -n "$XC" ]; then echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"; fi
+          echo "Xcode choisi : ${XC:-image par défaut}"
       - name: Compiler pour le simulateur
         run: |
           xcodebuild -version
@@ -33,7 +45,8 @@ jobs:
     name: Envoi sur TestFlight
     if: github.event_name == 'workflow_dispatch'
     needs: simulator
-    runs-on: macos-latest
+    runs-on: xcode-27
+    timeout-minutes: 45
     steps:
       - name: Vérifier les secrets Apple
         env:
@@ -58,6 +71,11 @@ jobs:
       - run: npm ci
       - run: npm run build:native
       - run: npx cap sync ios
+      - name: Choisir Xcode 27
+        run: |
+          XC=$(find /Applications -maxdepth 1 -name 'Xcode_27*.app' | sort -V | tail -n 1)
+          if [ -n "$XC" ]; then echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"; fi
+          echo "Xcode choisi : ${XC:-image par défaut}"
       - name: Écrire la clé API
         env:
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}

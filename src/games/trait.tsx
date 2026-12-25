@@ -355,7 +355,7 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
         <details class="paper sharecard">
           <summary><strong>Votre chef-d’œuvre</strong></summary>
           <div class="stack">
-            <p class="muted">Appui long sur l’image pour l’enregistrer.</p>
+            <p class="muted">{__NET__ === 'native' ? 'Le bouton sous l’image permet de la partager ou de la garder.' : 'Appui long sur l’image pour l’enregistrer.'}</p>
             <img src={png} alt={`Dessin collectif : ${t.word}`} />
             <ShareButton url={png} name="complices-dessin.png" />
           </div>

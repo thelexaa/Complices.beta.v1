@@ -154,7 +154,8 @@ function useStoreFront(set: SetS) {
   const [info, setInfo] = useState<Record<string, iap.ProductInfo> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  useEffect(() => { void iap.loadProducts().then(setInfo); }, []);
+  const reload = () => { setInfo(null); void iap.loadProducts().then(setInfo); };
+  useEffect(reload, []);
   const run = async (task: () => Promise<string>) => {
     setBusy(true);
     setError('');
@@ -165,9 +166,12 @@ function useStoreFront(set: SetS) {
   return {
     busy,
     error,
+    reload,
     loading: !info,
+    /** Some price the store did not give: nothing can be bought without its real price. */
+    missing: !!info && Object.keys(iap.SKUS).some((id) => !info[id]),
     plus: info?.plus,
-    price: (item: { id: string; price: string }) => info?.[item.id]?.price ?? item.price,
+    price: (item: { id: string }) => info?.[item.id]?.price,
     buy: (id: string) => run(async () => {
       const r = await iap.buy(id);
       if (r === 'ok') set((s) => ({ ...s, sheet: null, stats: bump(s.stats, 'purchases', id), toast: 'C’est débloqué, merci !' }));
@@ -176,10 +180,11 @@ function useStoreFront(set: SetS) {
     }),
     restore: () => run(async () => {
       const r = await iap.restore();
-      if (r === 'ok') set((s) => ({ ...s, toast: 'Achats restaurés.' }));
+      if (r === 'ok') set((s) => ({ ...s, sheet: null, toast: 'Achats restaurés.' }));
       if (r === 'empty') return 'Aucun achat à restaurer sur ce compte.';
       return r === 'error' ? 'Restauration impossible. Vérifie ta connexion, puis réessaie.' : '';
     }),
+    manage: () => run(async () => ((await iap.manageSubscriptions()) ? '' : 'Ouverture impossible : passe par les réglages de ton compte Apple ou Google.')),
   };
 }
 type StoreFront = ReturnType<typeof useStoreFront>;
@@ -193,23 +198,40 @@ function StoreStatus({ store }: { store: StoreFront }) {
   );
 }
 
+function Retry({ store }: { store: StoreFront }) {
+  return store.missing ? <button class="ghost" onClick={store.reload}>Prix indisponible, réessayer</button> : null;
+}
+
+function ManageButton({ store, cls }: { store: StoreFront; cls: string }) {
+  return <button class={cls} disabled={store.busy} onClick={() => void store.manage()}>Gérer mon abonnement</button>;
+}
+
 /** Complices+ with the terms Apple and Google require next to a subscription's buy button. */
 function Plus({ S, store, quiet }: { S: Props['S']; store: StoreFront; quiet?: boolean }) {
   const price = store.price(PLUS);
-  const trial = store.plus ? store.plus.trial : true;
+  const trial = !!store.plus?.trial;
   const [now] = useState(() => Date.now());
+  const active = S.ent.subUntil > now;
   return (
     <div class="stack">
       <h3>{PLUS.name}</h3>
       <p>{PLUS.desc}</p>
-      <p><strong>{trial ? `3 jours d’essai gratuit${store.plus ? '' : ' pour les nouveaux abonnés'}, puis ${price} par an` : `${price} par an`}</strong></p>
-      {S.ent.subUntil > now
-        ? <span class="owned">Abonnement actif</span>
-        : <button class={quiet ? 'btn paper-btn block' : 'btn block'} disabled={store.busy} onClick={() => void store.buy(PLUS.id)}>{trial ? 'Essayer Complices+ gratuitement' : 'S’abonner à Complices+'}</button>}
+      {price && !active && <p><strong>{trial ? `3 jours d’essai gratuit, puis ${price} par an` : `${price} par an`}</strong></p>}
+      {active ? (
+        <>
+          <span class="owned">Abonnement actif</span>
+          <ManageButton store={store} cls="btn block" />
+        </>
+      ) : (
+        <button class={quiet ? 'btn paper-btn block' : 'btn block'} disabled={store.busy || !price} onClick={() => void store.buy(PLUS.id)}>
+          {!price ? 'S’abonner à Complices+' : trial ? `S’abonner : 3 jours gratuits, puis ${price}/an` : `S’abonner : ${price}/an`}
+        </button>
+      )}
       <p class="muted"><small>
         Abonnement d’un an, renouvelé automatiquement au même prix sauf résiliation au moins 24 h avant la fin de la période{trial ? ' (ou de l’essai)' : ''}.
         Gestion et résiliation dans les réglages de ton compte Apple ou Google.
       </small></p>
+      {!active && <ManageButton store={store} cls="link" />}
       {/* In the shop these links are at the bottom of the page; the sheet needs its own. */}
       {quiet && (
         <div class="legal">
@@ -251,8 +273,13 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
   const passLeft = S.ent.passUntil - now;
   const statsJson = JSON.stringify({ ...S.stats, players: S.players.length }, null, 1);
   const price = (p: { id: string; price: string }) => (store ? store.price(p) : p.price);
-  const buyButton = (id: string) => (
-    <button class={store ? 'btn small paper-btn' : 'btn small'} disabled={store?.busy} onClick={() => (store ? void store.buy(id) : setCheckout(id))}>Acheter</button>
+  // Store app: what is already covered is not offered again.
+  const everything = !!store && S.ent.lifetime;
+  const subscribed = !!store && S.ent.subUntil > now;
+  const buyButton = (p: { id: string; name: string; price: string }) => (
+    <button class={store ? 'btn small paper-btn' : 'btn small'} disabled={store && (store.busy || !store.price(p))}
+      aria-label={store ? ['Acheter ' + p.name, store.price(p)].filter(Boolean).join(', ') : undefined}
+      onClick={() => (store ? void store.buy(p.id) : setCheckout(p.id))}>Acheter</button>
   );
   return (
     <div class="stack-lg">
@@ -260,25 +287,42 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
       {store && (
         <div class="paper stack">
           <StoreStatus store={store} />
-          <Plus S={S} store={store} />
+          {everything ? (
+            <>
+              <h2>Tout est débloqué</h2>
+              <p>Le pass à vie ouvre tous les packs, présents et à venir, sur ce téléphone.</p>
+              {subscribed && (
+                <>
+                  <p><strong>Ton abonnement Complices+ est encore actif : résilie-le pour ne plus être prélevé.</strong></p>
+                  <ManageButton store={store} cls="btn block" />
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <Retry store={store} />
+              <Plus S={S} store={store} />
+            </>
+          )}
           <button class="ghost" disabled={store.busy} onClick={() => void store.restore()}>Restaurer mes achats</button>
         </div>
       )}
-      <div class="paper stack">
+      {!everything && <div class="paper stack">
         <h2>Les passes</h2>
         <p class="muted">Un seul achat pour tout le groupe : sur le téléphone qu’on se passe{ONLINE ? ', et pour toute la salle quand chacun rejoint Mytho en ligne' : ''}.</p>
-        {PASSES.map((p) => {
+        {subscribed && <p><strong>Tu es abonné : si tu prends le pass à vie, résilie ensuite ton abonnement (bouton « Gérer mon abonnement »).</strong></p>}
+        {PASSES.filter((p) => !(subscribed && p.id === 'pass24')).map((p) => {
           const active = p.id === 'lifetime' ? S.ent.lifetime : passLeft > 0;
           return (
             <div class="pack pass" key={p.id}>
               <h3>{p.name}</h3><span class="price">{price(p)}</span>
               <small>{p.desc}</small>
-              {active ? <span class="owned">{p.id === 'pass24' ? `Actif encore ${Math.ceil(passLeft / 3600000)} h` : 'Actif'}</span> : buyButton(p.id)}
+              {active ? <span class="owned">{p.id === 'pass24' ? `Actif encore ${Math.ceil(passLeft / 3600000)} h` : 'Actif'}</span> : buyButton(p)}
             </div>
           );
         })}
-      </div>
-      <div class="paper stack">
+      </div>}
+      {!everything && !subscribed && <div class="paper stack">
         <h2>Les packs</h2>
         {PACKS.map((p) => (
           <div class="pack" key={p.id}>
@@ -289,10 +333,10 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
                 onClick={() => set((s) => ({ ...s, stats: bump(s.stats, 'interests', p.id), toast: 'Noté : merci, ça nous aide à choisir le prochain pack.' }))}>
                 {(S.stats.interests[p.id] ?? 0) > 0 ? 'Intérêt noté' : 'Ça m’intéresse'}
               </button>
-            ) : owns(S.ent, p.id, now) ? <span class="owned">Débloqué</span> : buyButton(p.id)}
+            ) : owns(S.ent, p.id, now) ? <span class="owned">Débloqué</span> : buyButton(p)}
           </div>
         ))}
-      </div>
+      </div>}
       <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone{ONLINE ? ' (sauf pendant une partie en ligne)' : ''}.</p>
       <LegalLinks />
       {__NET__ !== 'native' && <details class="paper stack">
@@ -351,11 +395,13 @@ function PaywallView({ S, set, store }: Props & { store?: StoreFront }) {
         <p><strong>{pass.name}, pour tout le groupe</strong></p>
         {__NET__ === 'native' && store ? (
           <>
-            <button class="btn block" disabled={store.busy} onClick={() => void store.buy(pass.id)}>Tout débloquer ce soir : {store.price(pass)}</button>
+            <Retry store={store} />
+            <button class="btn block" disabled={store.busy || !store.price(pass)} onClick={() => void store.buy(pass.id)}>{['Tout débloquer ce soir', store.price(pass)].filter(Boolean).join(' : ')}</button>
             <Plus S={S} store={store} quiet />
             {about}
-            <button class="btn paper-btn block" disabled={store.busy} onClick={() => void store.buy(pack.id)}>Seulement ce pack, pour toujours : {store.price(pack)}</button>
-            <button class="link" disabled={store.busy} onClick={() => void store.buy(life.id)}>Ou le pass à vie, tous les packs : {store.price(life)}</button>
+            <button class="btn paper-btn block" disabled={store.busy || !store.price(pack)} onClick={() => void store.buy(pack.id)}>{['Seulement ce pack, pour toujours', store.price(pack)].filter(Boolean).join(' : ')}</button>
+            <button class="link" disabled={store.busy || !store.price(life)} onClick={() => void store.buy(life.id)}>{['Ou le pass à vie, tous les packs', store.price(life)].filter(Boolean).join(' : ')}</button>
+            <button class="link" disabled={store.busy} onClick={() => void store.restore()}>Restaurer mes achats</button>
             <StoreStatus store={store} />
           </>
         ) : __NET__ !== 'native' && (

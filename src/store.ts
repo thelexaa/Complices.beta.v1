@@ -41,7 +41,8 @@ export function shapeOf(color: string): number {
 export type Ambiance = 'auto' | 'salon' | 'jour';
 
 /** `subUntil`: end of the Complices+ subscription (native app), 0 without one. */
-export interface Ent { packs: string[]; passUntil: number; lifetime: boolean; subUntil: number }
+/** `delivered`: store transactions of the pass already credited (native app). */
+export interface Ent { packs: string[]; passUntil: number; lifetime: boolean; subUntil: number; delivered?: string[] }
 
 export interface Pack { id: string; game: string; name: string; price: string; desc: string; samples?: string[]; soon?: boolean }
 
@@ -192,6 +193,7 @@ export function restore(saved: unknown): Store {
       passUntil: typeof e.passUntil === 'number' ? e.passUntil : 0,
       lifetime: e.lifetime === true,
       subUntil: typeof e.subUntil === 'number' ? e.subUntil : 0,
+      ...(Array.isArray(e.delivered) ? { delivered: e.delivered.filter(isStr).slice(-100) } : {}),
     };
   }
   if (Array.isArray(saved.customQ)) s.customQ = saved.customQ.filter(isStr).slice(0, 50);

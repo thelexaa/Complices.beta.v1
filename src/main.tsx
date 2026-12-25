@@ -84,7 +84,15 @@ function App({ initial }: { initial: Store }) {
   // Native app: purchases feed the entitlements, re-read from the store at start-up and on return.
   useEffect(() => {
     if (__NET__ !== 'native') return;
-    bindEntitlements((change) => set((s) => { const ent = change(s.ent); return ent === s.ent ? s : { ...s, ent }; }));
+    // Saved before the transaction is closed, without waiting for the render or the delayed save.
+    bindEntitlements((change) => {
+      const ent = change(current.ent);
+      if (ent !== current.ent) {
+        current = { ...current, ent, rev: Math.max(current.rev + 1, Date.now()) };
+        set((s) => { const next = change(s.ent); return next === s.ent ? s : { ...s, ent: next }; });
+      }
+      return save(current);
+    });
     void listenTransactions();
     void refreshEntitlements();
     const again = () => { if (document.visibilityState === 'visible') void refreshEntitlements(); };
