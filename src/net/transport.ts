@@ -23,7 +23,8 @@ export const ROOM_RE = /^[a-z0-9][a-z0-9_.-]{0,47}$/;
 /* ---------------------------- BroadcastChannel ---------------------------- */
 
 export function localTransport(room: string, selfId: string): Transport {
-  const bc = new BroadcastChannel('complices-' + room);
+  // The beta never shares a local room with the production page (same origin on the website).
+  const bc = new BroadcastChannel((typeof __BETA__ !== 'undefined' && __BETA__ ? 'complices-intl-' : 'complices-') + room);
   const others = new Map<string, { presence: Record<string, unknown>; at: number }>();
   let mine: Record<string, unknown> = {};
   const listeners = new Set<(p: Peer[]) => void>();

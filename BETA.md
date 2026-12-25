@@ -67,6 +67,10 @@ Ne jamais fusionner `beta/i18n` telle quelle dans `main`. À annuler ou adapter 
 8. `src/net/peer.ts` : le préfixe de salon dépend de `__BETA__` (`complices-v1-` en production) : vérifier qu'il vaut bien celui de `main`.
 9. Budget de poids (`e2e/budget.mjs`) : le contenu en et pt ajoute environ 50 Ko gzip à la production ; le garder dans `check` ou ajuster les limites. Retirer aussi le job `beta` du `pages.yml` de `main`, et ne pas fusionner `docs/i18n-brief-P1.md` (consigne locale).
 
+## Écart connu (attend une décision du propriétaire)
+
+Dans le `pages.yml` de `main`, le job `beta` (lecture seule) utilise `cache: npm`, cache partagé avec le build de production. Risque faible (exploitation volontaire seulement) ; correction : retirer `cache: npm` du job `beta`. Elle touche `main`, donc elle attend l'accord du propriétaire.
+
 ## Réglages GitHub recommandés (au propriétaire, non faits)
 
 `main` n'est pas protégée et les secrets du dépôt sont lisibles par un workflow poussé sur n'importe quelle branche. Activer la protection de branche sur `main`, et déplacer les secrets de signature dans un « environment » limité à `main` et aux tags `v*`.
