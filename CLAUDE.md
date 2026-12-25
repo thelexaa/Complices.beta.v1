@@ -15,4 +15,4 @@ UI rules ("Projecteur" charter): one amber button per screen; no flash above 3 p
 GitHub Pages deploys from `main` through `.github/workflows/pages.yml`.
 Build for publishing with the artifact URL so join links and QR codes point to it: `SHARE_URL=<artifact url> npx vite build`.
 
-Rules: no external service that needs an account or API key; purchases are simulated; Coup Monté missions never involve physical contact, alcohol or humiliation.
+Rules: no external service that needs an account or API key; purchases are simulated on the web and artifact builds, real in the native build (`src/native/purchases.ts`, `@capgo/native-purchases`, client-side validation only); Coup Monté missions never involve physical contact, alcohol or humiliation.

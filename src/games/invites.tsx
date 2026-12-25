@@ -54,11 +54,11 @@ export function Invites({ S, set }: Props) {
           const used = [...common, ...Object.values(personal)].map((q) => q.id);
           return { ...s, seen: { ...s.seen, invites: [...seen.filter((id) => !used.includes(id)), ...used].slice(-400) }, invites: { ...ui, step: 'pass', players: s.players, common, personal, answers: [], turn: 0, show: [], idx: 0, scores: Object.fromEntries(s.players.map((p) => [p.id, 0])) } };
         })}>Répondre aux questions</button>
-        <details class="paper stack soon">
+        {__NET__ !== 'native' && <details class="paper stack soon">
           <summary><strong>Bientôt : les réponses avant la soirée</strong></summary>
           <p>L’hôte enverra un lien la veille, sur le groupe de la soirée. Chacun répondra chez soi en deux minutes, sans installer d’appli. Le soir même, le quiz sera prêt.</p>
           <button class="ghost" onClick={() => set((s) => ({ ...s, toast: 'Démo : ce lien ouvrira un questionnaire web, sans compte.' }))}>Voir le lien d’invitation (démo)</button>
-        </details>
+        </details>}
       </div>
     );
   }

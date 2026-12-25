@@ -3,7 +3,7 @@
 // Run after `npm run build:native`.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -60,7 +60,7 @@ async function main() {
   await none(page, /Rejoindre/);
   await page.screenshot({ path: SHOTS + 'native-home.png', fullPage: true });
   await page.locator('.gamecard.g-mytho').click();
-  await click(page, 'Remplir avec 4 joueurs de démo');
+  await click(page, 'Remplir avec 4 joueurs d’exemple');
   await click(page, 'Jouer à Mytho');
   await none(page, /chacun sur son téléphone|Rejoindre/);
   await click(page, 'Lancer la partie');
@@ -68,6 +68,30 @@ async function main() {
   // A room link must not lead anywhere.
   page = await open(null, BASE + '#salle-abcd');
   await none(page, /Rejoindre|Entrer dans la salle/);
+
+  console.log('• store: Complices+, restore, fallback prices, error without the store');
+  page = await open();
+  await page.getByText('by TheLeXaa', { exact: true }).waitFor();
+  await click(page, 'Boutique');
+  await page.getByRole('heading', { name: 'Complices+' }).waitFor();
+  await page.getByRole('button', { name: 'Restaurer mes achats' }).waitFor();
+  for (const price of ['14,99 € par an', '2,99 €', '19,99 €']) await page.getByText(price).first().waitFor();
+  await none(page, /Ça m’intéresse|mesures|démo/i);
+  assert.doesNotMatch(await page.locator('main').innerText(), /bêta|démo|simulé|bientôt|18 \+/i);
+  await click(page, 'Essayer Complices+ gratuitement');
+  await page.getByRole('alert').filter({ hasText: 'n’a pas abouti' }).waitFor();
+  await click(page, 'Restaurer mes achats');
+  await page.getByRole('alert').filter({ hasText: 'Restauration impossible' }).waitFor();
+  await page.locator('.pack:not(.pass)').first().getByRole('button', { name: 'Acheter' }).click();
+  await page.getByRole('alert').filter({ hasText: 'n’a pas abouti' }).waitFor();
+
+  console.log('• no beta, demo or simulation wording in the native bundle');
+  // The repository name in the site's address is not interface text.
+  const html = readFileSync(new URL('../dist-native/index.html', import.meta.url), 'utf8').replaceAll('Complices.beta.v1', 'Complices');
+  // Whole words only ("beta" inside an identifier of a library is not interface text).
+  const banned = /(?<![\p{L}\p{N}_])(b[êe]ta|démos?|simulée?s?)(?![\p{L}\p{N}_])/giu;
+  assert.deepEqual([...html.matchAll(banned)].map((m) => html.slice(m.index - 40, m.index + 40)), []);
+  for (const text of ['Après minuit', 'Ça m’intéresse', 'Mesures de la', 'lien d’invitation']) assert.ok(!html.includes(text), text);
 
   console.log('• fake Android: splash, bars, back button, haptics');
   page = await open(fakeAndroid, BASE + '?fastfuse');
@@ -82,7 +106,13 @@ async function main() {
   await page.waitForFunction(() => window.listeners.backButton);
   // Sheet first, then the previous screen.
   await click(page, 'Boutique');
-  await page.locator('.pack').first().getByRole('button', { name: 'Acheter' }).click();
+  await page.getByRole('heading', { name: 'Complices+' }).waitFor();
+  await back();
+  await page.locator('.gamecard.g-mytho').click();
+  await click(page, 'Remplir avec 4 joueurs d’exemple');
+  await click(page, 'Jouer à Mytho');
+  await click(page, 'Débloquer');
+  await page.getByRole('dialog').waitFor();
   await page.waitForTimeout(300); // the sheet listens once painted
   await back();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
@@ -90,8 +120,6 @@ async function main() {
   await page.locator('.gamecard.g-meche').waitFor();
   // During a game: the pause sheet; on a pass screen: straight home, game kept.
   await page.locator('.gamecard.g-meche').click();
-  await click(page, 'Remplir avec 4 joueurs de démo');
-  await click(page, 'Jouer à La Mèche');
   await click(page, 'Allumer la mèche');
   await back();
   await page.getByRole('dialog', { name: 'Quitter la partie' }).waitFor();

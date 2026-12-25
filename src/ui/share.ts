@@ -97,7 +97,7 @@ export function shareCard(input: ShareInput): string {
   ctx.font = `800 38px ${body}`;
   ctx.fillText(PUBLIC_URL.replace('https://', '').replace(/\/$/, ''), W / 2, footY + 60);
   ctx.font = `800 34px ${display}`;
-  ctx.fillText('beta by TheLeXaa', W / 2, footY + 115);
+  ctx.fillText(__NET__ === 'native' ? 'by TheLeXaa' : 'beta by TheLeXaa', W / 2, footY + 115);
   return c.toDataURL('image/png');
 }
 

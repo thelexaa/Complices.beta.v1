@@ -5,6 +5,7 @@ import { bump, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, ty
 import { Home, Paywall, Players, Shop } from './ui/screens';
 import { Toast } from './ui/kit';
 import { hideSplash, isNative, onBackButton, ONLINE, setStatusBar } from './native';
+import { bindEntitlements, listenTransactions, refreshEntitlements } from './native/purchases';
 import { Mytho } from './games/mytho';
 import { Host, Join } from './games/mythoOnline';
 import { Synchro } from './games/synchro';
@@ -78,6 +79,17 @@ function App({ initial }: { initial: Store }) {
     if (next !== prev) next = { ...next, rev: Math.max(prev.rev + 1, Date.now()) };
     return next;
   });
+
+  // Native app: purchases feed the entitlements, re-read from the store at start-up and on return.
+  useEffect(() => {
+    if (__NET__ !== 'native') return;
+    bindEntitlements((change) => set((s) => { const ent = change(s.ent); return ent === s.ent ? s : { ...s, ent }; }));
+    void listenTransactions();
+    void refreshEntitlements();
+    const again = () => { if (document.visibilityState === 'visible') void refreshEntitlements(); };
+    document.addEventListener('visibilitychange', again);
+    return () => document.removeEventListener('visibilitychange', again);
+  }, []);
 
   // Save shortly after changes (not on every keystroke), and right away when the page is hidden.
   // Throttled, not debounced: a stream of network updates must never postpone the save forever.

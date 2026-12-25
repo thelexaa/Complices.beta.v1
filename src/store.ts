@@ -39,7 +39,8 @@ export function shapeOf(color: string): number {
 
 export type Ambiance = 'auto' | 'salon' | 'jour';
 
-export interface Ent { packs: string[]; passUntil: number; lifetime: boolean }
+/** `subUntil`: end of the Complices+ subscription (native app), 0 without one. */
+export interface Ent { packs: string[]; passUntil: number; lifetime: boolean; subUntil: number }
 
 export interface Pack { id: string; game: string; name: string; price: string; desc: string; samples?: string[]; soon?: boolean }
 
@@ -50,26 +51,32 @@ export const PACKS: Pack[] = [
     samples: ['Le classique que Léa dit avoir vu sans l’avoir vu : ___', 'Devant le plat raté d’un ami, Léa dit ___'],
   },
   {
-    id: 'fetes', game: 'Mytho', name: 'Famille & fêtes', price: '1,99 €',
+    id: 'fetes', game: 'Mytho', name: 'Famille & fêtes', price: '2,99 €',
     desc: 'Traditions de fêtes d’ici et d’ailleurs, vérifiées, et questions pour les repas de famille.',
     samples: ['En Espagne, le 31 décembre, on mange un grain de ___ à chaque coup de minuit', 'Pendant la fête, Léa disparaît au moment de ___'],
   },
   {
-    id: 'culottees', game: 'Coup Monté', name: 'Missions culottées', price: '1,99 €',
+    id: 'culottees', game: 'Coup Monté', name: 'Missions culottées', price: '2,99 €',
     desc: 'Le niveau 3 : 30 missions plus culottées, toujours sans contact ni alcool.',
     samples: ['Convaincs ta cible d’annoncer la suite de la soirée comme un présentateur', 'Pousse ta cible à commenter une scène banale comme un match'],
   },
-  { id: 'popfr', game: 'Mytho', name: 'Pop culture FR', price: '', desc: 'Télé, chansons et mèmes français.', soon: true },
-  { id: 'trash', game: 'Mytho', name: 'Après minuit (18 +)', price: '', desc: 'Des questions plus osées, pour adultes. En préparation.', soon: true },
+  // Announced packs: web builds only (a store build must not show unfinished content).
+  ...(__NET__ === 'native' ? [] : [
+    { id: 'popfr', game: 'Mytho', name: 'Pop culture FR', price: '', desc: 'Télé, chansons et mèmes français.', soon: true },
+    { id: 'trash', game: 'Mytho', name: 'Après minuit (18 +)', price: '', desc: 'Des questions plus osées, pour adultes. En préparation.', soon: true },
+  ]),
 ];
 
 export const PASSES = [
-  { id: 'pass24', name: 'Pass soirée 24 h', price: '2,49 €', desc: 'Tous les packs pendant 24 heures. Un seul achat pour tout le groupe.' },
-  { id: 'lifetime', name: 'Pass à vie', price: '5,99 €', desc: 'Tous les packs, présents et à venir, sur ce téléphone.' },
+  { id: 'pass24', name: 'Pass soirée 24 h', price: '2,99 €', desc: 'Tous les packs pendant 24 heures. Un seul achat pour tout le groupe.' },
+  { id: 'lifetime', name: 'Pass à vie', price: '19,99 €', desc: 'Tous les packs, présents et à venir, sur ce téléphone.' },
 ];
 
+/** Subscription of the native app (see native/purchases.ts). */
+export const PLUS = { id: 'plus', name: 'Complices+', price: '14,99 €', desc: 'Tous les packs, présents et à venir, tant que l’abonnement est actif.' };
+
 export function owns(ent: Ent, pack: string, now = Date.now()): boolean {
-  return pack === 'free' || ent.lifetime || ent.passUntil > now || ent.packs.includes(pack);
+  return pack === 'free' || ent.lifetime || ent.passUntil > now || ent.subUntil > now || ent.packs.includes(pack);
 }
 
 /** Local test measurements: never leave the phone unless someone copies them. */
@@ -135,7 +142,7 @@ export function initial(): Store {
     screen: 'home',
     pending: null,
     players: [],
-    ent: { packs: [], passUntil: 0, lifetime: false },
+    ent: { packs: [], passUntil: 0, lifetime: false, subUntil: 0 },
     customQ: [],
     me: { cid: 'c' + uid(), name: '' },
     seen: {},
@@ -178,6 +185,7 @@ export function restore(saved: unknown): Store {
       packs: Array.isArray(e.packs) ? e.packs.filter(isStr) : [],
       passUntil: typeof e.passUntil === 'number' ? e.passUntil : 0,
       lifetime: e.lifetime === true,
+      subUntil: typeof e.subUntil === 'number' ? e.subUntil : 0,
     };
   }
   if (Array.isArray(saved.customQ)) s.customQ = saved.customQ.filter(isStr).slice(0, 50);

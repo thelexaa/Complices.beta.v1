@@ -1,9 +1,10 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import {
-  bump, type Ambiance, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES,
+  bump, type Ambiance, GAME_IDS, GAME_NAMES, inProgress, MIN_PLAYERS, nameTaken, newPlayer, owns, PACKS, PASSES, PLUS,
   type GameId, type Props, type SetS,
 } from '../store';
 import { ONLINE } from '../native';
+import * as iap from '../native/purchases';
 import { Chip, Sheet, Top } from './kit';
 import { Dot } from './Dot';
 import { Gobo, Logo } from './icons';
@@ -61,7 +62,7 @@ export function Home({ S, set }: Props) {
         {ONLINE && <button class="btn paper-btn" onClick={() => go('join')}>Rejoindre une salle</button>}
         <button class="btn paper-btn" onClick={() => go('shop')}>Boutique</button>
       </div>
-      <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>
+      {__NET__ !== 'native' && <p class="disclaimer">Version bêta de démonstration. Les achats sont simulés : aucun paiement réel.</p>}
       <div class="amb">
         <span id="amb-label">Ambiance</span>
         <div role="radiogroup" aria-labelledby="amb-label">
@@ -79,7 +80,7 @@ export function Home({ S, set }: Props) {
           ))}
         </div>
       </div>
-      <p class="signature">beta by TheLeXaa</p>
+      <p class="signature">{__NET__ === 'native' ? 'by TheLeXaa' : 'beta by TheLeXaa'}</p>
     </div>
   );
 }
@@ -124,7 +125,7 @@ export function Players({ S, set }: Props) {
           let players = s.players;
           for (const n of ['Inès', 'Hugo', 'Maya', 'Tom']) players = [...players, newPlayer(n, players)];
           return { ...s, players };
-        })}>Remplir avec 4 joueurs de démo</button>
+        })}>{__NET__ === 'native' ? 'Remplir avec 4 joueurs d’exemple' : 'Remplir avec 4 joueurs de démo'}</button>
       )}
       <button class="btn block" disabled={missing > 0} onClick={done}>
         {pending ? `Jouer à ${GAME_NAMES[pending]}` : 'C’est bon'}
@@ -144,6 +145,75 @@ export function buy(id: string, set: Props['set']) {
   });
 }
 
+const LEGAL = 'https://thelexaa.github.io/Complices.beta.v1/legal/';
+
+/** Native app: localised prices, and the state of the purchase or restore in progress. */
+function useStoreFront(set: SetS) {
+  const [info, setInfo] = useState<Record<string, iap.ProductInfo> | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => { void iap.loadProducts().then(setInfo); }, []);
+  const run = async (task: () => Promise<string>) => {
+    setBusy(true);
+    setError('');
+    const msg = await task();
+    setBusy(false);
+    setError(msg);
+  };
+  return {
+    busy,
+    error,
+    loading: !info,
+    plus: info?.plus,
+    price: (item: { id: string; price: string }) => info?.[item.id]?.price ?? item.price,
+    buy: (id: string) => run(async () => {
+      const r = await iap.buy(id);
+      if (r === 'ok') set((s) => ({ ...s, sheet: null, stats: bump(s.stats, 'purchases', id), toast: 'C’est débloqué, merci !' }));
+      if (r === 'pending') return 'Achat en attente de validation : il se débloquera dès que le paiement sera approuvé.';
+      return r === 'error' ? 'L’achat n’a pas abouti. Vérifie ta connexion, puis réessaie.' : '';
+    }),
+    restore: () => run(async () => {
+      const r = await iap.restore();
+      if (r === 'ok') set((s) => ({ ...s, toast: 'Achats restaurés.' }));
+      if (r === 'empty') return 'Aucun achat à restaurer sur ce compte.';
+      return r === 'error' ? 'Restauration impossible. Vérifie ta connexion, puis réessaie.' : '';
+    }),
+  };
+}
+type StoreFront = ReturnType<typeof useStoreFront>;
+
+function StoreStatus({ store }: { store: StoreFront }) {
+  return (
+    <>
+      <p class="muted" role="status">{store.busy ? 'Connexion à la boutique…' : store.loading ? 'Chargement des prix…' : ''}</p>
+      {store.error && <p role="alert" ref={(el) => el?.scrollIntoView({ block: 'nearest' })}><strong>{store.error}</strong></p>}
+    </>
+  );
+}
+
+/** Complices+ with the terms Apple and Google require next to a subscription's buy button. */
+function Plus({ S, store }: { S: Props['S']; store: StoreFront }) {
+  const price = store.price(PLUS);
+  const trial = store.plus ? store.plus.trial : true;
+  const [now] = useState(() => Date.now());
+  return (
+    <div class="stack">
+      <h3>{PLUS.name}</h3>
+      <p>{PLUS.desc}</p>
+      <p><strong>{trial ? `3 jours d’essai gratuit${store.plus ? '' : ' pour les nouveaux abonnés'}, puis ${price} par an` : `${price} par an`}</strong></p>
+      {S.ent.subUntil > now
+        ? <span class="owned">Abonnement actif</span>
+        : <button class="btn block" disabled={store.busy} onClick={() => void store.buy(PLUS.id)}>{trial ? 'Essayer Complices+ gratuitement' : 'S’abonner à Complices+'}</button>}
+      <p class="muted"><small>
+        Abonnement d’un an, renouvelé automatiquement au même prix sauf résiliation au moins 24 h avant la fin de la période{trial ? ' (ou de l’essai)' : ''}.
+        Gestion et résiliation dans les réglages de ton compte Apple ou Google.{' '}
+        <a href={LEGAL + 'conditions.html'} target="_blank" rel="noopener">Conditions d’utilisation</a>{' · '}
+        <a href={LEGAL + 'confidentialite.html'} target="_blank" rel="noopener">Confidentialité</a>
+      </small></p>
+    </div>
+  );
+}
+
 function Checkout({ item, onConfirm, onClose }: { item: { name: string; price: string }; onConfirm: () => void; onClose: () => void }) {
   return (
     <Sheet label="Paiement simulé" onClose={onClose}>
@@ -158,16 +228,35 @@ function Checkout({ item, onConfirm, onClose }: { item: { name: string; price: s
   );
 }
 
-export function Shop({ S, set }: Props) {
+export function Shop(props: Props) {
+  return __NET__ === 'native' ? <NativeShop {...props} /> : <ShopView {...props} />;
+}
+
+function NativeShop(props: Props) {
+  return <ShopView {...props} store={useStoreFront(props.set)} />;
+}
+
+function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
   const [checkout, setCheckout] = useState<string | null>(null);
   const [resetAsk, setResetAsk] = useState(false);
   const [now] = useState(() => Date.now());
   const item = [...PACKS, ...PASSES].find((x) => x.id === checkout);
   const passLeft = S.ent.passUntil - now;
   const statsJson = JSON.stringify({ ...S.stats, players: S.players.length }, null, 1);
+  const price = (p: { id: string; price: string }) => (store ? store.price(p) : p.price);
+  const buyButton = (id: string) => (
+    <button class={store ? 'btn small paper-btn' : 'btn small'} disabled={store?.busy} onClick={() => (store ? void store.buy(id) : setCheckout(id))}>Acheter</button>
+  );
   return (
     <div class="stack-lg">
       <Top title="Boutique" onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
+      {store && (
+        <div class="paper stack">
+          <StoreStatus store={store} />
+          <Plus S={S} store={store} />
+          <button class="ghost" disabled={store.busy} onClick={() => void store.restore()}>Restaurer mes achats</button>
+        </div>
+      )}
       <div class="paper stack">
         <h2>Les passes</h2>
         <p class="muted">Un seul achat pour tout le groupe : sur le téléphone qu’on se passe{ONLINE ? ', et pour toute la salle quand chacun rejoint Mytho en ligne' : ''}.</p>
@@ -175,9 +264,9 @@ export function Shop({ S, set }: Props) {
           const active = p.id === 'lifetime' ? S.ent.lifetime : passLeft > 0;
           return (
             <div class="pack pass" key={p.id}>
-              <h3>{p.name}</h3><span class="price">{p.price}</span>
+              <h3>{p.name}</h3><span class="price">{price(p)}</span>
               <small>{p.desc}</small>
-              {active ? <span class="owned">{p.id === 'pass24' ? `Actif encore ${Math.ceil(passLeft / 3600000)} h` : 'Actif'}</span> : <button class="btn small" onClick={() => setCheckout(p.id)}>Acheter</button>}
+              {active ? <span class="owned">{p.id === 'pass24' ? `Actif encore ${Math.ceil(passLeft / 3600000)} h` : 'Actif'}</span> : buyButton(p.id)}
             </div>
           );
         })}
@@ -186,19 +275,19 @@ export function Shop({ S, set }: Props) {
         <h2>Les packs</h2>
         {PACKS.map((p) => (
           <div class="pack" key={p.id}>
-            <h3>{p.name}</h3><span class="price">{p.soon ? 'Bientôt' : p.price}</span>
+            <h3>{p.name}</h3><span class="price">{__NET__ !== 'native' && p.soon ? 'Bientôt' : price(p)}</span>
             <small>{p.game} : {p.desc}</small>
-            {p.soon ? (
+            {__NET__ !== 'native' && p.soon ? (
               <button class="ghost" aria-pressed={(S.stats.interests[p.id] ?? 0) > 0}
                 onClick={() => set((s) => ({ ...s, stats: bump(s.stats, 'interests', p.id), toast: 'Noté : merci, ça nous aide à choisir le prochain pack.' }))}>
                 {(S.stats.interests[p.id] ?? 0) > 0 ? 'Intérêt noté' : 'Ça m’intéresse'}
               </button>
-            ) : owns(S.ent, p.id, now) ? <span class="owned">Débloqué</span> : <button class="btn small" onClick={() => setCheckout(p.id)}>Acheter</button>}
+            ) : owns(S.ent, p.id, now) ? <span class="owned">Débloqué</span> : buyButton(p.id)}
           </div>
         ))}
       </div>
       <p class="center on-table">Aucun compte, aucune pub. Les prénoms restent sur ce téléphone{ONLINE ? ' (sauf pendant une partie en ligne)' : ''}.</p>
-      <details class="paper stack">
+      {__NET__ !== 'native' && <details class="paper stack">
         <summary><strong>Mesures de la bêta</strong></summary>
         <p class="muted">Ces compteurs restent sur ce téléphone. Copie-les pour les envoyer après une soirée de test.</p>
         <textarea class="field statbox" readOnly value={statsJson} aria-label="Mesures de la bêta" />
@@ -208,18 +297,27 @@ export function Shop({ S, set }: Props) {
         }}>Copier les mesures</button>
         {resetAsk ? (
           <div class="row">
-            <button class="btn red grow" onClick={() => { set((s) => ({ ...s, ent: { packs: [], passUntil: 0, lifetime: false }, toast: 'Achats de démo réinitialisés.' })); setResetAsk(false); }}>Oui, tout réinitialiser</button>
+            <button class="btn red grow" onClick={() => { set((s) => ({ ...s, ent: { packs: [], passUntil: 0, lifetime: false, subUntil: 0 }, toast: 'Achats de démo réinitialisés.' })); setResetAsk(false); }}>Oui, tout réinitialiser</button>
             <button class="ghost grow" onClick={() => setResetAsk(false)}>Annuler</button>
           </div>
         ) : <button class="link" onClick={() => setResetAsk(true)}>Réinitialiser les achats de démo</button>}
-      </details>
-      {item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
+      </details>}
+      {__NET__ !== 'native' && item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
     </div>
   );
 }
 
 /** Paywall sheet shown when a locked pack is tapped inside a game. */
-export function Paywall({ S, set }: Props) {
+export function Paywall(props: Props) {
+  if (!PACKS.some((p) => p.id === props.S.sheet)) return null;
+  return __NET__ === 'native' ? <NativePaywall {...props} /> : <PaywallView {...props} />;
+}
+
+function NativePaywall(props: Props) {
+  return <PaywallView {...props} store={useStoreFront(props.set)} />;
+}
+
+function PaywallView({ S, set, store }: Props & { store?: StoreFront }) {
   const pack = PACKS.find((p) => p.id === S.sheet);
   if (!pack) return null;
   const close = () => set((s) => ({ ...s, sheet: null }));
@@ -237,10 +335,22 @@ export function Paywall({ S, set }: Props) {
             {pack.samples.map((x) => <p key={x} class="hint">« {x} »</p>)}
           </div>
         )}
-        <button class="btn block" onClick={() => buy(pass.id, set)}>Tout débloquer ce soir : {pass.price} (démo)</button>
-        <button class="btn paper-btn block" onClick={() => buy(pack.id, set)}>Seulement ce pack, pour toujours : {pack.price} (démo)</button>
-        <button class="link" onClick={() => buy(life.id, set)}>Ou le pass à vie, tous les packs : {life.price} (démo)</button>
-        <p class="muted"><small>Paiement simulé : rien n’est débité. Un seul achat suffit pour tout le groupe.</small></p>
+        {__NET__ === 'native' && store ? (
+          <>
+            <Plus S={S} store={store} />
+            <button class="btn paper-btn block" disabled={store.busy} onClick={() => void store.buy(pass.id)}>Tout débloquer ce soir : {store.price(pass)}</button>
+            <button class="btn paper-btn block" disabled={store.busy} onClick={() => void store.buy(pack.id)}>Seulement ce pack, pour toujours : {store.price(pack)}</button>
+            <button class="link" disabled={store.busy} onClick={() => void store.buy(life.id)}>Ou le pass à vie, tous les packs : {store.price(life)}</button>
+            <StoreStatus store={store} />
+          </>
+        ) : __NET__ !== 'native' && (
+          <>
+            <button class="btn block" onClick={() => buy(pass.id, set)}>Tout débloquer ce soir : {pass.price} (démo)</button>
+            <button class="btn paper-btn block" onClick={() => buy(pack.id, set)}>Seulement ce pack, pour toujours : {pack.price} (démo)</button>
+            <button class="link" onClick={() => buy(life.id, set)}>Ou le pass à vie, tous les packs : {life.price} (démo)</button>
+            <p class="muted"><small>Paiement simulé : rien n’est débité. Un seul achat suffit pour tout le groupe.</small></p>
+          </>
+        )}
         <button class="ghost" style={{ width: '100%' }} onClick={close}>Plus tard</button>
       </div>
     </Sheet>
