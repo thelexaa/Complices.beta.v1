@@ -261,6 +261,9 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 .amb [role='radiogroup'] { flex: 1; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); }
 .amb button { flex: 1; min-height: 48px; border: 2px solid transparent; border-radius: 999px; background: transparent; font-weight: 700; cursor: pointer; }
 .amb button[aria-checked='true'] { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-border); }
+/* Four language names do not fit beside the label: the group takes its own line. */
+.amb.langs { flex-wrap: wrap; }
+.amb.langs [role='radiogroup'] { flex: 1 1 100%; }
 .signature { margin: 14px 0 0; text-align: center; font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--text-soft); }
 
 /* ---------- Pass the phone ---------- */

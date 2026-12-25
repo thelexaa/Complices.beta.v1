@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { T } from '../i18n';
 import { isNative, openExternal } from '../native';
 
 /** Static pages of public/legal/, published with the website. Other builds point to the website. */
@@ -13,11 +14,11 @@ export function LegalLink({ page, children }: { page: 'confidentialite' | 'condi
 
 export function LegalLinks() {
   return (
-    <nav class="legal" aria-label="Informations légales">
-      <LegalLink page="confidentialite">Confidentialité</LegalLink>
-      <LegalLink page="conditions">Conditions</LegalLink>
-      <LegalLink page="mentions-legales">Mentions légales</LegalLink>
-      <LegalLink page="support">Assistance</LegalLink>
+    <nav class="legal" aria-label={T.common.legalNav}>
+      <LegalLink page="confidentialite">{T.common.privacy}</LegalLink>
+      <LegalLink page="conditions">{T.common.terms}</LegalLink>
+      <LegalLink page="mentions-legales">{T.common.imprint}</LegalLink>
+      <LegalLink page="support">{T.common.support}</LegalLink>
     </nav>
   );
 }

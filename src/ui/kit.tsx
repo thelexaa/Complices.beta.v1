@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
+import { T } from '../i18n';
 import { ptsText, rankLabel, ranks } from '../core/util';
 import { haptic, type Haptic } from '../native';
 import { Dot } from './Dot';
@@ -11,7 +12,7 @@ export function Haptics({ kind }: { kind: Haptic }) {
   return null;
 }
 
-export function Top({ title, onBack, backLabel = 'Accueil', right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
+export function Top({ title, onBack, backLabel = T.common.home, right }: { title: string; onBack?: () => void; backLabel?: string; right?: ComponentChildren }) {
   return (
     <header class="topbar">
       <div class="slot">{onBack && <button class="back" onClick={onBack}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>{backLabel}</button>}</div>
@@ -69,20 +70,20 @@ export function Pass({ p, why, onReady, cta, onPause, sub }: { p: Player; why?: 
   }, [p.id]);
   return (
     <div class="passwrap">
-      <div class="ticket" role="region" aria-label={`Passe le téléphone à ${p.name}`}>
-        <div class="to">Passe le téléphone à</div>
+      <div class="ticket" role="region" aria-label={T.common.passToName(p.name)}>
+        <div class="to">{T.common.passTo}</div>
         <div class="name" role="heading" aria-level={sub ? 2 : 1} style={`--n:${Math.max(6, Array.from(p.name).length)}`}>{p.name}</div>
-        <div class="hint"><Dot p={p} size={72} />{why ?? 'Les autres, on ne regarde pas l’écran.'}</div>
-        <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onReady(); } }}>{cta ?? `C’est moi, ${p.name}`}</button>
+        <div class="hint"><Dot p={p} size={72} />{why ?? T.common.passHint}</div>
+        <button ref={btn} class={'btn block lg' + (armed ? '' : ' arming')} style="--arm:650ms" disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onReady(); } }}>{cta ?? T.common.itsMe(p.name)}</button>
       </div>
       {/* Armed like the main button: a double tap on the previous screen must not land here. */}
-      {onPause && <button class="link center" style={{ alignSelf: 'center' }} disabled={!armed} onClick={() => armed && onPause()}>Pause, retour à l’accueil</button>}
+      {onPause && <button class="link center" style={{ alignSelf: 'center' }} disabled={!armed} onClick={() => armed && onPause()}>{T.common.pauseHome}</button>}
     </div>
   );
 }
 
 /** Press and hold to see a secret. Release hides it again. */
-export function Hold({ children, label = 'Maintiens le doigt ici pour voir ton secret', onSeen }: { children: ComponentChildren; label?: string; onSeen?: () => void }) {
+export function Hold({ children, label = T.common.holdLabel, onSeen }: { children: ComponentChildren; label?: string; onSeen?: () => void }) {
   const [on, setOn] = useState(false);
   const show = () => { setOn(true); onSeen?.(); };
   const hide = () => setOn(false);
@@ -166,7 +167,7 @@ export function QText({ text }: { text: string }) {
   return (
     <span>
       {parts.map((part, i) => (
-        <span key={i}>{part}{i < parts.length - 1 && <span class="blank"><span class="sr">blanc à compléter</span></span>}</span>
+        <span key={i}>{part}{i < parts.length - 1 && <span class="blank"><span class="sr">{T.common.blank}</span></span>}</span>
       ))}
     </span>
   );
@@ -244,15 +245,15 @@ export function QuitTop({ title, onQuit, onPause, label, onAsk }: { title: strin
   useEffect(() => { onAsk?.(ask); }, [ask]);
   return (
     <>
-      <Top title={title} onBack={() => setAsk(true)} backLabel={label ?? (onPause ? 'Pause' : 'Quitter')} />
+      <Top title={title} onBack={() => setAsk(true)} backLabel={label ?? (onPause ? T.common.pause : T.common.quit)} />
       {ask && (
-        <Sheet label="Quitter la partie" onClose={() => setAsk(false)}>
+        <Sheet label={T.common.quitGame} onClose={() => setAsk(false)}>
           <div class="stack">
-            <h3>{onPause ? 'Faire une pause ?' : 'Quitter la partie ?'}</h3>
-            <p>{onPause ? 'La partie reste en mémoire : tu la retrouves depuis l’accueil.' : 'La partie en cours sera perdue.'}</p>
-            {onPause && <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>Pause, retour à l’accueil</button>}
-            <button class="ghost" style={{ width: '100%' }} onClick={() => setAsk(false)}>Continuer à jouer</button>
-            <button class={onPause ? 'link' : 'btn red block'} onClick={() => { setAsk(false); onQuit(); }}>{onPause ? 'Abandonner la partie' : 'Quitter'}</button>
+            <h3>{onPause ? T.common.pauseAsk : T.common.quitAsk}</h3>
+            <p>{onPause ? T.common.pauseText : T.common.quitText}</p>
+            {onPause && <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>{T.common.pauseHome}</button>}
+            <button class="ghost" style={{ width: '100%' }} onClick={() => setAsk(false)}>{T.common.keepPlaying}</button>
+            <button class={onPause ? 'link' : 'btn red block'} onClick={() => { setAsk(false); onQuit(); }}>{onPause ? T.common.abandon : T.common.quit}</button>
           </div>
         </Sheet>
       )}

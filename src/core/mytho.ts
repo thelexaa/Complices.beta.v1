@@ -1,3 +1,4 @@
+import { T } from '../i18n';
 import { fill, shuffle, similar, uid, type Rnd } from './util';
 
 export interface Player { id: string; name: string; color: string }
@@ -182,7 +183,7 @@ export function startVote(state: MythoState, rnd: Rnd = Math.random): MythoState
     if (same) same.authors.push(pid);
     else lies.push({ id: uid(rnd), text, authors: [pid], truth: false });
   }
-  const truth: Option = { id: uid(rnd), text: r.truth || '(pas de réponse)', authors: r.targetId ? [r.targetId] : [], truth: true };
+  const truth: Option = { id: uid(rnd), text: r.truth || T.common.noAnswer, authors: r.targetId ? [r.targetId] : [], truth: true };
   return { ...state, phase: 'vote', round: { ...r, found, options: shuffle([...lies, truth], rnd), votes: {} } };
 }
 

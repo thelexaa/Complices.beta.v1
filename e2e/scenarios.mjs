@@ -25,7 +25,7 @@ const click = (page, name, exact = false) => page.getByRole('button', { name, ex
 const browser = await chromium.launch();
 
 async function fresh(viewport = { width: 390, height: 844 }) {
-  const ctx = await browser.newContext({ viewport });
+  const ctx = await browser.newContext({ viewport, locale: 'fr-FR' });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(BASE);

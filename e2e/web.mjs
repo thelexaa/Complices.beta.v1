@@ -34,7 +34,7 @@ async function main() {
   // Same-machine WebRTC needs real local candidates instead of mDNS names.
   const browser = await chromium.launch({ args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] });
   const open = async (url) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, locale: 'fr-FR' });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`[${step}] pageerror: ${e.message}`));
     await page.goto(url);

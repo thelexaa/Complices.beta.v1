@@ -1,6 +1,8 @@
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './styles.css';
+import { resolve, setLang, T, type Lang } from './i18n';
+import { setContentLang } from './content';
 import { canAskReview } from './core/review';
 import { bump, finishedGames, GAME_IDS, KEY, load, privacyReset, restore, save, type GameId, type Store } from './store';
 import { Home, Paywall, Players, Shop } from './ui/screens';
@@ -17,6 +19,7 @@ import { Meche } from './games/meche';
 import { Ecart } from './games/ecart';
 
 const screens = { home: Home, players: Players, shop: Shop, mytho: Mytho, ...(ONLINE ? { host: Host, join: Join } : {}), synchro: Synchro, trait: Trait, invites: Invites, coup: Coup, meche: Meche, ecart: Ecart };
+const HTML_LANG: Record<Lang, string> = { fr: 'fr', en: 'en', pt: 'pt-PT' };
 const isGame = (x: string): x is GameId => (GAME_IDS as string[]).includes(x);
 const localDemo = () => /[?&]local\b/.test(location.search);
 
@@ -30,10 +33,10 @@ function Crash({ S, set, reset }: { S: Store; set: (fn: (s: Store) => Store) => 
   return (
     <div class="stack-lg" style={{ paddingTop: '40px' }}>
       <div class="paper stack">
-        <h1 class="display" style={{ fontSize: '30px' }}>Cet écran a planté</h1>
-        <p>La partie de cet écran ne peut pas être reprise. Les joueurs, les achats et les autres parties sont conservés.</p>
+        <h1 class="display" style={{ fontSize: '30px' }}>{T.common.crashTitle}</h1>
+        <p>{T.common.crashText}</p>
         <button class="btn block" onClick={() => { set((s) => ({ ...s, ...(isGame(S.screen) ? { [S.screen]: null } : {}), host: S.screen === 'host' ? null : s.host, guest: S.screen === 'join' ? null : s.guest, screen: 'home' })); reset(); }}>
-          Revenir à l’accueil
+          {T.common.crashHome}
         </button>
       </div>
     </div>
@@ -43,6 +46,14 @@ function Crash({ S, set, reset }: { S: Store; set: (fn: (s: Store) => Store) => 
 function App({ initial }: { initial: Store }) {
   const [S, setS] = useState<Store>(initial);
   current = S;
+  // Before anything renders: `T` must be in the chosen language.
+  const uiLang = resolve(S.lang, navigator.languages);
+  setLang(uiLang);
+  setContentLang(uiLang);
+  useLayoutEffect(() => {
+    document.documentElement.lang = HTML_LANG[uiLang];
+    document.title = T.common.docTitle;
+  }, [uiLang]);
   const [error, resetError] = useErrorBoundary();
   // Look chosen by the user (Auto, Salon, Jour) and the game's gel, both read by the CSS.
   useLayoutEffect(() => {
@@ -113,7 +124,7 @@ function App({ initial }: { initial: Store }) {
     if (otherTabs.current) { save(current); return; }
     saveTimer.current = setTimeout(() => {
       saveTimer.current = null;
-      if (!save(current) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: 'Sauvegarde impossible sur ce navigateur : la partie sera perdue en cas de fermeture.' })); }
+      if (!save(current) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: T.common.saveFailed })); }
     }, 250);
   }, [S]);
   useEffect(() => {
@@ -254,6 +265,8 @@ function start(hot: unknown) {
     if (s.guest?.code !== m[1]) s.guest = { code: m[1], joined: false };
   }
   current = s;
+  setLang(resolve(s.lang, navigator.languages));
+  setContentLang(resolve(s.lang, navigator.languages));
   window.claude?.hot?.snapshot?.(() => current);
   render(<App initial={s} />, document.getElementById('app')!);
   if (isNative()) requestAnimationFrame(() => void hideSplash());

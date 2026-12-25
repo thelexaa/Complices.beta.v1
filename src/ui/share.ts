@@ -1,3 +1,5 @@
+import { lang, quote as quoted, T } from '../i18n';
+
 /** Public address of the game, printed on shared images. */
 export const PUBLIC_URL = 'https://thelexaa.github.io/Complices.beta.v1/';
 
@@ -50,7 +52,7 @@ export function shareCard(input: ShareInput): string {
   ctx.font = `800 86px ${display}`;
   const head = wrap(ctx, input.headline, w - 120);
   ctx.font = `800 58px ${display}`;
-  const quote = input.quote ? wrap(ctx, `« ${input.quote.text} »`, w - 120).slice(0, 4) : [];
+  const quote = input.quote ? wrap(ctx, quoted(lang, input.quote.text), w - 120).slice(0, 4) : [];
   const rows = input.lines.slice(0, 5);
   const h = Math.min(H - 590, 140 + head.length * 96 + 20 + rows.length * 76 + (quote.length ? 100 + quote.length * 70 : 0) + 40);
   // Centre brand + card + footer vertically.
@@ -93,7 +95,7 @@ export function shareCard(input: ShareInput): string {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#FFF4E4';
   ctx.font = `700 44px ${body}`;
-  ctx.fillText('Jeux de soirée, un téléphone suffit', W / 2, footY);
+  ctx.fillText(T.common.tagline, W / 2, footY);
   // The native app does not print the website's address.
   if (__NET__ !== 'native') {
     ctx.font = `800 38px ${body}`;

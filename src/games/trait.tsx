@@ -4,6 +4,7 @@ import type { Player } from '../core/mytho';
 import { traitAccuse, traitAddStroke, traitCurrent, traitNew, traitResolve, type Stroke, type TraitState } from '../core/others';
 import { pick } from '../core/util';
 import { TRAIT_WORDS } from '../content/others';
+import { T } from '../i18n';
 import type { Props } from '../store';
 import { byId, Chip, Hold, Lumieres, Pass, Haptics, QuitTop, Scores, Top } from '../ui/kit';
 import { Dot, SHAPES } from '../ui/Dot';
@@ -64,7 +65,7 @@ function Legend({ strokes, players }: { strokes: Stroke[]; players: Player[] }) 
   const seen = [...new Map(strokes.map((s) => [s.by, s.color])).entries()];
   if (!seen.length) return null;
   return (
-    <div class="legend row" role="group" aria-label="Légende des traits">
+    <div class="legend row" role="group" aria-label={T.trait.legend}>
       {seen.map(([id, color]) => { const p = byId(players, id); return p ? <span key={id} class="chip"><Dot p={p} color={color} size={20} />{p.name}</span> : null; })}
     </div>
   );
@@ -119,7 +120,7 @@ function Board({ strokes, players, color, active, onStroke, replayKey }: { strok
   return (
     <>
       <div class="canvas-wrap">
-        <canvas ref={ref} width={SIZE} height={SIZE} data-testid="board" aria-label="Zone de dessin"
+        <canvas ref={ref} width={SIZE} height={SIZE} data-testid="board" aria-label={T.trait.board}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
       </div>
       <Legend strokes={strokes} players={players} />
@@ -152,29 +153,29 @@ export function Trait({ S, set }: Props) {
     const enough = S.players.length >= 3;
     return (
       <div class="stack-lg">
-        <Top title="Trait pour Trait" onBack={home} />
+        <Top title={T.common.games.trait} onBack={home} />
         <div class="paper stack">
-          <h2>Trait pour Trait</h2>
-          <p>Tout le monde reçoit le même mot secret, sauf le faussaire, qui ne connaît que la catégorie. Chacun ajoute un seul trait au dessin commun, deux tours de table. Puis on démasque le faussaire.</p>
-          <p class="muted">Dessinez assez pour prouver que vous connaissez le mot, pas trop pour ne pas le donner au faussaire.</p>
+          <h2>{T.common.games.trait}</h2>
+          <p>{T.trait.intro}</p>
+          <p class="muted">{T.trait.tip}</p>
         </div>
         <div class="paper stack">
-          <strong>Joueurs</strong>
+          <strong>{T.trait.players}</strong>
           <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
-          {!enough && <p role="alert">Il faut au moins 3 joueurs (idéalement 4 ou plus).</p>}
-          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
+          {!enough && <p role="alert">{T.trait.needPlayers}</p>}
+          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>{T.trait.editPlayers}</button>
         </div>
-        <button class="btn block sticky-cta" disabled={!enough} onClick={start}>Distribuer les mots</button>
+        <button class="btn block sticky-cta" disabled={!enough} onClick={start}>{T.trait.deal}</button>
       </div>
     );
   }
 
   const pl = t.players;
-  const quit = <QuitTop title="Trait pour Trait" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
+  const quit = <QuitTop title={T.common.games.trait} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
 
   if (ui.step === 'pass') {
     const p = byId(pl, t.order[ui.turn])!;
-    return <Pass p={p} why="Tu vas découvrir ton mot secret." onReady={() => up((u) => ({ ...u, step: 'secret' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
+    return <Pass p={p} why={T.trait.passWhy} onReady={() => up((u) => ({ ...u, step: 'secret' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
   }
   if (ui.step === 'secret') {
     const p = byId(pl, t.order[ui.turn])!;
@@ -182,14 +183,14 @@ export function Trait({ S, set }: Props) {
     return <Secret key={p.id} name={p.name} quit={quit}
       content={faker ? (
         <>
-          <div class="secret-word">Tu es le faussaire</div>
-          <p>Catégorie : <strong>{t.category}</strong>. Observe les traits des autres et fais semblant.</p>
+          <div class="secret-word">{T.trait.youAreFaker}</div>
+          <p>{T.trait.categoryLabel} <strong>{t.category}</strong>. {T.trait.fakerHint}</p>
         </>
       ) : (
         <>
-          <p>Le mot secret</p>
+          <p>{T.trait.secretWord}</p>
           <div class="secret-word">{t.word}</div>
-          <p>Catégorie : {t.category}</p>
+          <p>{T.trait.category(t.category)}</p>
         </>
       )}
       onNext={() => up((u) => (u.turn + 1 >= t.order.length ? { ...u, step: 'draw', turn: 0 } : { ...u, step: 'pass', turn: u.turn + 1 }))} />;
@@ -197,7 +198,7 @@ export function Trait({ S, set }: Props) {
   if (ui.step === 'draw') {
     const id = traitCurrent(t);
     const p = byId(pl, id ?? '');
-    if (!p) return <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'accuse' }))}>Continuer</button>;
+    if (!p) return <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'accuse' }))}>{T.trait.next}</button>;
     return <DrawStep key={t.turn} t={t} quit={quit} onCommit={(pts) => up((u) => {
       if (!u.t || u.t.turn !== t.turn) return u;
       const nt = traitAddStroke(u.t, { by: p.id, color: strokeColor(u.t, p.id), pts });
@@ -210,8 +211,8 @@ export function Trait({ S, set }: Props) {
         {quit}
         <Board strokes={t.strokes} players={t.players} color="#000" active={false} />
         <div class="paper stack">
-          <h2>Qui est le faussaire ?</h2>
-          <p>Discutez, puis désignez un suspect, d’un commun accord ou à la majorité.</p>
+          <h2>{T.trait.whoIsFaker}</h2>
+          <p>{T.trait.discuss}</p>
           <div class="choice-grid">
             {pl.map((p) => <button key={p.id} class="option" onClick={() => up((u) => ({ ...u, t: traitAccuse(u.t!, p.id), step: 'reveal' }))}><Chip p={p} /></button>)}
           </div>
@@ -232,26 +233,26 @@ export function Trait({ S, set }: Props) {
         {caught && <Lumieres />}
         <Haptics kind={caught ? 'success' : 'warning'} />
         <div class="paper center stack reveal-in" role="status">
-          <p>Le faussaire était…</p>
+          <p>{T.trait.fakerWas}</p>
           <div class="bigword">{faker.name}</div>
           {caught ? (
             <>
-              <span class="stamp truth stamp-in">Démasqué</span>
-              <p>Dernière chance : {faker.name} doit deviner le mot secret, à voix haute.</p>
+              <span class="stamp truth stamp-in">{T.trait.caught}</span>
+              <p>{T.trait.lastChance(faker.name)}</p>
             </>
           ) : (
             <>
-              <span class="stamp lie stamp-in">Raté</span>
-              <p>Vous avez accusé {byId(pl, t.accused ?? '')?.name}. Le faussaire s’en sort.</p>
+              <span class="stamp lie stamp-in">{T.trait.missed}</span>
+              <p>{T.trait.wrong(byId(pl, t.accused ?? '')?.name ?? '')}</p>
             </>
           )}
         </div>
         {caught ? (
           <div class="row sticky-cta">
-            <button class="btn mint grow" onClick={() => finish(true)}>Il a trouvé le mot</button>
-            <button class="btn paper-btn" onClick={() => finish(false)}>Raté</button>
+            <button class="btn mint grow" onClick={() => finish(true)}>{T.trait.guessed}</button>
+            <button class="btn paper-btn" onClick={() => finish(false)}>{T.trait.notGuessed}</button>
           </div>
-        ) : <button class="btn block sticky-cta" onClick={() => finish(false)}>Voir le résultat</button>}
+        ) : <button class="btn block sticky-cta" onClick={() => finish(false)}>{T.trait.seeResult}</button>}
       </div>
     );
   }
@@ -277,21 +278,21 @@ function DrawStep({ t, quit, onCommit }: { t: TraitState; quit: JSX.Element; onC
       {quit}
       <div class="drawer-banner" aria-live="polite">
         <Dot p={p} color={color} size={34} />
-        <div class="grow"><div class="who">À toi, {p.name}</div><small>Un seul trait, sans lever le doigt. Catégorie : {t.category}.</small></div>
-        <span class="hint">Tour {lap} sur {t.laps}</span>
+        <div class="grow"><div class="who">{T.trait.yourTurn(p.name)}</div><small>{T.trait.oneLine(t.category)}</small></div>
+        <span class="hint">{T.trait.lap(lap, t.laps)}</span>
       </div>
       <Board strokes={pending ? [...t.strokes, { by: id, color, pts: pending }] : t.strokes} players={t.players} color={color} active={!pending}
         onStroke={(pts) => { if (strokeLength(pts) < 60) { setShort(true); return; } setShort(false); setPending(pts); }} />
-      {short && <p role="alert" class="center on-table">Trait trop court : recommence en traçant franchement.</p>}
+      {short && <p role="alert" class="center on-table">{T.trait.tooShort}</p>}
       {pending ? (
         <>
           <div class="row">
-            <button class="btn grow nowrap" onClick={() => onCommit(pending)}>Valider mon trait</button>
-            <button class="ghost" onClick={() => setPending(null)}>Refaire</button>
+            <button class="btn grow nowrap" onClick={() => onCommit(pending)}>{T.trait.confirm}</button>
+            <button class="ghost" onClick={() => setPending(null)}>{T.trait.redo}</button>
           </div>
-          {!last && next && <p class="center on-table">Puis passe le téléphone à {next.name}.</p>}
+          {!last && next && <p class="center on-table">{T.trait.thenPass(next.name)}</p>}
         </>
-      ) : <p class="center on-table">Pose ton doigt et trace d’un seul geste.</p>}
+      ) : <p class="center on-table">{T.trait.howTo}</p>}
     </div>
   );
 }
@@ -301,9 +302,9 @@ function Secret({ name, content, onNext, quit }: { name: string; content: Compon
   return (
     <div class="stack-lg">
       {quit}
-      <p class="center"><strong>{name}</strong>, garde l’écran pour toi.</p>
+      <p class="center"><strong>{name}</strong>, {T.trait.keepScreen}</p>
       <Hold onSeen={() => setSeen(true)}>{content}</Hold>
-      <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>J’ai retenu, je passe le téléphone</button>
+      <button class="btn block sticky-cta" disabled={!seen} onClick={onNext}>{T.trait.memorized}</button>
     </div>
   );
 }
@@ -334,30 +335,30 @@ function Result({ t, ui, onNext, onHome }: { t: TraitState; ui: TraitUI; onNext:
   }, [t, fonts]);
   return (
     <div class="stack-lg">
-      <Top title="Trait pour Trait" onBack={onHome} />
+      <Top title={T.common.games.trait} onBack={onHome} />
       <div class="paper stack">
-        <p>Le mot était</p>
+        <p>{T.trait.wordWas}</p>
         <div class="bigword">{t.word}</div>
-        {alt && <p class="muted">Accepté aussi : {alt.join(', ')}</p>}
-        <p>{caught ? (t.fakerGuessOk ? `${faker.name} a été démasqué mais a deviné le mot : +2 pour le faussaire.` : `${faker.name} a été démasqué : +1 pour tous les autres.`) : `${faker.name} n’a pas été démasqué : +2 pour le faussaire.`}</p>
+        {alt && <p class="muted">{T.trait.alsoAccepted(alt.join(', '))}</p>}
+        <p>{caught ? (t.fakerGuessOk ? T.trait.caughtButGuessed(faker.name) : T.trait.caughtOut(faker.name)) : T.trait.escaped(faker.name)}</p>
       </div>
       <Board strokes={t.strokes} players={t.players} color="#000" active={false} replayKey={replay} />
-      <button class="ghost" style={{ width: '100%' }} onClick={() => setReplay((r) => (r ?? 0) + 1)}>Revoir le dessin en accéléré</button>
+      <button class="ghost" style={{ width: '100%' }} onClick={() => setReplay((r) => (r ?? 0) + 1)}>{T.trait.replay}</button>
       <div class="paper stack">
-        <strong>Scores après {ui.rounds} manche{ui.rounds > 1 ? 's' : ''}</strong>
+        <strong>{T.trait.scoresAfter(ui.rounds)}</strong>
         <Scores players={t.players} scores={t.scores} />
       </div>
       <div class="row sticky-cta">
-        <button class="btn grow" onClick={onNext}>Manche suivante</button>
-        <button class="ghost grow" onClick={onHome}>Accueil</button>
+        <button class="btn grow" onClick={onNext}>{T.trait.nextRound}</button>
+        <button class="ghost grow" onClick={onHome}>{T.trait.home}</button>
       </div>
       {png && (
         <details class="paper sharecard">
-          <summary><strong>Votre chef-d’œuvre</strong></summary>
+          <summary><strong>{T.trait.masterpiece}</strong></summary>
           <div class="stack">
-            <p class="muted">{__NET__ === 'native' ? 'Le bouton sous l’image permet de la partager ou de la garder.' : 'Appui long sur l’image pour l’enregistrer.'}</p>
-            <img src={png} alt={`Dessin collectif : ${t.word}`} />
-            <ShareButton url={png} name="complices-dessin.png" />
+            <p class="muted">{__NET__ === 'native' ? T.trait.shareNative : T.demo.shareWeb}</p>
+            <img src={png} alt={T.trait.imageAlt(t.word)} />
+            <ShareButton url={png} name={T.trait.fileName} />
           </div>
         </details>
       )}

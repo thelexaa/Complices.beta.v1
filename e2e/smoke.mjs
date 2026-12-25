@@ -50,7 +50,7 @@ async function passReady(page) {
 async function main() {
   await ready;
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, locale: 'fr-FR' });
 
   /* ---------------- Home & players ---------------- */
   log('home');

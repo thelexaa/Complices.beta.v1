@@ -1,3 +1,5 @@
+import { lang, T } from '../i18n';
+
 export type Rnd = () => number;
 
 export function shuffle<T>(arr: readonly T[], rnd: Rnd = Math.random): T[] {
@@ -74,7 +76,7 @@ export function similar(a: string, b: string): boolean {
 
 /** « de {nom} » -> « d’Inès » (also que / lorsque / puisque) before a vowel or h, not y. */
 export function fill(template: string, name: string): string {
-  const elide = /^[aeiouhàâäéèêëîïôöùûüœæ]/i.test(name);
+  const elide = lang === 'fr' && /^[aeiouhàâäéèêëîïôöùûüœæ]/i.test(name);
   // Function replacement, so a name like « $& » is inserted literally.
   return template.replace(/\b(d|qu|lorsqu|puisqu)e(\s+)\{nom\}|\{nom\}/gi, (m, w?: string, sp?: string) =>
     w === undefined ? name : elide ? w + '’' + name : m.slice(0, w.length + 1) + sp + name);
@@ -88,13 +90,13 @@ export function ranks(scores: number[]): number[] {
   return scores.map((s) => scores.indexOf(s) + 1);
 }
 
-/** « 1er », « 2e », « 2e ex æquo ». */
+/** « 1er », « 2e », « 2e ex æquo », in the current language. */
 export function rankLabel(rank: number, tie: boolean): string {
-  return (rank === 1 ? '1er' : rank + 'e') + (tie ? ' ex æquo' : '');
+  return T.common.rank(rank, tie);
 }
 
-/** « 0 pt », « 1 pt », « 3 pts ». */
-export const ptsText = (n: number): string => n + (Math.abs(n) > 1 ? ' pts' : ' pt');
+/** « 0 pt », « 1 pt », « 3 pts », in the current language. */
+export const ptsText = (n: number): string => T.common.pts(n);
 
 /** Same first name for the player list: case, accents and edge spaces ignored. */
 export function foldName(s: string): string {

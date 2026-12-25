@@ -7,6 +7,7 @@ import {
   advance, fit, fold, hostNew, hostStart, newCode, nextRound, parsePub, players, pruneLobby, pub,
   type HostGame, type Pub,
 } from '../net/mythoNet';
+import { T, lang, quote } from '../i18n';
 import { openTransport, type Peer, type Transport } from '../net/transport';
 import { COLORS, owns, PACKS, type Props, type SetS, type Store } from '../store';
 import { byId, Chip, Podium, Scores, Top, QuitTop } from '../ui/kit';
@@ -31,15 +32,15 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
   const pl = players(p);
   const mine = byId(pl, me);
   const name = (id: string) => byId(pl, id)?.name ?? '?';
-  if (!mine) return <div class="paper"><p>Cette partie a commencé sans toi. Attends la prochaine.</p></div>;
+  if (!mine) return <div class="paper"><p>{T.mytho.missed}</p></div>;
   const target = byId(pl, p.tg);
   const waiting = pl.filter((x) => !p.dn.includes(x.id) && (p.ph !== 'vote' || x.id !== p.tg));
 
   const waitBox = (msg: string) => (
     <div class="paper stack">
       <strong>{msg}</strong>
-      {waiting.length > 0 && <p class="muted">En attente de {waiting.map((x) => x.name).join(', ')}.</p>}
-      {host && waiting.length > 0 && <button class="ghost" onClick={host.force}>Continuer sans eux</button>}
+      {waiting.length > 0 && <p class="muted">{T.mytho.waitingFor(waiting.map((x) => x.name))}</p>}
+      {host && waiting.length > 0 && <button class="ghost" onClick={host.force}>{T.mytho.goWithout}</button>}
     </div>
   );
 
@@ -48,7 +49,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     return (
       <div class="stack-lg">
         <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
-        {done ? waitBox('Réponse envoyée.') : sending === 'a' ? waitBox('Envoi…') : (
+        {done ? waitBox(T.mytho.answerSent) : sending === 'a' ? waitBox(T.mytho.sending) : (
           <WriteBox key={p.ri + String(p.fd.includes(me))} me={mine} kind={p.k} isTarget={p.tg === me} targetName={target?.name} decoys={p.dc}
             note={p.fd.includes(me) ? 'truth' : null} onSubmit={onAnswer} />
         )}
@@ -60,8 +61,8 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     return (
       <div class="stack-lg">
         <QuestionCard text={p.q} kind={p.k} index={p.ri} total={p.tot} target={target} />
-        {p.tg === me ? waitBox('C’est ta vérité qui est en jeu : regarde-les voter.') : done ? waitBox('Vote envoyé.') : sending === 'v' ? waitBox('Envoi…') : (
-          <VoteList key={p.ri} title="Laquelle est la vraie ?" options={p.op.map((o) => ({ id: o.id, text: o.t, mine: !!mineText && similar(mineText, o.t) }))} onVote={onVote} />
+        {p.tg === me ? waitBox(T.mytho.yourTruth) : done ? waitBox(T.mytho.voteSent) : sending === 'v' ? waitBox(T.mytho.sending) : (
+          <VoteList key={p.ri} title={T.mytho.which} options={p.op.map((o) => ({ id: o.id, text: o.t, mine: !!mineText && similar(mineText, o.t) }))} onVote={onVote} />
         )}
       </div>
     );
@@ -76,7 +77,7 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
         <QuestionCard compact text={p.q} kind={p.k} index={p.ri} total={p.tot} />
         <RevealCard key={p.rvi} kind={p.k} source={fq?.source} note={fq?.note} caveat={fq?.caveat}
           item={{ text: o.t, truth: o.tr, authors: o.au.map((id) => byId(pl, id)!).filter(Boolean), voters: o.vo.map((id) => byId(pl, id)!).filter(Boolean) }} />
-        {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? 'Voir les points' : 'Réponse suivante'}</button> : <p class="center muted">L’hôte révèle les réponses.</p>}
+        {host ? <button class="btn block sticky-cta" onClick={host.nextCard}>{last ? T.mytho.seePoints : T.mytho.nextAnswer}</button> : <p class="center muted">{T.mytho.hostReveals}</p>}
       </div>
     );
   }
@@ -86,13 +87,13 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     return (
       <div class="stack-lg">
         <div class="paper stack">
-          <h2>Les points</h2>
-          {p.fd.length > 0 && <p>Ont deviné la vérité en écrivant : {p.fd.map(name).join(', ')} (+2).</p>}
+          <h2>{T.mytho.points}</h2>
+          {p.fd.length > 0 && <p>{T.mytho.foundByWriting(p.fd.map(name))}</p>}
           <Scores players={pl} scores={scores} gains={gains} />
         </div>
         {host ? (
-          p.ri + 1 >= p.tot ? <button class="btn block sticky-cta" onClick={host.end}>Voir le podium</button> : <button class="btn block sticky-cta" onClick={host.nextRound}>Manche suivante</button>
-        ) : <p class="center muted">L’hôte lance la suite.</p>}
+          p.ri + 1 >= p.tot ? <button class="btn block sticky-cta" onClick={host.end}>{T.mytho.seePodium}</button> : <button class="btn block sticky-cta" onClick={host.nextRound}>{T.mytho.nextRound}</button>
+        ) : <p class="center muted">{T.mytho.hostContinues}</p>}
       </div>
     );
   }
@@ -101,18 +102,18 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
     return (
       <div class="stack-lg">
         <div class="paper stack">
-          <h2 class="center">Le podium</h2>
+          <h2 class="center">{T.mytho.podium}</h2>
           <Podium ranked={ranked} />
         </div>
         {p.best && (
           <div class="paper stack">
-            <strong>Le mytho de la soirée</strong>
-            <div class="q">« {p.best.t} »</div>
-            <p>Signé {p.best.au.map(name).join(' et ')}, a piégé {p.best.f} joueur{p.best.f > 1 ? 's' : ''}.</p>
+            <strong>{T.mytho.best}</strong>
+            <div class="q">{quote(lang, p.best.t)}</div>
+            <p>{T.mytho.bestBy(p.best.au.map(name), p.best.f)}</p>
           </div>
         )}
-        <ShareBlock game="Mytho" color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
-          quote={p.best ? { label: 'Le mytho de la soirée', text: p.best.t } : undefined} />
+        <ShareBlock game={T.common.games.mytho} color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
+          quote={p.best ? { label: T.mytho.best, text: p.best.t } : undefined} />
       </div>
     );
   }
@@ -120,14 +121,14 @@ function PlayView({ p, me, onAnswer, onVote, sending, host, mineText }: {
 }
 
 function Connection({ kind, online }: { kind: Transport['kind'] | null; online?: boolean }) {
-  if (!kind) return <p class="muted">Connexion…</p>;
+  if (!kind) return <p class="muted">{T.mytho.connecting}</p>;
   if (kind === 'peer') {
-    return <p class="muted"><small>{online ? 'Connecté. Les téléphones communiquent directement entre eux.' : 'Connexion au serveur de mise en relation…'}</small></p>;
+    return <p class="muted"><small>{online ? T.mytho.peerOnline : T.mytho.peerConnecting}</small></p>;
   }
   return kind === 'room' ? (
-    <p class="muted"><small>Salle en ligne active. Chaque joueur doit être connecté à son compte Claude et avoir accès à cette page.</small></p>
+    <p class="muted"><small>{T.mytho.roomOnline}</small></p>
   ) : (
-    <p class="muted"><small>Mode démo : la salle ne fonctionne qu’entre onglets de ce navigateur.</small></p>
+    <p class="muted"><small>{T.demo.demoMode}</small></p>
   );
 }
 
@@ -165,7 +166,7 @@ export function Host({ S, set }: Props) {
   const me = S.me;
   useEffect(() => {
     if (!S.host) {
-      const name = me.name || S.players[0]?.name || 'Hôte';
+      const name = me.name || S.players[0]?.name || T.mytho.hostName;
       set((s) => ({ ...s, me: { ...s.me, name }, host: { h: hostNew(newCode(), { id: s.me.cid, name, color: COLORS[0] }) } }));
     }
   }, []);
@@ -181,7 +182,7 @@ export function Host({ S, set }: Props) {
   (c) => {
     if (c !== 'taken') return;
     set((s) => (s.host && !s.host.h.game ? { ...s, host: { h: { ...s.host.h, code: newCode() } } } : s));
-    setNotice('Ce code était déjà utilisé : la salle a un nouveau code.');
+    setNotice(T.mytho.codeTaken);
   });
   const p = useMemo(() => (h ? fit(pub(h)) : null), [h]);
   useEffect(() => { if (p) ref.current?.setPresence({ role: 'host', cid: me.cid, st: p as unknown as Record<string, unknown> }); }, [p, kind]);
@@ -194,7 +195,7 @@ export function Host({ S, set }: Props) {
 
   return (
     <div class="stack-lg">
-      <QuitTop title={`Salle ${h.code.toUpperCase()}`} label="Fermer" onQuit={close} />
+      <QuitTop title={T.mytho.roomTitle(h.code.toUpperCase())} label={T.common.close} onQuit={close} />
       <PlayView p={p} me={me.cid} sending={null} mineText={h.game.round?.answers[me.cid]}
         onAnswer={(t) => upH((x) => advance({ ...x, game: submitAnswer(x.game!, me.cid, t).state }))}
         onVote={(id) => upH((x) => advance({ ...x, game: castVote(x.game!, me.cid, id) }))}
@@ -206,11 +207,11 @@ export function Host({ S, set }: Props) {
         }} />
       {p.ph === 'end' && (
         <div class="row sticky-cta">
-          <button class="btn grow" onClick={() => upH((x) => ({ ...hostNew(x.code, x.lobby[0]), bind: x.bind, lobby: x.lobby, mode: x.mode, total: x.total }))}>Nouvelle partie</button>
-          <button class="ghost grow" onClick={close}>Fermer la salle</button>
+          <button class="btn grow" onClick={() => upH((x) => ({ ...hostNew(x.code, x.lobby[0]), bind: x.bind, lobby: x.lobby, mode: x.mode, total: x.total }))}>{T.mytho.newGame}</button>
+          <button class="ghost grow" onClick={close}>{T.mytho.closeRoom}</button>
         </div>
       )}
-      {kind === 'peer' && !online && <p class="center muted">Connexion perdue, nouvelle tentative…</p>}
+      {kind === 'peer' && !online && <p class="center muted">{T.mytho.connectionLost}</p>}
       <Connection kind={kind} online={online} />
     </div>
   );
@@ -227,39 +228,39 @@ function Lobby({ S, set, h, notice, kind, online, upH, close }: Props & { h: Hos
   const [copied, setCopied] = useState(false);
   return (
     <div class="stack-lg">
-      <Top title="Salle Mytho" onBack={close} backLabel="Fermer" />
+      <Top title={T.mytho.lobbyTitle} onBack={close} backLabel={T.common.close} />
       {notice && <p class="paper" role="status">{notice}</p>}
       <div class="paper stack center">
-        <p>Code de la salle</p>
+        <p>{T.mytho.roomCode}</p>
         <div class="code" data-testid="room-code">{h.code.toUpperCase()}</div>
-        <div class="qr"><img src={qr} alt="QR code pour rejoindre la salle" /></div>
-        <p class="muted"><small>Scannez le QR code, ou ouvrez Complices et touchez « Rejoindre une salle ».</small></p>
+        <div class="qr"><img src={qr} alt={T.mytho.qrAlt} /></div>
+        <p class="muted"><small>{T.mytho.scan}</small></p>
         <button class="ghost" onClick={async () => {
           try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); }
-        }}>{copied ? 'Lien copié' : 'Copier le lien'}</button>
+        }}>{copied ? T.mytho.linkCopied : T.mytho.copyLink}</button>
       </div>
       <div class="paper stack">
-        <label class="lbl" for="hostname">Ton prénom</label>
+        <label class="lbl" for="hostname">{T.mytho.yourName}</label>
         <input id="hostname" class="field" maxLength={14} value={S.me.name} onInput={(e) => {
           const name = (e.target as HTMLInputElement).value.slice(0, 14);
-          set((s) => ({ ...s, me: { ...s.me, name }, host: s.host && { h: { ...s.host.h, lobby: s.host.h.lobby.map((p) => (p.id === s.me.cid ? { ...p, name: name || 'Hôte' } : p)) } } }));
+          set((s) => ({ ...s, me: { ...s.me, name }, host: s.host && { h: { ...s.host.h, lobby: s.host.h.lobby.map((p) => (p.id === s.me.cid ? { ...p, name: name || T.mytho.hostName } : p)) } } }));
         }} />
-        <strong class="stack-gap">Dans la salle ({h.lobby.length})</strong>
+        <strong class="stack-gap">{T.mytho.inRoom(h.lobby.length)}</strong>
         <div class="row" data-testid="lobby">{h.lobby.map((p) => <Chip key={p.id} p={p} />)}</div>
-        {h.lobby.length < 3 && <p class="muted">Il faut au moins 3 joueurs.</p>}
+        {h.lobby.length < 3 && <p class="muted">{T.mytho.need3}</p>}
       </div>
       <div class="paper stack">
-        <strong>Questions</strong>
+        <strong>{T.mytho.questions}</strong>
         <div class="row">
-          {MODES.map((m) => <button key={m.id} class="ghost" aria-pressed={h.mode === m.id} onClick={() => upH((x) => ({ ...x, mode: m.id }))}>{m.label}</button>)}
+          {MODES.map((m) => <button key={m} class="ghost" aria-pressed={h.mode === m} onClick={() => upH((x) => ({ ...x, mode: m }))}>{T.mytho.modes[m].label}</button>)}
         </div>
-        <strong class="stack-gap">Manches</strong>
+        <strong class="stack-gap">{T.mytho.rounds}</strong>
         <div class="row">
           {[5, 8, 12].map((n) => <button key={n} class="ghost" aria-pressed={h.total === n} onClick={() => upH((x) => ({ ...x, total: n }))}>{n}</button>)}
         </div>
-        <p class="muted"><small>Packs actifs pour toute la salle : {['Découverte', ...PACKS.filter((x) => !x.soon && owns(S.ent, x.id)).map((x) => x.name)].join(', ')}</small></p>
+        <p class="muted"><small>{T.mytho.activePacks([T.mytho.packFree, ...PACKS.filter((x) => !x.soon && owns(S.ent, x.id)).map((x) => T.common.packs[x.id as keyof typeof T.common.packs].name)])}</small></p>
       </div>
-      <button class="btn block sticky-cta" disabled={h.lobby.length < 3} onClick={() => upH((x, s) => hostStart(x, buildPool(s, s.mytho?.packs ?? ['free'])))}>Lancer la partie</button>
+      <button class="btn block sticky-cta" disabled={h.lobby.length < 3} onClick={() => upH((x, s) => hostStart(x, buildPool(s, s.mytho?.packs ?? ['free'])))}>{T.mytho.start}</button>
       <Connection kind={kind} online={online} />
     </div>
   );
@@ -279,16 +280,16 @@ function JoinForm({ S, set }: Props) {
   const ok = /^[a-z]{4}$/.test(code) && name.trim().length > 0;
   return (
     <div class="stack-lg">
-      <Top title="Rejoindre" onBack={() => set((s) => ({ ...s, screen: 'home', guest: null }))} />
+      <Top title={T.mytho.join} onBack={() => set((s) => ({ ...s, screen: 'home', guest: null }))} />
       <div class="paper stack">
-        <h2>Rejoindre une salle</h2>
-        <p>L’hôte voit le code sur son téléphone, dans Mytho, « Jouer chacun sur son téléphone ».</p>
-        <label class="lbl" for="code">Code de la salle</label>
+        <h2>{T.mytho.joinRoom}</h2>
+        <p>{T.mytho.joinHelp}</p>
+        <label class="lbl" for="code">{T.mytho.roomCode}</label>
         <input id="code" class="field" autoComplete="off" autoCapitalize="characters" maxLength={4} value={code.toUpperCase()}
           onInput={(e) => setCode((e.target as HTMLInputElement).value.toLowerCase().replace(/[^a-z]/g, ''))} />
-        <label class="lbl" for="name">Ton prénom</label>
+        <label class="lbl" for="name">{T.mytho.yourName}</label>
         <input id="name" class="field" maxLength={14} value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
-        <button class="btn block sticky-cta" disabled={!ok} onClick={() => set((s) => ({ ...s, me: { ...s.me, name: name.trim() }, guest: { code, joined: true } }))}>Entrer dans la salle</button>
+        <button class="btn block sticky-cta" disabled={!ok} onClick={() => set((s) => ({ ...s, me: { ...s.me, name: name.trim() }, guest: { code, joined: true } }))}>{T.mytho.enterRoom}</button>
       </div>
     </div>
   );
@@ -324,26 +325,26 @@ function GuestRoom({ S, set, code }: Props & { code: string }) {
     if (!sending) return;
     const t = setTimeout(() => {
       setSent(null);
-      setNotice(sending === 'a' ? 'Réponse non reçue par l’hôte, renvoie-la.' : 'Vote non reçu par l’hôte, renvoie-le.');
+      setNotice(sending === 'a' ? T.mytho.answerLost : T.mytho.voteLost);
     }, 8000);
     return () => clearTimeout(t);
   }, [sending, sent]);
 
   return (
     <div class="stack-lg">
-      <QuitTop title={`Salle ${code.toUpperCase()}`} label="Quitter" onQuit={leave} />
+      <QuitTop title={T.mytho.roomTitle(code.toUpperCase())} label={T.common.quit} onQuit={leave} />
       {notice && !sending && <p class="paper" role="status">{notice}</p>}
-      {lost && p && <p class="paper" role="status">Hôte injoignable, nouvelle tentative…</p>}
+      {lost && p && <p class="paper" role="status">{T.mytho.hostLost}</p>}
       {!p ? (
         <div class="paper stack">
-          <strong>{unreach ? 'Impossible de joindre l’hôte. Mettez tout le monde sur le même Wi-Fi, puis réessayez.' : late ? 'Salle introuvable' : 'Recherche de la salle…'}</strong>
-          {late && !unreach && <p>Vérifie le code avec l’hôte, et que son écran de salle est ouvert.</p>}
+          <strong>{unreach ? T.mytho.unreachable : late ? T.mytho.notFound : T.mytho.searching}</strong>
+          {late && !unreach && <p>{T.mytho.checkCode}</p>}
         </div>
       ) : p.ph === 'lobby' ? (
         <div class="paper stack">
-          <h2>Tu es dans la salle</h2>
+          <h2>{T.mytho.youAreIn}</h2>
           <div class="row" data-testid="guest-lobby">{players(p).map((x) => <Chip key={x.id} p={x} />)}</div>
-          <p class="muted">{p.pl.some((x) => x.id === me) ? 'L’hôte va lancer la partie.' : 'Connexion à l’hôte…'}</p>
+          <p class="muted">{p.pl.some((x) => x.id === me) ? T.mytho.hostStarting : T.mytho.hostConnecting}</p>
         </div>
       ) : (
         <PlayView p={p} me={me} sending={sending} mineText={mine && mine.r === p.ri ? mine.t : undefined}

@@ -33,7 +33,7 @@ let failed = false;
 try {
   const browser = await chromium.launch();
   for (const theme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' });
     const page = await ctx.newPage();
     await page.goto(BASE);
     await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);

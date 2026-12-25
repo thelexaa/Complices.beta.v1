@@ -1,8 +1,9 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { compatibility, compatLabel, duelScore, synchroNew, synchroNextPair, synchroRound, synchroStart, SYNCHRO_MAX, type SynchroState } from '../core/others';
-import { deNom, pick } from '../core/util';
+import { pick } from '../core/util';
 import { SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
+import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
 import { beep, byId, Chip, Haptics, QuitTop, Top } from '../ui/kit';
 
@@ -42,18 +43,18 @@ export function Synchro({ S, set }: Props) {
     const enough = S.players.length >= 2;
     return (
       <div class="stack-lg">
-        <Top title="Synchro" onBack={home} />
+        <Top title={T.common.games.synchro} onBack={home} />
         <div class="paper stack">
-          <h2>Synchro</h2>
-          <p>Deux joueurs. Au top, chacun dit un mot à voix haute, en même temps. Pas le même ? Au top suivant, chacun cherche un mot qui relie les deux derniers mots dits. Jusqu’à ce que vos cerveaux se rejoignent.</p>
-          <p class="muted">Exemple : « plage » et « soleil »… puis « été » et « vacances »… puis « vacances » et « vacances » !</p>
+          <h2>{T.common.games.synchro}</h2>
+          <p>{T.synchro.intro}</p>
+          <p class="muted">{T.synchro.example}</p>
         </div>
         <div class="paper stack">
-          <strong>Joueurs</strong>
+          <strong>{T.synchro.players}</strong>
           <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
-          {!enough && <p role="alert">Il faut au moins 2 joueurs.</p>}
-          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
-          <strong>Contrainte</strong>
+          {!enough && <p role="alert">{T.synchro.needPlayers}</p>}
+          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>{T.synchro.editPlayers}</button>
+          <strong>{T.synchro.rule}</strong>
           <div class="options">
             {SYNCHRO_RULES.map((r) => <button key={r.id} class="option" aria-pressed={ruleOf(ui.rule).id === r.id} onClick={() => up((u) => ({ ...u, rule: r.id }))}>{r.label}</button>)}
           </div>
@@ -64,12 +65,12 @@ export function Synchro({ S, set }: Props) {
           const st = synchroStart(base.s, synchroNextPair(base.s));
           const d = drawStart(s.seen.synchro ?? []);
           return { ...s, seen: { ...s.seen, synchro: d.seen }, synchro: { ...base, rule: ruleOf(ui.rule).id, s: st, step: 'duel', start: d.word } };
-        })}>Premier duel</button>
+        })}>{T.synchro.firstDuel}</button>
       </div>
     );
   }
 
-  const quit = <QuitTop title="Synchro" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: { ...u.s, current: null } }))} />;
+  const quit = <QuitTop title={T.common.games.synchro} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: { ...u.s, current: null } }))} />;
   const lastWords = c.words[c.words.length - 1];
 
   if (ui.step === 'duel') {
@@ -77,30 +78,30 @@ export function Synchro({ S, set }: Props) {
       <div class="stack-lg">
         {quit}
         <div class="vs">
-          <div class="who"><Chip p={A} /></div><div class="display">et</div><div class="who"><Chip p={B} /></div>
+          <div class="who"><Chip p={A} /></div><div class="display">{T.synchro.and}</div><div class="who"><Chip p={B} /></div>
         </div>
         <div class="paper center stack">
           {c.rounds === 0 ? (
             <>
-              <p>Mot de départ</p>
+              <p>{T.synchro.startWord}</p>
               <div class="bigword">{ui.start}</div>
-              <p class="muted">Au top, dites chacun un mot qui vous fait penser à « {ui.start} ».</p>
+              <p class="muted">{T.synchro.sayStart(quote(lang, ui.start))}</p>
             </>
           ) : lastWords && (lastWords[0] || lastWords[1]) ? (
             <>
-              <p>Vos derniers mots</p>
+              <p>{T.synchro.lastWords}</p>
               <div class="bigword">{lastWords[0] || '…'}</div>
               <div class="display">+</div>
               <div class="bigword">{lastWords[1] || '…'}</div>
-              <p class="muted">Trouvez le mot qui relie les deux.</p>
+              <p class="muted">{T.synchro.link}</p>
             </>
           ) : (
-            <p>Pensez à vos deux derniers mots, et cherchez le mot qui les relie.</p>
+            <p>{T.synchro.linkFromMemory}</p>
           )}
           <p><span class="pill">{ruleOf(ui.rule).short}</span></p>
         </div>
-        <button class="btn pink block sticky-cta" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>3, 2, 1… Top !</button>
-        <p class="counter center">Essai {c.rounds + 1} sur {SYNCHRO_MAX}</p>
+        <button class="btn pink block sticky-cta" onClick={() => { beep(523); up((u) => ({ ...u, step: 'count' })); }}>{T.synchro.go}</button>
+        <p class="counter center">{T.synchro.attempt(c.rounds + 1, SYNCHRO_MAX)}</p>
       </div>
     );
   }
@@ -116,18 +117,18 @@ export function Synchro({ S, set }: Props) {
     const score = duelScore(c);
     return (
       <div class="stack-lg">
-        <Top title="Synchro" onBack={home} />
+        <Top title={T.common.games.synchro} onBack={home} />
         <div class="paper center stack">
-          <div class="bigword">{c.success ? 'Synchro !' : 'Deux planètes'}</div>
-          <p>{A.name} et {B.name} {c.success ? `se sont rejoints en ${c.rounds} essai${c.rounds > 1 ? 's' : ''}.` : `n’ont pas trouvé en ${SYNCHRO_MAX} essais.`}</p>
-          <div class="meter" aria-label={`Compatibilité ${score} sur 100`}><div style={{ width: score + '%' }} /></div>
+          <div class="bigword">{c.success ? T.synchro.win : T.synchro.lose}</div>
+          <p>{c.success ? T.synchro.met(A.name, B.name, c.rounds) : T.synchro.missed(A.name, B.name, SYNCHRO_MAX)}</p>
+          <div class="meter" aria-label={T.synchro.meter(score)}><div style={{ width: score + '%' }} /></div>
           <strong>{score} / 100 : {compatLabel(score)}</strong>
           {c.words.some(([x, y]) => x || y) && (
-            <p class="muted">{[ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))].join(', puis ')}</p>
+            <p class="muted">{T.synchro.chain([ui.start, ...c.words.map(([x, y]) => (x && y ? `${x} / ${y}` : x || y || '…'))])}</p>
           )}
         </div>
-        <button class="btn pink block sticky-cta" onClick={newDuel}>Duel suivant</button>
-        <button class="ghost" style={{ width: '100%' }} onClick={() => up((u) => ({ ...u, step: 'board' }))}>Tableau des duos</button>
+        <button class="btn pink block sticky-cta" onClick={newDuel}>{T.synchro.nextDuel}</button>
+        <button class="ghost" style={{ width: '100%' }} onClick={() => up((u) => ({ ...u, step: 'board' }))}>{T.synchro.board}</button>
       </div>
     );
   }
@@ -136,19 +137,19 @@ export function Synchro({ S, set }: Props) {
   const list = compatibility(ui.s);
   return (
     <div class="stack-lg">
-      <Top title="Synchro" onBack={home} />
+      <Top title={T.common.games.synchro} onBack={home} />
       <div class="paper stack">
-        <h2>Les duos</h2>
-        {list.length === 0 && <p>Aucun duel joué pour l’instant.</p>}
+        <h2>{T.synchro.duos}</h2>
+        {list.length === 0 && <p>{T.synchro.noDuel}</p>}
         {list.map((e, i) => (
           <div key={e.a + e.b} class="stack">
             <div class="row between"><span><Chip p={byId(pl, e.a)} /> <Chip p={byId(pl, e.b)} /></span><strong>{e.score}</strong></div>
             <div class="meter"><div style={{ width: e.score + '%' }} /></div>
-            <small>{i === 0 && e.score > 0 ? 'Le duo le plus synchro, ' : ''}{compatLabel(e.score).toLowerCase()}{e.games > 1 ? `, ${e.games} duels` : ''}</small>
+            <small>{i === 0 && e.score > 0 ? T.synchro.best(compatLabel(e.score).toLowerCase()) : compatLabel(e.score).toLowerCase()}{e.games > 1 ? `, ${T.synchro.duels(e.games)}` : ''}</small>
           </div>
         ))}
       </div>
-      <button class="btn pink block sticky-cta" onClick={newDuel}>Duel suivant</button>
+      <button class="btn pink block sticky-cta" onClick={newDuel}>{T.synchro.nextDuel}</button>
     </div>
   );
 }
@@ -166,7 +167,7 @@ function Countdown({ onDone }: { onDone: () => void }) {
   }, []);
   return (
     <div class="passwrap center" aria-live="assertive">
-      <div key={n} class={'count count-anim' + (n === 0 ? ' go' : '')}>{n === 0 ? 'Top !' : n}</div>
+      <div key={n} class={'count count-anim' + (n === 0 ? ' go' : '')}>{n === 0 ? T.synchro.top : n}</div>
       {n === 0 && <Haptics kind="medium" />}
     </div>
   );
@@ -179,15 +180,15 @@ function Judge({ a, b, onJudge, quit }: { a: string; b: string; onJudge: (match:
     <div class="stack-lg">
       {quit}
       <div class="paper stack">
-        <h2>Même mot ?</h2>
-        <p class="muted">Facultatif : notez vos mots pour les garder sous les yeux au prochain essai.</p>
+        <h2>{T.synchro.sameQuestion}</h2>
+        <p class="muted">{T.synchro.optional}</p>
         <div class="row">
-          <input class="field grow" placeholder={`Mot ${deNom(a)}`} value={wa} maxLength={30} onInput={(e) => setWa((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
-          <input class="field grow" placeholder={`Mot ${deNom(b)}`} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
+          <input class="field grow" placeholder={T.synchro.wordOf(a)} value={wa} maxLength={30} onInput={(e) => setWa((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
+          <input class="field grow" placeholder={T.synchro.wordOf(b)} value={wb} maxLength={30} onInput={(e) => setWb((e.target as HTMLInputElement).value)} style={{ flexBasis: '45%' }} />
         </div>
       </div>
-      <button class="btn mint block sticky-cta" onClick={() => onJudge(true, wa.trim(), wb.trim())}>Même mot !</button>
-      <button class="ghost" style={{ width: '100%', minHeight: '52px' }} onClick={() => onJudge(false, wa.trim(), wb.trim())}>Pas le même, on réessaie</button>
+      <button class="btn mint block sticky-cta" onClick={() => onJudge(true, wa.trim(), wb.trim())}>{T.synchro.same}</button>
+      <button class="ghost" style={{ width: '100%', minHeight: '52px' }} onClick={() => onJudge(false, wa.trim(), wb.trim())}>{T.synchro.different}</button>
     </div>
   );
 }

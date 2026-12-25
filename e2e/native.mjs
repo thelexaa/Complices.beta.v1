@@ -63,7 +63,7 @@ async function main() {
   });
   const browser = await chromium.launch();
   const open = async (init, url = BASE) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark', locale: 'fr-FR' });
     if (init) await ctx.addInitScript(init);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
@@ -120,7 +120,7 @@ async function main() {
     window.Capacitor.nativePromise = async (p, m, o) => m === 'getPurchases' && ${JSON.stringify(!!ent.subUntil)}
       ? { purchases: [{ transactionId: 's', purchaseToken: 's', productIdentifier: 'complices.plus.annual', purchaseState: '1', isAcknowledged: true }] } : inner(p, m, o);`;
   const shop = async (ent) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark', locale: 'fr-FR' });
     await ctx.addInitScript(owner(ent));
     const p = await ctx.newPage();
     p.on('pageerror', (e) => errors.push(e.message));
@@ -244,7 +244,7 @@ async function main() {
     stats: { opens: ${opens} }, review: { finished: 2, askedAt: 0 },
     invites: { step: 'end', players: [{ id: 'a', name: 'Inès', color: '#ff8a5b' }, { id: 'b', name: 'Hugo', color: '#5ec8ff' }, { id: 'c', name: 'Maya', color: '#c6f168' }], common: [], personal: {}, answers: [], turn: 0, show: [], idx: 0, scores: { a: 3, b: 2, c: 1 } } }));`;
   for (const [opens, expected] of [[0, 0], [1, 1]]) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' });
     await ctx.addInitScript(podium(opens));
     page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(e.message));

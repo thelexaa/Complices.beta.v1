@@ -3,7 +3,8 @@ import {
   castVote, isLastRound, newGame, nextQuestion, ranking, revealOrder, scoreRound, startRound, startVote, submitAnswer,
   voters, type MythoState, type Player, type Question,
 } from '../core/mytho';
-import { deNom, pick, ptsText } from '../core/util';
+import { pick } from '../core/util';
+import { T, lang, quote } from '../i18n';
 import { QUESTIONS } from '../content/mytho';
 import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
@@ -26,17 +27,9 @@ export interface MythoUI {
   rev: number;
 }
 
-export const MODES: { id: MythoMode; label: string; hint: string }[] = [
-  { id: 'melange', label: 'Mélange', hint: 'Faits insolites et potins en alternance' },
-  { id: 'faits', label: 'Insolite', hint: 'De vrais faits étonnants à compléter' },
-  { id: 'potins', label: 'Potins', hint: 'Des questions sur vous : la cible écrit la vérité' },
-];
+export const MODES: MythoMode[] = ['melange', 'faits', 'potins'];
 
-export const MYTHO_PACKS = [
-  { id: 'free', name: 'Découverte', note: '50 faits et 40 potins' },
-  { id: 'dossiers', name: 'Potins & Dossiers', note: '20 potins piquants et vos questions perso' },
-  { id: 'fetes', name: 'Famille & fêtes', note: '21 questions de fêtes' },
-];
+export const MYTHO_PACKS = ['free', 'dossiers', 'fetes'] as const;
 
 export function buildPool(S: Store, packs: string[]): Question[] {
   const ok = (id: string) => packs.includes(id) && owns(S.ent, id);
@@ -61,15 +54,22 @@ function nextMytho(S: Store, ui: MythoUI): Store {
 
 /* ------------------------------ shared pieces ------------------------------ */
 
+/** The sentence about the targeted player, with their name in bold. */
+function About({ name }: { name: string }) {
+  const who = T.mytho.aboutName(name);
+  const [before, after] = T.mytho.about(who).split(who);
+  return <p class="muted">{before}<strong>{who}</strong>{after}</p>;
+}
+
 export function QuestionCard({ text, kind, index, total, target, compact }: { text: string; kind: 'fait' | 'potin'; index: number; total: number; target?: Player; compact?: boolean }) {
   return (
     <div class={'paper stack' + (compact ? ' compact' : '')}>
       <div class="row between">
-        <span class={'kind ' + kind}>{kind === 'fait' ? 'Fait insolite' : 'Potin'}</span>
-        <span class="svc">Manche {index + 1} sur {total}{index === total - 1 ? ', points doublés' : ''}</span>
+        <span class={'kind ' + kind}>{kind === 'fait' ? T.mytho.kindFact : T.mytho.kindGossip}</span>
+        <span class="svc">{T.mytho.round(index + 1, total)}</span>
       </div>
       <div class="q"><QText text={text} /></div>
-      {target && <p class="muted">Cette question parle <strong>{deNom(target.name)}</strong> : sa réponse est la vérité.</p>}
+      {target && <About name={target.name} />}
     </div>
   );
 }
@@ -82,21 +82,21 @@ export function WriteBox({ me, kind, isTarget, targetName, decoys, note, onSubmi
   return (
     <div class="paper stack">
       <label class="lbl" for="answer">
-        {isTarget ? `${me.name}, écris la VRAIE réponse` : kind === 'fait' ? `${me.name}, invente une réponse crédible` : `${me.name}, invente ce que ${targetName ?? 'la cible'} a pu répondre`}
+        {isTarget ? T.mytho.writeTruth(me.name) : kind === 'fait' ? T.mytho.writeFake(me.name) : T.mytho.writeGuess(me.name, targetName)}
       </label>
       {note === 'truth' && (
-        <p role="alert"><strong>Bien vu, c’est la vraie réponse !</strong> Tu gagnes 2 points. Écris maintenant un mensonge pour piéger les autres.</p>
+        <p role="alert"><strong>{T.mytho.foundTitle}</strong>{' '}{T.mytho.foundText}</p>
       )}
-      {note === 'again' && <p role="alert"><strong>C’est encore la vraie réponse.</strong> Pas de nouveau bonus : écris un mensonge.</p>}
-      <textarea id="answer" class="field" maxLength={80} value={text} placeholder={isTarget ? 'La vérité, rien que la vérité' : 'Un mensonge qui sonne vrai'}
+      {note === 'again' && <p role="alert"><strong>{T.mytho.againTitle}</strong>{' '}{T.mytho.againText}</p>}
+      <textarea id="answer" class="field" maxLength={80} value={text} placeholder={isTarget ? T.mytho.phTruth : T.mytho.phLie}
         onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
       <div class="row between">
         {!isTarget && decoys.length > 0 ? (
-          <button class="btn paper-btn small" onClick={() => setText(pick(decoys))}>Mens pour moi</button>
+          <button class="btn paper-btn small" onClick={() => setText(pick(decoys))}>{T.mytho.lieForMe}</button>
         ) : <span />}
         <span class="svc">{text.length}/80</span>
       </div>
-      <button class="btn block sticky-cta" disabled={!text.trim()} onClick={submit}>Valider en secret</button>
+      <button class="btn block sticky-cta" disabled={!text.trim()} onClick={submit}>{T.mytho.submit}</button>
     </div>
   );
 }
@@ -110,11 +110,11 @@ export function VoteList({ title, options, onVote }: { title: string; options: {
       <div class="options" role="radiogroup">
         {options.map((o) => (
           <button key={o.id} class="option" role="radio" disabled={o.mine} aria-checked={sel === o.id} onClick={() => setSel(o.id)}>
-            {o.text}{o.mine && <span class="tag">Ta réponse</span>}
+            {o.text}{o.mine && <span class="tag">{T.mytho.yourAnswer}</span>}
           </button>
         ))}
       </div>
-      <button class="btn block sticky-cta" disabled={!sel} onClick={() => sel && onVote(sel)}>Voter en secret</button>
+      <button class="btn block sticky-cta" disabled={!sel} onClick={() => sel && onVote(sel)}>{T.mytho.vote}</button>
     </div>
   );
 }
@@ -127,21 +127,21 @@ export function RevealCard({ item, kind, source, note, caveat }: { item: RevealI
     <Lumieres />
     <Haptics kind={item.truth ? 'success' : 'warning'} />
     <div class="paper reveal-card reveal-in stack" data-testid="reveal">
-      <span class="svc">{item.voters.length === 0 ? 'Personne n’a voté pour' : item.voters.length === 1 ? '1 vote pour' : `${item.voters.length} votes pour`}</span>
-      <div class="answer">« {item.text} »</div>
+      <span class="svc">{T.mytho.votesFor(item.voters.length)}</span>
+      <div class="answer">{quote(lang, item.text)}</div>
       <div class="row voters-in">{item.voters.map((p) => <Chip key={p.id} p={p} />)}</div>
       {item.truth ? (
         <div role="status">
-          <span class="stamp truth stamp-in">La vérité</span>
-          {kind === 'potin' && item.authors[0] && <p>Signée {item.authors[0].name}.</p>}
+          <span class="stamp truth stamp-in">{T.mytho.truth}</span>
+          {kind === 'potin' && item.authors[0] && <p>{T.mytho.signedTruth(item.authors[0].name)}</p>}
           {note && <p class="mytho-note">{note}</p>}
-          {source && <p class="source"><small>Source : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{caveat ? ` (${caveat})` : ''}</small></p>}
+          {source && <p class="source"><small>{T.mytho.source}{' '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{caveat ? ` (${caveat})` : ''}</small></p>}
         </div>
       ) : (
         <div role="status">
-          <span class="stamp lie stamp-in">Mensonge</span>
-          {item.voters.length > 0 && <div class="piege reveal-in">{item.voters.length} piégé{item.voters.length > 1 ? 's' : ''} !</div>}
-          <p>Inventé par {item.authors.map((a) => a.name).join(' et ')}{item.voters.length ? ` : +${item.voters.length} pt${item.voters.length > 1 ? 's' : ''}` : ''}.</p>
+          <span class="stamp lie stamp-in">{T.mytho.lie}</span>
+          {item.voters.length > 0 && <div class="piege reveal-in">{T.mytho.fooled(item.voters.length)}</div>}
+          <p>{T.mytho.inventedBy(item.authors.map((a) => a.name), item.voters.length)}</p>
         </div>
       )}
     </div>
@@ -165,15 +165,15 @@ export function ShareButton({ url, name, onShare }: { url: string; name: string;
     <button class="btn block" onClick={() => {
       onShare?.();
       // Native app: the store page, never the website.
-      void share({ files: [file], title: 'Complices', ...(__NET__ === 'native' ? { text: 'On a joué à Complices', url: storeUrl() } : { text: `On a joué à Complices : ${PUBLIC_URL}` }) });
-    }}>Partager l’image</button>
+      void share({ files: [file], title: 'Complices', ...(__NET__ === 'native' ? { text: T.mytho.shareText, url: storeUrl() } : { text: T.demo.shareTextUrl(PUBLIC_URL) }) });
+    }}>{T.mytho.shareImage}</button>
   );
 }
 
 /** « Léa remporte la partie », or « Léa et Hugo remportent la partie ex æquo » when the top score is shared. */
 export function winLine(ranked: { player: Player; score: number }[]): string {
   const top = ranked.filter((r) => r.score === ranked[0].score);
-  return top.length > 1 ? `${top.map((r) => r.player.name).join(' et ')} remportent la partie ex æquo` : `${ranked[0].player.name} remporte la partie`;
+  return top.length > 1 ? T.mytho.winTie(top.map((r) => r.player.name)) : T.mytho.win(ranked[0].player.name);
 }
 
 export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { game: string; color: string; headline: string; ranked: { player: Player; score: number }[]; quote?: { label: string; text: string }; onShare?: () => void }) {
@@ -182,17 +182,17 @@ export function ShareBlock({ game, color, headline, ranked, quote, onShare }: { 
   const [fonts, setFonts] = useState(0);
   useEffect(() => { void shareFonts().then(() => setFonts(1)); }, []);
   const url = useMemo(
-    () => shareCard({ game, color, headline, lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: ptsText(r.score) })), quote }),
+    () => shareCard({ game, color, headline, lines: ranked.map((r) => ({ name: names ? r.player.name : mask(r.player.name), score: T.common.pts(r.score) })), quote }),
     [names, ranked, headline, fonts],
   );
   return (
     <details class="paper sharecard">
-      <summary><strong>Image à partager</strong></summary>
+      <summary><strong>{T.mytho.shareTitle}</strong></summary>
       <div class="stack">
-      <p class="muted">{__NET__ === 'native' ? 'Le bouton sous l’image permet de la partager ou de la garder.' : 'Appui long sur l’image pour l’enregistrer, puis partagez-la en story.'}</p>
-      {url && <img src={url} alt="Image de résultat à partager" />}
+      <p class="muted">{__NET__ === 'native' ? T.mytho.shareHintNative : T.demo.shareHintWeb}</p>
+      {url && <img src={url} alt={T.mytho.shareAlt} />}
       {url && <ShareButton url={url} name="complices-mytho.png" onShare={onShare} />}
-      <label class="row"><input type="checkbox" checked={names} onChange={(e) => setNames((e.target as HTMLInputElement).checked)} /> Afficher les prénoms sur l’image</label>
+      <label class="row"><input type="checkbox" checked={names} onChange={(e) => setNames((e.target as HTMLInputElement).checked)} /> {T.mytho.shareNames}</label>
       </div>
     </details>
   );
@@ -212,7 +212,7 @@ export function Mytho({ S, set }: Props) {
     return <Setup S={S} set={set} ui={ui} up={up} />;
   }
 
-  const quit = <QuitTop title="Mytho" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', game: null }))} />;
+  const quit = <QuitTop title={T.common.games.mytho} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', game: null }))} />;
 
   switch (ui.step) {
     case 'intro':
@@ -220,14 +220,14 @@ export function Mytho({ S, set }: Props) {
         <div class="stack-lg">
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} target={byId(g.players, r.targetId)} />
-          <p class="center">Chacun va écrire une réponse en secret{r.targetId ? `, et ${byId(g.players, r.targetId)?.name} écrira la vraie` : ''}. Ensuite, tout le monde vote pour la réponse qu’il croit vraie.</p>
-          {r.targetId && <p class="center"><small>La cible marque 1 point par joueur piégé, seulement si quelqu’un trouve sa vraie réponse.</small></p>}
-          <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'pass' }))}>On écrit !</button>
-          <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => nextMytho(s, { ...s.mytho!, game: { ...s.mytho!.game!, round: null } }))}>Changer de question</button>
+          <p class="center">{T.mytho.introText(r.targetId ? String(byId(g.players, r.targetId)?.name) : undefined)}</p>
+          {r.targetId && <p class="center"><small>{T.mytho.introTarget}</small></p>}
+          <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'pass' }))}>{T.mytho.letsWrite}</button>
+          <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => nextMytho(s, { ...s.mytho!, game: { ...s.mytho!.game!, round: null } }))}>{T.mytho.changeQuestion}</button>
         </div>
       );
     case 'pass':
-      return <Pass p={cur!} why="Tu vas écrire ta réponse en secret." onReady={() => up((u) => ({ ...u, step: 'write' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
+      return <Pass p={cur!} why={T.mytho.passWrite} onReady={() => up((u) => ({ ...u, step: 'write' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
     case 'write': {
       const isTarget = r.targetId === cur!.id;
       return (
@@ -243,7 +243,7 @@ export function Mytho({ S, set }: Props) {
               const turn = u.turn + 1;
               return { ...u, game: res.state, note: null, turn, step: turn >= u.order.length ? 'written' : 'pass' };
             })} />
-          <p class="counter center">Réponse {ui.turn + 1} sur {ui.order.length}</p>
+          <p class="counter center">{T.mytho.answerCount(ui.turn + 1, ui.order.length)}</p>
         </div>
       );
     }
@@ -252,30 +252,30 @@ export function Mytho({ S, set }: Props) {
         <div class="stack-lg">
           {quit}
           <div class="paper center stack">
-            <h2>Toutes les réponses sont là</h2>
-            <p>Place au vote. Chacun choisit en secret la réponse qu’il croit vraie. Impossible de voter pour son propre mensonge.</p>
+            <h2>{T.mytho.allInTitle}</h2>
+            <p>{T.mytho.allInText}</p>
           </div>
           <button class="btn block sticky-cta" onClick={() => up((u) => {
             const game = startVote(u.game!);
             return { ...u, game, order: rotate(voters(game), game.history.length + 1), turn: 0, step: 'vpass' };
-          })}>Passer au vote</button>
+          })}>{T.mytho.goVote}</button>
         </div>
       );
     case 'vpass':
-      return <Pass p={cur!} why="Tu vas voter en secret." onReady={() => up((u) => ({ ...u, step: 'vote' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
+      return <Pass p={cur!} why={T.mytho.passVote} onReady={() => up((u) => ({ ...u, step: 'vote' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
     case 'vote':
       return (
         <div class="stack-lg">
           {quit}
           <QuestionCard text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
-          <VoteList key={cur!.id} title={`${cur!.name}, laquelle est la vraie ?`} options={r.options.map((o) => ({ id: o.id, text: o.text, mine: !o.truth && o.authors.includes(cur!.id) }))}
+          <VoteList key={cur!.id} title={T.mytho.whichFor(cur!.name)} options={r.options.map((o) => ({ id: o.id, text: o.text, mine: !o.truth && o.authors.includes(cur!.id) }))}
             onVote={(id) => up((u) => {
               const game = castVote(u.game!, cur!.id, id);
               const turn = u.turn + 1;
               if (turn >= u.order.length) return { ...u, game: scoreRound(game), turn, step: 'reveal', rev: 0 };
               return { ...u, game, turn, step: 'vpass' };
             })} />
-          <p class="counter center">Vote {ui.turn + 1} sur {ui.order.length}</p>
+          <p class="counter center">{T.mytho.voteCount(ui.turn + 1, ui.order.length)}</p>
         </div>
       );
     case 'reveal': {
@@ -293,9 +293,9 @@ export function Mytho({ S, set }: Props) {
           <QuestionCard compact text={r.text} kind={r.question.kind} index={r.index} total={g.total} />
           <RevealCard key={ui.rev} item={item} kind={r.question.kind} source={r.question.source} note={r.question.note} caveat={r.question.caveat} />
           <button class="btn block sticky-cta" onClick={tapOnce(() => up((u) => (u.rev !== ui.rev ? u : { ...u, rev: u.rev + 1, step: last ? 'scores' : 'reveal' })))}>
-            {last ? 'Voir les points' : 'Réponse suivante'}
+            {last ? T.mytho.seePoints : T.mytho.nextAnswer}
           </button>
-          <p class="counter center">Révélation {ui.rev + 1} sur {items.length}</p>
+          <p class="counter center">{T.mytho.revealCount(ui.rev + 1, items.length)}</p>
         </div>
       );
     }
@@ -305,16 +305,16 @@ export function Mytho({ S, set }: Props) {
         <div class="stack-lg">
           {quit}
           <div class="paper stack">
-            <h2>Les points</h2>
-            {r.found.length > 0 && <p>Ont deviné la vérité en écrivant : {r.found.map((id) => byId(g.players, id)?.name).join(', ')} (+2).</p>}
+            <h2>{T.mytho.points}</h2>
+            {r.found.length > 0 && <p>{T.mytho.foundByWriting(r.found.map((id) => String(byId(g.players, id)?.name)))}</p>}
             <Scores players={g.players} scores={g.scores} gains={r.gains} />
-            {ignored.length > 0 && <p class="muted">Personne n’a cru : {ignored.map((o) => `« ${o.text} »`).join(', ')}.</p>}
+            {ignored.length > 0 && <p class="muted">{T.mytho.nobodyBelieved(ignored.map((o) => quote(lang, o.text)))}</p>}
           </div>
           {isLastRound(g) ? (
-            <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir le podium</button>
+            <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>{T.mytho.seePodium}</button>
           ) : (
             <button class="btn block sticky-cta" onClick={() => set((s) => (s.mytho?.step === 'scores' ? nextMytho(s, s.mytho) : s))}>
-              {g.history.length === g.total - 1 ? 'Dernière manche, points doublés' : 'Manche suivante'}
+              {g.history.length === g.total - 1 ? T.mytho.lastRound : T.mytho.nextRound}
             </button>
           )}
         </div>
@@ -325,25 +325,25 @@ export function Mytho({ S, set }: Props) {
       const leave = () => set((s) => ({ ...s, screen: 'home', mytho: { ...ui, step: 'setup', game: null } }));
       return (
         <div class="stack-lg">
-          <Top title="Mytho" onBack={leave} />
+          <Top title={T.common.games.mytho} onBack={leave} />
           <div class="paper stack">
-            <h2 class="center">Le podium</h2>
+            <h2 class="center">{T.mytho.podium}</h2>
             <Podium ranked={ranked} />
             {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} of={ranked.map((r) => r.player)} scores={g.scores} />}
           </div>
           {g.best && (
             <div class="paper stack">
-              <strong>Le mytho de la soirée</strong>
-              <div class="q">« {g.best.text} »</div>
-              <p>Signé {g.best.authors.map((id) => byId(g.players, id)?.name).join(' et ')}, a piégé {g.best.fooled} joueur{g.best.fooled > 1 ? 's' : ''}.</p>
+              <strong>{T.mytho.best}</strong>
+              <div class="q">{quote(lang, g.best.text)}</div>
+              <p>{T.mytho.bestBy(g.best.authors.map((id) => String(byId(g.players, id)?.name)), g.best.fooled)}</p>
             </div>
           )}
           <div class="row sticky-cta">
-            <button class="btn grow" onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Rejouer</button>
-            <button class="ghost grow" onClick={leave}>Accueil</button>
+            <button class="btn grow" onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>{T.mytho.replay}</button>
+            <button class="ghost grow" onClick={leave}>{T.common.home}</button>
           </div>
-          <ShareBlock game="Mytho" color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
-            quote={g.best ? { label: 'Le mytho de la soirée', text: g.best.text } : undefined}
+          <ShareBlock game={T.common.games.mytho} color="#ffd23a" headline={winLine(ranked)} ranked={ranked}
+            quote={g.best ? { label: T.mytho.best, text: g.best.text } : undefined}
             onShare={() => set((s) => ({ ...s, stats: { ...s.stats, shares: s.stats.shares + 1 } }))} />
           <Offer S={S} set={set} pack="dossiers" />
         </div>
@@ -359,43 +359,43 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
   const hasDossiers = owns(S.ent, 'dossiers');
   return (
     <div class="stack-lg">
-      <Top title="Mytho" onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
+      <Top title={T.common.games.mytho} onBack={() => set((s) => ({ ...s, screen: 'home' }))} />
       <div class="paper stack">
-        <h2>Mytho</h2>
-        <p>Une question à trou. Chacun invente une fausse réponse crédible, puis tout le monde cherche la vraie. Vous marquez quand vous trouvez la vérité, et quand votre mensonge piège quelqu’un.</p>
+        <h2>{T.common.games.mytho}</h2>
+        <p>{T.mytho.rules}</p>
       </div>
       <div class="paper stack">
-        <strong>Joueurs</strong>
+        <strong>{T.mytho.players}</strong>
         <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
-        {!enough && <p role="alert">Il faut au moins 3 joueurs pour Mytho.</p>}
-        <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
+        {!enough && <p role="alert">{T.mytho.needPlayers}</p>}
+        <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>{T.mytho.editPlayers}</button>
       </div>
       <div class="paper stack">
-        <strong>Questions</strong>
+        <strong>{T.mytho.questions}</strong>
         <div class="options">
           {MODES.map((m) => (
-            <button key={m.id} class="option" aria-pressed={ui.mode === m.id} onClick={() => up((u) => ({ ...u, mode: m.id }))}>
-              {m.label}<br /><small>{m.hint}</small>
+            <button key={m} class="option" aria-pressed={ui.mode === m} onClick={() => up((u) => ({ ...u, mode: m }))}>
+              {T.mytho.modes[m].label}<br /><small>{T.mytho.modes[m].hint}</small>
             </button>
           ))}
         </div>
-        <strong>Manches</strong>
+        <strong>{T.mytho.rounds}</strong>
         <div class="row">
           {[5, 8, 12].map((n) => <button key={n} class="ghost" aria-pressed={ui.total === n} onClick={() => up((u) => ({ ...u, total: n }))}>{n}</button>)}
         </div>
       </div>
       <div class="paper stack">
-        <strong>Packs</strong>
-        {MYTHO_PACKS.map((p) => {
-          const owned = owns(S.ent, p.id);
-          const on = ui.packs.includes(p.id);
+        <strong>{T.mytho.packs}</strong>
+        {MYTHO_PACKS.map((id) => {
+          const owned = owns(S.ent, id);
+          const on = ui.packs.includes(id);
           return (
-            <div class="row between" key={p.id}>
-              <div><strong>{p.name}</strong><br /><small>{p.note}</small></div>
-              {p.id === 'free' ? <span class="owned">Inclus</span> : owned ? (
-                <button class="ghost" aria-pressed={on} onClick={() => up((u) => ({ ...u, packs: on ? u.packs.filter((x) => x !== p.id) : [...u.packs, p.id] }))}>{on ? 'Activé' : 'Activer'}</button>
+            <div class="row between" key={id}>
+              <div><strong>{id === 'free' ? T.mytho.packFree : T.common.packs[id].name}</strong><br /><small>{T.mytho.packNotes[id]}</small></div>
+              {id === 'free' ? <span class="owned">{T.mytho.included}</span> : owned ? (
+                <button class="ghost" aria-pressed={on} onClick={() => up((u) => ({ ...u, packs: on ? u.packs.filter((x) => x !== id) : [...u.packs, id] }))}>{on ? T.mytho.enabled : T.mytho.enable}</button>
               ) : (
-                <button class="ghost" onClick={() => set((s) => ({ ...s, sheet: p.id }))}>Débloquer</button>
+                <button class="ghost" onClick={() => set((s) => ({ ...s, sheet: id }))}>{T.mytho.unlock}</button>
               )}
             </div>
           );
@@ -403,25 +403,25 @@ function Setup({ S, set, ui, up }: Props & { ui: MythoUI; up: (f: (u: MythoUI) =
       </div>
       {hasDossiers && ui.packs.includes('dossiers') && (
         <div class="paper stack">
-          <strong>Vos questions perso</strong>
-          <p class="muted">Écrivez « {'{nom}'} » pour le joueur visé et « ___ » pour le blanc.</p>
+          <strong>{T.mytho.customTitle}</strong>
+          <p class="muted">{T.mytho.customHelp}</p>
           {S.customQ.map((q, i) => (
-            <div class="row between" key={i}><span>{q.replace('{nom}', '…')}</span><button class="link" onClick={() => set((s) => ({ ...s, customQ: s.customQ.filter((_, j) => j !== i) }))}>Retirer</button></div>
+            <div class="row between" key={i}><span>{q.replace('{nom}', '…')}</span><button class="link" onClick={() => set((s) => ({ ...s, customQ: s.customQ.filter((_, j) => j !== i) }))}>{T.mytho.remove}</button></div>
           ))}
-          <input class="field" value={custom} placeholder="Le pire souvenir de vacances de {nom} : ___" onInput={(e) => setCustom((e.target as HTMLInputElement).value)} />
+          <input class="field" value={custom} placeholder={T.mytho.customPlaceholder} onInput={(e) => setCustom((e.target as HTMLInputElement).value)} />
           <div class="row">
-            <button class="ghost" onClick={() => setCustom((c) => c + '{nom}')}>Insérer {'{nom}'}</button>
-            <button class="ghost" onClick={() => setCustom((c) => c + ' ___')}>Insérer ___</button>
+            <button class="ghost" onClick={() => setCustom((c) => c + '{nom}')}>{T.mytho.insertName}</button>
+            <button class="ghost" onClick={() => setCustom((c) => c + ' ___')}>{T.mytho.insertBlank}</button>
             <button class="btn small" disabled={!custom.includes('{nom}')} onClick={() => {
-              const t = custom.includes('___') ? custom : custom + ' : ___';
+              const t = custom.includes('___') ? custom : T.mytho.withBlank(custom);
               set((s) => ({ ...s, customQ: [...s.customQ, t.slice(0, 140)] }));
               setCustom('');
-            }}>Ajouter</button>
+            }}>{T.mytho.add}</button>
           </div>
         </div>
       )}
-      <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>Lancer la partie</button>
-      {ONLINE && <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => ({ ...s, screen: 'host' }))}>Jouer chacun sur son téléphone (bêta)</button>}
+      <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => nextMytho(s, { ...ui, game: newGame(s.players, ui.total) }))}>{T.mytho.start}</button>
+      {ONLINE && <button class="ghost" style={{ width: '100%' }} onClick={() => set((s) => ({ ...s, screen: 'host' }))}>{T.demo.ownPhones}</button>}
     </div>
   );
 }

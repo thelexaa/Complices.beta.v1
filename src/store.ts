@@ -1,3 +1,4 @@
+import { euros, isLangSetting, lang, T, type LangSetting } from './i18n';
 import type { Player } from './core/mytho';
 import type { ReviewMemo } from './core/review';
 import { foldName, uid } from './core/util';
@@ -15,9 +16,9 @@ export type Screen = 'home' | 'players' | 'shop' | GameId | 'host' | 'join';
 
 export const GAME_IDS: GameId[] = ['mytho', 'meche', 'ecart', 'invites', 'synchro', 'trait', 'coup'];
 
-export const GAME_NAMES: Record<GameId, string> = {
-  mytho: 'Mytho', synchro: 'Synchro', trait: 'Trait pour Trait', invites: 'Spécial Invités', coup: 'Coup Monté', meche: 'La Mèche', ecart: 'Le Grand Écart',
-};
+/** Read at render time: the getters follow the current language. */
+export const GAME_NAMES = Object.defineProperties({} as Record<GameId, string>,
+  Object.fromEntries(GAME_IDS.map((g) => [g, { get: () => T.common.games[g], enumerable: true }])));
 
 export const MIN_PLAYERS: Record<GameId, number> = { mytho: 3, synchro: 2, trait: 3, invites: 3, coup: 3, meche: 3, ecart: 3 };
 
@@ -44,38 +45,45 @@ export type Ambiance = 'auto' | 'salon' | 'jour';
 /** `delivered`: store transactions of the pass already credited (native app). */
 export interface Ent { packs: string[]; passUntil: number; lifetime: boolean; subUntil: number; delivered?: string[] }
 
-export interface Pack { id: string; game: string; name: string; price: string; desc: string; samples?: string[]; soon?: boolean }
+export interface Pack { id: string; game: string; name: string; cents?: number; price: string; desc: string; samples?: readonly string[]; soon?: boolean }
+
+/** French keeps a plain space before the euro sign, as the app always wrote it. */
+const priceText = (cents: number) => (lang === 'fr' ? euros(lang, cents).replace('\u00A0', ' ') : euros(lang, cents));
+
+/** Texts and prices are getters, so they follow the current language. */
+function pack(id: keyof typeof T.common.packs | keyof typeof T.demo.packs, game: GameId, cents?: number, soon?: boolean): Pack {
+  const text = () => (id === 'popfr' || id === 'trash' ? T.demo.packs[id] : T.common.packs[id]);
+  return {
+    id, cents, ...(soon ? { soon } : {}),
+    get game() { return T.common.games[game]; },
+    get name() { return text().name; },
+    get desc() { return text().desc; },
+    get samples() { const p = text(); return 'samples' in p ? (p.samples as readonly string[]) : undefined; },
+    get price() { return cents === undefined ? '' : priceText(cents); },
+  };
+}
+
+function pass(id: keyof typeof T.common.passes, cents: number) {
+  return {
+    id, cents,
+    get name() { return T.common.passes[id].name; },
+    get desc() { return T.common.passes[id].desc; },
+    get price() { return priceText(cents); },
+  };
+}
 
 export const PACKS: Pack[] = [
-  {
-    id: 'dossiers', game: 'Mytho', name: 'Potins & Dossiers', price: '2,99 €',
-    desc: '20 questions piquantes sur vos amis, et l’éditeur pour écrire vos propres questions. Pour les groupes qui se connaissent bien : chacun peut demander une autre question.',
-    samples: ['Le classique que Léa dit avoir vu sans l’avoir vu : ___', 'Devant le plat raté d’un ami, Léa dit ___'],
-  },
-  {
-    id: 'fetes', game: 'Mytho', name: 'Famille & fêtes', price: '2,99 €',
-    desc: 'Traditions de fêtes d’ici et d’ailleurs, vérifiées, et questions pour les repas de famille.',
-    samples: ['En Espagne, le 31 décembre, on mange un grain de ___ à chaque coup de minuit', 'Pendant la fête, Léa disparaît au moment de ___'],
-  },
-  {
-    id: 'culottees', game: 'Coup Monté', name: 'Missions culottées', price: '2,99 €',
-    desc: 'Le niveau 3 : 30 missions plus culottées, toujours sans contact ni alcool.',
-    samples: ['Convaincs ta cible d’annoncer la suite de la soirée comme un présentateur', 'Pousse ta cible à commenter une scène banale comme un match'],
-  },
+  pack('dossiers', 'mytho', 299),
+  pack('fetes', 'mytho', 299),
+  pack('culottees', 'coup', 299),
   // Announced packs: web builds only (a store build must not show unfinished content).
-  ...(__NET__ === 'native' && !__BETA__ ? [] : [
-    { id: 'popfr', game: 'Mytho', name: 'Pop culture FR', price: '', desc: 'Télé, chansons et mèmes français.', soon: true },
-    { id: 'trash', game: 'Mytho', name: 'Après minuit (18 +)', price: '', desc: 'Des questions plus osées, pour adultes. En préparation.', soon: true },
-  ]),
+  ...(__NET__ === 'native' && !__BETA__ ? [] : [pack('popfr', 'mytho', undefined, true), pack('trash', 'mytho', undefined, true)]),
 ];
 
-export const PASSES = [
-  { id: 'pass24', name: 'Pass soirée 24 h', price: '2,99 €', desc: 'Tous les packs pendant 24 heures. Un seul achat pour tout le groupe.' },
-  { id: 'lifetime', name: 'Pass à vie', price: '19,99 €', desc: 'Tous les packs, présents et à venir, sur ce téléphone.' },
-];
+export const PASSES = [pass('pass24', 299), pass('lifetime', 1999)];
 
 /** Subscription of the native app (see native/purchases.ts). */
-export const PLUS = { id: 'plus', name: 'Complices+', price: '14,99 €', desc: 'Tous les packs, présents et à venir, tant que l’abonnement est actif.' };
+export const PLUS = pass('plus', 1499);
 
 export function owns(ent: Ent, pack: string, now = Date.now()): boolean {
   return pack === 'free' || ent.lifetime || ent.passUntil > now || ent.subUntil > now || ent.packs.includes(pack);
@@ -106,6 +114,8 @@ export interface Store {
   rev: number;
   /** Look chosen by the user: follow the phone, always dark, always light. */
   amb: Ambiance;
+  /** Interface language: follow the phone, or a chosen one. */
+  lang: LangSetting;
   screen: Screen;
   /** Game chosen before the players were entered. */
   pending: GameId | null;
@@ -144,6 +154,7 @@ export function initial(): Store {
     v: 1,
     rev: 0,
     amb: 'auto',
+    lang: 'auto',
     screen: 'home',
     pending: null,
     players: [],
@@ -186,6 +197,7 @@ export function restore(saved: unknown): Store {
       .map((p) => { const i = OLD_COLORS.indexOf(p.color.toLowerCase()); return i >= 0 ? { ...p, color: COLORS[i] } : p; });
   }
   if (saved.amb === 'auto' || saved.amb === 'salon' || saved.amb === 'jour') s.amb = saved.amb;
+  if (isLangSetting(saved.lang)) s.lang = saved.lang;
   if (isObj(saved.ent)) {
     const e = saved.ent;
     s.ent = {

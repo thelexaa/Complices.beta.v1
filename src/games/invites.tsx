@@ -4,6 +4,7 @@ import { buildShow, type InviteAnswer, type ShowItem } from '../core/others';
 import { shuffle } from '../core/util';
 import { INVITES_QUESTIONS, type InviteQuestion } from '../content/others';
 import type { Player } from '../core/mytho';
+import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
 import { Dot } from '../ui/Dot';
 import { byId, Chip, Pass, Podium, QuitTop, Scores, Top } from '../ui/kit';
@@ -27,22 +28,22 @@ export function Invites({ S, set }: Props) {
   const up = (f: (u: InvitesUI) => InvitesUI) => set((s) => ({ ...s, invites: f(s.invites ?? ui) }));
   const home = () => set((s) => ({ ...s, screen: 'home' }));
   const pl = ui.players;
-  const quit = <QuitTop title="Spécial Invités" onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'intro' }))} />;
+  const quit = <QuitTop title={T.common.games.invites} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'intro' }))} />;
 
   if (ui.step === 'intro') {
     const enough = S.players.length >= 3;
     return (
       <div class="stack-lg">
-        <Top title="Spécial Invités" onBack={home} />
+        <Top title={T.common.games.invites} onBack={home} />
         <div class="paper stack">
-          <h2>Spécial Invités</h2>
-          <p>Le quiz dont vous êtes les questions. Chacun répond en secret à trois questions sur lui-même. Ensuite, le téléphone devient un plateau de jeu télé : « Qui a répondu ça ? »</p>
+          <h2>{T.common.games.invites}</h2>
+          <p>{T.invites.intro}</p>
         </div>
         <div class="paper stack">
-          <strong>Ce soir, sur place</strong>
+          <strong>{T.invites.tonight}</strong>
           <div class="row">{S.players.map((p) => <Chip key={p.id} p={p} />)}</div>
-          {!enough && <p role="alert">Il faut au moins 3 joueurs (idéalement 4 ou plus).</p>}
-          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>Modifier les joueurs</button>
+          {!enough && <p role="alert">{T.invites.needPlayers}</p>}
+          <button class="ghost" onClick={() => set((s) => ({ ...s, screen: 'players' }))}>{T.invites.editPlayers}</button>
         </div>
         <button class="btn block sticky-cta" disabled={!enough} onClick={() => set((s) => {
           const seen = s.seen.invites ?? [];
@@ -53,11 +54,11 @@ export function Invites({ S, set }: Props) {
           const personal = Object.fromEntries(s.players.map((p, i) => [p.id, rest[i % rest.length]]));
           const used = [...common, ...Object.values(personal)].map((q) => q.id);
           return { ...s, seen: { ...s.seen, invites: [...seen.filter((id) => !used.includes(id)), ...used].slice(-400) }, invites: { ...ui, step: 'pass', players: s.players, common, personal, answers: [], turn: 0, show: [], idx: 0, scores: Object.fromEntries(s.players.map((p) => [p.id, 0])) } };
-        })}>Répondre aux questions</button>
+        })}>{T.invites.answerQuestions}</button>
         {__NET__ !== 'native' && <details class="paper stack soon">
-          <summary><strong>Bientôt : les réponses avant la soirée</strong></summary>
-          <p>L’hôte enverra un lien la veille, sur le groupe de la soirée. Chacun répondra chez soi en deux minutes, sans installer d’appli. Le soir même, le quiz sera prêt.</p>
-          <button class="ghost" onClick={() => set((s) => ({ ...s, toast: 'Démo : ce lien ouvrira un questionnaire web, sans compte.' }))}>Voir le lien d’invitation (démo)</button>
+          <summary><strong>{T.demo.soonTitle}</strong></summary>
+          <p>{T.demo.soonText}</p>
+          <button class="ghost" onClick={() => set((s) => ({ ...s, toast: T.demo.demoToast }))}>{T.demo.demoLink}</button>
         </details>}
       </div>
     );
@@ -65,7 +66,7 @@ export function Invites({ S, set }: Props) {
 
   if (ui.step === 'pass') {
     const p = pl[ui.turn];
-    return <Pass p={p} why="Trois questions sur toi, réponds en secret." onReady={() => up((u) => ({ ...u, step: 'answer' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
+    return <Pass p={p} why={T.invites.passWhy} onReady={() => up((u) => ({ ...u, step: 'answer' }))} onPause={() => set((s) => ({ ...s, screen: 'home' }))} />;
   }
 
   if (ui.step === 'answer') {
@@ -83,10 +84,10 @@ export function Invites({ S, set }: Props) {
       <div class="stack-lg">
         {quit}
         <div class="paper center stack">
-          <h2>Le show peut commencer</h2>
-          <p>Donnez le téléphone à la personne qui anime. Elle lit chaque réponse à voix haute, la salle devine, puis elle révèle.</p>
+          <h2>{T.invites.readyTitle}</h2>
+          <p>{T.invites.readyText}</p>
         </div>
-        <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, show: buildShow(u.answers), idx: 0, step: 'show' }))}>Lancer le show</button>
+        <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, show: buildShow(u.answers), idx: 0, step: 'show' }))}>{T.invites.startShow}</button>
       </div>
     );
   }
@@ -99,12 +100,12 @@ export function Invites({ S, set }: Props) {
       const idx = u.idx + 1;
       return { ...u, scores, idx, step: idx >= u.show.length ? 'end' : 'show' };
     });
-    if (!item) return <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>Voir les scores</button>;
+    if (!item) return <button class="btn block sticky-cta" onClick={() => up((u) => ({ ...u, step: 'end' }))}>{T.invites.seeScores}</button>;
     return (
       <div class="stack-lg">
         {quit}
         {item.kind === 'qui' ? <Qui key={ui.idx} item={item} players={pl} onNext={next} /> : <Duel key={ui.idx} item={item} players={pl} onNext={next} />}
-        <p class="counter center">Question {ui.idx + 1} sur {ui.show.length}</p>
+        <p class="counter center">{T.invites.questionOf(ui.idx + 1, ui.show.length)}</p>
       </div>
     );
   }
@@ -112,15 +113,15 @@ export function Invites({ S, set }: Props) {
   const ranked = pl.map((p) => ({ player: p, score: ui.scores[p.id] ?? 0 })).sort((a, b) => b.score - a.score);
   return (
     <div class="stack-lg">
-      <Top title="Spécial Invités" onBack={() => set((s) => ({ ...s, screen: 'home', invites: { ...ui, step: 'intro' } }))} />
+      <Top title={T.common.games.invites} onBack={() => set((s) => ({ ...s, screen: 'home', invites: { ...ui, step: 'intro' } }))} />
       <div class="paper stack">
-        <h2 class="center">Fin du show</h2>
+        <h2 class="center">{T.invites.showOver}</h2>
         <Podium ranked={ranked} />
         {ranked.length > 3 && <Scores players={ranked.slice(3).map((r) => r.player)} of={ranked.map((r) => r.player)} scores={ui.scores} />}
       </div>
       <div class="row sticky-cta">
-        <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'intro' }))}>Nouvelle partie</button>
-        <button class="ghost grow" onClick={() => set((s) => ({ ...s, screen: 'home', invites: { ...ui, step: 'intro' } }))}>Accueil</button>
+        <button class="btn grow" onClick={() => up((u) => ({ ...u, step: 'intro' }))}>{T.invites.newGame}</button>
+        <button class="ghost grow" onClick={() => set((s) => ({ ...s, screen: 'home', invites: { ...ui, step: 'intro' } }))}>{T.invites.homeBtn}</button>
       </div>
     </div>
   );
@@ -133,19 +134,19 @@ function AnswerForm({ p, qs, onDone, quit }: { p: Player; qs: Q[]; onDone: (t: s
     <div class="stack-lg">
       {quit}
       <div class="paper stack">
-        <strong>{p.name}, à toi</strong>
+        <strong>{T.invites.yourTurn(p.name)}</strong>
         {qs.map((q, i) => (
           <div key={q.id}>
             <label class="lbl" for={'q' + i}>{q.text}</label>
-            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample ? 'Par exemple : ' + q.sample : undefined} value={texts[i]} onInput={(e) => {
+            <input id={'q' + i} class="field" maxLength={80} placeholder={q.sample ? T.invites.forExample(q.sample) : undefined} value={texts[i]} onInput={(e) => {
               const v = (e.target as HTMLInputElement).value;
               setTexts((ts) => ts.map((t, j) => (j === i ? v : t)));
             }} />
           </div>
         ))}
-        <p class="muted"><small>Au moins deux réponses. Soyez précis : plus c’est vrai, plus c’est drôle.</small></p>
+        <p class="muted"><small>{T.invites.answerHint}</small></p>
       </div>
-      <button class="btn block sticky-cta" disabled={filled < 2} onClick={() => onDone(texts)}>Valider en secret</button>
+      <button class="btn block sticky-cta" disabled={filled < 2} onClick={() => onDone(texts)}>{T.invites.submitSecret}</button>
     </div>
   );
 }
@@ -157,27 +158,27 @@ function Qui({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'qui' 
   return (
     <>
       <div class="paper stack reveal-in">
-        <span class="kind">Qui a répondu ça ?</span>
+        <span class="kind">{T.invites.whoSaid}</span>
         <p>{item.answer.question}</p>
-        <div class="q">« {item.answer.text} »</div>
+        <div class="q">{quote(lang, item.answer.text)}</div>
         {shown && (
           <div class="stack">
-            <div role="status"><span class="stamp truth stamp-in">C’était {author.name}</span></div>
-            <strong>Qui avait trouvé ?</strong>
+            <div role="status"><span class="stamp truth stamp-in">{T.invites.itWas(author.name)}</span></div>
+            <strong>{T.invites.whoGotIt}</strong>
             <div class="choice-grid">
               {players.filter((p) => p.id !== author.id).map((p) => (
                 <button key={p.id} class="ghost" aria-pressed={found.includes(p.id)} onClick={() => setFound((f) => (f.includes(p.id) ? f.filter((x) => x !== p.id) : [...f, p.id]))}><Dot p={p} size={28} /><span class="pname">{p.name}</span></button>
               ))}
             </div>
-            <small>Chaque bonne réponse rapporte 1 point. Si personne n’a trouvé, {author.name} gagne 2 points.</small>
+            <small>{T.invites.scoring(author.name)}</small>
           </div>
         )}
       </div>
       {!shown ? (
-        <button class="btn block sticky-cta" onClick={() => setShown(true)}>Révéler</button>
+        <button class="btn block sticky-cta" onClick={() => setShown(true)}>{T.invites.reveal}</button>
       ) : (
         <button class="btn block sticky-cta" onClick={() => onNext(found.length ? Object.fromEntries(found.map((id) => [id, 1])) : { [author.id]: 2 })}>
-          {found.length ? 'Valider' : 'Personne n’a trouvé'}
+          {found.length ? T.invites.confirm : T.invites.nobodyGotIt}
         </button>
       )}
     </>
@@ -191,19 +192,19 @@ function Duel({ item, players, onNext }: { item: Extract<ShowItem, { kind: 'duel
   return (
     <>
       <div class="paper stack reveal-in">
-        <span class="kind">Le duel</span>
+        <span class="kind">{T.invites.duel}</span>
         <p>{item.question}</p>
         <div class="choice-grid">
           {[{ a: item.left, p: L }, { a: item.right, p: R }].map(({ a, p }) => (
             <div key={p.id} class="paper tight stack" style={{ boxShadow: 'none' }}>
-              <div class="q" style={{ fontSize: '22px' }}>« {a.text} »</div>
+              <div class="q" style={{ fontSize: '22px' }}>{quote(lang, a.text)}</div>
               {shown && <Chip p={p} />}
             </div>
           ))}
         </div>
-        {!shown ? <small>Qui a écrit quoi ? {L.name} et {R.name} ont répondu à la même question.</small> : <small>À main levée : quelle réponse est la meilleure ? Elle rapporte 2 points.</small>}
+        {!shown ? <small>{T.invites.duelBefore(L.name, R.name)}</small> : <small>{T.invites.duelVote}</small>}
       </div>
-      {!shown ? <button class="btn block sticky-cta" onClick={() => setShown(true)}>Révéler</button> : (
+      {!shown ? <button class="btn block sticky-cta" onClick={() => setShown(true)}>{T.invites.reveal}</button> : (
         <div class="row sticky-cta">
           <button class="btn paper-btn grow" onClick={() => onNext({ [L.id]: 2 })}>{L.name}</button>
           <button class="btn paper-btn grow" onClick={() => onNext({ [R.id]: 2 })}>{R.name}</button>
