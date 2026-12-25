@@ -18,20 +18,20 @@ Référence complète : `docs/i18n.md` (architecture, règles par langue, glossa
 
 **Aujourd'hui, les tests et les outils ne connaissent que fr, en et pt** : l'étape 0 les étend à la nouvelle langue avant d'écrire du contenu.
 
-0. Outils (dépôt privé, `11-beta-i18n/tools/`) : `check.py` (`LENGTH_PERCENT`, `BLACKLISTS`, `CATEGORIES`, `TARGET`, `NOT_IMPERATIVE`, `THING`, typographie dans `typo` et `text_checks`, nom de Wikipédia dans `check_faits`), `langcheck.py` (`LANGS`), `verify_quotes.py` (`URL_RE`), `wiki.py` (aide). Tests : `tests/words.ts` (liste noire de la variante à éviter), `tests/limits.ts` (miroir de `check.py` : `LENGTH_PERCENT`, `CATEGORIES`, `FORBIDDEN`), `tests/content-i18n.test.ts` (`LANGS`, `TYPO`, `name` des exemples de packs, motif `(en|pt)`). Un dossier `data/<lang>` absent de `LANGS` fait échouer ce test.
+0. Outils (dépôt privé, `11-beta-i18n/tools/`) : `check.py` (`LENGTH_PERCENT`, `BLACKLISTS`, `CATEGORIES`, `TARGET`, `NOT_IMPERATIVE`, `THING`, typographie dans `typo` et `text_checks`, nom de Wikipédia dans `check_faits`), `langcheck.py` (`LANGS`), `verify_quotes.py` (`URL_RE`), `wiki.py` (aide). Tests : `tests/words.ts` (liste noire de la variante à éviter), `tests/limits.ts` (miroir de `check.py` : `LENGTH_PERCENT`, `CATEGORIES`, `FORBIDDEN`), `tests/content-i18n.test.ts` (`LANGS`, `TYPO`, `name` des exemples de packs, `NUMBER`/`NUMERIC` pour les réponses chiffrées, motif `(en|pt)`). Un dossier `data/<lang>` absent de `LANGS` fait échouer ce test.
 
 Puis tous les endroits à toucher ci-dessous ; le compilateur n'en signale qu'une partie (les `Record<Lang, …>`).
 
 1. `src/i18n/core.ts` : `Lang`, `LANGS`, `LANG_SETTINGS`, `LOCALE` (`es-ES`), `HTML_LANG` (attribut `lang` du document et des textes d'une autre langue), `ENDONYM` (`Español`), `Ns` et `defineNs`, `detect()` (sinon l'espagnol retombe sur l'anglais), `quote()` (et `euros()` si la typographie diffère).
 2. Chaque `src/i18n/ns/*.ts` : un bloc `es`. Les `samples` des packs (`ns/common.ts`) citent de vrais textes du contenu `es` (vérifié par `tests/content-i18n.test.ts`).
 3. `src/i18n/index.ts` : `es` dans `EMPTY_DEMO` (sinon le build store plante).
-4. `src/core/util.ts` : `ARTICLES` (articles ignorés dans les réponses) et `NAME_TOKEN` (le jeton du prénom tel qu’on le tape, par exemple `{nombre}` ; sinon il n’est pas remplacé et rien ne le signale).
+4. `src/core/util.ts` : `ARTICLES` (articles ignorés dans les réponses), `THOUSANDS` (séparateurs de milliers) et `NAME_TOKEN` (le jeton du prénom tel qu’on le tape, par exemple `{nombre}` ; sinon il n’est pas remplacé et rien ne le signale).
 5. `src/content/localized.ts` : rien à changer. `idLang` lit la langue dans le préfixe de l'identifiant (`es-…`) pour toute langue de `LANGS` (donc pas d'élision française sur l'espagnol), et le glob prend tout dossier `data/<lang>/`. Ces identifiants doivent bien commencer par `es-`.
 6. `vite.config.ts` : rien à changer (`stripContentQa` prend tout dossier à deux lettres).
 7. Contenu : `src/content/data/es/*.json`, produit par le pipeline éditorial ci-dessous.
 8. Tests : ceux de l'étape 0 (dont `KINDS`/`TARGET` de Coup Monté dans `tests/content-i18n.test.ts`), plus `tests/i18n.test.ts` (détection, formats) et `tests/i18n-structure.test.ts` (liste `['en', 'pt']`).
 9. e2e : `e2e/i18n.mjs` (noms des jeux, libellés, locale `es-ES`).
-10. iOS : `CFBundleLocalizations` dans `ios/App/App/Info.plist`, et la liste correspondante dans `scripts/beta-identity.sh` et `scripts/beta-guard.sh`.
+10. iOS : `CFBundleLocalizations` dans `ios/App/App/Info.plist`, et la liste correspondante dans `scripts/beta-identity.sh`, `scripts/beta-guard.sh` et `scripts/test-beta-sync.sh` (ligne 76, liste attendue `fr,en,pt-PT`).
 11. Poids : `e2e/budget.mjs` limite le gzip de chaque build (`dist/` et `dist-native/` 265 000 o, `dist-web/` 290 000 o). Les trois langues en occupent l'essentiel : une 4e langue dépasse probablement la limite, et la relever demande l'accord du propriétaire.
 
 Android ne déclare pas encore de langues par application (`localeConfig`) : c'est facultatif, le réglage Langue de l'app suffit.

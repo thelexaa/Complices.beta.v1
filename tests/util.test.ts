@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { deNom, fill, foldName, ranks, similar } from '../src/core/util';
+import { deNom, fill, foldName, ranks, seeded, similar } from '../src/core/util';
 import { nameTaken } from '../src/store';
 import { questionLang } from '../src/content/mytho';
-import type { Question } from '../src/core/mytho';
+import { isTruth, newGame, startRound, type Question } from '../src/core/mytho';
 
 describe('ranks', () => {
   it('shares the rank on ties, then skips (1, 2, 2, 4)', () => {
@@ -17,6 +17,39 @@ describe('leading articles', () => {
   it('ignores those of French, English and Portuguese', () => {
     for (const [a, b] of [['o gato', 'gato'], ['uma banana', 'banana'], ['the cat', 'cat'], ['a dog', 'dog'], ['the Eiffel Tower', 'Eiffel Tower'], ['le chat', 'chat'], ['l’Élan', 'elan']]) expect(similar(a, b), a).toBe(true);
     expect(similar('the cat', 'dog')).toBe(false);
+  });
+});
+
+describe('thousands separators follow the content language', () => {
+  it('French and Portuguese keep the decimal comma', () => {
+    for (const l of ['fr', 'pt'] as const) {
+      expect(similar('1,500', '1500', l), l).toBe(false);
+      expect(similar('1,500', '1 500', l), l).toBe(false);
+      expect(similar('1 500', '1500', l), l).toBe(true);
+      expect(similar('1\u202f500', '1500', l), l).toBe(true);
+      expect(similar('2,5', '2,5', l), l).toBe(true);
+    }
+    expect(similar('1.300', '1300', 'pt')).toBe(true);
+    expect(similar('1.300', '1300', 'fr')).toBe(false);
+  });
+  it('English joins the comma, not the dot', () => {
+    for (const s of ['1,300', '1 300']) expect(similar(s, '1300', 'en'), s).toBe(true);
+    expect(similar('1,234,567', '1234567', 'en')).toBe(true);
+    expect(similar('1.300', '1300', 'en')).toBe(false);
+  });
+  it('leaves dates and years alone', () => {
+    for (const l of ['fr', 'en', 'pt'] as const) {
+      expect(similar('1998 200', '1998200', l), l).toBe(false);
+      expect(similar('14/07/1789', '14 07 1789', l), l).toBe(true);
+      expect(similar('em 1732', '1732', l), l).toBe(false);
+    }
+    expect(similar('July 4, 1776', 'july 4 1776', 'en')).toBe(true);
+  });
+  it('a custom question written under an English interface reads English numbers', () => {
+    const q: Question = { id: 'custom-0-1', kind: 'potin', text: '{nom}: ___', decoys: [], pack: 'dossiers' };
+    const players = ['a', 'b', 'c'].map((id) => ({ id, name: id, color: '#000' }));
+    const g = startRound(newGame(players, 1), q, seeded(1), 'en');
+    expect(isTruth({ ...g.round!, truth: '1300' }, '1,300')).toBe(true);
   });
 });
 

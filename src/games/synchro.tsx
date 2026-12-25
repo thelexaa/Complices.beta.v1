@@ -5,6 +5,7 @@ import { pick } from '../core/util';
 import { findSynchroRule, findSynchroWord, SYNCHRO_RULES, SYNCHRO_WORDS } from '../content/others';
 import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
+import { idLang } from '../core/util';
 import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, textLang, Top, withLang } from '../ui/kit';
 
 export interface SynchroUI {
@@ -115,7 +116,7 @@ export function Synchro({ S, set }: Props) {
   if (ui.step === 'count') return <Countdown onDone={() => up((u) => ({ ...u, step: 'judge' }))} />;
 
   if (ui.step === 'judge') return <Judge key={c.rounds} a={A.name} b={B.name} quit={quit} onJudge={(m, wa, wb) => up((u) => {
-    const s = synchroRound(u.s, m, wa, wb);
+    const s = synchroRound(u.s, m, wa, wb, idLang(findSynchroWord(ui.start)?.id ?? '') ?? lang);
     return { ...u, s, step: s.current!.success === null ? 'duel' : 'result' };
   })} />;
 

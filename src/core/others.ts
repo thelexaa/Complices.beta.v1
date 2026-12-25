@@ -1,5 +1,6 @@
 import { shuffle, similar, type Rnd } from './util';
 import type { Player } from './mytho';
+import type { Lang } from '../i18n/core';
 
 /* ------------------------------------------------------------------ */
 /* SYNCHRO : two players say a word at the same time until they match. */
@@ -31,10 +32,10 @@ export function synchroStart(s: SynchroState, pair: [string, string]): SynchroSt
 }
 
 /** Records one round. Words are optional (the game is played out loud). */
-export function synchroRound(s: SynchroState, matched: boolean, wa = '', wb = ''): SynchroState {
+export function synchroRound(s: SynchroState, matched: boolean, wa = '', wb = '', contentLang: Lang = 'fr'): SynchroState {
   const c = s.current;
   if (!c) return s;
-  const same = matched || (wa !== '' && wb !== '' && similar(wa, wb));
+  const same = matched || (wa !== '' && wb !== '' && similar(wa, wb, contentLang));
   const next: SynchroDuel = { ...c, rounds: c.rounds + 1, words: [...c.words, [wa, wb]] };
   if (same) next.success = true;
   else if (next.rounds >= SYNCHRO_MAX) next.success = false;

@@ -205,7 +205,9 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
     expect(all.flatMap(({ source: _source, ...x }) => strings(x)).filter((s) => BRITISH.test(s))).toEqual([]);
   });
   it('has no placeholder but {nom}, and only in gossip questions', () => {
-    const bad = all.filter((x) => strings(x).some((s) => /[{}]/.test(name === 'potins' ? s.replaceAll('{nom}', '') : s))).map((x) => x.id);
+    // fill() runs on the question text only: in a decoy the token would be shown as is.
+    const rest = (x: Item) => (name === 'potins' ? { ...x, text: (x.text as string).replaceAll('{nom}', '') } : x);
+    const bad = all.filter((x) => strings(rest(x)).some((s) => /[{}]/.test(s))).map((x) => x.id);
     expect(bad).toEqual([]);
   });
   if (name === 'synchro') it('Synchro words are one word, hyphens allowed', () => {
@@ -238,7 +240,7 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
       for (const d of q.decoys) expect(d, q.id).not.toBe('');
       expect(q.text.split('___'), q.id).toHaveLength(2);
       expect(q.text.includes('{nom}'), q.id).toBe(name === 'potins');
-      if (q.truth) expect(q.decoys.some((d) => similar(d, q.truth!)), q.id).toBe(false);
+      if (q.truth) expect(q.decoys.some((d) => similar(d, q.truth!, lang)), q.id).toBe(false);
     }
   });
   if (name === 'faits') it('no two options of a fact are merged, no decoy counts as the truth', () => {
@@ -246,7 +248,7 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
       const options = [q.truth, ...q.decoys];
       const pairs = options.flatMap((a, i) => options.slice(i + 1).map((b) => [a, b]));
       for (const d of q.decoys) for (const t of q.truthAlt ?? []) pairs.push([d, t]);
-      return pairs.filter(([a, b]) => similar(a, b)).map(([a, b]) => `${q.id}: ${a} = ${b}`);
+      return pairs.filter(([a, b]) => similar(a, b, lang)).map(([a, b]) => `${q.id}: ${a} = ${b}`);
     });
     expect(merged).toEqual([]);
   });
@@ -256,7 +258,7 @@ describe.each(localized)('contenu $lang/$name', ({ lang, name, data }) => {
     expect(facts.filter((f) => NUMBER[lang].test(f.truth) && !(f.id in typed)).map((f) => f.id)).toEqual([]);
     const refused = Object.entries(typed).flatMap(([id, inputs]) => {
       const f = facts.find((x) => x.id === id)!;
-      return inputs.filter((s) => ![f.truth, ...(f.truthAlt ?? [])].some((t) => similar(s, t))).map((s) => `${id}: ${s}`);
+      return inputs.filter((s) => ![f.truth, ...(f.truthAlt ?? [])].some((t) => similar(s, t, lang))).map((s) => `${id}: ${s}`);
     });
     expect(refused).toEqual([]);
   });

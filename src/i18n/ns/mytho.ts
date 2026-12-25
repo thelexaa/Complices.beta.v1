@@ -304,7 +304,7 @@ export const mytho = defineNs({
     source: 'Fonte:',
     lie: 'Peta',
     fooled: (n: number) => `${n} ${n === 1 ? 'caiu' : 'caíram'}!`,
-    inventedBy: (names: readonly string[], n: number) => `Autoria: ${list('pt', names)}${n ? `: +${n} ${n === 1 ? 'pt' : 'pts'}` : ''}.`,
+    inventedBy: (names: readonly string[], n: number) => `Autoria: ${list('pt', names)}${n ? ` (+${n} ${n === 1 ? 'pt' : 'pts'})` : ''}.`,
     shareText: 'Jogámos ao Complices',
     packFree: 'Descoberta',
     shareImage: 'Partilhar imagem',

@@ -36,8 +36,11 @@ export const CATEGORIES = {
     'Profissão', 'Lugar ou monumento', 'Transporte e máquina', 'Natureza e meteorologia', 'Festas, férias e lazer'],
 };
 
-/** Alcohol and explicit words of check.py, plus physical contact. Matched without accents, in every game. */
+/**
+ * Alcohol, explicit and physical contact words, matched without accents, in every game. The same strings as TABOO in
+ * tools/check.py (studies repo): after a change here or in BRITISH (words.ts), run tools/sync_check.py there.
+ */
 export const FORBIDDEN = {
-  en: words('alcohol\\w*|champagnes?|gins?|rums?|beers?|wines?|vodkas?|whiske?ys?|drunk\\w*|booz\\w*|cocktails?|tequilas?|sex|sexy|sexual\\w*|nudes?|naked|porn\\w*|orgasm\\w*|kiss\\w*|hugs?|hugging|high[- ]five'),
-  pt: words('alcool\\w*|champanhes?|champagnes?|espumantes?|gins?|rum|whisk(y|ies)|uisques?|tequilas?|cocktails?|copos|cervejas?|vinhos?|vodkas?|bebad[oa]s?|shots?|ginjinhas?|licor(es)?|aguardentes?|sangrias?|sexo|sexy|sexua(l|is)|nu(a|s|as)?|porno\\w*|orgasmos?|beij\\w*|abrac\\w*'),
+  en: words('alcohol\\w*|champagnes?|gins?|rums?|beers?|wines?|vodkas?|whiske?ys?|drunk\\w*|booz\\w*|cocktails?|tequilas?|sex|sexy|sexual\\w*|nudes?|naked|porn\\w*|orgasm\\w*|pints?|proseccos?|liquors?|margaritas?|hangovers?|do(es|ing)? (a )?shots?|(drink|drinks|drinking|down|downs|downing) (a )?shots?|shots? (of|game)|kiss\\w*|hugs?|hugging|high[- ]five'),
+  pt: words('alcool\\w*|champanhes?|champagnes?|espumantes?|gins?|rum|whisk(y|ies)|uisques?|tequilas?|cocktails?|copos|cervejas?|vinhos?|vodkas?|bebad[oa]s?|shots?|ginjinhas?|licor(es)?|aguardentes?|sangrias?|proseccos?|pints?|liquor|margaritas?|imperia(l|is)|embebed\\w*|embriag\\w*|aperto de mao|sexo|sexy|sexua(l|is)|nu(a|s|as)?|porno\\w*|orgasmos?|beij\\w*|abrac\\w*'),
 };

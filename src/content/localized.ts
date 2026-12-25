@@ -1,4 +1,6 @@
+import { idLang } from '../core/util';
 import { HTML_LANG, LANGS, type Lang } from '../i18n/core';
+export { idLang };
 
 /**
  * Localised content files: src/content/data/<lang>/<name>.json. French, in src/content/data/<name>.json,
@@ -14,10 +16,6 @@ export function localized<T>(name: string, fr: T, l: Lang): T {
 /** Languages that have their own file for this content (tests, editorial QA). */
 export const localizedLangs = (name: string): Lang[] =>
   LANGS.filter((l) => `./data/${l}/${name}.json` in FILES);
-
-/** Language a content text is in, read from its id (a saved game or a guest may hold another language than the interface). Unknown for a custom question not written under a French interface. */
-export const idLang = (id: string): Lang | undefined =>
-  LANGS.find((l) => l !== 'fr' && id.startsWith(l + '-')) ?? (id.startsWith('custom-') && !id.startsWith('custom-fr-') ? undefined : 'fr');
 
 /** `lang` attribute of the text holding this id: only when it is not in the interface language `ui`. */
 export function langAttr(id: string | undefined, ui: Lang): string | undefined {

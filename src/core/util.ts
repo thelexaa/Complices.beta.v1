@@ -36,18 +36,28 @@ const ARTICLES: Record<Lang, RegExp> = {
   pt: /^(o|a|os|as|um|uma|uns|umas)\s+/,
 };
 
-/** Lowercase, strip accents, punctuation and a leading article of the language. */
-export function normalize(s: string, lang: Lang = 'fr'): string {
+/** Language a content text is in, read from its id. Unknown for a custom question not written under a French interface. */
+export const idLang = (id: string): Lang | undefined =>
+  LANGS.find((l) => l !== 'fr' && id.startsWith(l + '-')) ?? (id.startsWith('custom-') && !id.startsWith('custom-fr-') ? undefined : 'fr');
+
+/** Thousands separators of each language: the comma is the decimal mark in French and Portuguese, the dot in English. */
+const THOUSANDS: Record<Lang, RegExp> = {
+  fr: /(?<!\d)(\d{1,3})\s(?=\d{3}(?!\d))/g,
+  en: /(?<!\d)(\d{1,3})[\s,](?=\d{3}(?!\d))/g,
+  pt: /(?<!\d)(\d{1,3})[\s.](?=\d{3}(?!\d))/g,
+};
+
+/** Lowercase, strip accents, punctuation and a leading article of the language. Numbers are read as `numbers` writes them. */
+export function normalize(s: string, lang: Lang = 'fr', numbers: Lang = lang): string {
   let n = s
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
+    .replace(THOUSANDS[numbers], '$1')
     .replace(/['’`]/g, ' ')
     .replace(/[^a-z0-9 ]+/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim()
-    // « 1,300 », « 1.300 » and « 1 300 » are the same number.
-    .replace(/(\d) (?=\d{3}\b)/g, '$1');
+    .trim();
   for (let i = 0; i < 2; i++) n = n.replace(ARTICLES[lang], '');
   return n;
 }
@@ -70,9 +80,10 @@ export function levenshtein(a: string, b: string): number {
 /**
  * Loose match: same words despite accents, case, typos (about 1 error per 5 letters).
  * The articles of every language are tried, one language at a time: answers and content may not be in the UI language.
+ * Numbers are read in `contentLang`, the language of the content being played.
  */
-export function similar(a: string, b: string): boolean {
-  return LANGS.some((l) => close(normalize(a, l), normalize(b, l)));
+export function similar(a: string, b: string, contentLang: Lang = 'fr'): boolean {
+  return LANGS.some((l) => close(normalize(a, l, contentLang), normalize(b, l, contentLang)));
 }
 
 function close(x: string, y: string): boolean {

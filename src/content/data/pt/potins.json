@@ -52,7 +52,7 @@
   "kind": "potin",
   "pack": "free",
   "theme": "quotidien",
-  "text": "Na fila das finanças, {nom} passa o tempo a ___",
+  "text": "Na fila das Finanças, {nom} passa o tempo a ___",
   "decoys": [
    "fazer contas às senhas",
    "apagar fotografias repetidas",
@@ -808,7 +808,7 @@
   "kind": "potin",
   "pack": "fetes",
   "theme": "fetes",
-  "text": "No dia dos seus anos, {nom} faz questão de ter ___",
+  "text": "No dia dos anos, {nom} faz questão de ter ___",
   "decoys": [
    "um bolo de bolacha",
    "arroz-doce com canela",

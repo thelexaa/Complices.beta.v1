@@ -423,7 +423,7 @@
   "pack": "free",
   "theme": "nourriture",
   "difficulty": 1,
-  "text": "Para não interromper o jogo de ___, o conde de Sandwich pedia carne entre pão",
+  "text": "Para não interromper o jogo de ___, o conde de Sandwich pedia carne no meio do pão",
   "truth": "cartas",
   "truthAlt": [
    "baralho"
@@ -730,13 +730,13 @@
   "pack": "free",
   "theme": "geographie",
   "difficulty": 2,
-  "text": "Diz-se que, antes de chegar à América, Colombo morou na ilha de ___",
+  "text": "Diz-se que, antes de chegar à América, Colombo morou na ilha do ___",
   "truth": "Porto Santo",
   "truthAlt": [],
   "decoys": [
-   "Santa Maria",
-   "São Jorge",
-   "São Miguel"
+   "Príncipe",
+   "Faial",
+   "Corvo"
   ],
   "source": {
    "label": "Wikipédia: Porto Santo",
