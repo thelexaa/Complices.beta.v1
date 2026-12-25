@@ -1,0 +1,206 @@
+// Interface languages: automatic detection, the picker, no French left in en and pt, narrow screens,
+// and switching language in the middle of a game. Run after `npm run build`.
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const PORT = 4184;
+const BASE = `http://localhost:${PORT}/`;
+const SHOTS = new URL('./shots/', import.meta.url).pathname;
+mkdirSync(SHOTS, { recursive: true });
+
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
+const ready = new Promise((res, rej) => {
+  server.stdout.on('data', (d) => { if (String(d).includes(String(PORT))) res(); });
+  server.on('exit', (c) => rej(new Error('preview exited ' + c)));
+  setTimeout(() => rej(new Error('preview timeout')), 20000);
+});
+
+const GAMES = {
+  fr: ['Mytho', 'La Mèche', 'Le Grand Écart', 'Spécial Invités', 'Synchro', 'Trait pour Trait', 'Coup Monté'],
+  en: ['Tall Tales', 'Short Fuse', 'Split Decision', 'Guest of Honor', 'In Sync', 'Line by Line', 'Inside Job'],
+  pt: ['Petas', 'Rastilho', 'Ou Sim ou Sopas', 'Convidado de Honra', 'Em Sintonia', 'Traço a Traço', 'Cilada'],
+};
+const UI = {
+  fr: { html: 'fr', title: 'Complices, jeux de soirée' },
+  en: { html: 'en', title: 'Complices, party games', shop: 'Shop', fill: 'Fill in 4 demo players', pauseHome: 'Pause and go home', resume: 'Resume', crash: 'This screen crashed' },
+  pt: { html: 'pt-PT', title: 'Complices, jogos para a noite', shop: 'Loja', fill: 'Preencher com 4 jogadores de demo', pauseHome: 'Pausa e voltar ao início', resume: 'Retomar', crash: 'Este ecrã foi abaixo' },
+};
+const FRENCH = ['Accueil', 'Boutique', 'joueur', 'joueurs', 'partie', 'téléphone', 'Passe le', 'Retour', 'Débloquer', 'Acheter', 'Ambiance', 'Langue', 'Jouer', 'Règles', 'Suivant', 'Valider'];
+
+const errors = [];
+let step = '';
+const log = (s) => { step = s; console.log('•', s); };
+const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
+
+let browser;
+async function open(locale, viewport = { width: 390, height: 844 }) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, locale });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[${step}] pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(`[${step}] console: ${m.text()}`); });
+  await page.goto(BASE);
+  await page.getByRole('heading', { name: 'Complices' }).waitFor();
+  return { ctx, page };
+}
+
+const click = (page, name, exact = false) => page.getByRole('button', { name, exact }).first().click();
+const shot = async (page, name) => { await page.waitForTimeout(700); await page.screenshot({ path: SHOTS + name + '.png', fullPage: true }); };
+
+async function assertHome(page, lang) {
+  await page.locator('.gamecard.g-mytho .gc-name').filter({ hasText: GAMES[lang][0] }).waitFor({ timeout: 5000 });
+  const names = await page.locator('.gc-name').allInnerTexts();
+  assert([...names].map((n) => n.trim()).sort().join('|') === [...GAMES[lang]].sort().join('|'), `${lang} game names: ${names.join(', ')}`);
+  const doc = await page.evaluate(() => ({ html: document.documentElement.lang, title: document.title }));
+  assert(doc.html === UI[lang].html, `<html lang> is "${doc.html}", expected "${UI[lang].html}"`);
+  assert(doc.title === UI[lang].title, `title is "${doc.title}", expected "${UI[lang].title}"`);
+}
+
+/** Visible text plus the labels read aloud or shown in empty fields, inside `selector`. */
+async function assertNoFrench(page, where, selector = 'body') {
+  const text = await page.locator(selector).first().evaluate((root) => [
+    root.innerText,
+    ...[...root.querySelectorAll('[aria-label], [placeholder], [title]')].flatMap((el) => ['aria-label', 'placeholder', 'title'].map((a) => el.getAttribute(a) ?? '')),
+  ].join('\n'));
+  const found = FRENCH.filter((w) => new RegExp(`(?<!\\p{L})${w}(?!\\p{L})`, 'u').test(text))
+    .map((w) => `${w} (« ${text.split('\n').find((l) => l.includes(w))} »)`);
+  assert(!found.length, `French left on ${where}: ${found.join(', ')}`);
+}
+
+async function assertFits(page, where) {
+  const w = await page.evaluate(() => document.documentElement.scrollWidth);
+  assert(w <= 320, `${where} overflows: scrollWidth ${w} > 320`);
+}
+
+/** Home, shop and Mytho players setup (empty then filled), running `check` on each. */
+async function tour(page, lang, check) {
+  await check('home');
+  await click(page, UI[lang].shop, true);
+  await page.locator('.pack').first().waitFor();
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  await check('shop');
+  await page.locator('.topbar button.back').click();
+  await page.locator('.gamecard.g-mytho').click();
+  await page.getByRole('button', { name: UI[lang].fill }).waitFor();
+  await check('players-empty');
+  await click(page, UI[lang].fill);
+  await page.locator('.chip').nth(3).waitFor();
+  await check('players');
+}
+
+/** Starts a Synchro duel: a pause sheet reachable without any game content in it. */
+async function startSynchro(page) {
+  // The group is already there: the card opens the game.
+  await page.locator('.gamecard.g-synchro').click();
+  await page.locator('.sticky-cta').click();
+  await page.locator('.vs').waitFor();
+}
+
+async function main() {
+  await ready;
+  browser = await chromium.launch();
+
+  for (const [locale, lang] of [['en-US', 'en'], ['pt-PT', 'pt'], ['pt-BR', 'pt'], ['de-DE', 'en'], ['fr-FR', 'fr']]) {
+    log(`auto language: ${locale} -> ${lang}`);
+    const { ctx, page } = await open(locale);
+    await assertHome(page, lang);
+    await ctx.close();
+  }
+
+  log('picker: choose, persist, back to auto, arrow keys');
+  {
+    const { ctx, page } = await open('fr-FR');
+    const radio = (group, name) => page.getByRole('radiogroup', { name: group }).getByRole('radio', { name, exact: true });
+    const checked = async (group, name) => {
+      assert(await radio(group, name).getAttribute('aria-checked') === 'true', `radio ${name} not checked`);
+      assert(await page.getByRole('radiogroup', { name: group }).locator('[aria-checked=true]').count() === 1, 'one radio must be checked');
+    };
+    await checked('Langue', 'Auto');
+    await radio('Langue', 'English').click();
+    await assertHome(page, 'en');
+    await checked('Language', 'English');
+    await page.waitForTimeout(800);
+    await page.reload();
+    await assertHome(page, 'en');
+    await checked('Language', 'English');
+    await radio('Language', 'Auto').click();
+    await assertHome(page, 'fr');
+    await checked('Langue', 'Auto');
+    await radio('Langue', 'Auto').focus();
+    for (const [key, group, name, lang] of [['ArrowRight', 'Langue', 'Français', 'fr'], ['ArrowRight', 'Language', 'English', 'en'], ['ArrowRight', 'Idioma', 'Português', 'pt'],
+      ['ArrowRight', 'Langue', 'Auto', 'fr'], ['ArrowLeft', 'Idioma', 'Português', 'pt']]) {
+      await page.keyboard.press(key);
+      await assertHome(page, lang);
+      await checked(group, name);
+      assert(await radio(group, name).evaluate((el) => el === document.activeElement), `focus did not follow to ${name}`);
+    }
+    await ctx.close();
+  }
+
+  for (const [locale, lang] of [['en-US', 'en'], ['pt-PT', 'pt']]) {
+    log(`no French left, screenshots: ${lang}`);
+    const { ctx, page } = await open(locale);
+    await tour(page, lang, async (screen) => {
+      await assertNoFrench(page, `${lang} ${screen}`);
+      if (screen !== 'players-empty') await shot(page, `i18n-${lang}-${screen}`);
+    });
+    log(`no French left: ${lang} pause sheet`);
+    await page.locator('.topbar button.back').click();
+    await startSynchro(page);
+    await page.locator('.topbar button.back').click();
+    await page.getByRole('dialog').waitFor();
+    await assertNoFrench(page, `${lang} pause sheet`, '[role=dialog]');
+    await ctx.close();
+
+    log(`width 320: ${locale}`);
+    const narrow = await open(locale, { width: 320, height: 640 });
+    await tour(narrow.page, lang, (screen) => assertFits(narrow.page, `${lang} ${screen}`));
+    await narrow.ctx.close();
+  }
+
+  for (const [game, to, option] of [['mytho', 'en', 'English'], ['synchro', 'pt', 'Português']]) {
+    log(`language switch mid-game: ${game}, fr -> ${to}`);
+    const { ctx, page } = await open('fr-FR');
+    await page.locator('.gamecard.g-mytho').click();
+    await click(page, 'Remplir avec 4 joueurs de démo');
+    await click(page, 'Jouer à Mytho');
+    if (game === 'mytho') {
+      await click(page, 'Lancer la partie');
+      await page.getByRole('button', { name: 'On écrit !' }).waitFor();
+    } else {
+      await page.locator('.topbar button.back').click();
+      await startSynchro(page);
+    }
+    await page.locator('.topbar button.back').click();
+    await click(page, 'Pause, retour à l’accueil');
+    await page.getByRole('radio', { name: option, exact: true }).click();
+    await assertHome(page, to);
+    const card = page.locator(`.gamecard.g-${game}`);
+    assert((await card.locator('.resume').innerText()).trim().toLowerCase() === UI[to].resume.toLowerCase(), 'no localized resume label');
+    await card.click();
+    await page.locator('.topbar button.back').waitFor();
+    await page.waitForTimeout(500);
+    assert(!(await page.getByText(UI[to].crash).count()), 'crash screen after switching language');
+    // Still the game in progress, not its setup screen.
+    if (game === 'synchro') await page.locator('.vs').waitFor();
+    else await page.locator('.paper .q').waitFor();
+    await ctx.close();
+  }
+
+  await browser.close();
+}
+
+let code = 0;
+try {
+  await main();
+  if (errors.length) { console.error('Errors:\n' + errors.join('\n')); code = 1; } else console.log('I18N OK');
+} catch (e) {
+  console.error(`FAILED at step "${step}":`, e.message.split('\n').slice(0, 6).join('\n'));
+  if (errors.length) console.error('Errors:\n' + errors.join('\n'));
+  code = 1;
+} finally {
+  server.kill();
+}
+process.exit(code);
