@@ -17,6 +17,14 @@ export function mask(name: string): string {
   return name.slice(0, 1).toUpperCase() + '•••';
 }
 
+/** Masks every player's first name inside a free text (title, quote), whole words only, longest names first. */
+export function maskNames(text: string, names: readonly string[]): string {
+  const esc = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return [...new Set(names.filter((n) => n.trim()))]
+    .sort((a, b) => b.length - a.length)
+    .reduce((t, n) => t.replace(new RegExp(`(?<![\\p{L}\\p{N}])${esc(n)}(?![\\p{L}\\p{N}])`, 'giu'), () => mask(n)), text);
+}
+
 function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
   const words = text.split(/\s+/);
   const out: string[] = [];
