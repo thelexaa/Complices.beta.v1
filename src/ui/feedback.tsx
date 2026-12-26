@@ -5,11 +5,15 @@ import { exportText, areaName, refOf, refsOf } from '../feedback';
 import { lang, T } from '../i18n';
 import { isNative, ONLINE, share } from '../native';
 import { clip, draftKey, keepDraft, FEEDBACK_AREAS, FEEDBACK_MAX, FEEDBACK_TEXT_MAX, save as persist, type Feedback, type FeedbackArea, type FeedbackDraft, type GameId, type Props, type SetS, type Store } from '../store';
-import { ArmedButton, Radios, Sheet } from './kit';
+import { ArmedButton, Radios, Sheet, useArmed } from './kit';
 
 const RATINGS = ['1', '2', '3', '4', '5'] as const;
 
-export function FeedbackExport({ S, set }: Props) {
+/** What can be copied: the saved entries, then those the phone refused. */
+const copyable = (S: Store) => [...S.feedback, ...Object.values(S.refused)];
+
+/** `rescuing`: the sheet already shows its own « Copy » button, with the same content. */
+export function FeedbackExport({ S, set, rescuing }: Props & { rescuing?: boolean }) {
   const [ask, setAsk] = useState(false);
   const [status, setStatus] = useState('');
   const [manual, setManual] = useState(false);
@@ -20,24 +24,27 @@ export function FeedbackExport({ S, set }: Props) {
   useEffect(() => { if (ask) cancelRef.current?.focus({ preventScroll: true }); }, [ask]);
   useEffect(() => {
     // The list and the question may re-render in either order: wait for the one that was changed.
-    if (refocusRef.current === 'cancelled' ? !ask : refocusRef.current === 'deleted' && !S.feedback.length) {
+    if (refocusRef.current === 'cancelled' ? !ask : refocusRef.current === 'deleted' && !copyable(S).length) {
       targetRef.current?.focus();
       refocusRef.current = null;
     }
   });
   const t = T.fb;
   const at = (el: HTMLElement | null) => { if (el) targetRef.current = el; };
-  if (!S.feedback.length) return <p class="muted" role="status" tabIndex={-1} ref={at}>{t.count(0)}</p>;
-  const text = () => exportText(S.feedback, __BUILD__);
+  const all = copyable(S);
+  const unsaved = all.length - S.feedback.length;
+  if (!all.length) return <p class="muted" role="status" tabIndex={-1} ref={at}>{t.count(0)}</p>;
+  const text = () => exportText(all, __BUILD__);
   const failed = () => { setStatus(t.copyFailed); setManual(true); };
   return (
     <div class="stack">
       <p class="muted">{t.count(S.feedback.length)}</p>
+      {unsaved > 0 && <p class="hint">{t.unsaved(unsaved)}</p>}
       {S.feedback.length >= FEEDBACK_MAX - 20 && <p class="hint">{t.nearCap(FEEDBACK_MAX)}</p>}
-      <button class="ghost" onClick={async () => {
+      {!rescuing && <button class="ghost" onClick={async () => {
         try { await navigator.clipboard.writeText(text()); setStatus(t.copied); }
         catch { failed(); }
-      }}>{t.copy}</button>
+      }}>{t.copy}</button>}
       {(isNative() || typeof navigator.share === 'function') && (
         <button class="ghost" onClick={async () => {
           const result = await share({ title: 'Complices', text: text() });
@@ -51,7 +58,7 @@ export function FeedbackExport({ S, set }: Props) {
         // « Cancel » takes the place of the link, so a double tap deletes nothing.
         <div class="stack">
           <button ref={cancelRef} class="ghost" onClick={() => { refocusRef.current = 'cancelled'; setAsk(false); }}>{T.demo.cancel}</button>
-          <ArmedButton focus={false} cls="btn outline-bad block" onClick={() => { refocusRef.current = 'deleted'; set((s) => ({ ...s, feedback: [], feedbackDrafts: {} })); setAsk(false); }}>{t.clearConfirm}</ArmedButton>
+          <ArmedButton focus={false} cls="btn outline-bad block" onClick={() => { refocusRef.current = 'deleted'; set((s) => ({ ...s, feedback: [], feedbackDrafts: {}, refused: {} })); setAsk(false); }}>{t.clearConfirm}</ArmedButton>
         </div>
       ) : <button class="link" ref={at} onClick={() => setAsk(true)}>{t.clear}</button>}
     </div>
@@ -94,15 +101,17 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
   const [failed, setFailed] = useState<Feedback>();
   /** Saves made with the sheet staying open. */
   const [saves, setSaves] = useState(0);
+  /** Saves, refused ones included, that left the sheet open: each one moves it under the finger. */
+  const [attempts, setAttempts] = useState(0);
+  const settled = useArmed(600, attempts);
+  const armed = !attempts || settled;
   const message = useRef<HTMLParagraphElement>(null);
   const select = useRef<HTMLSelectElement>(null);
   const t = T.fb;
   // What is on screen as the sheet opens.
   const [onScreen] = useState(refId);
-  const key = report ? draftKey(onScreen) : from;
-  /** The draft of a report on a screen that no reference tells apart: it goes with the sheet. */
-  const [unkept, setUnkept] = useState<FeedbackDraft>();
-  const saved = key ? S.feedbackDrafts[key] : unkept;
+  const key = report ? draftKey(from, onScreen) : from;
+  const saved = S.feedbackDrafts[key];
   const [picked, setPicked] = useState(from);
   // A toast still showing would cover the title, or the error (the delayed save raises one too).
   const coverError = failed && !!S.toast;
@@ -127,8 +136,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     setStatus('');
     setFailed(undefined);
     const next = { ...draft, ...change };
-    if (key) set((s) => ({ ...s, feedbackDrafts: keepDraft(s.feedbackDrafts, key, next) }));
-    else setUnkept(next);
+    set((s) => ({ ...s, feedbackDrafts: keepDraft(s.feedbackDrafts, key, next) }));
   };
   const empty = !rating && !text.trim() && !wording;
   const save = () => {
@@ -138,23 +146,32 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     const last = list.indexOf(area) === list.length - 1;
     const next: FeedbackDraft = { area: last ? area : list[list.indexOf(area) + 1], text: '', wording: false };
     const add = (s: Store): Store => {
-      const { [key ?? '']: _, ...others } = s.feedbackDrafts;
-      return { ...s, feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : keepDraft(others, from, next) };
+      const { [key]: _, ...others } = s.feedbackDrafts;
+      const { [key]: _now, ...refused } = s.refused;
+      return { ...s, refused, feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : keepDraft(others, from, next) };
     };
     // Written now, so that « saved » is only said when it is true. Otherwise the text stays in the field.
-    if (!persist(add(S))) { setStatus(''); setFailed(entry); return; }
+    if (!persist(add(S))) {
+      setStatus('');
+      setFailed(entry);
+      setAttempts((n) => n + 1);
+      set((s) => ({ ...s, refused: { ...s.refused, [key]: entry } }));
+      return;
+    }
     set((s) => ({ ...add(s), ...(report ? { toast: t.saved } : {}) }));
     if (report) { onClose(); return; }
     setFailed(undefined);
     setStatus(last ? t.done : t.saved);
     setSaves((n) => n + 1);
+    setAttempts((n) => n + 1);
   };
   const heading = report ? t.report : t.title;
   return (
     <Sheet label={heading} onClose={onClose}>
-      <div class="stack">
+      {/* Just after a save, taps fall on the dialog itself and do nothing. */}
+      <div class="stack" style={armed ? undefined : { pointerEvents: 'none' }}>
         <h3>{heading}</h3>
-        {!report && <FeedbackExport S={S} set={set} />}
+        {!report && <FeedbackExport S={S} set={set} rescuing={!!failed} />}
         {/* Always in the accessibility tree, so that its text is announced when it arrives. */}
         <p ref={message} class={status ? 'paper' : 'sr'} role="status">{status}</p>
         <label class="lbl" for="fb-area">{t.areaLabel}</label>
@@ -172,7 +189,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
         {text.length >= FEEDBACK_TEXT_MAX - 200 && <p class="hint" role="status">{text.length}/{FEEDBACK_TEXT_MAX}</p>}
         <label style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', fontWeight: 700 }}><input type="checkbox" checked={wording} onChange={(e) => edit({ wording: (e.target as HTMLInputElement).checked })} />{t.wording}</label>
         {ref && <p class="hint">{t.attached}</p>}
-        {failed && <Rescue text={exportText([...S.feedback, failed], __BUILD__)} />}
+        {failed && <Rescue key={attempts} text={exportText(copyable(S), __BUILD__)} />}
         <button class="btn block" disabled={empty} aria-describedby={empty ? 'fb-needed' : undefined} onClick={save}>{t.save}</button>
         {empty && <p class="hint" id="fb-needed">{t.needed}</p>}
         <button class="ghost" style={{ width: '100%' }} onClick={onClose}>{T.common.close}</button>

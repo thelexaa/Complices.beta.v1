@@ -91,26 +91,34 @@ describe('a reference never carries an id or a text', () => {
   });
   it('a draft never keeps a reference: it is taken from the screen when the sheet opens', () => {
     const draft = { area: 'mytho', text: 'a', wording: true };
-    expect(restore({ ...initial(), feedbackDrafts: { mytho: { ...draft, ref: 'pt/faits#1' } } }).feedbackDrafts).toEqual({ mytho: draft });
+    expect(restore({ ...initial(), feedbackDrafts: { first: { ...draft, ref: 'pt/faits#1' } } }).feedbackDrafts).toEqual({ first: draft });
   });
-  it('a report draft is kept under its reference and version, only when that tells the screen apart', () => {
-    expect(draftKey('pt/faits#1')).toBe(`pt/faits#1@${__BUILD__}`);
-    expect(draftKey('pt/synchro#1 pt/regles#2')).toBeTruthy();
-    for (const ref of [undefined, 'perso', 'custom', 'pt/invites#1 custom']) expect(draftKey(ref)).toBeUndefined();
-    const draft = { area: 'mytho' as const, text: 'a', wording: true };
-    const key = draftKey('pt/faits#1')!;
-    expect(restore({ ...initial(), feedbackDrafts: { [key]: draft, 'perso': draft, 'pt-t-cao': draft } }).feedbackDrafts).toEqual({ [key]: draft });
+  it('a report draft is kept under its reference, or under the game when no reference tells the screen apart', () => {
+    expect(draftKey('mytho', 'pt/faits#1')).toBe(`pt/faits#1@${__BUILD__}`);
+    expect(draftKey('synchro', 'pt/synchro#1 pt/regles#2')).toBe(`pt/synchro#1 pt/regles#2@${__BUILD__}`);
+    for (const ref of [undefined, 'perso', 'custom', 'pt/invites#1 custom']) expect(draftKey('coup', ref)).toBe(`coup@${__BUILD__}`);
   });
-  it('keeps the 5 most recent drafts', () => {
+  it('drops on load the drafts of another version and of the old keys', () => {
     const draft = { area: 'mytho' as const, text: 'a', wording: true };
-    let drafts = {};
-    for (let i = 0; i < 7; i++) drafts = keepDraft(drafts, `pt/faits#${i}@x`, draft);
-    drafts = keepDraft(drafts, 'pt/faits#2@x', draft);
-    expect(Object.keys(drafts)).toEqual([3, 4, 5, 6, 2].map((i) => `pt/faits#${i}@x`));
-    expect(Object.keys(restore({ ...initial(), feedbackDrafts: { ...drafts, first: draft } }).feedbackDrafts)).toHaveLength(5);
+    const live = { first: draft, [draftKey('mytho', 'pt/faits#1')]: draft, [draftKey('coup', undefined)]: draft };
+    const dead = { mytho: draft, trait: draft, 'pt/faits#1': draft, 'pt/faits#1@old': draft, 'coup@old': draft, [`perso@${__BUILD__}`]: draft };
+    expect(restore({ ...initial(), feedbackDrafts: { ...dead, ...live } }).feedbackDrafts).toEqual(live);
+  });
+  it('keeps the 5 most recent report drafts, and the home draft besides', () => {
+    const draft = { area: 'mytho' as const, text: 'a', wording: true };
+    const key = (i: number) => draftKey('mytho', `pt/faits#${i}`);
+    let drafts = keepDraft({}, 'first', draft);
+    for (let i = 0; i < 7; i++) drafts = keepDraft(drafts, key(i), draft);
+    drafts = keepDraft(drafts, key(2), draft);
+    expect(Object.keys(drafts)).toEqual(['first', ...[3, 4, 5, 6, 2].map(key)]);
+    expect(Object.keys(restore({ ...initial(), feedbackDrafts: drafts }).feedbackDrafts)).toHaveLength(6);
+  });
+  it('a refused entry lives in memory only', () => {
+    const refused = { first: { at: 0, lang: 'pt' as const, area: 'first' as const, text: 'a', wording: false } };
+    expect(restore({ ...initial(), refused }).refused).toEqual({});
   });
   it('keeps a draft as typed and drops a malformed one', () => {
     const draft = { area: 'shop', text: 'a ', wording: false, rating: 3 };
-    expect(restore({ ...initial(), feedbackDrafts: { first: draft, mytho: { area: 'x' } } }).feedbackDrafts).toEqual({ first: draft });
+    expect(restore({ ...initial(), feedbackDrafts: { first: draft, [`mytho@${__BUILD__}`]: { area: 'x' } } }).feedbackDrafts).toEqual({ first: draft });
   });
 });

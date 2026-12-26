@@ -158,7 +158,7 @@ function App({ initial }: { initial: Store }) {
       otherTabs.current = true;
       try {
         const other = restore(JSON.parse(e.newValue));
-        setS((s) => (other.rev > s.rev ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast } : s));
+        setS((s) => (other.rev > s.rev ? { ...other, screen: s.screen, me: s.me, host: s.host, guest: s.guest, sheet: s.sheet, toast: s.toast, refused: s.refused } : s));
       } catch { /* ignore a torn write */ }
     };
     window.addEventListener('storage', onStorage);

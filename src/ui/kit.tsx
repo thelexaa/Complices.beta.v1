@@ -82,12 +82,20 @@ export function Chip({ p, suffix, fit }: { p: Player | undefined; suffix?: Compo
 }
 
 /** The signature screen: a full-screen ticket that hides the previous player's secrets. */
+/** False for `delay` ms after it appears, and again each time `on` changes: what pops up or moves under a finger must not take its tap. */
+export function useArmed(delay: number, on: unknown = 0): boolean {
+  const [armedFor, setArmedFor] = useState<unknown>();
+  // Derived from `on`: already disarmed in the render that moves things, before any effect.
+  useEffect(() => { const t = setTimeout(() => setArmedFor(on), delay); return () => clearTimeout(t); }, [delay, on]);
+  return armedFor === on;
+}
+
 /** A button that ignores taps for a moment after it appears (screens that pop up mid-action). */
 export function ArmedButton({ delay = 1200, cls = 'btn block', focus = true, onClick, children }: { delay?: number; cls?: string; /** Takes the focus once armed: not for destructive buttons. */ focus?: boolean; onClick: () => void; children: ComponentChildren }) {
-  const [armed, setArmed] = useState(false);
+  const armed = useArmed(delay);
   const btn = useRef<HTMLButtonElement>(null);
   // Like `Pass`: the focus lands on the button once it can be used (a screen with no title has none to take it).
-  useEffect(() => { const t = setTimeout(() => { setArmed(true); if (focus) btn.current?.focus({ preventScroll: true }); }, delay); return () => clearTimeout(t); }, []);
+  useEffect(() => { if (armed && focus) btn.current?.focus({ preventScroll: true }); }, [armed, focus]);
   return <button ref={btn} class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onClick(); } }}>{children}</button>;
 }
 

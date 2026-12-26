@@ -177,6 +177,31 @@ try {
   await click('Fechar');
   await click('Pausar e ir ao início');
 
+  console.log('• a screen with no reference (Cilada board): the draft is back');
+  await page.locator('.gamecard.g-coup').click();
+  await page.locator('.btn.sticky-cta').click();
+  await page.locator('.ticket').waitFor();
+  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('complices.intl.v1'));
+    Object.assign(s, { screen: 'coup', rev: s.rev + 1e6, coup: { ...s.coup, step: 'dash' } });
+    window.addEventListener('pagehide', () => localStorage.setItem('complices.intl.v1', JSON.stringify(s)));
+  });
+  await page.reload();
+  const openBoard = async () => {
+    await page.locator('.topbar button.back').click();
+    await click('Assinalar um texto');
+  };
+  await openBoard();
+  assert.doesNotMatch(await dialog.innerText(), /fica anexada/);
+  await dialog.locator('textarea').fill('No quadro.');
+  await click('Fechar'); // back to the pause sheet
+  await click('Continuar a jogar');
+  await openBoard();
+  assert.equal(await dialog.locator('textarea').inputValue(), 'No quadro.', 'same screen: the draft is back');
+  await click('Fechar');
+  await click('Pausar e ir ao início');
+
   console.log('• reload, copy, share, erase');
   await page.waitForTimeout(800);
   await page.reload();
@@ -249,6 +274,16 @@ try {
   };
   await rescued('Sem espaço.', 2);
   await shot('feedback-pt-full');
+  assert.equal(await dialog.getByRole('button', { name: 'Copiar as minhas opiniões' }).count(), 0, 'one copy button');
+  const alert = await dialog.getByRole('alert').elementHandle();
+  await click('Guardar');
+  await page.waitForFunction((old) => !old.isConnected && !!document.querySelector('[role=alert]'), alert);
+  await rescued('Sem espaço.', 2);
+  await click('Fechar');
+  await click('Dar a minha opinião');
+  await click('Copiar as minhas opiniões');
+  await dialog.getByText('Opiniões copiadas.').waitFor();
+  assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('Sem espaço.'), 'still recoverable after closing');
 
   console.log('• storage full while reporting from a game');
   await page.reload();
@@ -261,6 +296,13 @@ try {
   await click('Guardar');
   await dialog.getByRole('alert').waitFor();
   await rescued('Sem espaço no jogo.', 2);
+  await click('Fechar');
+  await click('Pausar e ir ao início');
+  await click('Dar a minha opinião');
+  await dialog.getByText('Ainda por guardar neste telemóvel').waitFor();
+  await click('Copiar as minhas opiniões');
+  await dialog.getByText('Opiniões copiadas.').waitFor();
+  assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('Sem espaço no jogo.'), 'a refused report is offered from home');
 
   console.log('• double tap on « Guardar » from the pause sheet keeps the game (touch)');
   for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 664 }]) {
@@ -289,6 +331,34 @@ try {
     assert.ok(after.mytho.game, `${viewport.width}x${viewport.height}: the game was quit`);
     assert.equal(after.screen, 'mytho', `${viewport.width}x${viewport.height}: the second tap left the game for home`);
     assert.equal(after.feedback.length, 1);
+    await touch.close();
+  }
+
+  console.log('• double tap on « Guardar » from home leaves the next area alone (touch)');
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 664 }]) {
+    const touch = await browser.newContext({ viewport, locale: 'pt-PT', hasTouch: true, isMobile: true });
+    const p = await touch.newPage();
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto(BASE);
+    await p.getByRole('button', { name: 'Dar a minha opinião', exact: true }).tap();
+    const sheet = p.getByRole('dialog');
+    const save = sheet.getByRole('button', { name: 'Guardar', exact: true });
+    for (const gap of [120, 300, 450]) {
+      const where = `${viewport.width}x${viewport.height}, ${gap} ms`;
+      await sheet.locator('textarea').fill('Toque duplo.');
+      await p.waitForTimeout(400);
+      await save.scrollIntoViewIfNeeded();
+      const box = await save.boundingBox();
+      await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await p.waitForTimeout(gap);
+      await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await p.waitForTimeout(700);
+      assert.equal(await sheet.count(), 1, `${where}: the sheet stays`);
+      assert.equal(await sheet.locator('[role=radio][aria-checked=true]').count(), 0, `${where}: no rating picked`);
+      assert.equal(await sheet.getByRole('checkbox').isChecked(), false, `${where}: nothing ticked`);
+      assert.equal(await sheet.locator('textarea.field:not([readonly])').inputValue(), '', where);
+      assert.match(await sheet.locator('[role=status].paper').innerText(), /Opinião guardada/, `${where}: the confirmation stays`);
+    }
     await touch.close();
   }
 

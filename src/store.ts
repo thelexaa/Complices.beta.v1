@@ -128,15 +128,25 @@ export const FEEDBACK_DRAFTS_MAX = 5;
 
 const PLACES_RE = /^(fr|en|pt)\/[a-z]+#\d+( (fr|en|pt)\/[a-z]+#\d+)*$/;
 /**
- * Where a report draft is kept: its reference, in the version it indexes. Nothing when the reference does not
- * tell two screens apart (none, or a player's own text): such a draft is not kept.
+ * Where a report draft is kept: its reference, or the game when the reference does not tell two screens apart
+ * (none, or a player's own text), in the version of the app. A key without `@` is a draft of the home sheet.
  */
-export const draftKey = (ref: string | undefined): string | undefined => (ref && PLACES_RE.test(ref) ? `${ref}@${__BUILD__}` : undefined);
+export const draftKey = (area: FeedbackArea, ref: string | undefined): string => `${ref && PLACES_RE.test(ref) ? ref : area}@${__BUILD__}`;
 
-/** Puts a draft last (the most recent), and forgets the oldest ones. */
+/** Puts a draft last (the most recent), and forgets the oldest report drafts (the home ones don't count). */
 export function keepDraft(drafts: FeedbackDrafts, key: string, draft: FeedbackDraft): FeedbackDrafts {
   const { [key]: _, ...others } = drafts;
-  return Object.fromEntries([...Object.entries(others), [key, draft]].slice(-FEEDBACK_DRAFTS_MAX));
+  const all: [string, FeedbackDraft][] = [...Object.entries(others), [key, draft]];
+  const old = all.filter(([k]) => k.includes('@')).slice(0, -FEEDBACK_DRAFTS_MAX).map(([k]) => k);
+  return Object.fromEntries(all.filter(([k]) => !old.includes(k)));
+}
+
+/** The home sheet's draft (it opens on « first »), or a report draft of this version: the rest is never read again. */
+function liveDraftKey(key: string): boolean {
+  const at = key.indexOf('@');
+  if (at < 0) return key === 'first';
+  const base = key.slice(0, at);
+  return key.slice(at + 1) === __BUILD__ && (PLACES_RE.test(base) || (FEEDBACK_AREAS as readonly string[]).includes(base));
 }
 
 /** Saved entries only: malformed ones are dropped, the newest are kept. */
@@ -160,7 +170,7 @@ function restoreDrafts(saved: unknown): FeedbackDrafts {
   let out: FeedbackDrafts = {};
   if (!isObj(saved)) return out;
   for (const [key, d] of Object.entries(saved)) {
-    if (!(FEEDBACK_AREAS as readonly string[]).includes(key) && !PLACES_RE.test(key.split('@')[0])) continue;
+    if (!liveDraftKey(key)) continue;
     if (!isObj(d) || !FEEDBACK_AREAS.includes(d.area as FeedbackArea) || !isStr(d.text) || typeof d.wording !== 'boolean') continue;
     // Not `clip`: it trims, which would eat the space being typed.
     out = keepDraft(out, key, { area: d.area as FeedbackArea, text: d.text.slice(0, FEEDBACK_TEXT_MAX), wording: d.wording, ...([1, 2, 3, 4, 5].includes(d.rating as number) ? { rating: d.rating as number } : {}) });
@@ -207,6 +217,8 @@ export interface Store {
   reminderAt: number;
   feedback: Feedback[];
   feedbackDrafts: FeedbackDrafts;
+  /** Entries the phone refused to save, by draft: in memory only, so they can still be copied. */
+  refused: Record<string, Feedback>;
 }
 
 export type SetS = (fn: (s: Store) => Store) => void;
@@ -244,6 +256,7 @@ export function initial(): Store {
     reminderAt: 0,
     feedback: [],
     feedbackDrafts: {},
+    refused: {},
   };
 }
 
@@ -341,7 +354,7 @@ export function save(s: Store): boolean {
     // A tab that opened before another tab's last save must not overwrite the newer state with its own.
     const stored = Number(/^\{"v":1,"rev":(\d+)/.exec(localStorage.getItem(KEY) ?? '')?.[1] ?? 0);
     if (stored > s.rev) return true;
-    localStorage.setItem(KEY, JSON.stringify({ ...s, sheet: null, toast: null, offered: false }));
+    localStorage.setItem(KEY, JSON.stringify({ ...s, sheet: null, toast: null, offered: false, refused: {} }));
     return true;
   } catch {
     return false;
