@@ -285,6 +285,41 @@ try {
   await dialog.getByText('Opiniões copiadas.').waitFor();
   assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('Sem espaço.'), 'still recoverable after closing');
 
+  console.log('• two refusals then a save: nothing is dropped');
+  await page.reload();
+  await click('Dar a minha opinião');
+  await page.evaluate(() => { window.realSetItem = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  for (const [area, comment] of [['first', 'Recusada um.'], ['shop', 'Recusada dois.']]) {
+    await dialog.locator('select').selectOption(area);
+    await dialog.locator('textarea').fill(comment);
+    await page.waitForTimeout(700); // armed again
+    await click('Guardar');
+    await dialog.getByRole('alert').waitFor();
+  }
+  await page.evaluate(() => { Storage.prototype.setItem = window.realSetItem; });
+  await dialog.locator('select').selectOption('online');
+  await dialog.locator('textarea').fill('Agora guardada.');
+  await page.waitForTimeout(700);
+  await click('Guardar');
+  await dialog.getByText('Era o último tema').waitFor();
+  await dialog.getByText('Ainda por guardar neste telemóvel').waitFor();
+  await page.waitForTimeout(700);
+  await click('Copiar as minhas opiniões');
+  await dialog.getByText('Opiniões copiadas.').waitFor();
+  const all = await page.evaluate(() => navigator.clipboard.readText());
+  for (const comment of ['Recusada um.', 'Recusada dois.', 'Agora guardada.']) assert.ok(all.includes(comment), `${comment} lost: ${all}`);
+
+  console.log('• erasing also clears the storage-full alert');
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await dialog.locator('textarea').fill('Para apagar.');
+  await click('Guardar');
+  await dialog.getByRole('alert').waitFor();
+  await page.waitForTimeout(700);
+  await click('Apagar as minhas opiniões');
+  await click('Apagar todas as opiniões');
+  await dialog.getByText('Ainda não há opiniões guardadas.').waitFor();
+  assert.equal(await dialog.getByRole('alert').count(), 0, 'the alert goes with the entry');
+
   console.log('• storage full while reporting from a game');
   await page.reload();
   await page.locator('.gamecard.g-mytho').click();
@@ -295,7 +330,7 @@ try {
   await dialog.locator('textarea').fill('Sem espaço no jogo.');
   await click('Guardar');
   await dialog.getByRole('alert').waitFor();
-  await rescued('Sem espaço no jogo.', 2);
+  await rescued('Sem espaço no jogo.', 3);
   await click('Fechar');
   await click('Pausar e ir ao início');
   await click('Dar a minha opinião');

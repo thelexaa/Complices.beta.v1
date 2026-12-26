@@ -4,13 +4,13 @@ import { FEEDBACK } from '../build';
 import { exportText, areaName, refOf, refsOf } from '../feedback';
 import { lang, T } from '../i18n';
 import { isNative, ONLINE, share } from '../native';
-import { clip, draftKey, keepDraft, FEEDBACK_AREAS, FEEDBACK_MAX, FEEDBACK_TEXT_MAX, save as persist, type Feedback, type FeedbackArea, type FeedbackDraft, type GameId, type Props, type SetS, type Store } from '../store';
+import { clip, draftKey, keepDraft, keepRefused, FEEDBACK_AREAS, FEEDBACK_MAX, FEEDBACK_TEXT_MAX, save as persist, type Feedback, type FeedbackArea, type FeedbackDraft, type GameId, type Props, type SetS, type Store } from '../store';
 import { ArmedButton, Radios, Sheet, useArmed } from './kit';
 
 const RATINGS = ['1', '2', '3', '4', '5'] as const;
 
 /** What can be copied: the saved entries, then those the phone refused. */
-const copyable = (S: Store) => [...S.feedback, ...Object.values(S.refused)];
+const copyable = (S: Store) => [...S.feedback, ...S.refused.map((r) => r.entry)];
 
 /** `rescuing`: the sheet already shows its own « Copy » button, with the same content. */
 export function FeedbackExport({ S, set, rescuing }: Props & { rescuing?: boolean }) {
@@ -58,7 +58,7 @@ export function FeedbackExport({ S, set, rescuing }: Props & { rescuing?: boolea
         // « Cancel » takes the place of the link, so a double tap deletes nothing.
         <div class="stack">
           <button ref={cancelRef} class="ghost" onClick={() => { refocusRef.current = 'cancelled'; setAsk(false); }}>{T.demo.cancel}</button>
-          <ArmedButton focus={false} cls="btn outline-bad block" onClick={() => { refocusRef.current = 'deleted'; set((s) => ({ ...s, feedback: [], feedbackDrafts: {}, refused: {} })); setAsk(false); }}>{t.clearConfirm}</ArmedButton>
+          <ArmedButton focus={false} cls="btn outline-bad block" onClick={() => { refocusRef.current = 'deleted'; set((s) => ({ ...s, feedback: [], feedbackDrafts: {}, refused: [] })); setAsk(false); }}>{t.clearConfirm}</ArmedButton>
         </div>
       ) : <button class="link" ref={at} onClick={() => setAsk(true)}>{t.clear}</button>}
     </div>
@@ -97,8 +97,8 @@ const areas = () => FEEDBACK_AREAS.filter((a) => a !== 'online' || ONLINE);
  */
 export function FeedbackSheet({ S, set, area: from, refId, report = false, onClose }: Props & { area: FeedbackArea; refId?: string; report?: boolean; onClose: () => void }) {
   const [status, setStatus] = useState('');
-  /** The entry the phone refused to save. */
-  const [failed, setFailed] = useState<Feedback>();
+  /** Where the entry the phone just refused is kept in `S.refused`. */
+  const [failed, setFailed] = useState<string>();
   /** Saves made with the sheet staying open. */
   const [saves, setSaves] = useState(0);
   /** Saves, refused ones included, that left the sheet open: each one moves it under the finger. */
@@ -113,8 +113,10 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
   const key = report ? draftKey(from, onScreen) : from;
   const saved = S.feedbackDrafts[key];
   const [picked, setPicked] = useState(from);
+  // Erasing the entries also takes the alert away.
+  const rescuing = S.refused.some((r) => r.key === failed);
   // A toast still showing would cover the title, or the error (the delayed save raises one too).
-  const coverError = failed && !!S.toast;
+  const coverError = rescuing && !!S.toast;
   // Runs on open and when an error meets a toast, not on every toast: deliberate dependencies.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (S.toast) set((s) => ({ ...s, toast: null })); }, [coverError]);
@@ -138,6 +140,8 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     const next = { ...draft, ...change };
     set((s) => ({ ...s, feedbackDrafts: keepDraft(s.feedbackDrafts, key, next) }));
   };
+  // All subjects of the home sheet share one draft: their refused entries are kept apart.
+  const refusedKey = report ? key : `${key}:${area}`;
   const empty = !rating && !text.trim() && !wording;
   const save = () => {
     const entry: Feedback = { at: Date.now(), lang, area, ...(rating ? { rating } : {}), text: clip(text, FEEDBACK_TEXT_MAX), wording, ...(ref ? { ref } : {}), build: __BUILD__ };
@@ -147,15 +151,14 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     const next: FeedbackDraft = { area: last ? area : list[list.indexOf(area) + 1], text: '', wording: false };
     const add = (s: Store): Store => {
       const { [key]: _, ...others } = s.feedbackDrafts;
-      const { [key]: _now, ...refused } = s.refused;
-      return { ...s, refused, feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : keepDraft(others, from, next) };
+      return { ...s, refused: keepRefused(s.refused, refusedKey), feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : keepDraft(others, from, next) };
     };
     // Written now, so that « saved » is only said when it is true. Otherwise the text stays in the field.
     if (!persist(add(S))) {
       setStatus('');
-      setFailed(entry);
+      setFailed(refusedKey);
       setAttempts((n) => n + 1);
-      set((s) => ({ ...s, refused: { ...s.refused, [key]: entry } }));
+      set((s) => ({ ...s, refused: keepRefused(s.refused, refusedKey, entry) }));
       return;
     }
     set((s) => ({ ...add(s), ...(report ? { toast: t.saved } : {}) }));
@@ -171,7 +174,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
       {/* Just after a save, taps fall on the dialog itself and do nothing. */}
       <div class="stack" style={armed ? undefined : { pointerEvents: 'none' }}>
         <h3>{heading}</h3>
-        {!report && <FeedbackExport S={S} set={set} rescuing={!!failed} />}
+        {!report && <FeedbackExport S={S} set={set} rescuing={rescuing} />}
         {/* Always in the accessibility tree, so that its text is announced when it arrives. */}
         <p ref={message} class={status ? 'paper' : 'sr'} role="status">{status}</p>
         <label class="lbl" for="fb-area">{t.areaLabel}</label>
@@ -189,7 +192,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
         {text.length >= FEEDBACK_TEXT_MAX - 200 && <p class="hint" role="status">{text.length}/{FEEDBACK_TEXT_MAX}</p>}
         <label style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', fontWeight: 700 }}><input type="checkbox" checked={wording} onChange={(e) => edit({ wording: (e.target as HTMLInputElement).checked })} />{t.wording}</label>
         {ref && <p class="hint">{t.attached}</p>}
-        {failed && <Rescue key={attempts} text={exportText(copyable(S), __BUILD__)} />}
+        {rescuing && <Rescue key={attempts} text={exportText(copyable(S), __BUILD__)} />}
         <button class="btn block" disabled={empty} aria-describedby={empty ? 'fb-needed' : undefined} onClick={save}>{t.save}</button>
         {empty && <p class="hint" id="fb-needed">{t.needed}</p>}
         <button class="ghost" style={{ width: '100%' }} onClick={onClose}>{T.common.close}</button>

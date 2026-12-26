@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { exportText, opaqueRef, refOf } from '../src/feedback';
 import { setLang } from '../src/i18n';
-import { draftKey, initial, keepDraft, REF_RE, restore, type Feedback } from '../src/store';
+import { draftKey, initial, keepDraft, keepRefused, REF_RE, restore, type Feedback } from '../src/store';
 
 const entry: Feedback = { at: Date.UTC(2026, 11, 26, 14, 3), lang: 'pt', area: 'mytho', rating: 4, text: 'Gralha na pergunta', wording: true, ref: 'pt/faits#1' };
 
@@ -114,8 +114,16 @@ describe('a reference never carries an id or a text', () => {
     expect(Object.keys(restore({ ...initial(), feedbackDrafts: drafts }).feedbackDrafts)).toHaveLength(6);
   });
   it('a refused entry lives in memory only', () => {
-    const refused = { first: { at: 0, lang: 'pt' as const, area: 'first' as const, text: 'a', wording: false } };
-    expect(restore({ ...initial(), refused }).refused).toEqual({});
+    const refused = [{ key: 'first:first', entry }];
+    expect(restore({ ...initial(), refused }).refused).toEqual([]);
+  });
+  it('two refusals then success: a save removes only its own refused entry', () => {
+    const of = (text: string) => ({ ...entry, text });
+    let list = keepRefused(keepRefused([], 'first:first', of('a')), 'first:shop', of('b'));
+    list = keepRefused(list, 'first:shop', of('b, edited'));
+    expect(list.map((r) => r.entry.text)).toEqual(['a', 'b, edited']);
+    expect(keepRefused(list, 'first:shop').map((r) => r.entry.text)).toEqual(['a']);
+    expect(keepRefused(list, 'first:online')).toEqual(list);
   });
   it('keeps a draft as typed and drops a malformed one', () => {
     const draft = { area: 'shop', text: 'a ', wording: false, rating: 3 };

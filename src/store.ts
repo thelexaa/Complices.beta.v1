@@ -217,9 +217,15 @@ export interface Store {
   reminderAt: number;
   feedback: Feedback[];
   feedbackDrafts: FeedbackDrafts;
-  /** Entries the phone refused to save, by draft: in memory only, so they can still be copied. */
-  refused: Record<string, Feedback>;
+  /** Entries the phone refused to save: in memory only, so they can still be copied. */
+  refused: Refused[];
 }
+
+export interface Refused { key: string; entry: Feedback }
+
+/** Without `entry`, removes the one under `key`; with it, puts it there. The others are never touched. */
+export const keepRefused = (list: Refused[], key: string, entry?: Feedback): Refused[] =>
+  [...list.filter((r) => r.key !== key), ...(entry ? [{ key, entry }] : [])];
 
 export type SetS = (fn: (s: Store) => Store) => void;
 
@@ -256,7 +262,7 @@ export function initial(): Store {
     reminderAt: 0,
     feedback: [],
     feedbackDrafts: {},
-    refused: {},
+    refused: [],
   };
 }
 
@@ -354,7 +360,7 @@ export function save(s: Store): boolean {
     // A tab that opened before another tab's last save must not overwrite the newer state with its own.
     const stored = Number(/^\{"v":1,"rev":(\d+)/.exec(localStorage.getItem(KEY) ?? '')?.[1] ?? 0);
     if (stored > s.rev) return true;
-    localStorage.setItem(KEY, JSON.stringify({ ...s, sheet: null, toast: null, offered: false, refused: {} }));
+    localStorage.setItem(KEY, JSON.stringify({ ...s, sheet: null, toast: null, offered: false, refused: [] }));
     return true;
   } catch {
     return false;
