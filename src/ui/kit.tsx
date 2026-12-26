@@ -203,6 +203,38 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
   );
 }
 
+/** Switching language changes the height of what is above: the tapped button stays under the finger. */
+function keepInPlace(el: HTMLElement, act: () => void) {
+  const top = el.getBoundingClientRect().top;
+  act();
+  requestAnimationFrame(() => window.scrollBy(0, el.getBoundingClientRect().top - top));
+}
+
+/** Segmented control: one radio per option, arrow keys move the selection and the focus. */
+export function Radios<V extends string>({ id, cls, title, options, value, label, langOf, onPick }: {
+  id: string; cls: string; title: string; options: readonly V[]; value: V; label: (v: V) => string; langOf?: (v: V) => string | undefined; onPick: (v: V) => void;
+}) {
+  return (
+    <div class={cls}>
+      <span id={id}>{title}</span>
+      <div role="radiogroup" aria-labelledby={id}>
+        {options.map((v, i) => (
+          <button key={v} role="radio" lang={langOf?.(v)} aria-checked={value === v} tabIndex={value === v || (i === 0 && !options.includes(value)) ? 0 : -1}
+            onClick={(e) => keepInPlace(e.currentTarget as HTMLElement, () => onPick(v))}
+            onKeyDown={(e) => {
+              const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+              if (!d) return;
+              e.preventDefault();
+              const n = (i + d + options.length) % options.length;
+              onPick(options[n]);
+              ((e.currentTarget as HTMLElement).parentElement?.children[n] as HTMLElement | undefined)?.focus();
+            }}>{label(v)}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Toast({ msg, onDone }: { msg: string; onDone: () => void }) {
   // Long messages stay longer: they are often read aloud to the group.
   useEffect(() => { const t = setTimeout(onDone, Math.min(5000, Math.max(2800, msg.length * 65))); return () => clearTimeout(t); }, [msg]);
@@ -288,19 +320,21 @@ export const byId = (players: Player[], id: string | undefined) => players.find(
  * Top bar of a game in progress. With `onPause`, leaving keeps the game (resumable from the
  * home screen) and abandoning needs a second, explicit choice.
  */
-export function QuitTop({ title, onQuit, onPause, label, onAsk }: { title: string; onQuit: () => void; onPause?: () => void; label?: string; /** The question is open: a running clock must wait. */ onAsk?: (open: boolean) => void }) {
-  const [ask, setAsk] = useState(false);
-  useEffect(() => { onAsk?.(ask); }, [ask]);
+export function QuitTop({ title, onQuit, onPause, label, onAsk, report }: { title: string; onQuit: () => void; onPause?: () => void; label?: string; /** The question is open: a running clock must wait. */ onAsk?: (open: boolean) => void; /** Beta: the « report a text » sheet, which replaces this one until it is closed. */ report?: (close: () => void) => ComponentChildren }) {
+  const [ask, setAsk] = useState<boolean | 'report'>(false);
+  useEffect(() => { onAsk?.(!!ask); }, [ask]);
   return (
     <>
       <Top title={title} onBack={() => setAsk(true)} backLabel={label ?? (onPause ? T.common.pause : T.common.quit)} />
-      {ask && (
+      {ask === 'report' && report?.(() => setAsk(true))}
+      {ask === true && (
         <Sheet label={T.common.quitGame} onClose={() => setAsk(false)}>
           <div class="stack">
             <h3>{onPause ? T.common.pauseAsk : T.common.quitAsk}</h3>
             <p>{onPause ? T.common.pauseText : T.common.quitText}</p>
             {onPause && <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>{T.common.pauseHome}</button>}
             <button class="ghost" style={{ width: '100%' }} onClick={() => setAsk(false)}>{T.common.keepPlaying}</button>
+            {!STORE && report && <button class="link" onClick={() => setAsk('report')}>{T.demo.fb.report}</button>}
             <button class={onPause ? 'link' : 'btn red block'} onClick={() => { setAsk(false); onQuit(); }}>{onPause ? T.common.abandon : T.common.quit}</button>
           </div>
         </Sheet>

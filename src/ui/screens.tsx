@@ -7,7 +7,8 @@ import { ENDONYM, LANG_SETTINGS, lang, quote, T } from '../i18n';
 import { ONLINE, STORE } from '../native';
 import * as iap from '../native/purchases';
 import { HTML_LANG } from '../i18n/core';
-import { Chip, Sheet, Top, withLang } from './kit';
+import { Chip, Radios, Sheet, Top, withLang } from './kit';
+import { FeedbackExport, FeedbackSheet } from './feedback';
 import { LegalLink, LegalLinks } from './legal';
 import { Reminder } from './reminder';
 import { Dot } from './Dot';
@@ -24,39 +25,8 @@ export function openGame(set: SetS, g: GameId) {
 
 const AMBS: Ambiance[] = ['auto', 'salon', 'jour'];
 
-/** Switching language changes the height of what is above: the tapped button stays under the finger. */
-function keepInPlace(el: HTMLElement, act: () => void) {
-  const top = el.getBoundingClientRect().top;
-  act();
-  requestAnimationFrame(() => window.scrollBy(0, el.getBoundingClientRect().top - top));
-}
-
-/** Segmented control: one radio per option, arrow keys move the selection and the focus. */
-function Radios<V extends string>({ id, cls, title, options, value, label, langOf, onPick }: {
-  id: string; cls: string; title: string; options: readonly V[]; value: V; label: (v: V) => string; langOf?: (v: V) => string | undefined; onPick: (v: V) => void;
-}) {
-  return (
-    <div class={cls}>
-      <span id={id}>{title}</span>
-      <div role="radiogroup" aria-labelledby={id}>
-        {options.map((v, i) => (
-          <button key={v} role="radio" lang={langOf?.(v)} aria-checked={value === v} tabIndex={value === v ? 0 : -1}
-            onClick={(e) => keepInPlace(e.currentTarget as HTMLElement, () => onPick(v))}
-            onKeyDown={(e) => {
-              const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-              if (!d) return;
-              e.preventDefault();
-              const n = (i + d + options.length) % options.length;
-              onPick(options[n]);
-              ((e.currentTarget as HTMLElement).parentElement?.children[n] as HTMLElement | undefined)?.focus();
-            }}>{label(v)}</button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function Home({ S, set }: Props) {
+  const [feedback, setFeedback] = useState(false);
   const first = S.stats.opens <= 2 && S.players.length === 0;
   const go = (screen: 'players' | 'join' | 'shop') => set((s) => ({ ...s, screen }));
   return (
@@ -93,6 +63,8 @@ export function Home({ S, set }: Props) {
         {ONLINE && <button class="btn paper-btn" onClick={() => go('join')}>{T.demo.joinRoom}</button>}
         <button class="btn paper-btn" onClick={() => go('shop')}>{T.home.shop}</button>
       </div>
+      {!STORE && <button class="btn paper-btn block feedback-open" onClick={() => setFeedback(true)}>{T.demo.fb.open}</button>}
+      {!STORE && feedback && <FeedbackSheet S={S} set={set} area="first" onClose={() => setFeedback(false)} />}
       {!STORE && <p class="disclaimer">{T.demo.disclaimer}</p>}
       <Radios id="amb-label" cls="amb" title={T.home.ambLabel} options={AMBS} value={S.amb} label={(v) => T.home.amb[v]}
         onPick={(amb) => set((s) => ({ ...s, amb }))} />
@@ -370,6 +342,7 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
             <button class="ghost grow" onClick={() => setResetAsk(false)}>{T.demo.cancel}</button>
           </div>
         ) : <button class="link" onClick={() => setResetAsk(true)}>{T.demo.reset}</button>}
+        <FeedbackExport S={S} set={set} />
       </details>}
       {!STORE && item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
     </div>

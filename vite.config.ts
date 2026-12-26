@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
@@ -79,8 +80,17 @@ function webMeta(): Plugin {
   };
 }
 
+/** Shown in the beta feedback export: package version and commit, or the build date outside git. */
+function buildId(): string {
+  const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+  let commit = '';
+  try { commit = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* not a git checkout */ }
+  return `${version} (${commit || new Date().toISOString().slice(0, 10)})`;
+}
+
 export default defineConfig({
   define: {
+    __BUILD__: JSON.stringify(buildId()),
     __SHARE_URL__: JSON.stringify(process.env.SHARE_URL ?? ''),
     __NET__: JSON.stringify(process.env.NET ?? 'room'),
     // Beta branch (beta/i18n): purchases stay simulated in every build, beta wording everywhere.

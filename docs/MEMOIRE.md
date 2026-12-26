@@ -17,6 +17,7 @@ Dernière mise à jour : 25 décembre 2026 (version 1.3).
 
 - Depuis le 25 décembre 2026, une bêta en français, anglais (en-US) et portugais du Portugal vit à part : branche `beta/i18n`, dossier `complices-beta/` (worktree), app « Complices Beta » (`io.github.thelexaa.complices.beta`), achats simulés, CI `beta-android.yml` seule. Voir `BETA.md` et `docs/i18n.md` sur cette branche.
 - Plan, audits et journal : `11-beta-i18n/` du dépôt privé `complices-etudes`.
+- Avis des testeurs (P3, builds bêta seuls) : bouton sur l’accueil et « Signaler un texte » dans la feuille Pause ; les avis restent dans la sauvegarde du téléphone, à copier ou partager (aucun serveur).
 - Rien ne revient dans `main` sans décision explicite du propriétaire.
 
 ## Comment on en est arrivé là

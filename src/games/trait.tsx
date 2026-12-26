@@ -7,6 +7,7 @@ import { findTraitWord, TRAIT_WORDS } from '../content/others';
 import { T } from '../i18n';
 import type { Props } from '../store';
 import { byId, Chip, ContentLangNote, FitName, Haptics, Hold, Lumieres, Pass, QuitTop, Scores, textLang, Top, withLang } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 import { Dot, SHAPES } from '../ui/Dot';
 import { shapeOf } from '../store';
 import { shareFonts } from '../ui/share';
@@ -175,7 +176,7 @@ export function Trait({ S, set }: Props) {
   }
 
   const pl = t.players;
-  const quit = <QuitTop title={T.common.games.trait} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
+  const quit = <QuitTop title={T.common.games.trait} report={reportSheet(S, set, 'trait')} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', t: null }))} />;
 
   if (ui.step === 'pass') {
     const p = byId(pl, t.order[ui.turn])!;

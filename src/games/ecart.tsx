@@ -6,6 +6,7 @@ import { DILEMMAS } from '../content/ecart';
 import { T } from '../i18n';
 import type { Props } from '../store';
 import { beep, byId, Chip, ContentLangNote, Lumieres, Podium, QuitTop, Scores, textLang, Top } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 
 export interface EcartUI {
   step: 'setup' | 'guess' | 'count' | 'actual' | 'alone' | 'result' | 'end';
@@ -84,7 +85,7 @@ export function Ecart({ S, set }: Props) {
     );
   }
 
-  const quit = <QuitTop title={T.common.games.ecart} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: ecartNew(S.players, u.rpp) }))} />;
+  const quit = <QuitTop title={T.common.games.ecart} report={reportSheet(S, set, 'ecart')} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: ecartNew(S.players, u.rpp) }))} />;
   const last = st.index === st.total - 1;
   const cards = (
     <div class="stack">

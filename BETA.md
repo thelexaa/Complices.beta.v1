@@ -43,6 +43,10 @@ La bêta a ses propres salons en ligne (préfixe PeerJS `complices-intl-v1-`) et
 
 L'APK bêta et le projet iOS embarquent encore le plugin natif `@capgo/native-purchases`. C'est accepté : aucun chemin JavaScript de la bêta ne l'appelle (la CI vérifie que le bundle ne contient pas `NativePurchases`), et le retirer ferait diverger `android/` et `ios/` de `main`.
 
+## Tester au Portugal
+
+Plan de test en conditions réelles, grille de retours et retour de testeur intégré (« Dar a minha opinião », « Assinalar um texto », export par copie ou partage) : `docs/PLAN-TEST-PT.md`.
+
 ## Installer l'APK bêta (Android)
 
 1. Onglet **Actions** du dépôt, workflow **Bêta Android**, dernière exécution verte.

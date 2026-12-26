@@ -533,6 +533,10 @@ details.soon[open] > summary { margin-bottom: 12px; }
 /* On a short screen the bar inside a card would cover the field above it: it stays in the flow. */
 @media (max-height: 600px) { .paper > button.sticky-cta { position: static; } }
 
+/* Beta feedback. */
+.feedback-open { margin-top: 12px; }
+.checkline { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 700; }
+
 /* Legal links and evening reminder. */
 .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 12px; }
 .legal-link { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--text); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }

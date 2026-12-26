@@ -5,6 +5,7 @@ import { findPrompt, MECHE_PROMPTS } from '../content/meche';
 import { T } from '../i18n';
 import type { Props } from '../store';
 import { ArmedButton, beep, byId, Chip, ContentLangNote, FitName, Haptics, Pass, QuitTop, tapOnce, textLang, Top } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 import { Dot } from '../ui/Dot';
 
 /** Test hook: on localhost only, `?fastfuse` makes the fuse burn 25 times faster. */
@@ -204,7 +205,7 @@ export function Meche({ S, set }: Props) {
     );
   }
 
-  const quit = <QuitTop title={T.common.games.meche} onAsk={setAsking}
+  const quit = <QuitTop title={T.common.games.meche} report={reportSheet(S, set, 'meche')} onAsk={setAsking}
     onPause={() => set((s) => ({ ...s, screen: 'home', meche: s.meche && s.meche.step === 'play' ? { ...s.meche, step: 'paused', elapsed: elapsedRef.current } : s.meche }))}
     onQuit={() => { elapsedRef.current = 0; up((u) => ({ ...u, step: 'setup', s: null, elapsed: 0 })); }} />;
   const teamOf = (id: string) => s.teams[id];

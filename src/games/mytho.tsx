@@ -10,6 +10,7 @@ import { owns, type Props, type Store } from '../store';
 import { Offer } from '../ui/screens';
 import { canShareFiles, ONLINE, share } from '../native';
 import { byId, Chip, ContentLangNote, FitName, Haptics, Lumieres, Pass, Podium, QText, QuitTop, Scores, tapOnce, textLang, Top, withLang } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 import { mask, maskNames, shareCard, shareFonts, PUBLIC_URL } from '../ui/share';
 import { storeUrl } from '../native/links';
 import { STORE } from '../build';
@@ -230,7 +231,7 @@ export function Mytho({ S, set }: Props) {
     return <Setup S={S} set={set} ui={ui} up={up} />;
   }
 
-  const quit = <QuitTop title={T.common.games.mytho} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', game: null }))} />;
+  const quit = <QuitTop title={T.common.games.mytho} report={reportSheet(S, set, 'mytho')} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', game: null }))} />;
 
   switch (ui.step) {
     case 'intro':

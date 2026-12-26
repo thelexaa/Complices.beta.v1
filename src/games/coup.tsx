@@ -9,6 +9,7 @@ import { T } from '../i18n';
 import { owns, type Props } from '../store';
 import { Offer } from '../ui/screens';
 import { ContentLangNote, FitName, Hold, Pass, QuitTop, textLang, Top, withLang } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 import { Dot } from '../ui/Dot';
 
 export interface CoupUI {
@@ -92,7 +93,7 @@ export function Coup({ S, set }: Props) {
   const alive = k.players.filter((p) => p.alive);
   const ghosts = k.players.filter((p) => !p.alive);
   const P = (id: string | null) => k.players.find((p) => p.id === id);
-  const quit = <QuitTop title={T.common.games.coup} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', k: null }))} />;
+  const quit = <QuitTop title={T.common.games.coup} report={reportSheet(S, set, 'coup')} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', k: null }))} />;
 
   if (ui.step === 'pass') {
     const p = k.players[ui.turn];

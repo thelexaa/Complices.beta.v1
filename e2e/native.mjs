@@ -154,7 +154,8 @@ async function main() {
   // Whole words only ("beta" inside an identifier of a library is not interface text).
   const banned = /(?<![\p{L}\p{N}_])(b[êe]ta|démos?|simulée?s?)(?![\p{L}\p{N}_])/giu;
   assert.deepEqual([...html.matchAll(banned)].map((m) => html.slice(m.index - 40, m.index + 40)), []);
-  for (const text of ['Après minuit', 'Ça m’intéresse', 'Mesures de la', 'lien d’invitation']) assert.ok(!html.includes(text), text);
+  for (const text of ['Après minuit', 'Ça m’intéresse', 'Mesures de la', 'lien d’invitation',
+    'Donner mon avis', 'Give feedback', 'Dar a minha opinião', 'Signaler un texte', 'Report a text', 'Assinalar um texto', 'Copier mes avis', 'Copy my feedback', 'Copiar as minhas opiniões']) assert.ok(!html.includes(text), text);
 
   console.log('• fake Android: splash, bars, back button, haptics');
   page = await open(fakeAndroid, BASE + '?fastfuse');

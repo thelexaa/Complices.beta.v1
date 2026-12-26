@@ -7,6 +7,7 @@ import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
 import { idLang } from '../core/util';
 import { beep, byId, Chip, contentLang, ContentLangNote, Haptics, QuitTop, textLang, Top, withLang } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 
 export interface SynchroUI {
   step: 'setup' | 'duel' | 'count' | 'judge' | 'result' | 'board';
@@ -80,7 +81,7 @@ export function Synchro({ S, set }: Props) {
     );
   }
 
-  const quit = <QuitTop title={T.common.games.synchro} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: { ...u.s, current: null } }))} />;
+  const quit = <QuitTop title={T.common.games.synchro} report={reportSheet(S, set, 'synchro')} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'setup', s: { ...u.s, current: null } }))} />;
   const lastWords = c.words[c.words.length - 1];
 
   if (ui.step === 'duel') {

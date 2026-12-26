@@ -1,5 +1,5 @@
 import { STORE } from './build';
-import { euros, isLangSetting, lang, T, type LangSetting } from './i18n';
+import { euros, isLangSetting, LANGS, lang, T, type Lang, type LangSetting } from './i18n';
 import type { Player } from './core/mytho';
 import type { ReviewMemo } from './core/review';
 import { foldName, uid } from './core/util';
@@ -109,6 +109,27 @@ export function bump(stats: Stats, key: 'games' | 'paywall' | 'purchases' | 'int
   return { ...stats, [key]: { ...stats[key], [id]: (stats[key][id] ?? 0) + 1 } };
 }
 
+/** Beta tester feedback: kept on the phone until the tester copies or shares it. */
+export const FEEDBACK_AREAS = ['first', ...GAME_IDS, 'pass', 'shop', 'texts', 'online'] as const;
+export type FeedbackArea = (typeof FEEDBACK_AREAS)[number];
+export interface Feedback { at: number; lang: Lang; area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string }
+export const FEEDBACK_MAX = 200;
+export const FEEDBACK_TEXT_MAX = 1000;
+
+/** Saved entries only: malformed ones are dropped, the newest are kept. */
+function restoreFeedback(saved: unknown): Feedback[] {
+  if (!Array.isArray(saved)) return [];
+  return saved.flatMap((f): Feedback[] => {
+    if (!isObj(f) || typeof f.at !== 'number' || !Number.isFinite(new Date(f.at).getTime())
+      || !LANGS.includes(f.lang as Lang) || !FEEDBACK_AREAS.includes(f.area as FeedbackArea) || !isStr(f.text) || typeof f.wording !== 'boolean'
+      || (f.rating !== undefined && ![1, 2, 3, 4, 5].includes(f.rating as number)) || (f.ref !== undefined && !isStr(f.ref))) return [];
+    return [{
+      at: f.at, lang: f.lang as Lang, area: f.area as FeedbackArea, text: clip(f.text, FEEDBACK_TEXT_MAX), wording: f.wording,
+      ...(f.rating !== undefined ? { rating: f.rating as number } : {}), ...(f.ref !== undefined ? { ref: clip(f.ref, 200) } : {}),
+    }];
+  }).slice(-FEEDBACK_MAX);
+}
+
 export interface Store {
   v: 1;
   /** Save counter, used to keep two tabs in step. */
@@ -146,6 +167,7 @@ export interface Store {
   review: ReviewMemo;
   /** Date of the planned evening reminder (native app), 0 without one. */
   reminderAt: number;
+  feedback: Feedback[];
 }
 
 export type SetS = (fn: (s: Store) => Store) => void;
@@ -181,6 +203,7 @@ export function initial(): Store {
     offered: false,
     review: { finished: 0, askedAt: 0 },
     reminderAt: 0,
+    feedback: [],
   };
 }
 
@@ -229,6 +252,7 @@ export function restore(saved: unknown): Store {
     s.review = { finished: typeof r.finished === 'number' ? r.finished : 0, askedAt: typeof r.askedAt === 'number' ? r.askedAt : 0 };
   }
   if (typeof saved.reminderAt === 'number') s.reminderAt = saved.reminderAt;
+  s.feedback = restoreFeedback(saved.feedback);
   const screens: Screen[] = ['home', 'players', 'shop', ...GAME_IDS, 'host', 'join'];
   if (isStr(saved.screen) && screens.includes(saved.screen as Screen)) s.screen = saved.screen as Screen;
   if (isStr(saved.pending) && (GAME_IDS as string[]).includes(saved.pending)) s.pending = saved.pending as GameId;

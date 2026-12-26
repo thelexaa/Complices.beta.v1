@@ -4,3 +4,5 @@
 declare const __NET__: string;
 /** Beta build (branch beta/i18n): simulated purchases, beta badge and wording, even in the native app. */
 declare const __BETA__: boolean;
+/** Version and commit (or build date) of this build. */
+declare const __BUILD__: string;

@@ -8,6 +8,7 @@ import { T, lang, quote } from '../i18n';
 import type { Props } from '../store';
 import { Dot } from '../ui/Dot';
 import { byId, FitName, Chip, ContentLangNote, Pass, Podium, QuitTop, Scores, textLang, Top } from '../ui/kit';
+import { reportSheet } from '../ui/feedback';
 
 type Q = Pick<InviteQuestion, 'id' | 'text' | 'sample'>;
 
@@ -28,7 +29,7 @@ export function Invites({ S, set }: Props) {
   const up = (f: (u: InvitesUI) => InvitesUI) => set((s) => ({ ...s, invites: f(s.invites ?? ui) }));
   const home = () => set((s) => ({ ...s, screen: 'home' }));
   const pl = ui.players;
-  const quit = <QuitTop title={T.common.games.invites} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'intro' }))} />;
+  const quit = <QuitTop title={T.common.games.invites} report={reportSheet(S, set, 'invites')} onPause={() => set((s) => ({ ...s, screen: 'home' }))} onQuit={() => up((u) => ({ ...u, step: 'intro' }))} />;
 
   if (ui.step === 'intro') {
     const enough = S.players.length >= 3;
