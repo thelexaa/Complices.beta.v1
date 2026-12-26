@@ -4,7 +4,7 @@ import { FEEDBACK } from '../build';
 import { exportText, areaName, refOf, refsOf } from '../feedback';
 import { lang, T } from '../i18n';
 import { isNative, ONLINE, share } from '../native';
-import { clip, FEEDBACK_AREAS, FEEDBACK_MAX, FEEDBACK_TEXT_MAX, save as persist, type Feedback, type FeedbackArea, type FeedbackDraft, type GameId, type Props, type SetS, type Store } from '../store';
+import { clip, draftKey, keepDraft, FEEDBACK_AREAS, FEEDBACK_MAX, FEEDBACK_TEXT_MAX, save as persist, type Feedback, type FeedbackArea, type FeedbackDraft, type GameId, type Props, type SetS, type Store } from '../store';
 import { ArmedButton, Radios, Sheet } from './kit';
 
 const RATINGS = ['1', '2', '3', '4', '5'] as const;
@@ -58,23 +58,63 @@ export function FeedbackExport({ S, set }: Props) {
   );
 }
 
+/** Shown when the phone refused to save: the only way to get the text out before the page is closed. */
+function Rescue({ text }: { text: string }) {
+  const [copied, setCopied] = useState<boolean>();
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: 'nearest' });
+    box.current?.querySelector('button')?.focus({ preventScroll: true });
+  }, []);
+  const t = T.fb;
+  return (
+    <div class="stack" ref={box}>
+      <p class="paper" role="alert">{t.failed}</p>
+      <button class="ghost" onClick={async () => {
+        try { await navigator.clipboard.writeText(text); setCopied(true); }
+        catch { setCopied(false); }
+      }}>{t.copyNow}</button>
+      <p class="hint" role="status">{copied === undefined ? '' : copied ? t.copied : t.copyFailed}</p>
+      {copied === false && <textarea class="field statbox" readOnly value={text} aria-label={t.copyNow} />}
+    </div>
+  );
+}
+
 /** The areas offered here: online play only exists on the web builds. */
 const areas = () => FEEDBACK_AREAS.filter((a) => a !== 'online' || ONLINE);
 
 /**
  * `report`: opened to flag a text from a game (box already ticked, closes once saved). Otherwise the sheet
- * stays open after a save, on the next area. What is typed is kept in the store until saved.
+ * stays open after a save, on the next area. What is typed is kept in the store until saved
+ * (see `draftKey` for reports).
  */
 export function FeedbackSheet({ S, set, area: from, refId, report = false, onClose }: Props & { area: FeedbackArea; refId?: string; report?: boolean; onClose: () => void }) {
   const [status, setStatus] = useState('');
-  const title = useRef<HTMLHeadingElement>(null);
+  /** The entry the phone refused to save. */
+  const [failed, setFailed] = useState<Feedback>();
+  /** Saves made with the sheet staying open. */
+  const [saves, setSaves] = useState(0);
+  const message = useRef<HTMLParagraphElement>(null);
+  const select = useRef<HTMLSelectElement>(null);
   const t = T.fb;
-  const saved = S.feedbackDrafts[from];
-  // What is on screen as the sheet opens: never taken from a draft, which may be about an older question.
+  // What is on screen as the sheet opens.
   const [onScreen] = useState(refId);
+  const key = report ? draftKey(onScreen) : from;
+  /** The draft of a report on a screen that no reference tells apart: it goes with the sheet. */
+  const [unkept, setUnkept] = useState<FeedbackDraft>();
+  const saved = key ? S.feedbackDrafts[key] : unkept;
   const [picked, setPicked] = useState(from);
-  // A toast still showing would cover the title.
-  useEffect(() => { if (S.toast) set((s) => ({ ...s, toast: null })); }, []);
+  // A toast still showing would cover the title, or the error (the delayed save raises one too).
+  const coverError = failed && !!S.toast;
+  // Runs on open and when an error meets a toast, not on every toast: deliberate dependencies.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (S.toast) set((s) => ({ ...s, toast: null })); }, [coverError]);
+  // The next area is ready: keep the form in view (small phones), below the message.
+  useEffect(() => {
+    if (!saves) return;
+    message.current?.scrollIntoView({ block: 'start' });
+    select.current?.focus({ preventScroll: true });
+  }, [saves]);
   const written = !!saved && (saved.rating !== undefined || !!saved.text.trim() || saved.wording !== report);
   // A report opens on the current game and question, unless something was already entered.
   const kept: FeedbackDraft = written || (saved && !report) ? saved : { area: from, text: '', wording: report };
@@ -85,7 +125,10 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
   const ref = area === from ? onScreen : undefined;
   const edit = (change: Partial<FeedbackDraft>) => {
     setStatus('');
-    set((s) => ({ ...s, feedbackDrafts: { ...s.feedbackDrafts, [from]: { ...draft, ...change } } }));
+    setFailed(undefined);
+    const next = { ...draft, ...change };
+    if (key) set((s) => ({ ...s, feedbackDrafts: keepDraft(s.feedbackDrafts, key, next) }));
+    else setUnkept(next);
   };
   const empty = !rating && !text.trim() && !wording;
   const save = () => {
@@ -95,26 +138,27 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     const last = list.indexOf(area) === list.length - 1;
     const next: FeedbackDraft = { area: last ? area : list[list.indexOf(area) + 1], text: '', wording: false };
     const add = (s: Store): Store => {
-      const { [from]: _, ...others } = s.feedbackDrafts;
-      return { ...s, feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : { ...others, [from]: next } };
+      const { [key ?? '']: _, ...others } = s.feedbackDrafts;
+      return { ...s, feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : keepDraft(others, from, next) };
     };
-    // Written now, so that « saved » is only said when it is true.
-    const ok = persist(add(S));
-    set((s) => ({ ...add(s), ...(ok && report ? { toast: t.saved } : {}) }));
-    if (ok && report) { onClose(); return; }
-    setStatus(ok ? (last ? t.done : t.saved) : t.failed);
-    title.current?.focus();
+    // Written now, so that « saved » is only said when it is true. Otherwise the text stays in the field.
+    if (!persist(add(S))) { setStatus(''); setFailed(entry); return; }
+    set((s) => ({ ...add(s), ...(report ? { toast: t.saved } : {}) }));
+    if (report) { onClose(); return; }
+    setFailed(undefined);
+    setStatus(last ? t.done : t.saved);
+    setSaves((n) => n + 1);
   };
   const heading = report ? t.report : t.title;
   return (
     <Sheet label={heading} onClose={onClose}>
       <div class="stack">
-        <h3 ref={title}>{heading}</h3>
-        {/* Always in the accessibility tree, so that its text is announced when it arrives. */}
-        <p class={status ? 'paper' : 'sr'} role="status">{status}</p>
+        <h3>{heading}</h3>
         {!report && <FeedbackExport S={S} set={set} />}
+        {/* Always in the accessibility tree, so that its text is announced when it arrives. */}
+        <p ref={message} class={status ? 'paper' : 'sr'} role="status">{status}</p>
         <label class="lbl" for="fb-area">{t.areaLabel}</label>
-        <select id="fb-area" class="field" value={area} onChange={(e) => { const a = (e.target as HTMLSelectElement).value as FeedbackArea; setPicked(a); edit({ area: a }); }}>
+        <select ref={select} id="fb-area" class="field" value={area} onChange={(e) => { const a = (e.target as HTMLSelectElement).value as FeedbackArea; setPicked(a); edit({ area: a }); }}>
           {areas().map((a) => <option key={a} value={a}>{areaName(a)}</option>)}
         </select>
         <Radios id="fb-rating" cls="amb" title={t.rating} options={RATINGS} value={String(rating ?? '') as (typeof RATINGS)[number]} label={(v) => v} onPick={(v) => edit({ rating: Number(v) })} />
@@ -128,6 +172,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
         {text.length >= FEEDBACK_TEXT_MAX - 200 && <p class="hint" role="status">{text.length}/{FEEDBACK_TEXT_MAX}</p>}
         <label style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', fontWeight: 700 }}><input type="checkbox" checked={wording} onChange={(e) => edit({ wording: (e.target as HTMLInputElement).checked })} />{t.wording}</label>
         {ref && <p class="hint">{t.attached}</p>}
+        {failed && <Rescue text={exportText([...S.feedback, failed], __BUILD__)} />}
         <button class="btn block" disabled={empty} aria-describedby={empty ? 'fb-needed' : undefined} onClick={save}>{t.save}</button>
         {empty && <p class="hint" id="fb-needed">{t.needed}</p>}
         <button class="ghost" style={{ width: '100%' }} onClick={onClose}>{T.common.close}</button>

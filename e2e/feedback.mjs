@@ -50,7 +50,7 @@ try {
   assert.equal(await dialog.locator('[role=radio][aria-checked=true]').count(), 0);
   assert.equal(await page.evaluate(() => document.activeElement.getAttribute('role')), 'radio', 'focus stays in the dialog');
   assert.match(await dialog.innerText(), /Versão: \d+\.\d+\.\d+/);
-  assert.equal(await dialog.getByRole('status').first().textContent(), '', 'live region present before it has text');
+  assert.equal(await dialog.locator('[role=status].sr').textContent(), '', 'live region present before it has text');
   await radio('4').click();
   await dialog.locator('textarea').fill('Os preços estão claros.');
   await page.waitForTimeout(300); // the sheet listens once painted
@@ -69,6 +69,11 @@ try {
   await dialog.getByText('Opinião guardada neste telemóvel.').waitFor();
   assert.equal(await dialog.locator('select').inputValue(), 'texts', 'next area preselected');
   assert.equal(await dialog.locator('textarea').inputValue(), '');
+  await page.waitForTimeout(300);
+  for (const sel of ['[role=status].paper', 'select', 'textarea']) {
+    const b = await dialog.locator(sel).first().boundingBox();
+    assert.ok(b.y >= 0 && b.y + b.height <= 568, `${sel} in view after saving: ${b.y} + ${b.height}`);
+  }
   await click('Fechar');
 
   console.log('• report a text while writing in Petas, then while drawing in Traço a Traço: no secret shown');
@@ -82,7 +87,7 @@ try {
     await click('Assinalar um texto');
     assert.equal(await dialog.locator('select').inputValue(), area);
     assert.ok(await dialog.getByRole('checkbox').isChecked(), 'wording already ticked');
-    assert.match(await dialog.innerText(), /O que está em jogo fica anexado, sem mostrar a resposta\./);
+    assert.match(await dialog.innerText(), /A referência do ecrã atual fica anexada, sem mostrar a resposta\./);
     await secretFree(secret, area);
     await fits('report sheet');
     assert.equal(await dialog.getByRole('button', { name: 'Apagar as minhas opiniões' }).count(), 0);
@@ -114,7 +119,7 @@ try {
   await shot('feedback-pt-report');
   await saveFromPause();
 
-  console.log('• a draft left open takes the reference of the question on screen, not the old one');
+  console.log('• a draft left open stays with its question');
   const newGame = async () => {
     await page.locator('.gamecard.g-mytho').click();
     await page.locator('.topbar button.back').click();
@@ -132,15 +137,22 @@ try {
   await dialog.locator('textarea').fill('Rascunho.');
   await click('Fechar');
   await click('Pausar e ir ao início');
+  await page.locator('.gamecard.g-mytho').click();
+  await report('mytho', (await state()).mytho.game.round.question.truth);
+  assert.equal(await dialog.locator('textarea').inputValue(), 'Rascunho.', 'same question: the draft is back');
+  await click('Fechar');
+  await click('Pausar e ir ao início');
   await newGame();
   assert.notEqual(await question(), questionA);
   await report('mytho', (await state()).mytho.game.round.question.truth);
-  assert.equal(await dialog.locator('textarea').inputValue(), 'Rascunho.');
+  assert.equal(await dialog.locator('textarea').inputValue(), '', 'another question: nothing from the old one');
+  await dialog.locator('textarea').fill('Sobre B.');
   await click('Guardar');
   await click('Pausar e ir ao início');
   const [first, second] = (await state()).feedback.slice(-2);
   assert.match(second.ref, /^pt\/faits#\d+$/);
   assert.notEqual(second.ref, first.ref, 'the reference must be the new question’s');
+  assert.equal(second.text, 'Sobre B.');
   assert.ok(second.build);
 
   await page.locator('.gamecard.g-trait').click();
@@ -212,7 +224,7 @@ try {
   await dialog.locator('select').selectOption('online');
   await dialog.locator('textarea').fill('Último tema.');
   await click('Guardar');
-  await dialog.getByText('Feito, obrigado!').waitFor();
+  await dialog.getByText('Era o último tema').waitFor();
   assert.equal(await dialog.locator('select').inputValue(), 'online');
 
   console.log('• storage full: never says saved');
@@ -222,7 +234,33 @@ try {
   await dialog.locator('textarea').fill('Sem espaço.');
   await click('Guardar');
   await dialog.getByText('Não foi possível guardar neste telemóvel.').waitFor();
-  assert.equal(await page.getByText('Opinião guardada neste telemóvel.').count(), 0);
+  const rescued = async (comment, entries) => {
+    await page.waitForTimeout(500); // the delayed save has raised its toast by now
+    assert.equal(await page.getByText('Opinião guardada neste telemóvel.').count(), 0);
+    assert.equal(await page.locator('.toast').count(), 0, 'nothing over the error');
+    assert.equal(await dialog.locator('textarea.field:not([readonly])').inputValue(), comment, 'the text stays');
+    const copy = dialog.getByRole('button', { name: 'Copiar', exact: true });
+    const b = await dialog.getByRole('alert').boundingBox();
+    assert.ok(b.y >= 0 && b.y + b.height <= 568, `error in view: ${b.y}`);
+    await copy.click();
+    await dialog.getByText('Opiniões copiadas.').waitFor();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.ok(copied.includes(comment) && copied.includes(`(${entries})`), copied);
+  };
+  await rescued('Sem espaço.', 2);
+  await shot('feedback-pt-full');
+
+  console.log('• storage full while reporting from a game');
+  await page.reload();
+  await page.locator('.gamecard.g-mytho').click();
+  await page.locator('.topbar button.back').waitFor();
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await page.locator('.topbar button.back').click();
+  await click('Assinalar um texto');
+  await dialog.locator('textarea').fill('Sem espaço no jogo.');
+  await click('Guardar');
+  await dialog.getByRole('alert').waitFor();
+  await rescued('Sem espaço no jogo.', 2);
 
   console.log('• double tap on « Guardar » from the pause sheet keeps the game (touch)');
   for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 664 }]) {

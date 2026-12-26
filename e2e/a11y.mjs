@@ -38,15 +38,18 @@ try {
     await page.goto(BASE);
     await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
     await audit(page, `${theme}: accueil vide`);
-    await click(page, 'Donner mon avis');
-    await page.getByRole('radio', { name: '4', exact: true }).click();
-    await page.locator('#fb-text').fill('Test');
-    await audit(page, `${theme}: feuille avis`);
-    await click(page, 'Enregistrer');
-    await page.getByRole('button', { name: 'Effacer mes avis' }).click();
-    await audit(page, `${theme}: feuille avis, effacement`);
-    await click(page, 'Oui, effacer');
-    await click(page, 'Fermer');
+    // Beta only: a build with BETA=0 has no feedback.
+    if (await page.getByRole('button', { name: 'Donner mon avis' }).count()) {
+      await click(page, 'Donner mon avis');
+      await page.getByRole('radio', { name: '4', exact: true }).click();
+      await page.locator('#fb-text').fill('Test');
+      await audit(page, `${theme}: feuille avis`);
+      await click(page, 'Enregistrer');
+      await page.getByRole('button', { name: 'Effacer mes avis' }).click();
+      await audit(page, `${theme}: feuille avis, effacement`);
+      await click(page, 'Oui, effacer');
+      await click(page, 'Fermer');
+    }
     await page.locator('.gamecard.g-synchro').click();
     await audit(page, `${theme}: joueurs`);
     await click(page, 'Remplir avec 4 joueurs de démo');
@@ -69,9 +72,11 @@ try {
     // A sheet open over a game (pause or abandon), then back to the settings.
     await page.getByRole('button', { name: /Pause/ }).first().click();
     await audit(page, `${theme}: feuille Pause`);
-    await click(page, 'Signaler un texte');
-    await audit(page, `${theme}: feuille signaler un texte`);
-    await click(page, 'Fermer');
+    if (await page.getByRole('button', { name: 'Signaler un texte' }).count()) {
+      await click(page, 'Signaler un texte');
+      await audit(page, `${theme}: feuille signaler un texte`);
+      await click(page, 'Fermer');
+    }
     await page.getByRole('button', { name: 'Abandonner la partie' }).click();
 
     // Mytho: a verdict stamp, then the podium (5 rounds, 4 players).

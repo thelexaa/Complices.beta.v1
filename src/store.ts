@@ -113,14 +113,31 @@ export function bump(stats: Stats, key: 'games' | 'paywall' | 'purchases' | 'int
 export const FEEDBACK_AREAS = ['first', ...GAME_IDS, 'pass', 'shop', 'texts', 'online'] as const;
 export type FeedbackArea = (typeof FEEDBACK_AREAS)[number];
 export interface Feedback { at: number; lang: Lang; area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string; build?: string }
-/** What is typed in the feedback sheet and not saved yet, by the area the sheet was opened from. */
+/**
+ * What is typed in the feedback sheet and not saved yet. Keyed by the area (sheet opened from home) or, for a
+ * report, by what it was written on (`draftKey`): a text about one question must never follow to another.
+ */
 export interface FeedbackDraft { area: FeedbackArea; rating?: number; text: string; wording: boolean }
-export type FeedbackDrafts = Partial<Record<FeedbackArea, FeedbackDraft>>;
+export type FeedbackDrafts = Record<string, FeedbackDraft>;
 /** A reference is a place in a content file (`pt/faits#17`), never an id or a text: those can give away a secret. */
 export const REF_RE = /^(fr|en|pt)\/[a-z]+#\d+$|^perso$|^custom$/;
 const cleanRef = (ref: unknown): string | undefined => (isStr(ref) ? ref.split(' ').filter((r) => REF_RE.test(r)).join(' ') || undefined : undefined);
 export const FEEDBACK_MAX = 200;
 export const FEEDBACK_TEXT_MAX = 1000;
+export const FEEDBACK_DRAFTS_MAX = 5;
+
+const PLACES_RE = /^(fr|en|pt)\/[a-z]+#\d+( (fr|en|pt)\/[a-z]+#\d+)*$/;
+/**
+ * Where a report draft is kept: its reference, in the version it indexes. Nothing when the reference does not
+ * tell two screens apart (none, or a player's own text): such a draft is not kept.
+ */
+export const draftKey = (ref: string | undefined): string | undefined => (ref && PLACES_RE.test(ref) ? `${ref}@${__BUILD__}` : undefined);
+
+/** Puts a draft last (the most recent), and forgets the oldest ones. */
+export function keepDraft(drafts: FeedbackDrafts, key: string, draft: FeedbackDraft): FeedbackDrafts {
+  const { [key]: _, ...others } = drafts;
+  return Object.fromEntries([...Object.entries(others), [key, draft]].slice(-FEEDBACK_DRAFTS_MAX));
+}
 
 /** Saved entries only: malformed ones are dropped, the newest are kept. */
 function restoreFeedback(saved: unknown): Feedback[] {
@@ -140,13 +157,13 @@ function restoreFeedback(saved: unknown): Feedback[] {
 }
 
 function restoreDrafts(saved: unknown): FeedbackDrafts {
-  const out: FeedbackDrafts = {};
+  let out: FeedbackDrafts = {};
   if (!isObj(saved)) return out;
-  for (const from of FEEDBACK_AREAS) {
-    const d = saved[from];
+  for (const [key, d] of Object.entries(saved)) {
+    if (!(FEEDBACK_AREAS as readonly string[]).includes(key) && !PLACES_RE.test(key.split('@')[0])) continue;
     if (!isObj(d) || !FEEDBACK_AREAS.includes(d.area as FeedbackArea) || !isStr(d.text) || typeof d.wording !== 'boolean') continue;
     // Not `clip`: it trims, which would eat the space being typed.
-    out[from] = { area: d.area as FeedbackArea, text: d.text.slice(0, FEEDBACK_TEXT_MAX), wording: d.wording, ...([1, 2, 3, 4, 5].includes(d.rating as number) ? { rating: d.rating as number } : {}) };
+    out = keepDraft(out, key, { area: d.area as FeedbackArea, text: d.text.slice(0, FEEDBACK_TEXT_MAX), wording: d.wording, ...([1, 2, 3, 4, 5].includes(d.rating as number) ? { rating: d.rating as number } : {}) });
   }
   return out;
 }

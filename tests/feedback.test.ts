@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { exportText, opaqueRef, refOf } from '../src/feedback';
 import { setLang } from '../src/i18n';
-import { initial, REF_RE, restore, type Feedback } from '../src/store';
+import { draftKey, initial, keepDraft, REF_RE, restore, type Feedback } from '../src/store';
 
 const entry: Feedback = { at: Date.UTC(2026, 11, 26, 14, 3), lang: 'pt', area: 'mytho', rating: 4, text: 'Gralha na pergunta', wording: true, ref: 'pt/faits#1' };
 
@@ -92,6 +92,22 @@ describe('a reference never carries an id or a text', () => {
   it('a draft never keeps a reference: it is taken from the screen when the sheet opens', () => {
     const draft = { area: 'mytho', text: 'a', wording: true };
     expect(restore({ ...initial(), feedbackDrafts: { mytho: { ...draft, ref: 'pt/faits#1' } } }).feedbackDrafts).toEqual({ mytho: draft });
+  });
+  it('a report draft is kept under its reference and version, only when that tells the screen apart', () => {
+    expect(draftKey('pt/faits#1')).toBe(`pt/faits#1@${__BUILD__}`);
+    expect(draftKey('pt/synchro#1 pt/regles#2')).toBeTruthy();
+    for (const ref of [undefined, 'perso', 'custom', 'pt/invites#1 custom']) expect(draftKey(ref)).toBeUndefined();
+    const draft = { area: 'mytho' as const, text: 'a', wording: true };
+    const key = draftKey('pt/faits#1')!;
+    expect(restore({ ...initial(), feedbackDrafts: { [key]: draft, 'perso': draft, 'pt-t-cao': draft } }).feedbackDrafts).toEqual({ [key]: draft });
+  });
+  it('keeps the 5 most recent drafts', () => {
+    const draft = { area: 'mytho' as const, text: 'a', wording: true };
+    let drafts = {};
+    for (let i = 0; i < 7; i++) drafts = keepDraft(drafts, `pt/faits#${i}@x`, draft);
+    drafts = keepDraft(drafts, 'pt/faits#2@x', draft);
+    expect(Object.keys(drafts)).toEqual([3, 4, 5, 6, 2].map((i) => `pt/faits#${i}@x`));
+    expect(Object.keys(restore({ ...initial(), feedbackDrafts: { ...drafts, first: draft } }).feedbackDrafts)).toHaveLength(5);
   });
   it('keeps a draft as typed and drops a malformed one', () => {
     const draft = { area: 'shop', text: 'a ', wording: false, rating: 3 };

@@ -57,7 +57,7 @@ Pendant le jeu, un tap sur **Pausa → Assinalar um texto** note la phrase qui s
 
 ## Limites connues de la bêta
 
-- « Assinalar um texto » n'existe que là où il y a une pause ou une sortie : pas sur les écrans de préparation et de salon en ligne, de passage (sauf Rastilho), de résultats d'Ou Sim ou Sopas, Em Sintonia et Traço a Traço, de fin de partie, d'explosion du Rastilho, ni sur certains écrans de Cilada. Là, passer par **Dar a minha opinião → Textos e traduções**.
+- « Assinalar um texto » n'existe que là où il y a une pause ou une sortie : pas sur les écrans de préparation ni dans le salon en ligne de l'hôte (les invités l'ont en salle d'attente), de passage (sauf Rastilho), au compte à rebours d'Em Sintonia, de résultats d'Ou Sim ou Sopas, Em Sintonia et Traço a Traço, de fin de partie (sauf en ligne), d'explosion du Rastilho, ni sur certains écrans de Cilada. Là, passer par **Dar a minha opinião → Textos e traduções**.
 - Sur iPhone, une icône « Adicionar ao ecrã principal » garde ses propres données, séparées de Safari : saisir et exporter les avis depuis le même endroit.
 - Les pages légales (Privacidade, Condições…) ne sont qu'en français, signalées « (em francês) ».
 - Achats simulés : rien n'est débité.
