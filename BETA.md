@@ -71,10 +71,13 @@ Ne jamais fusionner `beta/i18n` telle quelle dans `main`. À annuler ou adapter 
 8. `src/net/peer.ts` : le préfixe de salon dépend de `__BETA__` (`complices-v1-` en production) : vérifier qu'il vaut bien celui de `main`.
 9. Budget de poids (`e2e/budget.mjs`) : le contenu en et pt ajoute environ 50 Ko gzip à la production ; le garder dans `check` ou ajuster les limites. Retirer aussi le job `beta` du `pages.yml` de `main`, et ne pas fusionner `docs/i18n-brief-P1.md` (consigne locale).
 10. Clé de sauvegarde écrite en dur dans les e2e : `complices.intl.v1` dans `e2e/scenarios.mjs` et `e2e/i18n.mjs`, à remettre à `complices.v1` avec celle de `src/store.ts` (`e2e/native.mjs`, sur build `BETA=0`, utilise déjà `complices.v1`).
+11. Retour de testeur (« Dar a minha opinião », « Assinalar um texto ») : gardé par `FEEDBACK = __BETA__` (`src/build.ts`), un build `BETA=0` n'en montre rien. Pour le retirer du code : `src/feedback.ts`, `src/ui/feedback.tsx`, `src/i18n/ns/feedback.ts`, `Store.feedback` et `feedbackDrafts` (`src/store.ts`), la prop `report` de `QuitTop`, `__BUILD__` (`vite.config.ts`), `e2e/feedback.mjs`, `tests/feedback.test.ts` et `docs/PLAN-TEST-PT.md`.
 
-## Écart connu (attend une décision du propriétaire)
+La référence exportée (`pt/faits#17`) est l'index, à partir de 0, dans `src/content/data/<langue>/faits.json` (`src/content/data/faits.json` pour `fr`) ; `synchro#` désigne la liste `words`, `regles#` la liste `rules` de `synchro.json`.
 
-Dans le `pages.yml` de `main`, le job `beta` (lecture seule) utilise `cache: npm`, cache partagé avec le build de production. Risque faible (exploitation volontaire seulement) ; correction : retirer `cache: npm` du job `beta`. Elle touche `main`, donc elle attend l'accord du propriétaire.
+## Cache npm du job bêta (résolu)
+
+Le job `beta` du `pages.yml` de `main` n'utilise plus le cache npm partagé avec la production : retiré sur décision du propriétaire le 26 décembre 2026 (`main` `7cc1146`).
 
 ## Réglages GitHub recommandés (au propriétaire, non faits)
 

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Player } from '../core/mytho';
-import { STORE } from '../build';
+import { FEEDBACK, STORE } from '../build';
 import { langAttr, localizedLangs } from '../content/localized';
 import { lang, T } from '../i18n';
 import { ranks } from '../core/util';
@@ -83,11 +83,11 @@ export function Chip({ p, suffix, fit }: { p: Player | undefined; suffix?: Compo
 
 /** The signature screen: a full-screen ticket that hides the previous player's secrets. */
 /** A button that ignores taps for a moment after it appears (screens that pop up mid-action). */
-export function ArmedButton({ delay = 1200, cls = 'btn block', onClick, children }: { delay?: number; cls?: string; onClick: () => void; children: ComponentChildren }) {
+export function ArmedButton({ delay = 1200, cls = 'btn block', focus = true, onClick, children }: { delay?: number; cls?: string; /** Takes the focus once armed: not for destructive buttons. */ focus?: boolean; onClick: () => void; children: ComponentChildren }) {
   const [armed, setArmed] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   // Like `Pass`: the focus lands on the button once it can be used (a screen with no title has none to take it).
-  useEffect(() => { const t = setTimeout(() => { setArmed(true); btn.current?.focus({ preventScroll: true }); }, delay); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => { setArmed(true); if (focus) btn.current?.focus({ preventScroll: true }); }, delay); return () => clearTimeout(t); }, []);
   return <button ref={btn} class={cls + (armed ? '' : ' arming')} style={`--arm:${delay}ms`} disabled={!armed} onClick={() => { if (armed) { void haptic('light'); onClick(); } }}>{children}</button>;
 }
 
@@ -181,7 +181,8 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
     const inerted: Element[] = [];
     for (let n: Element | null = el?.parentElement ?? null; n && n !== document.body; n = n.parentElement) {
       for (const sib of Array.from(n.parentElement?.children ?? [])) {
-        if (sib !== n && sib.tagName !== 'SCRIPT' && !sib.hasAttribute('inert')) { sib.setAttribute('inert', ''); inerted.push(sib); }
+        // A toast stays announced: it may be the answer to what was just done in another sheet.
+        if (sib !== n && sib.tagName !== 'SCRIPT' && !sib.classList.contains('toast') && !sib.hasAttribute('inert')) { sib.setAttribute('inert', ''); inerted.push(sib); }
       }
     }
     return () => {
@@ -323,10 +324,13 @@ export const byId = (players: Player[], id: string | undefined) => players.find(
 export function QuitTop({ title, onQuit, onPause, label, onAsk, report }: { title: string; onQuit: () => void; onPause?: () => void; label?: string; /** The question is open: a running clock must wait. */ onAsk?: (open: boolean) => void; /** Beta: the « report a text » sheet, which replaces this one until it is closed. */ report?: (close: () => void) => ComponentChildren }) {
   const [ask, setAsk] = useState<boolean | 'report'>(false);
   useEffect(() => { onAsk?.(!!ask); }, [ask]);
+  // Back from the report sheet, the second tap of a double tap on « Save » lands here: nothing destructive at once.
+  const [reported, setReported] = useState(false);
+  const leave = () => { setAsk(false); onQuit(); };
   return (
     <>
-      <Top title={title} onBack={() => setAsk(true)} backLabel={label ?? (onPause ? T.common.pause : T.common.quit)} />
-      {ask === 'report' && report?.(() => setAsk(true))}
+      <Top title={title} onBack={() => { setReported(false); setAsk(true); }} backLabel={label ?? (onPause ? T.common.pause : T.common.quit)} />
+      {ask === 'report' && report?.(() => { setReported(true); setAsk(true); })}
       {ask === true && (
         <Sheet label={T.common.quitGame} onClose={() => setAsk(false)}>
           <div class="stack">
@@ -334,8 +338,10 @@ export function QuitTop({ title, onQuit, onPause, label, onAsk, report }: { titl
             <p>{onPause ? T.common.pauseText : T.common.quitText}</p>
             {onPause && <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>{T.common.pauseHome}</button>}
             <button class="ghost" style={{ width: '100%' }} onClick={() => setAsk(false)}>{T.common.keepPlaying}</button>
-            {!STORE && report && <button class="link" onClick={() => setAsk('report')}>{T.demo.fb.report}</button>}
-            <button class={onPause ? 'link' : 'btn red block'} onClick={() => { setAsk(false); onQuit(); }}>{onPause ? T.common.abandon : T.common.quit}</button>
+            {FEEDBACK && report && <button class="link" onClick={() => setAsk('report')}>{T.fb.report}</button>}
+            {reported
+              ? <ArmedButton focus={false} cls={onPause ? 'link' : 'btn red block'} onClick={leave}>{onPause ? T.common.abandon : T.common.quit}</ArmedButton>
+              : <button class={onPause ? 'link' : 'btn red block'} onClick={leave}>{onPause ? T.common.abandon : T.common.quit}</button>}
           </div>
         </Sheet>
       )}

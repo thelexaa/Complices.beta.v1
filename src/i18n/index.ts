@@ -7,6 +7,7 @@
  * `T` and `lang` are live bindings: after `setLang()`, the next render reads the new language.
  */
 import { STORE } from '../build';
+import { FEEDBACK } from '../build';
 import { LANGS, type Lang, type Shape } from './core';
 import { common } from './ns/common';
 import { home } from './ns/home';
@@ -19,14 +20,16 @@ import { synchro } from './ns/synchro';
 import { trait } from './ns/trait';
 import { coup } from './ns/coup';
 import { demo } from './ns/demo';
+import { feedback } from './ns/feedback';
 
 export * from './core';
 
 // The store build must not carry any beta or demo wording: STORE is a build constant, so Rollup drops `demo`.
 const EMPTY_DEMO = { fr: {}, en: {}, pt: {} };
 const demoNs = STORE ? (EMPTY_DEMO as unknown as typeof demo) : demo;
+const fbNs = FEEDBACK ? feedback : (EMPTY_DEMO as unknown as typeof feedback);
 
-const NS = { common, home, shop, mytho, meche, ecart, invites, synchro, trait, coup, demo: demoNs };
+const NS = { common, home, shop, mytho, meche, ecart, invites, synchro, trait, coup, demo: demoNs, fb: fbNs };
 
 export type Texts = { readonly [K in keyof typeof NS]: Shape<(typeof NS)[K]['fr']> };
 

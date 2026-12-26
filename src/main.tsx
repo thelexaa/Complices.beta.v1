@@ -137,7 +137,10 @@ function App({ initial }: { initial: Store }) {
     if (otherTabs.current) { save(current); return; }
     saveTimer.current = setTimeout(() => {
       saveTimer.current = null;
-      if (!save(current) && !warned.current) { warned.current = true; setS((s) => ({ ...s, toast: T.common.saveFailed })); }
+      const ok = save(current);
+      if (!ok && !warned.current) setS((s) => ({ ...s, toast: T.common.saveFailed }));
+      // Warns again after a save that worked: the storage filled up a second time.
+      warned.current = !ok;
     }, 250);
   }, [S]);
   useEffect(() => {

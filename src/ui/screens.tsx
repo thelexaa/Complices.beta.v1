@@ -4,6 +4,7 @@ import {
   type GameId, type Props, type SetS,
 } from '../store';
 import { ENDONYM, LANG_SETTINGS, lang, quote, T } from '../i18n';
+import { FEEDBACK } from '../build';
 import { ONLINE, STORE } from '../native';
 import * as iap from '../native/purchases';
 import { HTML_LANG } from '../i18n/core';
@@ -63,8 +64,8 @@ export function Home({ S, set }: Props) {
         {ONLINE && <button class="btn paper-btn" onClick={() => go('join')}>{T.demo.joinRoom}</button>}
         <button class="btn paper-btn" onClick={() => go('shop')}>{T.home.shop}</button>
       </div>
-      {!STORE && <button class="btn paper-btn block feedback-open" onClick={() => setFeedback(true)}>{T.demo.fb.open}</button>}
-      {!STORE && feedback && <FeedbackSheet S={S} set={set} area="first" onClose={() => setFeedback(false)} />}
+      {FEEDBACK && <button class="btn paper-btn block" style={{ marginTop: '12px' }} onClick={() => setFeedback(true)}>{T.fb.open}</button>}
+      {FEEDBACK && feedback && <FeedbackSheet S={S} set={set} area="first" onClose={() => setFeedback(false)} />}
       {!STORE && <p class="disclaimer">{T.demo.disclaimer}</p>}
       <Radios id="amb-label" cls="amb" title={T.home.ambLabel} options={AMBS} value={S.amb} label={(v) => T.home.amb[v]}
         onPick={(amb) => set((s) => ({ ...s, amb }))} />
@@ -342,7 +343,7 @@ function ShopView({ S, set, store }: Props & { store?: StoreFront }) {
             <button class="ghost grow" onClick={() => setResetAsk(false)}>{T.demo.cancel}</button>
           </div>
         ) : <button class="link" onClick={() => setResetAsk(true)}>{T.demo.reset}</button>}
-        <FeedbackExport S={S} set={set} />
+        {FEEDBACK && <FeedbackExport S={S} set={set} />}
       </details>}
       {!STORE && item && <Checkout item={item} onClose={() => setCheckout(null)} onConfirm={() => { buy(item.id, set); setCheckout(null); }} />}
     </div>

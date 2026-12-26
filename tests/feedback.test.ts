@@ -1,9 +1,9 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { exportText, refOf } from '../src/feedback';
+import { exportText, opaqueRef, refOf } from '../src/feedback';
 import { setLang } from '../src/i18n';
-import { initial, restore, type Feedback } from '../src/store';
+import { initial, REF_RE, restore, type Feedback } from '../src/store';
 
-const entry: Feedback = { at: Date.UTC(2026, 11, 26, 14, 3), lang: 'pt', area: 'mytho', rating: 4, text: 'Gralha na pergunta', wording: true, ref: 'pt-x1' };
+const entry: Feedback = { at: Date.UTC(2026, 11, 26, 14, 3), lang: 'pt', area: 'mytho', rating: 4, text: 'Gralha na pergunta', wording: true, ref: 'pt/faits#1' };
 
 describe('saved feedback', () => {
   const back = (feedback: unknown) => restore({ ...initial(), feedback }).feedback;
@@ -35,8 +35,8 @@ describe('export text', () => {
     setLang('pt');
     expect(exportText([entry, { at: 0, lang: 'fr', area: 'shop', text: '', wording: false }], '1.0.0 (abc)')).toBe(
       'Complices beta: as minhas opiniões (2)\nVersão: 1.0.0 (abc)\n\n'
-      + '#1 · 2026-12-26 14:03 UTC · pt · Petas · 4/5 · Problema de tradução ou de texto\nRef.: pt-x1\nGralha na pergunta\n\n'
-      + '#2 · 1970-01-01 00:00 UTC · fr · Loja e preços');
+      + '#1 · 2026-12-26 14:03 UTC · pt · Petas (area=mytho) · 4/5 · Problema de tradução ou de texto\nRef.: pt/faits#1\nGralha na pergunta\n\n'
+      + '#2 · 1970-01-01 00:00 UTC · fr · Loja e preços (area=shop)');
   });
 });
 
@@ -44,7 +44,47 @@ describe('reference of what is on screen', () => {
   it('takes content ids from the game state, and nothing without a game', () => {
     const s = initial();
     expect(refOf(s, 'mytho')).toBeUndefined();
-    expect(refOf({ ...s, synchro: { step: 'duel', s: { players: [], duels: [], current: null }, start: 'x', startId: 'pt-s1', rule: 'pt-r1' } }, 'synchro')).toBe('pt-s1 pt-r1');
+    expect(refOf({ ...s, synchro: { step: 'duel', s: { players: [], duels: [], current: null }, start: 'x', startId: 'pt-s1', rule: 'pt-r1' } }, 'synchro')).toBeUndefined();
     expect(refOf({ ...s, coup: { step: 'dash' } as never }, 'coup')).toBeUndefined();
+  });
+});
+
+describe('a reference never carries an id or a text', () => {
+  const files = import.meta.glob<unknown>('../src/content/data/**/*.json', { eager: true, import: 'default' });
+  const ids = Object.values(files).flatMap((d) => (Array.isArray(d) ? d : Object.values(d as object).flat()) as { id: string }[]).map((x) => x.id);
+  it('is a place in a content file, for every content id of every language', () => {
+    expect(ids.length).toBeGreaterThan(1000);
+    for (const id of ids) expect(opaqueRef(id), id).toMatch(/^(fr|en|pt)\/[a-z]+#\d+$/);
+    const pt = files['../src/content/data/pt/trait.json'] as { id: string }[];
+    expect(opaqueRef(pt[2].id)).toBe('pt/trait#2');
+  });
+  it('drops the players’ own texts and unknown ids', () => {
+    expect(opaqueRef('perso:Coisas que a Mariana faz')).toBe('perso');
+    expect(opaqueRef('custom-0-12')).toBe('custom');
+    expect(opaqueRef('pt-f-inconnu')).toBeUndefined();
+  });
+  it('for every game', () => {
+    const s = initial();
+    const of = (patch: object, game: Parameters<typeof refOf>[1]) => refOf({ ...s, ...patch } as never, game);
+    const all = [
+      of({ mytho: { game: { round: { question: { id: 'pt-f-feijoada-ponte' } } } } }, 'mytho'),
+      of({ meche: { s: { prompt: { id: 'perso:Mariana' } } } }, 'meche'),
+      of({ ecart: { s: { dilemma: { id: 'pt-e-temp-02' } } } }, 'ecart'),
+      of({ synchro: { startId: 'pt-s-falesia', rule: 'nope' } }, 'synchro'),
+      of({ trait: { t: { word: 'Girafa', category: (files['../src/content/data/pt/trait.json'] as { category: string }[])[0].category } } }, 'trait'),
+      of({ invites: { step: 'answer', common: [{ id: 'pt-i-03' }], personal: {}, players: [], turn: 0 } }, 'invites'),
+      of({ coup: { step: 'mission', sel: 'a', k: { players: [{ id: 'a', mission: 'pt-c-n1-01' }] } } }, 'coup'),
+    ];
+    for (const ref of all) for (const token of (ref ?? 'missing').split(' ')) expect(token).toMatch(REF_RE);
+  });
+  it('a saved entry loses any other form of reference', () => {
+    const back = (ref: string) => restore({ ...initial(), feedback: [{ ...entry, ref }] }).feedback[0].ref;
+    expect(back('pt-t-cao')).toBeUndefined();
+    expect(back('perso:Mariana Silva')).toBeUndefined();
+    expect(back('pt/trait#1 perso')).toBe('pt/trait#1 perso');
+  });
+  it('keeps a draft as typed and drops a malformed one', () => {
+    const draft = { area: 'shop', text: 'a ', wording: false, rating: 3 };
+    expect(restore({ ...initial(), feedbackDrafts: { first: draft, mytho: { area: 'x' } } }).feedbackDrafts).toEqual({ first: draft });
   });
 });

@@ -43,7 +43,6 @@ try {
     await page.locator('#fb-text').fill('Test');
     await audit(page, `${theme}: feuille avis`);
     await click(page, 'Enregistrer');
-    await click(page, 'Donner mon avis');
     await page.getByRole('button', { name: 'Effacer mes avis' }).click();
     await audit(page, `${theme}: feuille avis, effacement`);
     await click(page, 'Oui, effacer');

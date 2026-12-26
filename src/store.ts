@@ -1,4 +1,4 @@
-import { STORE } from './build';
+import { FEEDBACK, STORE } from './build';
 import { euros, isLangSetting, LANGS, lang, T, type Lang, type LangSetting } from './i18n';
 import type { Player } from './core/mytho';
 import type { ReviewMemo } from './core/review';
@@ -113,6 +113,12 @@ export function bump(stats: Stats, key: 'games' | 'paywall' | 'purchases' | 'int
 export const FEEDBACK_AREAS = ['first', ...GAME_IDS, 'pass', 'shop', 'texts', 'online'] as const;
 export type FeedbackArea = (typeof FEEDBACK_AREAS)[number];
 export interface Feedback { at: number; lang: Lang; area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string }
+/** What is typed in the feedback sheet and not saved yet, by the area the sheet was opened from. */
+export interface FeedbackDraft { area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string }
+export type FeedbackDrafts = Partial<Record<FeedbackArea, FeedbackDraft>>;
+/** A reference is a place in a content file (`pt/faits#17`), never an id or a text: those can give away a secret. */
+export const REF_RE = /^(fr|en|pt)\/[a-z]+#\d+$|^perso$|^custom$/;
+const cleanRef = (ref: unknown): string | undefined => (isStr(ref) ? ref.split(' ').filter((r) => REF_RE.test(r)).join(' ') || undefined : undefined);
 export const FEEDBACK_MAX = 200;
 export const FEEDBACK_TEXT_MAX = 1000;
 
@@ -123,11 +129,25 @@ function restoreFeedback(saved: unknown): Feedback[] {
     if (!isObj(f) || typeof f.at !== 'number' || !Number.isFinite(new Date(f.at).getTime())
       || !LANGS.includes(f.lang as Lang) || !FEEDBACK_AREAS.includes(f.area as FeedbackArea) || !isStr(f.text) || typeof f.wording !== 'boolean'
       || (f.rating !== undefined && ![1, 2, 3, 4, 5].includes(f.rating as number)) || (f.ref !== undefined && !isStr(f.ref))) return [];
+    const ref = cleanRef(f.ref);
     return [{
       at: f.at, lang: f.lang as Lang, area: f.area as FeedbackArea, text: clip(f.text, FEEDBACK_TEXT_MAX), wording: f.wording,
-      ...(f.rating !== undefined ? { rating: f.rating as number } : {}), ...(f.ref !== undefined ? { ref: clip(f.ref, 200) } : {}),
+      ...(f.rating !== undefined ? { rating: f.rating as number } : {}), ...(ref ? { ref } : {}),
     }];
   }).slice(-FEEDBACK_MAX);
+}
+
+function restoreDrafts(saved: unknown): FeedbackDrafts {
+  const out: FeedbackDrafts = {};
+  if (!isObj(saved)) return out;
+  for (const from of FEEDBACK_AREAS) {
+    const d = saved[from];
+    if (!isObj(d) || !FEEDBACK_AREAS.includes(d.area as FeedbackArea) || !isStr(d.text) || typeof d.wording !== 'boolean') continue;
+    const ref = cleanRef(d.ref);
+    // Not `clip`: it trims, which would eat the space being typed.
+    out[from] = { area: d.area as FeedbackArea, text: d.text.slice(0, FEEDBACK_TEXT_MAX), wording: d.wording, ...([1, 2, 3, 4, 5].includes(d.rating as number) ? { rating: d.rating as number } : {}), ...(ref ? { ref } : {}) };
+  }
+  return out;
 }
 
 export interface Store {
@@ -168,6 +188,7 @@ export interface Store {
   /** Date of the planned evening reminder (native app), 0 without one. */
   reminderAt: number;
   feedback: Feedback[];
+  feedbackDrafts: FeedbackDrafts;
 }
 
 export type SetS = (fn: (s: Store) => Store) => void;
@@ -204,6 +225,7 @@ export function initial(): Store {
     review: { finished: 0, askedAt: 0 },
     reminderAt: 0,
     feedback: [],
+    feedbackDrafts: {},
   };
 }
 
@@ -252,7 +274,10 @@ export function restore(saved: unknown): Store {
     s.review = { finished: typeof r.finished === 'number' ? r.finished : 0, askedAt: typeof r.askedAt === 'number' ? r.askedAt : 0 };
   }
   if (typeof saved.reminderAt === 'number') s.reminderAt = saved.reminderAt;
-  s.feedback = restoreFeedback(saved.feedback);
+  if (FEEDBACK) {
+    s.feedback = restoreFeedback(saved.feedback);
+    s.feedbackDrafts = restoreDrafts(saved.feedbackDrafts);
+  }
   const screens: Screen[] = ['home', 'players', 'shop', ...GAME_IDS, 'host', 'join'];
   if (isStr(saved.screen) && screens.includes(saved.screen as Screen)) s.screen = saved.screen as Screen;
   if (isStr(saved.pending) && (GAME_IDS as string[]).includes(saved.pending)) s.pending = saved.pending as GameId;

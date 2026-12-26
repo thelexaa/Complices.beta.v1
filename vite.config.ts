@@ -80,8 +80,9 @@ function webMeta(): Plugin {
   };
 }
 
-/** Shown in the beta feedback export: package version and commit, or the build date outside git. */
+/** Shown in the beta feedback export: the APK's version name, else package version and commit (or build date). */
 function buildId(): string {
+  if (process.env.VERSION_NAME) return process.env.VERSION_NAME;
   const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
   let commit = '';
   try { commit = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* not a git checkout */ }
@@ -100,6 +101,6 @@ export default defineConfig({
   build: { target: 'es2020', assetsInlineLimit: 100000000, cssCodeSplit: false, outDir: process.env.NET === 'peer' ? 'dist-web' : process.env.NET === 'native' ? 'dist-native' : 'dist' },
   test: {
     include: ['tests/**/*.test.ts'],
-    coverage: { provider: 'v8', include: ['src/core/**', 'src/net/mythoNet.ts', 'src/store.ts'], reporter: ['text-summary', 'text'] },
+    coverage: { provider: 'v8', include: ['src/core/**', 'src/net/mythoNet.ts', 'src/store.ts', 'src/feedback.ts'], reporter: ['text-summary', 'text'] },
   },
 });

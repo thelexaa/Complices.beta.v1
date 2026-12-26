@@ -40,6 +40,8 @@ jobs:
       - name: Types et tests unitaires
         run: npx tsc && npx vitest run
       - run: npm run build:native
+      - name: Vérifier le budget de poids
+        run: node e2e/budget.mjs dist-native
       - name: Vérifier que le bundle est bien la bêta
         run: "! grep -q NativePurchases dist-native/index.html && ! grep -qE 'id=io[.]github[.]thelexaa[.]complices([^.]|$)' dist-native/index.html && grep -q 'beta FR·EN·PT by TheLeXaa' dist-native/index.html"
       - run: npx cap sync android

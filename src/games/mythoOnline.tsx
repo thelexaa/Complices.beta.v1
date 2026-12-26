@@ -11,6 +11,7 @@ import { T, lang, quote } from '../i18n';
 import { openTransport, type Peer, type Transport } from '../net/transport';
 import { COLORS, owns, PACKS, type Props, type SetS, type Store } from '../store';
 import { byId, Chip, ContentLangNote, Podium, Scores, Top, QuitTop } from '../ui/kit';
+import { onlineReportSheet } from '../ui/feedback';
 import { answerLang, bestLang, buildPool, MODES, QuestionCard, RevealCard, ShareBlock, VoteList, WriteBox } from './mytho';
 
 export interface HostUI { h: HostGame }
@@ -195,7 +196,7 @@ export function Host({ S, set }: Props) {
 
   return (
     <div class="stack-lg">
-      <QuitTop title={T.mytho.roomTitle(h.code.toUpperCase())} label={T.common.close} onQuit={close} />
+      <QuitTop title={T.mytho.roomTitle(h.code.toUpperCase())} label={T.common.close} onQuit={close} report={onlineReportSheet(S, set, h.game.round?.question.id)} />
       <PlayView p={p} me={me.cid} sending={null} mineText={h.game.round?.answers[me.cid]}
         onAnswer={(t) => upH((x) => advance({ ...x, game: submitAnswer(x.game!, me.cid, t).state }))}
         onVote={(id) => upH((x) => advance({ ...x, game: castVote(x.game!, me.cid, id) }))}
@@ -333,7 +334,7 @@ function GuestRoom({ S, set, code }: Props & { code: string }) {
 
   return (
     <div class="stack-lg">
-      <QuitTop title={T.mytho.roomTitle(code.toUpperCase())} label={T.common.quit} onQuit={leave} />
+      <QuitTop title={T.mytho.roomTitle(code.toUpperCase())} label={T.common.quit} onQuit={leave} report={onlineReportSheet(S, set, p?.qid)} />
       {notice && !sending && <p class="paper" role="status">{notice}</p>}
       {lost && p && <p class="paper" role="status">{T.mytho.hostLost}</p>}
       {!p ? (
