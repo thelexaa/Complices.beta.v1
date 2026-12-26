@@ -27,10 +27,10 @@ jobs:
         with:
           ref: beta/i18n
           persist-credentials: false
+      # No npm cache here: the cache is shared with the production build, and this job runs beta code.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm ci
       - run: npx tsc && npx vitest run
       - run: npm run build:web
