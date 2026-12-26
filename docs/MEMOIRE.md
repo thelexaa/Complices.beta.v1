@@ -19,6 +19,9 @@ Dernière mise à jour : 25 décembre 2026 (version 1.3).
 - Plan, audits et journal : `11-beta-i18n/` du dépôt privé `complices-etudes`.
 - Avis des testeurs (P3, builds bêta seuls) : bouton sur l’accueil et « Signaler un texte » dans la feuille Pause ; les avis restent dans la sauvegarde du téléphone, à copier ou partager (aucun serveur).
 - Rien ne revient dans `main` sans décision explicite du propriétaire.
+- **État au 26 décembre 2026 : chantier bêta clos (P3 et P4).** En ligne : https://thelexaa.github.io/Complices.beta.v1/beta/ (version `b2a4536`). Retour de testeur (P3) terminé. Audits P3, 6 tours : PT 9,5 (tour 3), sécurité 9,5 (tour 2), performance 9,5 (tour 1), architecture 9,5 (tour 5), UX 9,5 et QA 9,5 (tour 6).
+- Restes cosmétiques connus (stockage plein seulement) : sur la clé partagée de Cilada, un second signalement refusé remplace le premier dans la copie ; après un refus, enregistrer sous un autre thème laisse un doublon et « Ainda por guardar : 1 » ; un signalement refusé, retouché mais non réenregistré, garde son ancien texte dans la copie.
+- Prochaines étapes, au propriétaire : tests sur de vrais téléphones au Portugal (`docs/FOLHA-TESTE-PT.md`) ; APK bêta plus tard (`beta-android.yml` existe, clé de debug propre à chaque exécution : désinstaller entre deux versions) ; décider du retour de la traduction dans `main` (`BETA.md`, « Retour vers main »).
 
 ## Comment on en est arrivé là
 
