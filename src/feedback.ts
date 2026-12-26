@@ -76,7 +76,7 @@ export function refOf(S: Store, game: GameId): string | undefined {
 export function exportText(list: Feedback[], build: string): string {
   const t = T.fb;
   const entries = list.map((f, i) => [
-    [`#${i + 1}`, new Date(f.at).toISOString().slice(0, 16).replace('T', ' ') + ' UTC', f.lang, `${areaName(f.area)} (area=${f.area})`, f.rating ? `${f.rating}/5` : '', f.wording ? t.wording : ''].filter(Boolean).join(' · '),
+    [`#${i + 1}`, new Date(f.at).toISOString().slice(0, 16).replace('T', ' ') + ' UTC', f.build ? t.version(f.build) : '', f.lang, `${areaName(f.area)} (area=${f.area})`, f.rating ? `${f.rating}/5` : '', f.wording ? t.wording : ''].filter(Boolean).join(' · '),
     f.ref ? t.ref(f.ref) : '',
     f.text,
   ].filter(Boolean).join('\n'));

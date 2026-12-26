@@ -23,7 +23,7 @@ try {
     setTimeout(() => rej(new Error('preview timeout')), 20000);
   });
   browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, locale: 'pt-PT', permissions: ['clipboard-read', 'clipboard-write'] });
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, locale: 'pt-PT', permissions: ['clipboard-read', 'clipboard-write'] });
   await ctx.addInitScript(() => { navigator.share = async (data) => { window.shared = data.text; }; });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
@@ -48,6 +48,9 @@ try {
   assert.equal(await radio('4').getAttribute('aria-checked'), 'true');
   await click('Retirar a nota');
   assert.equal(await dialog.locator('[role=radio][aria-checked=true]').count(), 0);
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('role')), 'radio', 'focus stays in the dialog');
+  assert.match(await dialog.innerText(), /Versão: \d+\.\d+\.\d+/);
+  assert.equal(await dialog.getByRole('status').first().textContent(), '', 'live region present before it has text');
   await radio('4').click();
   await dialog.locator('textarea').fill('Os preços estão claros.');
   await page.waitForTimeout(300); // the sheet listens once painted
@@ -79,9 +82,15 @@ try {
     await click('Assinalar um texto');
     assert.equal(await dialog.locator('select').inputValue(), area);
     assert.ok(await dialog.getByRole('checkbox').isChecked(), 'wording already ticked');
-    assert.match(await dialog.innerText(), /A pergunta em jogo fica anexada\./);
+    assert.match(await dialog.innerText(), /O que está em jogo fica anexado, sem mostrar a resposta\./);
     await secretFree(secret, area);
     await fits('report sheet');
+    assert.equal(await dialog.getByRole('button', { name: 'Apagar as minhas opiniões' }).count(), 0);
+    assert.equal(await dialog.getByRole('button', { name: 'Copiar as minhas opiniões' }).count(), 0);
+    await page.waitForTimeout(400); // the sheet slides up
+    const field = await dialog.locator('textarea').boundingBox();
+    assert.ok(field.y + field.height <= 568, `comment field visible without scrolling: ${field.y + field.height}`);
+    assert.equal(await page.locator('.toast').count(), 0, 'no toast over the sheet title');
   };
   const saveFromPause = async () => {
     await click('Guardar');
@@ -104,6 +113,35 @@ try {
   await dialog.locator('textarea').fill('Gralha na pergunta.');
   await shot('feedback-pt-report');
   await saveFromPause();
+
+  console.log('• a draft left open takes the reference of the question on screen, not the old one');
+  const newGame = async () => {
+    await page.locator('.gamecard.g-mytho').click();
+    await page.locator('.topbar button.back').click();
+    await click('Desistir do jogo'); // back to the setup of the game, players kept
+    await page.locator('.option').filter({ hasText: 'Factos verdadeiros' }).click();
+    await page.locator('.btn.sticky-cta').click();
+    await page.locator('.paper .q').waitFor();
+    await page.waitForTimeout(400);
+  };
+  const question = async () => (await state()).mytho.game.round.question.id;
+  await page.locator('.gamecard.g-mytho').click();
+  await page.locator('.topbar button.back').waitFor();
+  const questionA = await question();
+  await report('mytho', (await state()).mytho.game.round.question.truth);
+  await dialog.locator('textarea').fill('Rascunho.');
+  await click('Fechar');
+  await click('Pausar e ir ao início');
+  await newGame();
+  assert.notEqual(await question(), questionA);
+  await report('mytho', (await state()).mytho.game.round.question.truth);
+  assert.equal(await dialog.locator('textarea').inputValue(), 'Rascunho.');
+  await click('Guardar');
+  await click('Pausar e ir ao início');
+  const [first, second] = (await state()).feedback.slice(-2);
+  assert.match(second.ref, /^pt\/faits#\d+$/);
+  assert.notEqual(second.ref, first.ref, 'the reference must be the new question’s');
+  assert.ok(second.build);
 
   await page.locator('.gamecard.g-trait').click();
   await page.locator('.btn.block').last().click();
@@ -131,17 +169,20 @@ try {
   await page.waitForTimeout(800);
   await page.reload();
   await click('Dar a minha opinião');
-  await dialog.getByText('3 opiniões guardadas').waitFor();
+  await dialog.getByText('4 opiniões guardadas').waitFor();
   await click('Copiar as minhas opiniões');
   await dialog.getByText('Opiniões copiadas.').waitFor();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  assert.match(text, /^Complices beta: as minhas opiniões \(3\)\nVersão: \d+\.\d+\.\d+ \(\w/);
-  assert.match(text, / · pt · Loja e preços \(area=shop\) · 4\/5\nOs preços estão claros\./);
+  assert.match(text, /^Complices beta: as minhas opiniões \(4\)\nVersão: \d+\.\d+\.\d+ \(\w/);
+  assert.match(text, / · Versão: [^·]+ · pt · Loja e preços \(area=shop\) · 4\/5\nOs preços estão claros\./);
   assert.match(text, / · pt · Petas \(area=mytho\) · Problema de tradução ou de texto\nRef\.: pt\/faits#\d+\nGralha na pergunta\./);
   assert.match(text, /Traço a Traço \(area=trait\)[^\n]*\nRef\.: pt\/trait#\d+/);
   await click('Partilhar');
   assert.equal(await page.evaluate(() => window.shared), text);
+  await dialog.locator('textarea').fill('rascunho privado');
   await click('Fechar');
+  await page.waitForTimeout(800); // the store is written after a short delay
+  assert.equal((await state()).feedbackDrafts.first.text, 'rascunho privado');
   await click('Loja');
   await page.getByText('Métricas da beta').click();
   const doubleTap = async (target, name) => {
@@ -155,16 +196,27 @@ try {
     await target.waitForTimeout(300);
   };
   await doubleTap(page, 'Apagar as minhas opiniões');
-  assert.equal((await state()).feedback.length, 3, 'a double tap must not erase');
+  assert.equal((await state()).feedback.length, 4, 'a double tap must not erase');
   const link = page.getByRole('button', { name: 'Apagar as minhas opiniões', exact: true });
   if (await link.count()) await link.click(); // else the question is still open
   await click('Apagar todas as opiniões');
   await page.getByText('Ainda não há opiniões guardadas.').waitFor();
   await page.waitForFunction(() => document.activeElement.textContent === 'Ainda não há opiniões guardadas.');
+  await page.waitForTimeout(400);
+  assert.deepEqual((await state()).feedbackDrafts, {}, 'erasing also erases the drafts');
+
+  console.log('• the quick grid ends on the last area');
+  await page.reload();
+  await page.locator('.topbar button.back').click();
+  await click('Dar a minha opinião');
+  await dialog.locator('select').selectOption('online');
+  await dialog.locator('textarea').fill('Último tema.');
+  await click('Guardar');
+  await dialog.getByText('Feito, obrigado!').waitFor();
+  assert.equal(await dialog.locator('select').inputValue(), 'online');
 
   console.log('• storage full: never says saved');
   await page.reload();
-  await page.locator('.topbar button.back').click();
   await click('Dar a minha opinião');
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
   await dialog.locator('textarea').fill('Sem espaço.');
@@ -197,6 +249,7 @@ try {
     await p.waitForTimeout(500);
     const after = await p.evaluate(() => JSON.parse(localStorage.getItem('complices.intl.v1')));
     assert.ok(after.mytho.game, `${viewport.width}x${viewport.height}: the game was quit`);
+    assert.equal(after.screen, 'mytho', `${viewport.width}x${viewport.height}: the second tap left the game for home`);
     assert.equal(after.feedback.length, 1);
     await touch.close();
   }

@@ -336,7 +336,9 @@ export function QuitTop({ title, onQuit, onPause, label, onAsk, report }: { titl
           <div class="stack">
             <h3>{onPause ? T.common.pauseAsk : T.common.quitAsk}</h3>
             <p>{onPause ? T.common.pauseText : T.common.quitText}</p>
-            {onPause && <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>{T.common.pauseHome}</button>}
+            {onPause && (reported
+              ? <ArmedButton delay={600} focus={false} onClick={() => { setAsk(false); onPause(); }}>{T.common.pauseHome}</ArmedButton>
+              : <button class="btn block" onClick={() => { setAsk(false); onPause(); }}>{T.common.pauseHome}</button>)}
             <button class="ghost" style={{ width: '100%' }} onClick={() => setAsk(false)}>{T.common.keepPlaying}</button>
             {FEEDBACK && report && <button class="link" onClick={() => setAsk('report')}>{T.fb.report}</button>}
             {reported

@@ -16,6 +16,12 @@ describe('saved feedback', () => {
     expect(restore(old).feedback).toEqual([]);
     expect(back('nope')).toEqual([]);
   });
+  it('keeps the version each entry was written on, and prints it', () => {
+    const versioned = { ...entry, build: '1.0.0 (abc)' };
+    expect(back([versioned])).toEqual([versioned]);
+    expect(back([{ ...entry, build: 3 }])).toEqual([entry]);
+    expect(exportText([versioned], '1.0.0 (def)')).toContain('UTC · Version : 1.0.0 (abc) · pt');
+  });
   it('drops malformed entries', () => {
     const bad = [null, 3, { ...entry, at: 'x' }, { ...entry, at: 1e20 }, { ...entry, lang: 'de' }, { ...entry, area: 'x' },
       { ...entry, rating: 6 }, { ...entry, rating: '4' }, { ...entry, text: 1 }, { ...entry, wording: 'yes' }, { ...entry, ref: 2 }];
@@ -82,6 +88,10 @@ describe('a reference never carries an id or a text', () => {
     expect(back('pt-t-cao')).toBeUndefined();
     expect(back('perso:Mariana Silva')).toBeUndefined();
     expect(back('pt/trait#1 perso')).toBe('pt/trait#1 perso');
+  });
+  it('a draft never keeps a reference: it is taken from the screen when the sheet opens', () => {
+    const draft = { area: 'mytho', text: 'a', wording: true };
+    expect(restore({ ...initial(), feedbackDrafts: { mytho: { ...draft, ref: 'pt/faits#1' } } }).feedbackDrafts).toEqual({ mytho: draft });
   });
   it('keeps a draft as typed and drops a malformed one', () => {
     const draft = { area: 'shop', text: 'a ', wording: false, rating: 3 };

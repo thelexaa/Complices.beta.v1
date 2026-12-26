@@ -51,7 +51,7 @@ export function FeedbackExport({ S, set }: Props) {
         // « Cancel » takes the place of the link, so a double tap deletes nothing.
         <div class="stack">
           <button ref={cancelRef} class="ghost" onClick={() => { refocusRef.current = 'cancelled'; setAsk(false); }}>{T.demo.cancel}</button>
-          <ArmedButton focus={false} cls="btn outline-bad block" onClick={() => { refocusRef.current = 'deleted'; set((s) => ({ ...s, feedback: [] })); setAsk(false); }}>{t.clearConfirm}</ArmedButton>
+          <ArmedButton focus={false} cls="btn outline-bad block" onClick={() => { refocusRef.current = 'deleted'; set((s) => ({ ...s, feedback: [], feedbackDrafts: {} })); setAsk(false); }}>{t.clearConfirm}</ArmedButton>
         </div>
       ) : <button class="link" ref={at} onClick={() => setAsk(true)}>{t.clear}</button>}
     </div>
@@ -70,22 +70,30 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
   const title = useRef<HTMLHeadingElement>(null);
   const t = T.fb;
   const saved = S.feedbackDrafts[from];
+  // What is on screen as the sheet opens: never taken from a draft, which may be about an older question.
+  const [onScreen] = useState(refId);
+  const [picked, setPicked] = useState(from);
+  // A toast still showing would cover the title.
+  useEffect(() => { if (S.toast) set((s) => ({ ...s, toast: null })); }, []);
   const written = !!saved && (saved.rating !== undefined || !!saved.text.trim() || saved.wording !== report);
   // A report opens on the current game and question, unless something was already entered.
-  const draft: FeedbackDraft = written || (saved && !report) ? saved : { area: from, text: '', wording: report };
+  const kept: FeedbackDraft = written || (saved && !report) ? saved : { area: from, text: '', wording: report };
+  // A report starts on the area it was opened from, whatever an older draft had picked.
+  const draft = report ? { ...kept, area: picked } : kept;
   const { area, rating, text, wording } = draft;
-  const fullRef = written ? saved.ref : refId;
   // The reference belongs to the screen the sheet was opened from, not to another area picked afterwards.
-  const ref = area === from ? fullRef : undefined;
+  const ref = area === from ? onScreen : undefined;
   const edit = (change: Partial<FeedbackDraft>) => {
     setStatus('');
-    set((s) => ({ ...s, feedbackDrafts: { ...s.feedbackDrafts, [from]: { ...draft, ...(fullRef ? { ref: fullRef } : {}), ...change } } }));
+    set((s) => ({ ...s, feedbackDrafts: { ...s.feedbackDrafts, [from]: { ...draft, ...change } } }));
   };
   const empty = !rating && !text.trim() && !wording;
   const save = () => {
-    const entry: Feedback = { at: Date.now(), lang, area, ...(rating ? { rating } : {}), text: clip(text, FEEDBACK_TEXT_MAX), wording, ...(ref ? { ref } : {}) };
+    const entry: Feedback = { at: Date.now(), lang, area, ...(rating ? { rating } : {}), text: clip(text, FEEDBACK_TEXT_MAX), wording, ...(ref ? { ref } : {}), build: __BUILD__ };
     const list = areas();
-    const next: FeedbackDraft = { area: list[(list.indexOf(area) + 1) % list.length], text: '', wording: false };
+    // The quick grid ends on the last area instead of starting over.
+    const last = list.indexOf(area) === list.length - 1;
+    const next: FeedbackDraft = { area: last ? area : list[list.indexOf(area) + 1], text: '', wording: false };
     const add = (s: Store): Store => {
       const { [from]: _, ...others } = s.feedbackDrafts;
       return { ...s, feedback: [...s.feedback, entry].slice(-FEEDBACK_MAX), feedbackDrafts: report ? others : { ...others, [from]: next } };
@@ -94,7 +102,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     const ok = persist(add(S));
     set((s) => ({ ...add(s), ...(ok && report ? { toast: t.saved } : {}) }));
     if (ok && report) { onClose(); return; }
-    setStatus(ok ? t.saved : t.failed);
+    setStatus(ok ? (last ? t.done : t.saved) : t.failed);
     title.current?.focus();
   };
   const heading = report ? t.report : t.title;
@@ -102,14 +110,19 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
     <Sheet label={heading} onClose={onClose}>
       <div class="stack">
         <h3 ref={title}>{heading}</h3>
-        <p class="paper" role="status" hidden={!status}>{status}</p>
-        <FeedbackExport S={S} set={set} />
+        {/* Always in the accessibility tree, so that its text is announced when it arrives. */}
+        <p class={status ? 'paper' : 'sr'} role="status">{status}</p>
+        {!report && <FeedbackExport S={S} set={set} />}
         <label class="lbl" for="fb-area">{t.areaLabel}</label>
-        <select id="fb-area" class="field" value={area} onChange={(e) => edit({ area: (e.target as HTMLSelectElement).value as FeedbackArea })}>
+        <select id="fb-area" class="field" value={area} onChange={(e) => { const a = (e.target as HTMLSelectElement).value as FeedbackArea; setPicked(a); edit({ area: a }); }}>
           {areas().map((a) => <option key={a} value={a}>{areaName(a)}</option>)}
         </select>
         <Radios id="fb-rating" cls="amb" title={t.rating} options={RATINGS} value={String(rating ?? '') as (typeof RATINGS)[number]} label={(v) => v} onPick={(v) => edit({ rating: Number(v) })} />
-        {rating !== undefined && <button class="link" onClick={() => edit({ rating: undefined })}>{t.noRating}</button>}
+        {rating !== undefined && <button class="link" onClick={() => {
+          // This button goes away: the focus stays in the dialog.
+          document.querySelector<HTMLElement>('#fb-rating + [role=radiogroup] [role=radio]')?.focus();
+          edit({ rating: undefined });
+        }}>{t.noRating}</button>}
         <label class="lbl" for="fb-text">{t.textLabel}</label>
         <textarea id="fb-text" class="field" maxLength={FEEDBACK_TEXT_MAX} value={text} onInput={(e) => edit({ text: (e.target as HTMLTextAreaElement).value })} />
         {text.length >= FEEDBACK_TEXT_MAX - 200 && <p class="hint" role="status">{text.length}/{FEEDBACK_TEXT_MAX}</p>}
@@ -118,7 +131,7 @@ export function FeedbackSheet({ S, set, area: from, refId, report = false, onClo
         <button class="btn block" disabled={empty} aria-describedby={empty ? 'fb-needed' : undefined} onClick={save}>{t.save}</button>
         {empty && <p class="hint" id="fb-needed">{t.needed}</p>}
         <button class="ghost" style={{ width: '100%' }} onClick={onClose}>{T.common.close}</button>
-        <p class="muted"><small>{t.note}</small></p>
+        <p class="muted"><small>{t.note}<br />{t.version(__BUILD__)}</small></p>
       </div>
     </Sheet>
   );

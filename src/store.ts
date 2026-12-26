@@ -112,9 +112,9 @@ export function bump(stats: Stats, key: 'games' | 'paywall' | 'purchases' | 'int
 /** Beta tester feedback: kept on the phone until the tester copies or shares it. */
 export const FEEDBACK_AREAS = ['first', ...GAME_IDS, 'pass', 'shop', 'texts', 'online'] as const;
 export type FeedbackArea = (typeof FEEDBACK_AREAS)[number];
-export interface Feedback { at: number; lang: Lang; area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string }
+export interface Feedback { at: number; lang: Lang; area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string; build?: string }
 /** What is typed in the feedback sheet and not saved yet, by the area the sheet was opened from. */
-export interface FeedbackDraft { area: FeedbackArea; rating?: number; text: string; wording: boolean; ref?: string }
+export interface FeedbackDraft { area: FeedbackArea; rating?: number; text: string; wording: boolean }
 export type FeedbackDrafts = Partial<Record<FeedbackArea, FeedbackDraft>>;
 /** A reference is a place in a content file (`pt/faits#17`), never an id or a text: those can give away a secret. */
 export const REF_RE = /^(fr|en|pt)\/[a-z]+#\d+$|^perso$|^custom$/;
@@ -133,6 +133,8 @@ function restoreFeedback(saved: unknown): Feedback[] {
     return [{
       at: f.at, lang: f.lang as Lang, area: f.area as FeedbackArea, text: clip(f.text, FEEDBACK_TEXT_MAX), wording: f.wording,
       ...(f.rating !== undefined ? { rating: f.rating as number } : {}), ...(ref ? { ref } : {}),
+      // The app version it was written on: a reference is only an index into that version's content.
+      ...(isStr(f.build) ? { build: f.build.slice(0, 80) } : {}),
     }];
   }).slice(-FEEDBACK_MAX);
 }
@@ -143,9 +145,8 @@ function restoreDrafts(saved: unknown): FeedbackDrafts {
   for (const from of FEEDBACK_AREAS) {
     const d = saved[from];
     if (!isObj(d) || !FEEDBACK_AREAS.includes(d.area as FeedbackArea) || !isStr(d.text) || typeof d.wording !== 'boolean') continue;
-    const ref = cleanRef(d.ref);
     // Not `clip`: it trims, which would eat the space being typed.
-    out[from] = { area: d.area as FeedbackArea, text: d.text.slice(0, FEEDBACK_TEXT_MAX), wording: d.wording, ...([1, 2, 3, 4, 5].includes(d.rating as number) ? { rating: d.rating as number } : {}), ...(ref ? { ref } : {}) };
+    out[from] = { area: d.area as FeedbackArea, text: d.text.slice(0, FEEDBACK_TEXT_MAX), wording: d.wording, ...([1, 2, 3, 4, 5].includes(d.rating as number) ? { rating: d.rating as number } : {}) };
   }
   return out;
 }

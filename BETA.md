@@ -20,7 +20,7 @@ Les trois workflows de production sont **supprimés** sur cette branche : rien i
 
 ## Site de la bêta
 
-La bêta est publiée dans `/beta/` par le `pages.yml` de **`main`** : un job `beta` à part, en lecture seule, construit `beta/i18n` (`npm run build:web`) ; son échec ne bloque pas la production (la bêta est alors absente du site, avec un avertissement). Un envoi sur `beta/i18n` ne republie rien : relancer le workflow « Publier le site » (onglet Actions) pour mettre la bêta en ligne.
+La bêta est publiée dans `/beta/` par le `pages.yml` de **`main`** : un job `beta` à part, en lecture seule, construit `beta/i18n` (`npm run build:web`) ; son échec ne bloque pas la production (la bêta est alors absente du site, avec un avertissement). Un envoi sur `beta/i18n` ne republie rien : relancer le workflow « Publier le site » (onglet Actions) pour mettre la bêta en ligne. À l'inverse, **chaque** exécution de « Publier le site » (y compris sur un envoi sur `main`) republie la tête de `beta/i18n` à ce moment-là : la version en ligne peut changer pendant une campagne de test. Ce job ne lance que les types, les tests et le build (ni garde-fou, ni e2e, ni budget). La version servie se lit en bas de la feuille « Dar a minha opinião » (`1.0.0 (commit)`) ; l'annoncer aux testeurs avec le lien.
 
 La bêta web a sa propre sauvegarde (`complices.intl.v1`), sa propre adresse de partage, le nom « Complices Beta FR·EN·PT » et `noindex`. Un sous-dossier n'est pas une frontière de sécurité : tout code publié dans `/beta/` peut lire et écrire le stockage de la production (même origine).
 
@@ -53,6 +53,10 @@ Plan de test en conditions réelles, grille de retours et retour de testeur int�
 2. Télécharger l'artefact `complices-beta-apk`, le dézipper, ouvrir le `.apk` sur le téléphone (autoriser l'installation depuis cette source).
 3. L'app « Complices Beta » s'installe à côté de « Complices » : identifiant différent, données séparées.
 
+L'APK est construit par la CI mais **pas encore distribué** aux testeurs, qui passent par la page web (`docs/PLAN-TEST-PT.md`).
+
+**Mise à jour d'un APK.** Chaque exécution de la CI signe avec une clé de débogage neuve (aucune clé n'est versionnée : règle du projet). Un nouvel APK ne peut donc pas remplacer le précédent : **exporter les avis** (Copier ou Partager), **désinstaller**, puis installer le nouveau. La désinstallation efface les données de l'app.
+
 ## Phases
 
 Voir `PLAN-BETA.md`. P0 isolation · P1 architecture i18n et interface · P2 contenu en et pt-PT · P3 diffusion pour les tests au Portugal · P4 rapport final.
@@ -64,14 +68,14 @@ Ne jamais fusionner `beta/i18n` telle quelle dans `main`. À annuler ou adapter 
 1. `__BETA__` : la valeur par défaut doit devenir `false` (ou le `define` disparaître, avec `STORE` et `src/main.tsx` adaptés). Aujourd'hui, sans `BETA=0`, l'app native a des achats **simulés**.
 2. Fichiers d'identité (`capacitor.config.ts`, `android/app/build.gradle`, `strings.xml`, `Info.plist`, `project.pbxproj`) et icônes : reprendre les valeurs de `main` (garder `CFBundleLocalizations`).
 3. Restaurer `android.yml`, `ios.yml` et `pages.yml` supprimés ici ; retirer `beta-android.yml`.
-4. Retirer de `npm run check` les scripts bêta (`beta-guard.sh`, `beta:test`, le second build natif et `e2e/beta.mjs`, sans `BETA=0` devant le premier), ainsi que `scripts/beta-*` et `scripts/test-*`.
+4. Retirer de `npm run check` les scripts bêta (`beta-guard.sh`, `beta:test`, le second build natif et `e2e/beta.mjs`, sans `BETA=0` devant le premier), ainsi que `scripts/beta-*` et `scripts/test-*`. Retirer aussi `e2e/feedback.mjs` de `check`, et supprimer `e2e/feedback.mjs` et `tests/feedback.test.ts` : sur un build `BETA=0` le retour de testeur n'existe pas, ils échoueraient.
 5. Retirer le paragraphe bêta de `CLAUDE.md`.
 6. `vite.config.ts`, `webMeta` : il lit `BETA` à part du `define` (`const beta = process.env.BETA !== '0'`). Sans le changer, le site de production s'appellerait « Complices Beta », avec `noindex` et l'adresse `/beta/`.
 7. `index.html` : le script de démarrage lit `complices.intl.v1` avant `complices.v1` ; ne garder que la clé de la production (et vérifier la clé dans `src/store.ts`).
 8. `src/net/peer.ts` : le préfixe de salon dépend de `__BETA__` (`complices-v1-` en production) : vérifier qu'il vaut bien celui de `main`.
 9. Budget de poids (`e2e/budget.mjs`) : le contenu en et pt ajoute environ 50 Ko gzip à la production ; le garder dans `check` ou ajuster les limites. Retirer aussi le job `beta` du `pages.yml` de `main`, et ne pas fusionner `docs/i18n-brief-P1.md` (consigne locale).
 10. Clé de sauvegarde écrite en dur dans les e2e : `complices.intl.v1` dans `e2e/scenarios.mjs` et `e2e/i18n.mjs`, à remettre à `complices.v1` avec celle de `src/store.ts` (`e2e/native.mjs`, sur build `BETA=0`, utilise déjà `complices.v1`).
-11. Retour de testeur (« Dar a minha opinião », « Assinalar um texto ») : gardé par `FEEDBACK = __BETA__` (`src/build.ts`), un build `BETA=0` n'en montre rien. Pour le retirer du code : `src/feedback.ts`, `src/ui/feedback.tsx`, `src/i18n/ns/feedback.ts`, `Store.feedback` et `feedbackDrafts` (`src/store.ts`), la prop `report` de `QuitTop`, `__BUILD__` (`vite.config.ts`), `e2e/feedback.mjs`, `tests/feedback.test.ts` et `docs/PLAN-TEST-PT.md`.
+11. Retour de testeur (« Dar a minha opinião », « Assinalar um texto ») : gardé par `FEEDBACK = __BETA__` (`src/build.ts`), un build `BETA=0` n'en montre rien. Retirer `e2e/feedback.mjs` et `tests/feedback.test.ts` est obligatoire (point 4). Pour retirer aussi le code : `src/feedback.ts`, `src/ui/feedback.tsx`, `src/i18n/ns/feedback.ts`, `Store.feedback` et `feedbackDrafts` (`src/store.ts`), la prop `report` de `QuitTop`, `__BUILD__` (`vite.config.ts`), `docs/PLAN-TEST-PT.md` et `docs/FOLHA-TESTE-PT.md`.
 
 La référence exportée (`pt/faits#17`) est l'index, à partir de 0, dans `src/content/data/<langue>/faits.json` (`src/content/data/faits.json` pour `fr`) ; `synchro#` désigne la liste `words`, `regles#` la liste `rules` de `synchro.json`.
 

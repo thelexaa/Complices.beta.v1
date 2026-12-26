@@ -14,6 +14,7 @@ Bêta « Complices Beta FR·EN·PT » : https://thelexaa.github.io/Complices.bet
 
 - Ouvrir la page sur votre téléphone. Vérifier que l'accueil est en portugais (langue du téléphone) ; sinon : en bas de l'accueil, **Idioma → Português**.
 - Vérifier le badge « Beta multilingue · FR · EN · PT » sous le logo : c'est bien la bêta, pas le site de production.
+- Vérifier la version : accueil → **Dar a minha opinião**, petite ligne « Versão: … » en bas de la fenêtre. Elle doit être celle annoncée avec le lien (sur le web : `1.0.0 (xxxxxxx)`, le commit publié de `beta/i18n`). Sinon, recharger la page.
 - Prévoir 4 à 8 joueurs, de préférence des Portugais qui ne connaissent pas le jeu.
 
 ## Déroulé conseillé (1 h 30 environ)
@@ -50,7 +51,7 @@ Pendant le jeu, un tap sur **Pausa → Assinalar um texto** note la phrase qui s
 - [ ] iPhone (Safari) et Android (Chrome), écran petit si possible.
 - [ ] Changer de langue en pleine partie (Pausar e ir ao início → Idioma → reprendre la partie) : le jeu reprend sans erreur.
 - [ ] Mode avion après le chargement : une manche de Em Sintonia se joue.
-- [ ] Mode en ligne entre deux téléphones sur des réseaux différents (4G et Wi-Fi) : Petas, « Cada um no seu telemóvel ».
+- [ ] Mode en ligne entre deux téléphones sur des réseaux différents (4G et Wi-Fi) : Petas, « Cada um no seu telemóvel (beta) ».
 - [ ] Tablée mixte : un téléphone en anglais, un en portugais, même salle en ligne.
 - [ ] La page de production (https://thelexaa.github.io/Complices.beta.v1/) n'a pas perdu ses joueurs ni ses achats simulés : les deux pages ont chacune leur sauvegarde.
 
@@ -58,8 +59,7 @@ Pendant le jeu, un tap sur **Pausa → Assinalar um texto** note la phrase qui s
 
 - « Assinalar um texto » n'existe que là où il y a une pause ou une sortie : pas sur les écrans de préparation et de salon en ligne, de passage (sauf Rastilho), de résultats d'Ou Sim ou Sopas, Em Sintonia et Traço a Traço, de fin de partie, d'explosion du Rastilho, ni sur certains écrans de Cilada. Là, passer par **Dar a minha opinião → Textos e traduções**.
 - Sur iPhone, une icône « Adicionar ao ecrã principal » garde ses propres données, séparées de Safari : saisir et exporter les avis depuis le même endroit.
-
 - Les pages légales (Privacidade, Condições…) ne sont qu'en français, signalées « (em francês) ».
 - Achats simulés : rien n'est débité.
 - Les votes du Ou Sim ou Sopas et les tailles du Rastilho sont des estimations, à confirmer en jeu.
-- L'application Android bêta (APK) viendra après ces retours.
+- L'application Android bêta (APK) est construite par la CI mais pas encore distribuée aux testeurs : elle viendra après ces retours (voir `BETA.md`, « Installer l'APK bêta »).
